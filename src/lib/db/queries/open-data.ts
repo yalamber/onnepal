@@ -2,7 +2,7 @@ import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
 import { fetchKalimatiPrices, fetchNepalQuakes, type VegPrice, type Quake } from '@/lib/open-data';
-import { fetchForexHistory, type ForexHistoryPoint } from '@/lib/nepal-data';
+import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
 
@@ -184,6 +184,27 @@ export async function getUsdHistoryFresh(db: Database, now: Date): Promise<Forex
     }
   } catch (err) {
     console.error('[open-data] usd history refresh failed, serving stale', err);
+  }
+  return snap?.points ?? [];
+}
+
+// ---- Gold history (FENEGOSIDA's own daily series, snapshot-gated) ----------
+
+const GOLD_HIST_KEY = 'gold-history';
+const GOLD_HIST_STALE_SECONDS = 6 * 60 * 60; // the federation sets one rate per day
+
+/** ~3 months of daily per-tola gold/silver, from the upstream's history API. */
+export async function getGoldHistoryFresh(db: Database, now: Date): Promise<GoldHistoryPoint[]> {
+  const snap = await readSnapshot<{ points: GoldHistoryPoint[] }>(db, GOLD_HIST_KEY);
+  if (snap && !isStale(snap.fetchedAt, GOLD_HIST_STALE_SECONDS)) return snap.points;
+  try {
+    const fresh = await fetchGoldHistory(now, 3);
+    if (fresh.length > 0) {
+      await writeSnapshot(db, GOLD_HIST_KEY, { points: fresh }, now);
+      return fresh;
+    }
+  } catch (err) {
+    console.error('[open-data] gold history refresh failed, serving stale', err);
   }
   return snap?.points ?? [];
 }
