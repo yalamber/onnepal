@@ -25,16 +25,12 @@ interface UserData {
 }
 
 const NAV_LINKS = [
-  { href: '/directory', label: 'Directory' },
-  { href: '/classifieds', label: 'Classifieds' },
-  { href: '/jobs', label: 'Jobs' },
-  { href: '/events', label: 'Events' },
+  { href: '/data', label: 'Data' },
   { href: '/news', label: 'News' },
-  { href: '/places', label: 'Places' },
-  { href: '/pros', label: 'Pros' },
+  { href: '/festivals', label: 'Festivals' },
   { href: '/voices', label: 'Voices' },
-  { href: '/lost-found', label: 'Lost & Found' },
-  { href: '/discussions', label: 'Discussions' },
+  { href: '/diaspora', label: 'Diaspora' },
+  { href: '/embassies', label: 'Embassies' },
 ];
 
 // Top picks shown when the picker opens cold — "popular" is editorial, not data-driven.

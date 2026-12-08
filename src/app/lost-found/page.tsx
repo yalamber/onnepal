@@ -3,6 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getLostFoundItems, getLostFoundCount } from '@/lib/db/queries/lost-found';
 import LostFoundClient from './lost-found-client';
 import type { Metadata } from 'next';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Lost & Found Nepal — Help Reunite Lost Items',
@@ -29,5 +30,5 @@ export default async function LostFoundPage() {
     console.error('LostFound SSR error:', e);
   }
 
-  return <LostFoundClient initialData={initialData} />;
+  return (<><LegacyNotice /><LostFoundClient initialData={initialData} /></>);
 }

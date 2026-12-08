@@ -3,6 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getDiscussions, getDiscussionsCount } from '@/lib/db/queries/discussions';
 import DiscussionsClient from './discussions-client';
 import type { Metadata } from 'next';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Discussions — Community Forum for Nepal',
@@ -32,5 +33,5 @@ export default async function DiscussionsPage() {
     console.error('Discussions SSR error:', e);
   }
 
-  return <DiscussionsClient initialData={initialData} />;
+  return (<><LegacyNotice /><DiscussionsClient initialData={initialData} /></>);
 }

@@ -3,6 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getClassifieds, getClassifiedsCount, getClassifiedCategories } from '@/lib/db/queries/classifieds';
 import ClassifiedsClient from './classifieds-client';
 import type { Metadata } from 'next';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Classifieds — Buy & Sell in Nepal',
@@ -31,5 +32,5 @@ export default async function ClassifiedsPage() {
     console.error('Classifieds SSR error:', e);
   }
 
-  return <ClassifiedsClient initialData={initialData} />;
+  return (<><LegacyNotice /><ClassifiedsClient initialData={initialData} /></>);
 }

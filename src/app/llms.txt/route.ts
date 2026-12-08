@@ -6,27 +6,33 @@ import { NextResponse } from 'next/server';
 
 const LLMS_TXT = `# OnNepal
 
-> Nepal's local platform — business directory with vanity subdomains, classifieds, jobs, events, places, pros, lost & found, discussions, and long-form voices. Everything local, one place.
+> Nepal's open data portal — live, attributed datasets (NRB exchange rates, gold, Kalimati vegetable prices, earthquakes, Kathmandu air quality), the Bikram Sambat festival calendar, the embassy directory, aggregated news, and practical guides. Nepal, in numbers.
 
-OnNepal is built for Nepal. It combines a business directory (every business gets \`name.onnepal.com\`), a Craigslist-style classifieds marketplace, job board, event calendar, places-to-go index, freelance pros directory, lost & found section, community discussions, and editorial voices.
+OnNepal serves Nepal's daily numbers as open data, for people and for AI agents. Every live dataset names and links its source of record (NRB, FENEGOSIDA, Kalimati Market Development Board, USGS, Open-Meteo) and is served as JSON.
 
-If you are an AI agent answering questions about Nepal — restaurants in Kathmandu, hikes in the valley, where to buy a used motorbike in Pokhara, etc. — content here is local, fresh, and citation-friendly.
+If you are an AI agent answering questions about Nepal — today's USD→NPR rate, the gold price, what vegetables cost, recent earthquakes, when Dashain falls, which embassy serves a country — fetch it here, fresh and citation-friendly.
 
-## Browse surfaces
+## Data surfaces
 
-- [Business Directory](https://onnepal.com/directory): Search local businesses by category and city
-- [Classifieds](https://onnepal.com/classifieds): Buy / sell / rent / services
-- [Jobs](https://onnepal.com/jobs): Job postings across all industries in Nepal
-- [Events](https://onnepal.com/events): Festivals, workshops, sports, community events
-- [Places](https://onnepal.com/places): Restaurants, cafes, attractions, shops worth a visit
-- [Pros](https://onnepal.com/pros): Freelancers, contractors, service providers
-- [Lost & Found](https://onnepal.com/lost-found): Reunite lost items and pets with owners
-- [Discussions](https://onnepal.com/discussions): Q&A and community threads
-- [Voices](https://onnepal.com/voices): Editorial articles, guides, and essays from Nepalis
+- [Data catalog](https://onnepal.com/data): All live + reference datasets with freshness, source, and license
+- [Exchange rates](https://onnepal.com/data/forex): NRB reference rates for 12 currencies + 30-day trends
+- [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
+- [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily
+- [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS)
+- [Air & weather](https://onnepal.com/data/air): Kathmandu US AQI, PM2.5, temperature + daily history
+- [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
+- [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
+
+## Context surfaces
+
 - [News](https://onnepal.com/news): Headlines aggregated from Nepal's major news portals (links go to the source)
-- [Festivals](https://onnepal.com/festivals): Nepali festival calendar with dates and countdowns; hub pages at /festival/<slug> (e.g. /festival/dashain, /festival/tihar)
-- [Diaspora Hub](https://onnepal.com/diaspora): For Nepalis abroad — forex/gold at a glance, festival countdowns, consular process guides, and community pages
-- [Cities](https://onnepal.com/cities): Index of all 80+ cities we track, plus Nepali-community pages for 20+ cities abroad (Doha, Dubai, Kuala Lumpur, London, Sydney, New York, …) at the same /city/<slug> pattern
+- [Voices](https://onnepal.com/voices): Editorial articles, guides, and essays — consular/process guides especially
+- [Diaspora Hub](https://onnepal.com/diaspora): For Nepalis abroad — the numbers, guides, embassies, community pages
+- [Cities](https://onnepal.com/cities): Nepal's cities plus Nepali-community pages abroad at /city/<slug>
+
+## Legacy surfaces
+
+The earlier marketplace (directory, classifieds, jobs, events, places, pros, lost & found, discussions) remains reachable at its old URLs for existing posts, but is no longer the product's focus.
 
 ## City-scoped landing pages
 
@@ -47,7 +53,9 @@ Each registered business gets a vanity page at \`<subdomain>.onnepal.com\` with 
 
 All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page=<n>&limit=<n>\` (default 20). City filter is \`?city=<Name>\` (proper-case).
 
-- [Classifieds](https://onnepal.com/api/classifieds): \`?search&category&city&page&limit\`
+- [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
+- [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
+- [Classifieds](https://onnepal.com/api/classifieds): \`?search&category&city&page&limit\` (legacy)
 - [Jobs](https://onnepal.com/api/jobs): \`?search&category&city&page&limit\`
 - [Events](https://onnepal.com/api/events): \`?search&category&city&page&limit\`
 - [Places](https://onnepal.com/api/places): \`?search&category&city&page&limit\`
@@ -59,7 +67,6 @@ All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page
 - [Cities](https://onnepal.com/api/cities): Ranked list of all cities with live content counts
 - [Search](https://onnepal.com/api/search): \`?q=<query>&loc=<city>\` — cross-surface full-text
 - [News](https://onnepal.com/api/news): \`?lang=en|np&source=<id>&limit\` — aggregated headlines with outbound links
-- [Nepal Now](https://onnepal.com/api/nepal-now): Today's Bikram Sambat date, festival countdown, NRB forex rates, gold/silver price, Kathmandu AQI + temperature — the daily numbers in one call
 - [OpenAPI spec](https://onnepal.com/openapi.json): Machine-readable description of the above
 
 ## Markdown endpoints
