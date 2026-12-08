@@ -91,9 +91,12 @@ export default async function ForexPage() {
                 </tbody>
               </table>
             </div>
-            <SourceLine slug="forex" note="Reference rates, not what any one service pays — verify with the source before acting on it." />
           </section>
         )}
+
+        <section>
+          <SourceLine slug="forex" note="Reference rates, not what any one service pays — verify with the source before acting on it." />
+        </section>
 
         <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8">
           <h2 className="t-display" style={{ fontSize: 22 }}>Sending money home?</h2>

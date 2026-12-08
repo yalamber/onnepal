@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
-import { getKalimatiFresh, type KalimatiSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimatiFresh, getHistory, historyKeyForStaple, type KalimatiSnapshot } from '@/lib/db/queries/open-data';
 import { SourceLine } from '@/components/data/source-line';
+import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import type { VegPrice } from '@/lib/open-data';
 
 export const metadata: Metadata = {
@@ -52,10 +53,25 @@ function PriceTable({ rows }: { rows: VegPrice[] }) {
 export default async function VegetablesPage() {
   const now = new Date();
   const db = getDb(getD1Database());
-  const snap = await getKalimatiFresh(db, now).catch((e) => {
-    console.error('[data/vegetables] failed', e);
-    return null as KalimatiSnapshot | null;
-  });
+  const TREND_STAPLES = ['Tomato (big)', 'Potato (red)', 'Onion (dry)'];
+  const [snap, ...stapleHistories] = await Promise.all([
+    getKalimatiFresh(db, now).catch((e) => {
+      console.error('[data/vegetables] failed', e);
+      return null as KalimatiSnapshot | null;
+    }),
+    ...TREND_STAPLES.map((en) =>
+      getHistory(db, historyKeyForStaple(en), 90).catch((e) => {
+        console.error('[data/vegetables] history failed', e);
+        return [] as Awaited<ReturnType<typeof getHistory>>;
+      }),
+    ),
+  ]);
+  const trends = TREND_STAPLES.map((en, i) => ({
+    en,
+    points: stapleHistories[i]
+      .filter((h) => typeof h.payload.avg === 'number')
+      .map((h) => ({ label: dayLabel(h.day), value: h.payload.avg as number })),
+  })).filter((t) => t.points.length >= 2);
 
   const rows = snap?.rows ?? [];
   const staples = rows.filter((r) => r.nameEn);
@@ -83,6 +99,15 @@ export default async function VegetablesPage() {
             <h2 className="t-eyebrow mb-4">Staples</h2>
             <PriceTable rows={staples} />
             <SourceLine slug="vegetables" note="Wholesale prices — retail runs higher." />
+          </section>
+        )}
+
+        {trends.length > 0 && (
+          <section className="space-y-6">
+            <h2 className="t-eyebrow">Staple trends · wholesale average</h2>
+            {trends.map((t) => (
+              <TrendBlock key={t.en} title={`${t.en} · avg per unit`} unit="रू" points={t.points} decimals={0} />
+            ))}
           </section>
         )}
 

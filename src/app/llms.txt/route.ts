@@ -34,20 +34,15 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 
 The earlier marketplace (directory, classifieds, jobs, events, places, pros, lost & found, discussions) remains reachable at its old URLs for existing posts, but is no longer the product's focus.
 
-## City-scoped landing pages
+## City landing pages
 
-Every city in our list has a dedicated landing page that scopes the eight surfaces above to that city.
-- Pattern: \`https://onnepal.com/city/<slug>\` — e.g. /city/kathmandu, /city/pokhara, /city/lalitpur, /city/bhaktapur, /city/dharan, /city/biratnagar.
+Every city in our list has a landing page with local voices, Nepal's live numbers, and — for diaspora cities — the serving embassy/consulate and consular guides.
+- Pattern: \`https://onnepal.com/city/<slug>\` — e.g. /city/kathmandu, /city/pokhara, /city/doha, /city/sydney.
 - Slugs are lowercase, hyphen-separated. The canonical list is at /api/cities.
 
-## Business subdomains
+## Business subdomains (legacy)
 
-Each registered business gets a vanity page at \`<subdomain>.onnepal.com\` with social links, products, restaurant menu, photo gallery, announcements, special offers, team, FAQ, reviews, and booking inquiries.
-
-## Onboarding
-
-- [Create Business](https://onnepal.com/create-business): Claim your free subdomain
-- [Sign Up](https://onnepal.com/signup): Create an account to list a business or post ads
+Previously registered businesses keep their vanity pages at \`<subdomain>.onnepal.com\`; new business onboarding is no longer the product's focus.
 
 ## API (read-only, public)
 

@@ -2,6 +2,7 @@ import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
 import { fetchKalimatiPrices, fetchNepalQuakes, type VegPrice, type Quake } from '@/lib/open-data';
+import { fetchForexHistory, type ForexHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
 
@@ -160,6 +161,31 @@ export async function getQuakesFresh(db: Database, now: Date): Promise<QuakesSna
     console.error('[open-data] quakes refresh failed, serving stale', err);
     return snap;
   }
+}
+
+// ---- USD forex history (snapshot-gated) ---------------------------------------
+
+const FOREX_HIST_KEY = 'forex-history-usd';
+const FOREX_HIST_STALE_SECONDS = 60 * 60; // NRB publishes one rate per day
+
+/**
+ * 30-day USD history for the API, snapshot-gated so request traffic never
+ * proxies 1:1 to nrb.org.np (the page uses ISR; the API would otherwise be
+ * an ungated upstream fetch per request).
+ */
+export async function getUsdHistoryFresh(db: Database, now: Date): Promise<ForexHistoryPoint[]> {
+  const snap = await readSnapshot<{ points: ForexHistoryPoint[] }>(db, FOREX_HIST_KEY);
+  if (snap && !isStale(snap.fetchedAt, FOREX_HIST_STALE_SECONDS)) return snap.points;
+  try {
+    const fresh = await fetchForexHistory('USD', now, 30);
+    if (fresh.length > 0) {
+      await writeSnapshot(db, FOREX_HIST_KEY, { points: fresh }, now);
+      return fresh;
+    }
+  } catch (err) {
+    console.error('[open-data] usd history refresh failed, serving stale', err);
+  }
+  return snap?.points ?? [];
 }
 
 // ---- Gold/air history from the numbers snapshot -------------------------------

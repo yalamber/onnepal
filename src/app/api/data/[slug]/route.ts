@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
-import { getKalimatiFresh, getQuakesFresh, getHistory } from '@/lib/db/queries/open-data';
-import { fetchForexHistory } from '@/lib/nepal-data';
+import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, historyKeyForStaple } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 
@@ -24,7 +23,7 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
     case 'forex': {
       const [snap, history] = await Promise.all([
         getNumbersFresh(db, now),
-        fetchForexHistory('USD', now, 30),
+        getUsdHistoryFresh(db, now),
       ]);
       return {
         updatedAt: snap?.fetchedAt ?? null,
@@ -42,8 +41,13 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       };
     }
     case 'vegetables': {
-      const snap = await getKalimatiFresh(db, now);
-      return { updatedAt: snap?.fetchedAt ?? null, data: { prices: snap?.rows ?? [] } };
+      const headline = ['Tomato (big)', 'Potato (red)', 'Onion (dry)'];
+      const [snap, ...histories] = await Promise.all([
+        getKalimatiFresh(db, now),
+        ...headline.map((en) => getHistory(db, historyKeyForStaple(en), 90)),
+      ]);
+      const history = Object.fromEntries(headline.map((en, i) => [historyKeyForStaple(en), histories[i]]));
+      return { updatedAt: snap?.fetchedAt ?? null, data: { prices: snap?.rows ?? [], history } };
     }
     case 'earthquakes': {
       const snap = await getQuakesFresh(db, now);

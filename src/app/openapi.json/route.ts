@@ -13,7 +13,7 @@ const SPEC = {
   info: {
     title: 'OnNepal Public API',
     description:
-      "Read-only public API for OnNepal's content surfaces: business directory, classifieds, jobs, events, places, pros, lost & found, discussions, voices, and cities. All endpoints return JSON unless noted. Write endpoints exist but require an authenticated user session (cookie-based today; API keys planned).",
+      "Read-only public API for OnNepal, Nepal's open data portal. Live open data (NRB exchange rates, gold, Kalimati vegetable prices, earthquakes, Kathmandu air quality) under /api/data/{dataset} and /api/nepal-now, plus the content surfaces (voices, news, cities, and the legacy marketplace). All endpoints return JSON unless noted.",
     version: '1.0.0',
     contact: { name: 'OnNepal', email: 'hello@onnepal.com', url: 'https://onnepal.com' },
     license: { name: 'See /llms.txt for content licensing' },
@@ -28,6 +28,18 @@ const SPEC = {
       City: { name: 'city', in: 'query', schema: { type: 'string' }, description: 'City name in proper case (e.g. "Kathmandu")' },
     },
     schemas: {
+      DatasetEnvelope: {
+        type: 'object',
+        properties: {
+          dataset: { type: 'string' },
+          updatedAt: { type: ['integer', 'null'], description: 'Unix ms of the underlying snapshot fetch' },
+          source: {
+            type: 'object',
+            properties: { name: { type: 'string' }, url: { type: 'string' }, license: { type: 'string' } },
+          },
+          data: { type: 'object' },
+        },
+      },
       PaginatedResponse: {
         type: 'object',
         properties: {
@@ -72,6 +84,20 @@ const SPEC = {
     },
   },
   paths: {
+    '/api/data/{dataset}': {
+      get: {
+        summary: 'Fetch one live open dataset with its source and license',
+        description:
+          'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days), air (Kathmandu AQI/PM2.5/temperature + daily history). Unknown datasets return 404 JSON.',
+        parameters: [
+          { name: 'dataset', in: 'path', required: true, schema: { type: 'string', enum: ['forex', 'gold', 'vegetables', 'earthquakes', 'air'] } },
+        ],
+        responses: {
+          '200': { description: 'Dataset envelope', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } } } },
+          '404': { description: 'Unknown dataset' },
+        },
+      },
+    },
     '/api/directory': {
       get: {
         summary: 'List published businesses',

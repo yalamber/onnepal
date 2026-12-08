@@ -8,6 +8,12 @@ describe('devanagariToNumber', () => {
     expect(devanagariToNumber('42.5')).toBe(42.5);
     expect(devanagariToNumber('n/a')).toBeNull();
   });
+
+  test('rejects range cells instead of concatenating them into a wrong price', () => {
+    expect(devanagariToNumber('६०-७०')).toBeNull();
+    expect(devanagariToNumber('60-70')).toBeNull();
+    expect(devanagariToNumber('रू ६० - रू ७०')).toBeNull();
+  });
 });
 
 describe('parseKalimatiHtml', () => {

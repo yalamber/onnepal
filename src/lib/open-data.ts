@@ -46,7 +46,11 @@ const DEVANAGARI_DIGITS: Record<string, string> = {
  */
 export function devanagariToNumber(s: string): number | null {
   const ascii = s.replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS[d] ?? d);
-  const cleaned = ascii.replace(/[^0-9.]/g, '').replace(/^\.+|\.+$/g, '');
+  // Exactly one numeric group, or the cell isn't a single price — a range
+  // like "60-70" must be rejected, never concatenated into 6070.
+  const groups = ascii.match(/\d[\d,]*(?:\.\d+)?/g);
+  if (!groups || groups.length !== 1) return null;
+  const cleaned = groups[0].replace(/,/g, '');
   if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
   const n = Number(cleaned);
   return Number.isFinite(n) ? n : null;
