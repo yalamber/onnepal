@@ -249,6 +249,60 @@ export async function fetchCityConditions(lat: number, lon: number): Promise<Cit
   }
 }
 
+// ---- Air history (Open-Meteo hourly, averaged per Kathmandu day) ----------
+
+export interface AirHistoryPoint {
+  day: string;  // YYYY-MM-DD, Kathmandu civil day
+  aqi: number;  // daily mean US AQI, rounded
+  pm25: number; // daily mean PM2.5 µg/m³, 1 decimal
+}
+
+const MIN_HOURS_PER_DAY = 18;
+
+/**
+ * Hourly Open-Meteo air-quality payload (timezone=Asia/Kathmandu, so times
+ * are local "YYYY-MM-DDTHH:MM") → one mean point per complete past day.
+ * Today and later are dropped: those hours are partly forecast.
+ */
+export function parseAirHistory(payload: unknown, todayIso: string): AirHistoryPoint[] {
+  const h = (payload as { hourly?: { time?: unknown; us_aqi?: unknown; pm2_5?: unknown } } | null)?.hourly;
+  if (!h || !Array.isArray(h.time) || !Array.isArray(h.us_aqi) || !Array.isArray(h.pm2_5)) return [];
+  const time = h.time as unknown[];
+  const aqi = h.us_aqi as unknown[];
+  const pm = h.pm2_5 as unknown[];
+  const days = new Map<string, { aqi: number[]; pm: number[] }>();
+  for (let i = 0; i < time.length; i++) {
+    const t = time[i];
+    if (typeof t !== 'string' || t.length < 10) continue;
+    const day = t.slice(0, 10);
+    if (day >= todayIso) continue;
+    const bucket = days.get(day) ?? { aqi: [], pm: [] };
+    if (typeof aqi[i] === 'number') bucket.aqi.push(aqi[i] as number);
+    if (typeof pm[i] === 'number') bucket.pm.push(pm[i] as number);
+    days.set(day, bucket);
+  }
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return [...days.entries()]
+    .filter(([, b]) => b.aqi.length >= MIN_HOURS_PER_DAY && b.pm.length >= MIN_HOURS_PER_DAY)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([day, b]) => ({ day, aqi: Math.round(mean(b.aqi)), pm25: Math.round(mean(b.pm) * 10) / 10 }));
+}
+
+/** ~3 months of daily-average Kathmandu air; [] on any failure. */
+export async function fetchAirHistory(todayIso: string, lat = 27.7172, lon = 85.324): Promise<AirHistoryPoint[]> {
+  try {
+    const res = await fetch(
+      `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=us_aqi,pm2_5&past_days=92&forecast_days=1&timezone=Asia%2FKathmandu`,
+      withTimeout(),
+    );
+    if (!res.ok) throw new Error(`open-meteo air history ${res.status}`);
+    return parseAirHistory(await res.json(), todayIso);
+  } catch (err) {
+    console.error('[open-data] air history failed', err instanceof Error ? err.message : err);
+    return [];
+  }
+}
+
 /** WMO weather code → short label (coarse buckets are enough for a chip). */
 export function weatherLabel(code: number): string {
   if (code === 0) return 'Clear';

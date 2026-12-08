@@ -19,7 +19,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
 - [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily
 - [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS)
-- [Air & weather](https://onnepal.com/data/air): Kathmandu US AQI, PM2.5, temperature + daily history
+- [Air & weather](https://onnepal.com/data/air): Kathmandu US AQI, PM2.5, temperature + ~90 days of daily averages
 - [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
 - [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
 

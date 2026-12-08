@@ -1,7 +1,7 @@
 import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
-import { fetchKalimatiPrices, fetchNepalQuakes, stapleEnglishName, type VegPrice, type Quake } from '@/lib/open-data';
+import { fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishName, type VegPrice, type Quake, type AirHistoryPoint } from '@/lib/open-data';
 import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
@@ -209,6 +209,27 @@ export async function getGoldHistoryFresh(db: Database, now: Date): Promise<Gold
     }
   } catch (err) {
     console.error('[open-data] gold history refresh failed, serving stale', err);
+  }
+  return snap?.points ?? [];
+}
+
+// ---- Air history (Open-Meteo hourly → daily means, snapshot-gated) --------
+
+const AIR_HIST_KEY = 'air-history';
+const AIR_HIST_STALE_SECONDS = 6 * 60 * 60; // only completed days change it
+
+/** ~3 months of daily-average Kathmandu AQI/PM2.5. */
+export async function getAirHistoryFresh(db: Database, now: Date): Promise<AirHistoryPoint[]> {
+  const snap = await readSnapshot<{ points: AirHistoryPoint[] }>(db, AIR_HIST_KEY);
+  if (snap && !isStale(snap.fetchedAt, AIR_HIST_STALE_SECONDS)) return snap.points;
+  try {
+    const fresh = await fetchAirHistory(kathmanduDayIso(now));
+    if (fresh.length > 0) {
+      await writeSnapshot(db, AIR_HIST_KEY, { points: fresh }, now);
+      return fresh;
+    }
+  } catch (err) {
+    console.error('[open-data] air history refresh failed, serving stale', err);
   }
   return snap?.points ?? [];
 }

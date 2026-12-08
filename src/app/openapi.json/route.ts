@@ -88,7 +88,7 @@ const SPEC = {
       get: {
         summary: 'Fetch one live open dataset with its source and license',
         description:
-          'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days), air (Kathmandu AQI/PM2.5/temperature + daily history). Unknown datasets return 404 JSON.',
+          'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days), air (Kathmandu AQI/PM2.5/temperature + ~90 days of daily averages). Unknown datasets return 404 JSON.',
         parameters: [
           { name: 'dataset', in: 'path', required: true, schema: { type: 'string', enum: ['forex', 'gold', 'vegetables', 'earthquakes', 'air'] } },
         ],

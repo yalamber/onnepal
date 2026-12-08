@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
-import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, historyKeyForStaple } from '@/lib/db/queries/open-data';
+import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 
@@ -56,7 +56,7 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
     case 'air': {
       const [snap, history] = await Promise.all([
         getNumbersFresh(db, now),
-        getHistory(db, 'air', 90),
+        getAirHistoryFresh(db, now),
       ]);
       return {
         updatedAt: snap?.fetchedAt ?? null,

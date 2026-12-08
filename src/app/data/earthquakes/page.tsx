@@ -36,6 +36,7 @@ export default async function EarthquakesPage() {
     return null as QuakesSnapshot | null;
   });
   const quakes = snap?.quakes ?? [];
+  const largest = quakes.reduce<(typeof quakes)[number] | null>((m, q) => (!m || q.mag > m.mag ? q : m), null);
 
   return (
     <main>
@@ -50,9 +51,19 @@ export default async function EarthquakesPage() {
 
       <div className="page-shell pb-24 space-y-10">
         <section>
-          {quakes.length === 0 ? (
+          {!snap ? (
+            <p className="text-[var(--ink-500)]">The USGS feed couldn&rsquo;t be loaded right now. Try again in a few minutes.</p>
+          ) : quakes.length === 0 ? (
             <p className="text-[var(--ink-500)]">No magnitude-4+ events recorded in the window — a quiet stretch.</p>
           ) : (
+            <>
+            {largest && (
+              <p className="text-[var(--ink-700)] mb-6 max-w-2xl">
+                <strong>{quakes.length}</strong> event{quakes.length === 1 ? '' : 's'} in 90 days.
+                {' '}Largest: <strong>M{largest.mag.toFixed(1)}</strong>, {largest.place},
+                {' '}{relativeDays(largest.timeMs, now.getTime())}.
+              </p>
+            )}
             <ul className="space-y-3 max-w-2xl">
               {quakes.map((q) => (
                 <li key={q.id}>
@@ -79,6 +90,7 @@ export default async function EarthquakesPage() {
                 </li>
               ))}
             </ul>
+            </>
           )}
           <SourceLine slug="earthquakes" note="Magnitudes are revised as USGS reviews events — each entry links to its event page." />
         </section>

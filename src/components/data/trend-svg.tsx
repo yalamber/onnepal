@@ -14,11 +14,13 @@ export function TrendBlock({
   unit,
   points,
   decimals = 2,
+  higherIsWorse = false,
 }: {
   title: string;        // e.g. "USD 1 → NPR · NRB sell"
   unit: string;         // value prefix, e.g. "रू"
   points: TrendPoint[]; // ascending; needs ≥ 2 to render
   decimals?: number;
+  higherIsWorse?: boolean; // e.g. AQI: a rise is bad news, so colour it red
 }) {
   if (points.length < 2) return null;
   const values = points.map((p) => p.value);
@@ -47,7 +49,7 @@ export function TrendBlock({
             {unit} {fmt(last)}
           </div>
         </div>
-        <div className={delta >= 0 ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
+        <div className={(delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
           {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))} ({deltaPct >= 0 ? '+' : ''}{deltaPct.toFixed(1)}%) · {points[0].label} → {points[points.length - 1].label}
         </div>
       </div>
