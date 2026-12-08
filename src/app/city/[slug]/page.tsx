@@ -1,20 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Search, ArrowRight, MapPin } from 'lucide-react';
+import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
-import {
-  getHomepageStats,
-  getRecentActivity,
-  relativeTime,
-  type HomepageStats,
-  type ActivityItem,
-} from '@/lib/db/queries/homepage';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
-import { cityFromSlug, slugFromCity } from '@/lib/helpers/city';
+import { cityFromSlug } from '@/lib/helpers/city';
 import { NEPAL_CITIES, diasporaCityBySlug } from '@/lib/nepal-cities';
-import { HeroRail } from '@/components/home/hero-rail';
-import { CategoryGrid } from '@/components/home/category-grid';
+import { missionsForDiasporaCity, MOFA_URL } from '@/lib/embassies';
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -23,114 +15,113 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = cityFromSlug(slug);
   return {
     title: `${city} — OnNepal`,
-    description: `Everything happening in ${city}: classifieds, jobs, events, places, pros, lost & found, and voices.`,
+    description: `${city} on OnNepal: local voices and guides, Nepal's live numbers, and community links.`,
   };
 }
 
-const EMPTY_STATS: HomepageStats = {
-  listings: 0, businesses: 0, eventsThisMonth: 0, citiesCovered: 0,
-  byCategory: {
-    directory: 0, classifieds: 0, jobs: 0, events: 0,
-    places: 0, pros: 0, lostFound: 0, discussions: 0,
-  },
-};
-
-function fmt(n: number) { return n.toLocaleString('en-US'); }
-
 export default async function CityPage({ params }: Props) {
   const { slug } = await params;
-  // Resolve slug → canonical city name via NEPAL_CITIES (our authoritative
-  // 80-city list). For unknown slugs we render an inline "city not tracked"
-  // landing page that points users to /cities — we explicitly DON'T call
-  // notFound() here. vinext's translation of Next's NEXT_NOT_FOUND digest
-  // is broken at the moment: a thrown notFound bubbles up to the worker as
-  // a 1101 exception → 500 instead of a graceful 404 page. Returning JSX
-  // from this branch keeps the response a clean 200 with usable copy.
+  // Resolve slug → canonical city name. Unknown slugs render an inline
+  // "city not tracked" page (200, not notFound() — vinext turns the thrown
+  // NEXT_NOT_FOUND digest into a worker 500).
   const known = NEPAL_CITIES.find((c) => c.slug === slug);
   const abroad = known ? null : diasporaCityBySlug(slug);
   if (!known && !abroad) return <UnknownCity slug={slug} />;
   const city = (known ?? abroad)!.name;
 
   const db = getDb(getD1Database());
-  const [stats, activity, voices] = await Promise.all([
-    getHomepageStats(db, { city }).catch((e) => { console.error('[city] stats failed', e); return EMPTY_STATS; }),
-    getRecentActivity(db, 5, city).catch((e) => { console.error('[city] activity failed', e); return [] as ActivityItem[]; }),
+  const [voices, guides] = await Promise.all([
     getPublishedVoices(db, { city, limit: 3 }).catch((e) => { console.error('[city] voices failed', e); return [] as VoiceListItem[]; }),
+    abroad
+      ? getPublishedVoices(db, { category: 'Guide', limit: 3 }).catch((e) => { console.error('[city] guides failed', e); return [] as VoiceListItem[]; })
+      : Promise.resolve([] as VoiceListItem[]),
   ]);
-
-  // Known cities always render — even with zero content they get an empty
-  // hero + category grid so users can post the first listing. Cities not in
-  // NEPAL_CITIES already 404'd above.
-
-  const wire = activity.map((a) => ({ ...a, time: relativeTime(a.createdAt) }));
-
-  // Per-category quick links — only show categories that have something
-  const categoryStrips: Array<{ key: keyof HomepageStats['byCategory']; label: string; href: string; tone: string }> = [
-    { key: 'classifieds', label: 'Classifieds', href: `/classifieds?city=${encodeURIComponent(city)}`, tone: 'crimson' },
-    { key: 'jobs', label: 'Jobs', href: `/jobs?city=${encodeURIComponent(city)}`, tone: 'evergreen' },
-    { key: 'events', label: 'Events', href: `/events?city=${encodeURIComponent(city)}`, tone: 'saffron' },
-    { key: 'places', label: 'Places', href: `/places?city=${encodeURIComponent(city)}`, tone: 'teal' },
-    { key: 'pros', label: 'Pros', href: `/pros?city=${encodeURIComponent(city)}`, tone: 'evergreen' },
-    { key: 'lostFound', label: 'Lost & Found', href: `/lost-found?city=${encodeURIComponent(city)}`, tone: 'crimson' },
-    { key: 'directory', label: 'Directory', href: `/directory?city=${encodeURIComponent(city)}`, tone: 'teal' },
-  ];
+  const missions = abroad ? missionsForDiasporaCity(abroad.slug) : [];
 
   return (
     <main>
-      <section className="hero">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <div className="t-eyebrow hero-eyebrow">
-              <span className="dot" /> {abroad ? <>Nepali community · {abroad.flag} {abroad.country}</> : <>Live · now in {city}</>}
-            </div>
-            <h1 className="t-display hero-title">
-              {abroad ? <>Nepalis in <em>{city}.</em></> : <>Everything in <em>{city}.</em></>}
-            </h1>
-            <p className="hero-lede">
-              {abroad
-                ? <>Nepali events, businesses, rooms, and community life in {city} — plus everything from home, one tab away. Post what&rsquo;s happening in your city.</>
-                : <>Listings, jobs, events, voices &mdash; the daily pulse of {city}, organized. Switch cities anytime from the pin in the header.</>}
+      <div className="page-hero">
+        <div className="t-eyebrow">
+          <span className="dot" /> {abroad ? <>Nepali community · {abroad.flag} {abroad.country}</> : <>Nepal · {city}</>}
+        </div>
+        <h1 className="page-hero-title">
+          {abroad ? <>Nepalis in <em>{city}.</em></> : <><em>{city}.</em></>}
+        </h1>
+        <p className="page-hero-sub">
+          {abroad
+            ? <>The thread back home from {city}: today&rsquo;s rupee rate, festival countdowns, your embassy, and the paperwork guides.</>
+            : <>Local voices from {city}, and Nepal&rsquo;s live numbers — rates, prices, air, festivals — one tab away.</>}
+        </p>
+        <div className="flex flex-wrap gap-3 mt-6">
+          <Link href="/data" className="btn btn-primary">Today&rsquo;s numbers →</Link>
+          {abroad
+            ? <Link href="/diaspora" className="btn btn-ghost">Diaspora hub</Link>
+            : <Link href={`/voices?city=${encodeURIComponent(city)}`} className="btn btn-ghost">Voices from {city}</Link>}
+        </div>
+      </div>
+
+      <div className="page-shell pb-24 space-y-14">
+        {abroad && missions.length > 0 && (
+          <section>
+            <h2 className="t-eyebrow mb-2">Consular corner</h2>
+            <p className="text-[var(--ink-500)] text-sm mb-6 max-w-xl">
+              The mission that serves {city}, and the processes every Nepali abroad eventually
+              faces. Details drift — always confirm with the mission before visiting.
             </p>
-            <form action="/search" method="GET" className="hero-search" role="search">
-              <div className="hs-field">
-                <span className="hs-icon"><Search size={18} /></span>
-                <input name="q" placeholder={`Search in ${city}…`} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <div className="t-eyebrow mb-3">Your mission{missions.length > 1 ? 's' : ''}</div>
+                <ul className="space-y-3">
+                  {missions.map((m) => (
+                    <li key={m.id}>
+                      <a
+                        href={m.website ?? MOFA_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start justify-between gap-3 p-4 rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
+                      >
+                        <span>
+                          <span className="t-meta block">{m.flag} {m.country}{m.type === 'consulate-general' ? ' · Consulate General' : ''}</span>
+                          <span className="t-display block mt-1" style={{ fontSize: 18, lineHeight: 1.25 }}>{m.name}</span>
+                          {m.note && <span className="t-meta block mt-1.5">{m.note}</span>}
+                        </span>
+                        <ExternalLink className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1 transition-colors" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="t-meta mt-3">
+                  <Link href="/embassies" className="underline underline-offset-4">All Nepali embassies & consulates →</Link>
+                </p>
               </div>
-              {/* Implicit location: the city page sets the city cookie which /search reads. */}
-              <input type="hidden" name="loc" value={city} />
-              <button type="submit" className="btn btn-primary btn-lg">Search</button>
-            </form>
-          </div>
+              {guides.length > 0 && (
+                <div>
+                  <div className="t-eyebrow mb-3">Process guides</div>
+                  <ul className="space-y-3">
+                    {guides.map((g) => (
+                      <li key={g.id}>
+                        <Link
+                          href={`/voices/${g.slug}`}
+                          className="block p-4 rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors"
+                        >
+                          <span className="t-display block" style={{ fontSize: 18, lineHeight: 1.25 }}>{g.title}</span>
+                          {g.excerpt && <span className="t-meta block mt-1.5 line-clamp-2">{g.excerpt}</span>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="t-meta mt-3">
+                    <Link href="/diaspora" className="underline underline-offset-4">All guides on the diaspora hub →</Link>
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
-          <HeroRail initial={wire} city={city} />
-        </div>
-
-        <div className="hero-stats">
-          <Stat n={fmt(stats.listings)} label="Listings live" />
-          <Stat n={fmt(stats.byCategory.directory)} label="Verified businesses" />
-          <Stat n={fmt(stats.eventsThisMonth)} label="Events this month" />
-          <Stat n={fmt(voices.length)} label="Local voices" />
-        </div>
-      </section>
-
-      <CategoryGrid
-        counts={stats.byCategory}
-        city={city}
-        header={{
-          eyebrow: `01 · In ${city}`,
-          title: <>Browse <em>by category.</em></>,
-          sub: `Each tile narrows to ${city} only. Switch cities from the header.`,
-        }}
-      />
-
-      {voices.length > 0 && (
-        <section className="section-paper">
-          <div className="section-inner">
-            <header className="sec-head">
-              <div className="t-eyebrow">02 · Voices from {city}</div>
-              <h2 className="t-display sec-title"><em>Local writing.</em></h2>
-              <p className="sec-sub">Essays and guides written by people who live here. <Link href={`/voices?city=${encodeURIComponent(city)}`} className="text-[var(--accent)] underline underline-offset-4">All {city} voices →</Link></p>
-            </header>
+        {voices.length > 0 && (
+          <section>
+            <h2 className="t-eyebrow mb-4">Voices from {city}</h2>
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {voices.map((v) => (
                 <li key={v.id}>
@@ -146,53 +137,28 @@ export default async function CityPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      <section className="section">
-        <header className="sec-head">
-          <div className="t-eyebrow">03 · Quick jumps</div>
-          <h2 className="t-display sec-title">Open <em>any list, scoped to {city}.</em></h2>
-          <p className="sec-sub">Direct links to each category, with the {city} filter pre-applied.</p>
-        </header>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {categoryStrips.map((c) => (
-            <Link
-              key={c.key}
-              href={c.href}
-              className="flex items-center justify-between p-4 rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
-            >
-              <div>
-                <div className="t-display" style={{ fontSize: 18 }}>{c.label}</div>
-                <div className="t-meta mt-1">{fmt(stats.byCategory[c.key])} in {city}</div>
-              </div>
-              <ArrowRight className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all" />
-            </Link>
-          ))}
-        </div>
-      </section>
+        <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="t-display" style={{ fontSize: 22 }}>Nepal&rsquo;s numbers, wherever you are.</h2>
+            <p className="text-[var(--ink-500)] mt-1">
+              Exchange rates, gold, vegetable prices, earthquakes, air quality — live, attributed, open.
+            </p>
+          </div>
+          <Link href="/data" className="btn btn-primary">
+            Open the data portal <ArrowRight className="h-4 w-4 ml-1 inline" />
+          </Link>
+        </section>
+      </div>
     </main>
   );
 }
 
-function Stat({ n, label }: { n: string; label: string }) {
-  return (
-    <div className="stat">
-      <div className="stat-n">{n}</div>
-      <div className="t-meta">{label}</div>
-    </div>
-  );
-}
-
-// Suppress lint: slugFromCity is exported for type-check but used at link build sites
-void slugFromCity;
-
 /**
- * Rendered when someone hits /city/<slug> for a slug we don't recognise.
- * Returns 200 (not 404) deliberately — the URL was reachable, the city just
- * isn't in our list yet. Friendlier than a 404 and avoids the vinext
- * notFound() bug.
+ * Rendered for /city/<slug> with an unrecognised slug. Returns 200 (not 404)
+ * deliberately — friendlier, and avoids the vinext notFound() bug.
  */
 function UnknownCity({ slug }: { slug: string }) {
   const guess = cityFromSlug(slug);
@@ -207,12 +173,12 @@ function UnknownCity({ slug }: { slug: string }) {
           We don&rsquo;t track <em>{guess || 'that city'}</em> yet.
         </h1>
         <p className="text-[var(--ink-500)] mt-4">
-          OnNepal currently covers 80+ cities and towns across Nepal.
-          Pick one from the full list, or browse Nepal-wide.
+          OnNepal covers 80+ cities in Nepal and 20+ Nepali community hubs abroad.
+          Pick one from the full list.
         </p>
         <div className="flex gap-3 justify-center mt-8">
           <Link href="/cities" className="btn btn-primary">See all cities</Link>
-          <Link href="/" className="btn btn-ghost">Browse all of Nepal</Link>
+          <Link href="/data" className="btn btn-ghost">Today&rsquo;s numbers</Link>
         </div>
       </div>
     </main>
