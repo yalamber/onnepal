@@ -4,9 +4,9 @@ import { kathmanduDayIso } from '@/lib/festivals';
 
 describe('historyKeyForStaple', () => {
   test('slugifies English staple names', () => {
-    expect(historyKeyForStaple('Tomato (big)')).toBe('veg:tomato-big');
-    expect(historyKeyForStaple('Potato (red)')).toBe('veg:potato-red');
-    expect(historyKeyForStaple('Chili (green)')).toBe('veg:chili-green');
+    expect(historyKeyForStaple('Tomato, big (Indian)')).toBe('veg:tomato-big-indian');
+    expect(historyKeyForStaple('Potato, red (long)')).toBe('veg:potato-red-long');
+    expect(historyKeyForStaple('Green chili (bullet)')).toBe('veg:green-chili-bullet');
   });
 });
 

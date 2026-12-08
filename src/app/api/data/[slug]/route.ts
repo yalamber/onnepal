@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, historyKeyForStaple } from '@/lib/db/queries/open-data';
-import { DATASET_SOURCES } from '@/lib/open-data';
+import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
@@ -41,7 +41,7 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       };
     }
     case 'vegetables': {
-      const headline = ['Tomato (big)', 'Potato (red)', 'Onion (dry)'];
+      const headline = Object.values(HEADLINE_STAPLES);
       const [snap, ...histories] = await Promise.all([
         getKalimatiFresh(db, now),
         ...headline.map((en) => getHistory(db, historyKeyForStaple(en), 90)),
