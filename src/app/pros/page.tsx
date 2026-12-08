@@ -3,6 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getServices, getServicesCount } from '@/lib/db/queries/services';
 import ServicesClient from './services-client';
 import type { Metadata } from 'next';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Local Pros in Nepal — Find Local Service Providers',
@@ -28,5 +29,5 @@ export default async function ServicesPage() {
     console.error('Pros SSR error:', e);
   }
 
-  return <ServicesClient initialData={initialData} />;
+  return (<><LegacyNotice /><ServicesClient initialData={initialData} /></>);
 }

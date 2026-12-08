@@ -3,6 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getJobs, getJobsCount } from '@/lib/db/queries/jobs';
 import JobsClient from './jobs-client';
 import type { Metadata } from 'next';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Jobs in Nepal — Find Your Next Opportunity',
@@ -29,5 +30,5 @@ export default async function JobsPage() {
     console.error('Jobs SSR error:', e);
   }
 
-  return <JobsClient initialData={initialData} />;
+  return (<><LegacyNotice /><JobsClient initialData={initialData} /></>);
 }

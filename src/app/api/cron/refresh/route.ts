@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database, getJwtSecret } from '@/lib/cloudflare';
 import { refreshNews, refreshNumbers } from '@/lib/db/queries/daily';
+import { refreshKalimati, refreshQuakes, recordNumbersHistory } from '@/lib/db/queries/open-data';
 
 // Internal refresh endpoint, invoked by the worker's `scheduled` handler
 // (see worker/index.ts) via an in-process synthetic request. Guarded by the
@@ -26,10 +27,21 @@ export async function POST(request: NextRequest) {
   const db = getDb(getD1Database());
   const now = new Date();
 
-  const [newsResult, numbersResult] = await Promise.allSettled([
+  const [newsResult, numbersResult, kalimatiResult, quakesResult] = await Promise.allSettled([
     refreshNews(db),
     refreshNumbers(db, now),
+    refreshKalimati(db, now),
+    refreshQuakes(db, now),
   ]);
+
+  // Gold/air daily history rides on the numbers refresh.
+  if (numbersResult.status === 'fulfilled') {
+    try {
+      await recordNumbersHistory(db, numbersResult.value, now);
+    } catch (err) {
+      console.error('[cron/refresh] history record failed', err);
+    }
+  }
 
   const summary = {
     tookMs: Date.now() - startedAt,
@@ -42,6 +54,8 @@ export async function POST(request: NextRequest) {
             kathmandu: !!numbersResult.value.numbers.kathmandu,
           }
         : `error: ${String(numbersResult.reason)}`,
+    kalimati: kalimatiResult.status === 'fulfilled' ? kalimatiResult.value : `error: ${String(kalimatiResult.reason)}`,
+    quakes: quakesResult.status === 'fulfilled' ? quakesResult.value : `error: ${String(quakesResult.reason)}`,
   };
   console.log('[cron/refresh]', JSON.stringify(summary));
   return NextResponse.json(summary);

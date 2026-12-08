@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { BusinessCard, BusinessCardSkeleton } from '@/components/business-card';
 import type { BusinessCardData } from '@/components/business-card';
 import { CATEGORIES } from '@/lib/categories';
+import { LegacyNotice } from '@/components/legacy-notice';
 
 interface CategoryInfo { category: string; count: number; }
 const ITEMS_PER_PAGE = 12;
@@ -73,6 +74,7 @@ export default function DirectoryPage() {
 
   return (
     <main className="min-h-screen">
+      <LegacyNotice />
       <section className="pt-12 sm:pt-16 pb-6">
         <div className="max-w-[var(--container)] mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="page-hero-title">Business <em>directory</em></h1>

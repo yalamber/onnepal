@@ -14,11 +14,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "OnNepal — Everything Local. One Place.",
+    default: "OnNepal — Nepal, in Numbers.",
     template: '%s | OnNepal',
   },
-  description: "Nepal's local platform — business directory, classifieds, jobs, events, and lost & found. Create your own business page at yourname.onnepal.com.",
-  keywords: ['Nepal', 'business directory', 'classifieds', 'yellow pages', 'jobs Nepal', 'events Nepal', 'lost and found Nepal', 'local platform Nepal'],
+  description: "Nepal's open data portal — today's NRB exchange rates, gold price, Kalimati vegetable prices, earthquakes, Kathmandu air quality, the festival calendar, and the embassy directory. Live, attributed, open.",
+  keywords: ['Nepal', 'open data', 'NPR exchange rate', 'gold price Nepal', 'Kalimati vegetable prices', 'earthquakes Nepal', 'Kathmandu AQI', 'Nepali festivals', 'Nepal embassies'],
   authors: [{ name: 'OnNepal' }],
   creator: 'OnNepal',
   // SVG for modern browsers (sharp at any DPI), .ico fallback for legacy /
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://onnepal.com'),
   openGraph: {
-    title: "OnNepal — Everything Local. One Place.",
-    description: "Nepal's local platform — businesses, classifieds, jobs, events, and more.",
+    title: "OnNepal — Nepal, in Numbers.",
+    description: "Nepal's open data portal — exchange rates, gold, vegetable prices, earthquakes, air quality, festivals, embassies.",
     siteName: 'OnNepal',
     type: 'website',
     locale: 'en_US',
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "OnNepal — Everything Local. One Place.",
-    description: "Nepal's local platform — businesses, classifieds, jobs, events, and more.",
+    title: "OnNepal — Nepal, in Numbers.",
+    description: "Nepal's open data portal — exchange rates, gold, vegetable prices, earthquakes, air quality, festivals, embassies.",
   },
   robots: {
     index: true,
@@ -106,7 +106,7 @@ export default function RootLayout({
                 '@type': 'WebSite',
                 name: 'OnNepal',
                 url: 'https://onnepal.com',
-                description: "Nepal's local platform — businesses, classifieds, jobs, events, and more.",
+                description: "Nepal's open data portal — exchange rates, gold, vegetable prices, earthquakes, air quality, festivals, embassies.",
                 potentialAction: {
                   '@type': 'SearchAction',
                   target: 'https://onnepal.com/search?q={search_term_string}',
@@ -119,7 +119,7 @@ export default function RootLayout({
                 name: 'OnNepal',
                 url: 'https://onnepal.com',
                 logo: 'https://onnepal.com/icon.svg',
-                description: "Nepal's local platform for businesses, classifieds, jobs, events, and community.",
+                description: "Nepal's open data portal — live datasets, the festival calendar, the embassy directory, and practical guides.",
               },
             ]),
           }}
