@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getHistory } from '@/lib/db/queries/open-data';
+import { getGoldHistoryFresh } from '@/lib/db/queries/open-data';
+import type { GoldHistoryPoint } from '@/lib/nepal-data';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
   title: 'Gold & Silver Price in Nepal Today — OnNepal Data',
-  description: 'Today\'s fine gold (छापावाल) and silver price per tola in Nepal, published by FENEGOSIDA, with the accumulated trend. Nepal open data.',
+  description: 'Today\'s fine gold (छापावाल) and silver price per tola in Nepal, published by FENEGOSIDA, with the 3-month daily trend. Nepal open data.',
 };
 
 export const revalidate = 300;
@@ -22,13 +23,20 @@ export default async function GoldPage() {
   const db = getDb(getD1Database());
   const [snap, history] = await Promise.all([
     getNumbersFresh(db, now).catch((e) => { console.error('[data/gold] numbers failed', e); return null as NumbersSnapshot | null; }),
-    getHistory(db, 'gold', 90).catch((e) => { console.error('[data/gold] history failed', e); return []; }),
+    getGoldHistoryFresh(db, now).catch((e) => { console.error('[data/gold] history failed', e); return [] as GoldHistoryPoint[]; }),
   ]);
-  const gold = snap?.numbers.gold ?? null;
 
-  const goldPoints = history
-    .filter((h) => typeof h.payload.tola === 'number')
-    .map((h) => ({ label: dayLabel(h.day), value: h.payload.tola as number }));
+  // Prefer the live snapshot; fall back to the latest published day in the
+  // federation's own history so a flaky "today" call never blanks the page.
+  const latest = history.length ? history[history.length - 1] : null;
+  const gold = snap?.numbers.gold
+    ?? (latest ? { fineGoldTola: latest.tola, silverTola: latest.silver } : null);
+  const asOf = snap?.numbers.gold ? null : latest?.day ?? null;
+
+  const goldPoints = history.map((h) => ({ label: dayLabel(h.day), value: h.tola }));
+  const silverPoints = history
+    .filter((h) => h.silver !== null)
+    .map((h) => ({ label: dayLabel(h.day), value: h.silver as number }));
 
   return (
     <main>
@@ -42,25 +50,40 @@ export default async function GoldPage() {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
-        {gold && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-            <div className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6">
-              <div className="t-meta">Fine gold · per tola</div>
-              <div className="t-display mt-1" style={{ fontSize: 36 }}>रू {fmtNpr(gold.fineGoldTola)}</div>
-            </div>
-            {gold.silverTola && (
+        {gold ? (
+          <section>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
               <div className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6">
-                <div className="t-meta">Silver · per tola</div>
-                <div className="t-display mt-1" style={{ fontSize: 36 }}>रू {fmtNpr(gold.silverTola)}</div>
+                <div className="t-meta">Fine gold · per tola</div>
+                <div className="t-display mt-1" style={{ fontSize: 36 }}>रू {fmtNpr(gold.fineGoldTola)}</div>
               </div>
-            )}
+              {gold.silverTola && (
+                <div className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6">
+                  <div className="t-meta">Silver · per tola</div>
+                  <div className="t-display mt-1" style={{ fontSize: 36 }}>रू {fmtNpr(gold.silverTola)}</div>
+                </div>
+              )}
+            </div>
+            {asOf && <p className="t-meta mt-3">As published for {dayLabel(asOf)} — today&rsquo;s rate is still being fetched.</p>}
+          </section>
+        ) : (
+          <section className="rounded-[var(--r-lg)] border-2 border-dashed border-[var(--ink-200)] p-8 max-w-xl">
+            <h2 className="t-display" style={{ fontSize: 22 }}>Today&rsquo;s rate is temporarily unavailable</h2>
+            <p className="text-[var(--ink-500)] mt-2">
+              We couldn&rsquo;t reach the federation&rsquo;s rate feed just now. Check back shortly,
+              or see the official rate at{' '}
+              <a href="https://www.fenegosida.org" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline underline-offset-4">fenegosida.org</a>.
+            </p>
           </section>
         )}
 
         {goldPoints.length >= 2 && (
-          <section>
-            <h2 className="t-eyebrow mb-4">Trend · since we started recording</h2>
+          <section className="space-y-6">
+            <h2 className="t-eyebrow">Daily trend · last 3 months</h2>
             <TrendBlock title="Fine gold per tola" unit="रू" points={goldPoints} decimals={0} />
+            {silverPoints.length >= 2 && (
+              <TrendBlock title="Silver per tola" unit="रू" points={silverPoints} decimals={0} />
+            )}
           </section>
         )}
 

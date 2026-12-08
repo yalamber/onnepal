@@ -75,32 +75,89 @@ export async function fetchForex(now: Date): Promise<NepalNumbers['forex']> {
   }
 }
 
+// FENEGOSIDA's site became a JS app (Dec 2026); prices now come from the JSON
+// API it calls. rateType strings are the federation's own Nepali labels.
+const FENEGOSIDA_API = 'https://api.fenegosida.org/api/website/v1/Dashboard';
+const GOLD_TOLA = 'छापावाल सुन (१ तोला)';
+const SILVER_TOLA = 'असली चाँदी दर (१ तोला)';
+
+// Sanity bounds: reject values a parse/upstream bug could produce.
+const plausibleGold = (n: number) => Number.isFinite(n) && n >= 50_000 && n <= 2_000_000;
+const plausibleSilver = (n: number) => Number.isFinite(n) && n > 500 && n < 100_000;
+
+/** Today's per-tola gold/silver from /Dashboard/today. Null unless gold is plausible. */
+export function parseFenegosidaToday(payload: unknown): NepalNumbers['gold'] {
+  if (!Array.isArray(payload)) return null;
+  const rate = (type: string): number | null => {
+    const row = payload.find((r) => (r as { rateType?: string })?.rateType === type) as
+      | { todayBaseRatePerGram?: number }
+      | undefined;
+    return typeof row?.todayBaseRatePerGram === 'number' ? row.todayBaseRatePerGram : null;
+  };
+  const gold = rate(GOLD_TOLA);
+  if (gold === null || !plausibleGold(gold)) return null;
+  const silver = rate(SILVER_TOLA);
+  return { fineGoldTola: gold, silverTola: silver !== null && plausibleSilver(silver) ? silver : null };
+}
+
+export interface GoldHistoryPoint {
+  day: string; // YYYY-MM-DD
+  tola: number;
+  silver: number | null;
+}
+
+/** Month rows from /Dashboard/monthwisehistory → ascending per-day points. */
+export function parseFenegosidaHistory(payload: unknown): GoldHistoryPoint[] {
+  if (!Array.isArray(payload)) return [];
+  const byDay = new Map<string, { tola?: number; silver?: number }>();
+  for (const r of payload as Array<{ todayDate?: string; rateType?: string; baseRatePerGram?: number }>) {
+    const day = typeof r?.todayDate === 'string' ? r.todayDate.slice(0, 10) : null;
+    if (!day || typeof r.baseRatePerGram !== 'number') continue;
+    const entry = byDay.get(day) ?? {};
+    if (r.rateType === GOLD_TOLA && plausibleGold(r.baseRatePerGram)) entry.tola = r.baseRatePerGram;
+    if (r.rateType === SILVER_TOLA && plausibleSilver(r.baseRatePerGram)) entry.silver = r.baseRatePerGram;
+    byDay.set(day, entry);
+  }
+  return [...byDay.entries()]
+    .filter(([, e]) => typeof e.tola === 'number')
+    .map(([day, e]) => ({ day, tola: e.tola as number, silver: e.silver ?? null }))
+    .sort((a, b) => a.day.localeCompare(b.day));
+}
+
 export async function fetchGold(): Promise<NepalNumbers['gold']> {
   try {
-    const res = await fetch('https://www.fenegosida.org/', { ...withTimeout(), headers: UA });
+    const res = await fetch(`${FENEGOSIDA_API}/today`, { ...withTimeout(), headers: UA });
     if (!res.ok) throw new Error(`fenegosida ${res.status}`);
-    const html = await res.text();
-    // The homepage embeds Google-Charts data: first arrayToDataTable block is
-    // gold [day, perTola, per10g], second is silver. Last row = most recent.
-    const blocks = [...html.matchAll(/arrayToDataTable\(\[\s*\[[^\]]*\]\s*,([\s\S]*?)\]\)/g)];
-    const lastRow = (blockBody: string): number[] | null => {
-      const rows = [...blockBody.matchAll(/\['[^']*',([\d.]+),([\d.]+)\]/g)];
-      if (!rows.length) return null;
-      const last = rows[rows.length - 1];
-      return [Number(last[1]), Number(last[2])];
-    };
-    const gold = blocks[0] ? lastRow(blocks[0][1]) : null;
-    const silver = blocks[1] ? lastRow(blocks[1][1]) : null;
-    // Sanity bounds: gold per tola should be 6 digits (Rs 100k–999k for the
-    // foreseeable future); reject parses that fall outside.
-    if (!gold || gold[0] < 50_000 || gold[0] > 2_000_000) return null;
-    return {
-      fineGoldTola: gold[0],
-      silverTola: silver && silver[0] > 500 && silver[0] < 100_000 ? silver[0] : null,
-    };
+    const gold = parseFenegosidaToday(await res.json());
+    if (!gold) throw new Error('fenegosida payload unrecognized');
+    return gold;
   } catch (err) {
     console.error('[nepal-data] gold failed', err instanceof Error ? err.message : err);
     return null;
+  }
+}
+
+/**
+ * Daily per-tola history for the trailing `months` calendar months (one
+ * upstream call per month). [] on any failure.
+ */
+export async function fetchGoldHistory(now: Date, months = 3): Promise<GoldHistoryPoint[]> {
+  try {
+    const keys: string[] = [];
+    for (let i = months - 1; i >= 0; i--) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+      keys.push(d.toISOString().slice(0, 7));
+    }
+    const results = await Promise.all(
+      keys.map(async (k) => {
+        const res = await fetch(`${FENEGOSIDA_API}/monthwisehistory?date=${k}`, { ...withTimeout(), headers: UA });
+        return res.ok ? parseFenegosidaHistory(await res.json()) : [];
+      }),
+    );
+    return results.flat().sort((a, b) => a.day.localeCompare(b.day));
+  } catch (err) {
+    console.error('[nepal-data] gold history failed', err instanceof Error ? err.message : err);
+    return [];
   }
 }
 
