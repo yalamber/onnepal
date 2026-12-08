@@ -4,7 +4,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getKalimatiFresh, getHistory, historyKeyForStaple, type KalimatiSnapshot } from '@/lib/db/queries/open-data';
 import { SourceLine } from '@/components/data/source-line';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
-import type { VegPrice } from '@/lib/open-data';
+import { HEADLINE_STAPLES, type VegPrice } from '@/lib/open-data';
 
 export const metadata: Metadata = {
   title: 'Kalimati Vegetable Prices Today — OnNepal Data',
@@ -53,7 +53,7 @@ function PriceTable({ rows }: { rows: VegPrice[] }) {
 export default async function VegetablesPage() {
   const now = new Date();
   const db = getDb(getD1Database());
-  const TREND_STAPLES = ['Tomato (big)', 'Potato (red)', 'Onion (dry)'];
+  const TREND_STAPLES = Object.values(HEADLINE_STAPLES);
   const [snap, ...stapleHistories] = await Promise.all([
     getKalimatiFresh(db, now).catch((e) => {
       console.error('[data/vegetables] failed', e);

@@ -67,29 +67,59 @@ export interface VegPrice {
   avg: number;
 }
 
-/** Staple mapping: substring of the Nepali name → English label. */
-export const VEG_STAPLES: Array<{ match: string; en: string }> = [
-  { match: 'गोलभेडा ठूलो', en: 'Tomato (big)' },
-  { match: 'गोलभेडा सानो', en: 'Tomato (small)' },
-  { match: 'आलु रातो', en: 'Potato (red)' },
-  { match: 'आलु सेतो', en: 'Potato (white)' },
-  { match: 'प्याज सुकेको', en: 'Onion (dry)' },
-  { match: 'काउली', en: 'Cauliflower' },
-  { match: 'बन्दा', en: 'Cabbage' },
-  { match: 'मूला', en: 'Radish' },
-  { match: 'गाजर', en: 'Carrot' },
-  { match: 'भन्टा', en: 'Eggplant' },
-  { match: 'बोडी', en: 'Cowpea beans' },
-  { match: 'काँक्रो', en: 'Cucumber' },
-  { match: 'अदुवा', en: 'Ginger' },
-  { match: 'लसुन सुकेको', en: 'Garlic (dry)' },
-  { match: 'खुर्सानी हरियो', en: 'Chili (green)' },
-  { match: 'कागती', en: 'Lemon' },
-];
+/**
+ * Staples: the market's exact published name → a unique English label.
+ * Exact matching on purpose. Substring matching mislabelled lookalikes
+ * (ब्रोकाउली contains काउली), and it merged varieties under one label,
+ * which collided their history keys. An unrecognised or renamed variety
+ * just drops to the full Nepali list. Labels must stay unique: each one
+ * is a history key (see historyKeyForStaple).
+ */
+export const VEG_STAPLES: Record<string, string> = {
+  'गोलभेडा ठूलो(भारतीय)': 'Tomato, big (Indian)',
+  'गोलभेडा सानो(लोकल)': 'Tomato, small (local)',
+  'गोलभेडा सानो(तराई)': 'Tomato, small (Terai)',
+  'आलु रातो(लाम्चो)': 'Potato, red (long)',
+  'आलु रातो(भारतीय)': 'Potato, red (Indian)',
+  'आलु सेतो': 'Potato, white',
+  'प्याज सुकेको(भारतीय)': 'Onion, dry (Indian)',
+  'गाजर(लोकल)': 'Carrot (local)',
+  'गाजर(तराई)': 'Carrot (Terai)',
+  'बन्दा(लोकल)': 'Cabbage (local)',
+  'रातो बन्दा': 'Red cabbage',
+  'काउली स्थानिय': 'Cauliflower (local)',
+  'स्थानीय काउली(ज्यापु)': 'Cauliflower (Jyapu)',
+  'काउली तराई': 'Cauliflower (Terai)',
+  'ब्रोकाउली': 'Broccoli',
+  'मूला रातो': 'Radish, red',
+  'सेतो मूला(हाइब्रीड)': 'Radish, white (hybrid)',
+  'गान्टे मूला': 'Kohlrabi',
+  'भन्टा लाम्चो': 'Eggplant (long)',
+  'भन्टा डल्लो': 'Eggplant (round)',
+  'बोडी(तने)': 'Yardlong beans',
+  'कागती': 'Lemon',
+  'अदुवा': 'Ginger',
+  'खुर्सानी हरियो(लाम्चो)': 'Green chili (long)',
+  'खुर्सानी हरियो(बुलेट)': 'Green chili (bullet)',
+  'खुर्सानी हरियो(माछे)': 'Green chili (Machhe)',
+  'खुर्सानी हरियो(अकबरे)': 'Akabare chili',
+  'लसुन सुकेको चाइनिज': 'Garlic, dry (Chinese)',
+  'लसुन सुकेको नेपाली': 'Garlic, dry (Nepali)',
+};
+
+/** The staples featured on the homepage and given trends. */
+export const HEADLINE_STAPLES = {
+  tomato: 'Tomato, big (Indian)',
+  potato: 'Potato, red (long)',
+  onion: 'Onion, dry (Indian)',
+} as const;
+
+// Published spacing varies ("प्याज सुकेको (भारतीय)"), so compare whitespace-free.
+const squash = (s: string) => s.replace(/\s+/g, '');
+const STAPLES_BY_KEY = new Map(Object.entries(VEG_STAPLES).map(([np, en]) => [squash(np), en]));
 
 export function stapleEnglishName(nepaliName: string): string | null {
-  const hit = VEG_STAPLES.find((s) => nepaliName.includes(s.match));
-  return hit ? hit.en : null;
+  return STAPLES_BY_KEY.get(squash(nepaliName)) ?? null;
 }
 
 /**

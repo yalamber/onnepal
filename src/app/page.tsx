@@ -7,6 +7,7 @@ import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/
 import { getKalimati, getQuakes, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { bsToday } from '@/lib/bs-date';
 import { getFestivalHint, countdownLabel } from '@/lib/festivals';
+import { HEADLINE_STAPLES } from '@/lib/open-data';
 import { NepalNumbers } from '@/components/home/nepal-numbers';
 import { NewsDigest } from '@/components/home/news-digest';
 
@@ -39,8 +40,8 @@ export default async function HomePage() {
 
   // Extra headline chips beyond the numbers strip: a veg staple and, when
   // recent and sizable, the latest quake.
-  const tomato = kalimati?.rows.find((r) => r.nameEn === 'Tomato (big)');
-  const potato = kalimati?.rows.find((r) => r.nameEn?.startsWith('Potato'));
+  const tomato = kalimati?.rows.find((r) => r.nameEn === HEADLINE_STAPLES.tomato);
+  const potato = kalimati?.rows.find((r) => r.nameEn === HEADLINE_STAPLES.potato);
   const recentQuake = quakes?.quakes.find(
     (q) => q.mag >= 4.5 && now.getTime() - q.timeMs < 7 * 86_400_000,
   );

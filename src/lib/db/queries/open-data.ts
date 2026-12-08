@@ -1,7 +1,7 @@
 import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
-import { fetchKalimatiPrices, fetchNepalQuakes, type VegPrice, type Quake } from '@/lib/open-data';
+import { fetchKalimatiPrices, fetchNepalQuakes, stapleEnglishName, type VegPrice, type Quake } from '@/lib/open-data';
 import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
@@ -28,7 +28,7 @@ export interface QuakesSnapshot {
   fetchedAt: number; // ms
 }
 
-/** 'Tomato (big)' → 'veg:tomato-big' */
+/** 'Tomato, big (Indian)' → 'veg:tomato-big-indian' */
 export function historyKeyForStaple(nameEn: string): string {
   const slug = nameEn
     .toLowerCase()
@@ -119,7 +119,11 @@ export async function refreshKalimati(db: Database, now: Date): Promise<number> 
 }
 
 export async function getKalimati(db: Database): Promise<KalimatiSnapshot | null> {
-  return readSnapshot<{ rows: VegPrice[] }>(db, KALIMATI_KEY);
+  const snap = await readSnapshot<{ rows: VegPrice[] }>(db, KALIMATI_KEY);
+  if (!snap) return null;
+  // Labels are re-derived on read, so mapping fixes apply to already-cached
+  // snapshots instead of waiting for the next upstream fetch.
+  return { ...snap, rows: snap.rows.map((r) => ({ ...r, nameEn: stapleEnglishName(r.name) })) };
 }
 
 export async function getKalimatiFresh(db: Database, now: Date): Promise<KalimatiSnapshot | null> {
