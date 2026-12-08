@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, index, primaryKey } from 'drizzle-orm/sqlite-core';
 import { relations } from 'drizzle-orm';
 
 export const users = sqliteTable('users', {
@@ -695,3 +695,16 @@ export const dataSnapshots = sqliteTable('data_snapshots', {
   payload: text('payload').notNull(), // JSON
   fetchedAt: integer('fetched_at', { mode: 'timestamp' }).notNull(),
 });
+
+// Daily time series for open data (one row per dataset key per Kathmandu
+// day): gold, air, veg:<staple-slug>. Accumulates from deploy; also a cache
+// in spirit, but NOT safe to truncate — history can't be refetched for
+// sources without a history API (gold, kalimati, air).
+export const dataHistory = sqliteTable('data_history', {
+  key: text('key').notNull(),
+  day: text('day').notNull(), // YYYY-MM-DD, Asia/Kathmandu civil day
+  payload: text('payload').notNull(), // JSON of small numeric fields
+}, (table) => ([
+  primaryKey({ columns: [table.key, table.day] }),
+  index('data_history_key_idx').on(table.key),
+]));
