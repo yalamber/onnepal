@@ -4,9 +4,17 @@ import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
+import { getNumbers, type NumbersSnapshot } from '@/lib/db/queries/daily';
+import { getQuakes, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { cityFromSlug } from '@/lib/helpers/city';
-import { NEPAL_CITIES, diasporaCityBySlug } from '@/lib/nepal-cities';
+import { NEPAL_CITIES, diasporaCityBySlug, cityCoords, countryCurrency } from '@/lib/nepal-cities';
 import { missionsForDiasporaCity, MOFA_URL } from '@/lib/embassies';
+import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
+import { aqiLabel } from '@/lib/nepal-data';
+
+// Local conditions come from Open-Meteo at render time; one rate-limited
+// refresh per revalidation window, never per request.
+export const revalidate = 900;
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -30,13 +38,32 @@ export default async function CityPage({ params }: Props) {
   const city = (known ?? abroad)!.name;
 
   const db = getDb(getD1Database());
-  const [voices, guides] = await Promise.all([
+  const coords = cityCoords(slug);
+  const [voices, guides, conditions, numbersSnap, quakesSnap] = await Promise.all([
     getPublishedVoices(db, { city, limit: 3 }).catch((e) => { console.error('[city] voices failed', e); return [] as VoiceListItem[]; }),
     abroad
       ? getPublishedVoices(db, { category: 'Guide', limit: 3 }).catch((e) => { console.error('[city] guides failed', e); return [] as VoiceListItem[]; })
       : Promise.resolve([] as VoiceListItem[]),
+    coords ? fetchCityConditions(coords.lat, coords.lon) : Promise.resolve(null),
+    // Cached snapshots only — the cron keeps them fresh.
+    abroad ? getNumbers(db).catch(() => null as NumbersSnapshot | null) : Promise.resolve(null),
+    !abroad && coords ? getQuakes(db).catch(() => null as QuakesSnapshot | null) : Promise.resolve(null),
   ]);
   const missions = abroad ? missionsForDiasporaCity(abroad.slug) : [];
+
+  // Diaspora: the corridor currency's NRB rate ("what your earnings are worth today").
+  const currency = abroad ? countryCurrency(abroad.country) : null;
+  const rate = currency && numbersSnap?.numbers.forex
+    ? numbersSnap.numbers.forex.rates.find((r) => r.iso3 === currency) ?? null
+    : null;
+  // Time difference vs Nepal (stable under ISR, unlike a rendered clock).
+  const vsNepal = abroad ? tzDiffLabel(abroad.tz) : null;
+
+  // Nepal cities: recent quakes within 150 km (last 30 days).
+  const now = Date.now();
+  const nearbyQuakes = quakesSnap && coords
+    ? quakesNear(quakesSnap.quakes, coords.lat, coords.lon, 150).filter((q) => now - q.timeMs < 30 * 86_400_000)
+    : [];
 
   return (
     <main>
@@ -52,6 +79,44 @@ export default async function CityPage({ params }: Props) {
             ? <>The thread back home from {city}: today&rsquo;s rupee rate, festival countdowns, your embassy, and the paperwork guides.</>
             : <>Local voices from {city}, and Nepal&rsquo;s live numbers — rates, prices, air, festivals — one tab away.</>}
         </p>
+        {(conditions || rate || vsNepal || nearbyQuakes.length > 0) && (
+          <div className="nn-strip mt-5" role="list" aria-label={`Live numbers for ${city}`}>
+            {conditions && (
+              <div className="nn-chip" title={`${city} now — Open-Meteo (CC BY 4.0)`}>
+                <span className="nn-chip-label">{city} now</span>
+                <span className="nn-chip-value">{conditions.tempC}°C · {weatherLabel(conditions.weatherCode)}</span>
+              </div>
+            )}
+            {conditions?.aqi != null && (() => {
+              const a = aqiLabel(conditions.aqi);
+              return (
+                <div className={`nn-chip nn-aqi-${a.tone}`} title={`${city} US AQI — Open-Meteo (CC BY 4.0)`}>
+                  <span className="nn-chip-label">AQI</span>
+                  <span className="nn-chip-value">{conditions.aqi} · {a.label}</span>
+                </div>
+              );
+            })()}
+            {rate && currency && (
+              <Link href="/data/forex" className="nn-chip" title={`${rate.name} — NRB reference rate (sell), per ${rate.unit}`}>
+                <span className="nn-chip-label">{currency}{rate.unit > 1 ? ` ${rate.unit}` : ' 1'}</span>
+                <span className="nn-chip-value">रू {rate.sell.toFixed(2)}</span>
+              </Link>
+            )}
+            {vsNepal && (
+              <div className="nn-chip" title={`Timezone: ${abroad!.tz}`}>
+                <span className="nn-chip-label">Time</span>
+                <span className="nn-chip-value">{vsNepal}</span>
+              </div>
+            )}
+            {nearbyQuakes.length > 0 && (
+              <Link href="/data/earthquakes" className="nn-chip" title={nearbyQuakes[0].place}>
+                <span className="nn-chip-label">Quake · M{nearbyQuakes[0].mag.toFixed(1)}</span>
+                <span className="nn-chip-value">near {city}, {Math.max(1, Math.floor((now - nearbyQuakes[0].timeMs) / 86_400_000))}d ago</span>
+              </Link>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-wrap gap-3 mt-6">
           <Link href="/data" className="btn btn-primary">Today&rsquo;s numbers →</Link>
           {abroad
@@ -154,6 +219,27 @@ export default async function CityPage({ params }: Props) {
       </div>
     </main>
   );
+}
+
+/** Minutes a timezone is offset from UTC at `d` (locale-string round-trip). */
+function tzOffsetMinutes(tz: string, d: Date): number {
+  const asTz = new Date(d.toLocaleString('en-US', { timeZone: tz }));
+  return Math.round((asTz.getTime() - d.getTime()) / 60000);
+}
+
+/** "3h 45m behind Nepal" / "same time as Nepal" for a diaspora timezone. */
+function tzDiffLabel(tz: string): string {
+  try {
+    const d = new Date();
+    const diff = tzOffsetMinutes(tz, d) - tzOffsetMinutes('Asia/Kathmandu', d);
+    if (diff === 0) return 'same time as Nepal';
+    const abs = Math.abs(diff);
+    const h = Math.floor(abs / 60);
+    const m = abs % 60;
+    return `${h ? `${h}h` : ''}${h && m ? ' ' : ''}${m ? `${m}m` : ''} ${diff > 0 ? 'ahead of' : 'behind'} Nepal`;
+  } catch {
+    return '';
+  }
 }
 
 /**

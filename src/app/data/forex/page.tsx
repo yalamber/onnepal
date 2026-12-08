@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
-const TABLE_ORDER = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'AED', 'SAR', 'QAR', 'KRW', 'JPY', 'MYR', 'INR'];
+const TABLE_ORDER = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'AED', 'SAR', 'QAR', 'KWD', 'OMR', 'BHD', 'SGD', 'HKD', 'KRW', 'JPY', 'MYR', 'INR'];
 const TREND_CURRENCIES = ['USD', 'GBP', 'AUD'];
 
 export default async function ForexPage() {
