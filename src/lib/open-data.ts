@@ -137,6 +137,8 @@ export interface Quake {
   depthKm: number;
   url: string;
   id: string;
+  lat: number;
+  lon: number;
 }
 
 /** Map a USGS FDSN GeoJSON payload to Quakes; features missing mag are skipped. */
@@ -159,9 +161,76 @@ export function mapUsgsFeatures(geojson: unknown): Quake[] {
       depthKm: f.geometry?.coordinates?.[2] ?? 0,
       url: f.properties?.url ?? 'https://earthquake.usgs.gov',
       id: f.id ?? `${time}-${mag}`,
+      // GeoJSON order is [lon, lat, depth].
+      lon: f.geometry?.coordinates?.[0] ?? 0,
+      lat: f.geometry?.coordinates?.[1] ?? 0,
     });
   }
   return out;
+}
+
+/**
+ * Quakes within `km` of a point, nearest-in-time order preserved. Entries
+ * from pre-coordinate snapshots (no finite lat/lon) are skipped.
+ */
+export function quakesNear(quakes: Quake[], lat: number, lon: number, km: number): Quake[] {
+  const R = 6371;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  return quakes.filter((q) => {
+    if (!Number.isFinite(q.lat) || !Number.isFinite(q.lon) || (q.lat === 0 && q.lon === 0)) return false;
+    const dLat = rad(q.lat - lat);
+    const dLon = rad(q.lon - lon);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(q.lat)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(a)) <= km;
+  });
+}
+
+// ---- Per-city live conditions (Open-Meteo, CC BY 4.0) -----------------------
+
+export interface CityConditions {
+  tempC: number;
+  weatherCode: number;
+  aqi: number | null; // US AQI; null when the air-quality model lacks coverage
+}
+
+/** Current temperature/weather + US AQI for a coordinate. Null on failure. */
+export async function fetchCityConditions(lat: number, lon: number): Promise<CityConditions | null> {
+  try {
+    const [wxRes, aqiRes] = await Promise.all([
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code`, withTimeout()),
+      fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi`, withTimeout()),
+    ]);
+    if (!wxRes.ok) throw new Error(`open-meteo ${wxRes.status}`);
+    const wx = (await wxRes.json()) as { current?: { temperature_2m?: number; weather_code?: number } };
+    if (wx.current?.temperature_2m == null) return null;
+    let aqi: number | null = null;
+    if (aqiRes.ok) {
+      const aq = (await aqiRes.json()) as { current?: { us_aqi?: number | null } };
+      aqi = aq.current?.us_aqi != null ? Math.round(aq.current.us_aqi) : null;
+    }
+    return {
+      tempC: Math.round(wx.current.temperature_2m * 10) / 10,
+      weatherCode: wx.current.weather_code ?? 0,
+      aqi,
+    };
+  } catch (err) {
+    console.error('[open-data] city conditions failed', err instanceof Error ? err.message : err);
+    return null;
+  }
+}
+
+/** WMO weather code → short label (coarse buckets are enough for a chip). */
+export function weatherLabel(code: number): string {
+  if (code === 0) return 'Clear';
+  if (code <= 2) return 'Partly cloudy';
+  if (code === 3) return 'Overcast';
+  if (code <= 48) return 'Fog';
+  if (code <= 57) return 'Drizzle';
+  if (code <= 67) return 'Rain';
+  if (code <= 77) return 'Snow';
+  if (code <= 82) return 'Showers';
+  if (code <= 86) return 'Snow showers';
+  return 'Thunderstorm';
 }
 
 /** Nepal + margin bounding box, matching the spec. */

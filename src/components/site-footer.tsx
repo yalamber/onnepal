@@ -69,12 +69,13 @@ export function SiteFooter() {
         <div>
           <Logo className="h-10" />
           <p className="footer-tag t-display">
-            <em>Everything in one place.</em>
+            <em>Nepal, in numbers.</em>
             <br />
-            <span className="t-deva" style={{ fontSize: 18 }}>सबै थोक, एकै ठाउँ।</span>
+            <span className="t-deva" style={{ fontSize: 18 }}>नेपालका अङ्कहरू, एकै ठाउँ।</span>
           </p>
           <p className="footer-blurb">
-            OnNepal is built in Kathmandu, run by neighbors, for neighbors. We don&rsquo;t sell your data and we don&rsquo;t inflate listings.
+            OnNepal is built in Kathmandu. Every number is attributed and linked to its source
+            of record — and we don&rsquo;t sell your data.
           </p>
         </div>
         <div className="footer-cols">

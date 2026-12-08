@@ -31,7 +31,11 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; OnNepalBot/1.0; +https://on
 
 // Currencies we keep (NRB returns ~20; trim to the ones Nepalis + diaspora
 // actually check: US/UK/EU/AU plus the big labor-destination currencies).
-const KEEP_CURRENCIES = new Set(['USD', 'EUR', 'GBP', 'AUD', 'INR', 'AED', 'QAR', 'SAR', 'MYR', 'JPY', 'KRW', 'CAD']);
+const KEEP_CURRENCIES = new Set([
+  'USD', 'EUR', 'GBP', 'AUD', 'INR', 'AED', 'QAR', 'SAR', 'MYR', 'JPY', 'KRW', 'CAD',
+  // Remaining diaspora corridors (NRB publishes all of these):
+  'KWD', 'OMR', 'BHD', 'SGD', 'HKD',
+]);
 
 export async function fetchForex(now: Date): Promise<NepalNumbers['forex']> {
   try {

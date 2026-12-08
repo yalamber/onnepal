@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
-  Search, Plus, Menu, X, MapPin, ChevronDown, Check,
+  Search, Menu, X, MapPin, ChevronDown, Check,
   ArrowRight, LayoutDashboard, LogOut, Settings, Shield, User, Bookmark, Loader2, Globe,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
@@ -464,8 +464,7 @@ export function SiteHeader() {
             <>
               <Link href="/login" className="btn btn-ghost">Sign in</Link>
               <Link href="/signup" className="btn btn-primary">
-                <Plus size={16} />
-                <span>Post</span>
+                <span>Sign up</span>
               </Link>
             </>
           )}
@@ -553,8 +552,7 @@ export function SiteHeader() {
                 className="btn btn-primary"
                 onClick={() => { setMenuOpen(false); router.push('/signup'); }}
               >
-                <Plus size={16} />
-                <span>Post</span>
+                <span>Sign up</span>
               </button>
             </>
           )}
