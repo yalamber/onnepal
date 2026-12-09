@@ -6,7 +6,7 @@
  *   public/map-assets/places.json            → the search index
  *
  * Sources: Open Knowledge Nepal local boundaries (MIT) and OpenStreetMap via
- * Overpass (ODbL). Run: npx tsx scripts/map/fetch-overlays.ts
+ * Overpass (ODbL). Run: npx --yes tsx scripts/map/fetch-overlays.ts
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { feature, merge } from 'topojson-client';

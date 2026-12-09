@@ -5,7 +5,7 @@
  * Nepal's official 2020 map, so the outline includes Kalapani, Lipulekh and
  * Limpiyadhura.
  *
- * Run: npx tsx scripts/map/make-outline.ts
+ * Run: npx --yes tsx scripts/map/make-outline.ts  (tsx is fetched on demand; it is not a project dependency because its esbuild clashes with ours on clean installs)
  */
 import { writeFileSync } from 'node:fs';
 import { merge } from 'topojson-client';

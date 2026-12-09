@@ -16,7 +16,7 @@ MAXZOOM="${MAXZOOM:-14}"   # 14 keeps the basemap under R2's single-upload limit
 mkdir -p "$BUILD" "$ASSETS"
 
 echo "== overlays + search index (boundaries, OpenStreetMap)"
-if [ "${SKIP_FETCH:-0}" != "1" ]; then npx tsx scripts/map/fetch-overlays.ts; fi
+if [ "${SKIP_FETCH:-0}" != "1" ]; then npx --yes tsx scripts/map/fetch-overlays.ts; fi
 
 echo "== basemap"
 KEY=$(curl -fsS https://build-metadata.protomaps.dev/builds.json | python3 -c "import json,sys; print(json.load(sys.stdin)[-1]['key'])")
