@@ -35,6 +35,9 @@ export default async function WeatherPage() {
           From the Terai plains to the Khumbu: what it&rsquo;s like now and the week ahead,
           in Nepal time.
         </p>
+        <p className="mt-4">
+          <a href="/map#o=provinces,weather" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+        </p>
       </div>
 
       <div className="page-shell pb-24 space-y-10">

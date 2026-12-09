@@ -1,0 +1,410 @@
+/**
+ * The map's Nepal overlays: what each one draws, where its data comes from,
+ * and what a click on it says. Vector overlays read the overlay tile archive
+ * (source "overlays"); live ones read /api/data/<slug> into a GeoJSON source
+ * named live-<key>.
+ *
+ * Labels use English names only: MapLibre can't shape Devanagari on its own
+ * (the basemap ships pre-shaped glyphs), so Nepali names appear in popups,
+ * where the browser renders them.
+ */
+import type { FeatureCollection, Point } from 'geojson';
+import type { LayerSpecification } from 'maplibre-gl';
+import type { OverlayKey } from './hash';
+import { aqiLabel } from '@/lib/nepal-data';
+import { weatherLabel } from '@/lib/open-data';
+import { WEATHER_PLACES } from '@/lib/open-data-extra';
+
+export interface PopupContent {
+  title: string;
+  subtitle?: string;
+  rows: [string, string][];
+  link?: { href: string; label: string };
+}
+
+export interface OverlayDef {
+  key: OverlayKey;
+  label: string;
+  group: 'Boundaries' | 'Outdoors' | 'Live data';
+  legend: string;
+  color?: string;
+  dataPage?: string;
+  layers: LayerSpecification[];
+  /** Layers that answer clicks with a popup. */
+  clickLayers: string[];
+  live?: {
+    slug: string;
+    /** Attribution HTML for the map's credit line while this overlay is on. */
+    credit: string;
+    toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point>;
+  };
+  popup: (props: Record<string, unknown>) => PopupContent;
+}
+
+type Props = Record<string, unknown>;
+const FONT = ['Noto Sans Regular'];
+const FONT_MEDIUM = ['Noto Sans Medium'];
+const HALO = { 'text-halo-color': 'rgba(255,255,255,0.9)', 'text-halo-width': 1.4 };
+
+const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const whole = (v: number) => Math.round(v).toLocaleString('en-US');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function nepalTime(ms: number): string {
+  return `${new Date(ms).toLocaleString('en-US', {
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kathmandu',
+  })} NPT`;
+}
+
+// ---- live data → GeoJSON ------------------------------------------------------
+
+function listOf(envelope: unknown, key: string): Props[] {
+  const data = (envelope as { data?: unknown } | null | undefined)?.data;
+  const list = (data as Record<string, unknown> | null | undefined)?.[key];
+  return Array.isArray(list) ? (list.filter((x) => x && typeof x === 'object') as Props[]) : [];
+}
+
+const CITY_AT = new Map(WEATHER_PLACES.map((p) => [p.slug, { lat: p.lat, lon: p.lon }]));
+
+function points(items: Props[], toProps: (item: Props) => Props | null): FeatureCollection<Point> {
+  const features: FeatureCollection<Point>['features'] = [];
+  for (const item of items) {
+    // Weather rows cached before they carried coordinates: place them by city.
+    const known = typeof item.slug === 'string' ? CITY_AT.get(item.slug) : undefined;
+    const lon = num(item.lon) ?? known?.lon ?? null;
+    const lat = num(item.lat) ?? known?.lat ?? null;
+    if (lon == null || lat == null) continue;
+    const properties = toProps(item);
+    if (properties) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties });
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+export function quakesToGeoJSON(envelope: unknown): FeatureCollection<Point> {
+  return points(listOf(envelope, 'quakes'), (q) => {
+    const mag = num(q.mag);
+    if (mag == null) return null;
+    return { mag, place: str(q.place) ?? '', timeMs: num(q.timeMs) ?? 0, depthKm: num(q.depthKm), url: str(q.url) };
+  });
+}
+
+export function firesToGeoJSON(envelope: unknown, now: number): FeatureCollection<Point> {
+  return points(listOf(envelope, 'hotspots'), (h) => {
+    const timeMs = num(h.timeMs) ?? 0;
+    const near = h.near as { name?: unknown; km?: unknown } | null | undefined;
+    return {
+      timeMs,
+      frp: num(h.frp) ?? 0,
+      night: h.night === true,
+      recent: now - timeMs < 86_400_000,
+      near_name: str(near?.name),
+      near_km: num(near?.km),
+    };
+  });
+}
+
+export function airToGeoJSON(envelope: unknown): FeatureCollection<Point> {
+  return points(listOf(envelope, 'places'), (p) => {
+    const aqi = num(p.aqi);
+    if (aqi == null) return null;
+    const band = aqiLabel(aqi);
+    return { name: str(p.name) ?? '', slug: str(p.slug), aqi, pm25: num(p.pm25), tone: band.tone, band: band.label };
+  });
+}
+
+export function weatherToGeoJSON(envelope: unknown): FeatureCollection<Point> {
+  return points(listOf(envelope, 'places'), (p) => {
+    const tempC = num(p.tempC);
+    if (tempC == null) return null;
+    const today = Array.isArray(p.forecast) ? (p.forecast[0] as Props | undefined) : undefined;
+    const code = num(p.weatherCode);
+    return {
+      name: str(p.name) ?? '',
+      slug: str(p.slug),
+      tempC,
+      temp_label: `${Math.round(tempC)}°`,
+      condition: code == null ? '' : weatherLabel(code),
+      maxC: num(today?.maxC),
+      minC: num(today?.minC),
+    };
+  });
+}
+
+// ---- layers ---------------------------------------------------------------------
+
+const tiles = (layer: string) => ({ source: 'overlays', 'source-layer': layer }) as const;
+
+function adminLabel(
+  id: string, level: string, minzoom: number, maxzoom: number, size: number, color: string, font: string[] = FONT_MEDIUM,
+): LayerSpecification {
+  return {
+    id, type: 'symbol', ...tiles('labels'), minzoom, maxzoom,
+    filter: ['==', ['get', 'level'], level],
+    layout: { 'text-field': ['get', 'name'], 'text-font': font, 'text-size': size, 'text-max-width': 7, 'text-padding': 6 },
+    paint: { 'text-color': color, ...HALO },
+  };
+}
+
+const AQI_COLOR: unknown = ['match', ['get', 'tone'], 'good', '#3b6a52', 'moderate', '#c47a1d', '#b3253a'];
+
+export const OVERLAYS: OverlayDef[] = [
+  {
+    key: 'provinces', label: 'Provinces', group: 'Boundaries', color: '#6d4aa8',
+    legend: '7 provinces',
+    layers: [
+      { id: 'ov-provinces-line', type: 'line', ...tiles('provinces'), paint: { 'line-color': '#6d4aa8', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.2, 10, 2.4], 'line-opacity': 0.85 } },
+      adminLabel('ov-provinces-label', 'province', 4, 8.5, 13, '#4b2f7d'),
+    ],
+    clickLayers: [],
+    popup: (p) => ({ title: `${str(p.name) ?? 'Province'} Province`, rows: [] }),
+  },
+  {
+    key: 'districts', label: 'Districts', group: 'Boundaries', color: '#5a6470',
+    legend: '77 districts',
+    layers: [
+      { id: 'ov-districts-line', type: 'line', ...tiles('districts'), paint: { 'line-color': '#5a6470', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 11, 1.6], 'line-dasharray': [3, 2] } },
+      adminLabel('ov-districts-label', 'district', 7, 11.5, 12, '#3b4350'),
+    ],
+    clickLayers: [],
+    popup: (p) => ({ title: `${str(p.name) ?? 'District'} District`, rows: str(p.province) ? [['Province', String(p.province)]] : [] }),
+  },
+  {
+    key: 'locallevels', label: 'Local levels', group: 'Boundaries', color: '#0e7490',
+    legend: '753 municipalities and rural municipalities. Zoom in; click one for details',
+    layers: [
+      { id: 'ov-locallevels-fill', type: 'fill', ...tiles('locallevels'), paint: { 'fill-color': '#0e7490', 'fill-opacity': 0.04 } },
+      { id: 'ov-locallevels-line', type: 'line', ...tiles('locallevels'), paint: { 'line-color': '#0e7490', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.3, 12, 1.2], 'line-opacity': 0.8 } },
+      adminLabel('ov-locallevels-label', 'locallevel', 9.3, 24, 11, '#155e75'),
+    ],
+    clickLayers: ['ov-locallevels-fill'],
+    popup: (p) => ({
+      title: str(p.name) ?? 'Local level',
+      rows: ([['Type', str(p.type)], ['District', str(p.district)], ['Province', str(p.province)]] as [string, string | null][])
+        .filter((r): r is [string, string] => r[1] != null),
+    }),
+  },
+  {
+    key: 'protected', label: 'Protected areas', group: 'Boundaries', color: '#3b6a52',
+    legend: 'National parks and reserves',
+    layers: [
+      { id: 'ov-protected-fill', type: 'fill', ...tiles('protected'), paint: { 'fill-color': '#3b6a52', 'fill-opacity': 0.16 } },
+      { id: 'ov-protected-line', type: 'line', ...tiles('protected'), paint: { 'line-color': '#3b6a52', 'line-width': 1.2 } },
+      adminLabel('ov-protected-label', 'protected', 6.5, 24, 11.5, '#2c5140', ['Noto Sans Italic']),
+    ],
+    clickLayers: ['ov-protected-fill'],
+    popup: (p) => ({ title: str(p.name) ?? 'Protected area', rows: str(p.type) ? [['Type', String(p.type)]] : [] }),
+  },
+  {
+    key: 'treks', label: 'Trekking routes', group: 'Outdoors', color: '#c2410c',
+    legend: '120+ hiking routes mapped in OpenStreetMap',
+    layers: [
+      { id: 'ov-treks-casing', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 5] } },
+      { id: 'ov-treks-line', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#c2410c', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.2, 12, 2.8] } },
+      {
+        id: 'ov-treks-label', type: 'symbol', ...tiles('treks'), minzoom: 8, filter: ['has', 'label'],
+        layout: { 'symbol-placement': 'line', 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'symbol-spacing': 420 },
+        paint: { 'text-color': '#9a3412', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-treks-casing'],
+    popup: (p) => {
+      const km = num(p.length_km);
+      return {
+        title: str(p.name) ?? 'Hiking route',
+        ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
+        rows: km != null ? [['Length mapped', `${whole(km)} km`]] : [],
+      };
+    },
+  },
+  {
+    key: 'peaks', label: 'Peaks', group: 'Outdoors', color: '#44403c',
+    legend: '3,200+ summits; the highest show first',
+    layers: [
+      {
+        id: 'ov-peaks-dot', type: 'circle', ...tiles('peaks'),
+        filter: ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]],
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 4.5], 'circle-color': '#44403c', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.2 },
+      },
+      {
+        id: 'ov-peaks-label', type: 'symbol', ...tiles('peaks'),
+        filter: ['all', ['has', 'label'], ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]]],
+        layout: {
+          'text-field': ['case', ['has', 'ele'], ['concat', ['get', 'label'], '\n', ['number-format', ['get', 'ele'], { 'max-fraction-digits': 0 }], ' m'], ['get', 'label']],
+          'text-font': FONT, 'text-size': 11, 'text-offset': [0, 0.7], 'text-anchor': 'top', 'text-max-width': 8,
+          'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'ele'], 0]],
+        },
+        paint: { 'text-color': '#292524', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-peaks-dot'],
+    popup: (p) => {
+      const ele = num(p.ele);
+      return {
+        title: str(p.name) ?? 'Unnamed peak',
+        ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
+        rows: ele != null ? [['Elevation', `${whole(ele)} m`]] : [],
+      };
+    },
+  },
+  {
+    key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c',
+    legend: '4,500+ facilities from OpenStreetMap. Not a complete register',
+    layers: [
+      {
+        id: 'ov-health-dot', type: 'circle', ...tiles('health'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, ['match', ['get', 'type'], 'hospital', 2.5, 1.5], 13, ['match', ['get', 'type'], 'hospital', 6, 4]],
+          'circle-color': ['match', ['get', 'type'], 'hospital', '#be123c', '#e879a0'],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1,
+        },
+      },
+      {
+        id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'label'],
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 0.8], 'text-anchor': 'top', 'text-max-width': 9 },
+        paint: { 'text-color': '#9f1239', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-health-dot'],
+    popup: (p) => ({
+      title: str(p.name) ?? 'Health facility',
+      ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
+      rows: str(p.type) ? [['Type', cap(String(p.type))]] : [],
+    }),
+  },
+  {
+    key: 'quakes', label: 'Earthquakes', group: 'Live data', color: '#7c2d12', dataPage: '/data/earthquakes',
+    legend: 'Magnitude 4+ in the last 90 days (USGS)',
+    live: { slug: 'earthquakes', credit: '<a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS</a> (public domain)', toGeoJSON: (e) => quakesToGeoJSON(e) },
+    layers: [
+      {
+        id: 'ov-quakes-dot', type: 'circle', source: 'live-quakes',
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['get', 'mag'], 4, 6, 5, 11, 6, 18, 7.5, 30],
+          'circle-color': ['interpolate', ['linear'], ['get', 'mag'], 4, '#f59e0b', 5, '#ea580c', 6, '#b3253a'],
+          'circle-opacity': 0.55, 'circle-stroke-color': '#7c2d12', 'circle-stroke-width': 1.2,
+        },
+      },
+      {
+        id: 'ov-quakes-label', type: 'symbol', source: 'live-quakes',
+        layout: { 'text-field': ['number-format', ['get', 'mag'], { 'min-fraction-digits': 1, 'max-fraction-digits': 1 }], 'text-font': FONT_MEDIUM, 'text-size': 11, 'text-allow-overlap': true },
+        paint: { 'text-color': '#431407', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-quakes-dot'],
+    popup: (p) => {
+      const mag = num(p.mag);
+      const depth = num(p.depthKm);
+      const url = str(p.url);
+      const rows: [string, string][] = [];
+      if (str(p.place)) rows.push(['Where', String(p.place)]);
+      if (num(p.timeMs)) rows.push(['When', nepalTime(Number(p.timeMs))]);
+      if (depth != null) rows.push(['Depth', `${whole(depth)} km`]);
+      return {
+        title: mag != null ? `M${mag.toFixed(1)} earthquake` : 'Earthquake',
+        rows,
+        ...(url && url.startsWith('https://earthquake.usgs.gov/') ? { link: { href: url, label: 'USGS event page' } } : {}),
+      };
+    },
+  },
+  {
+    key: 'fires', label: 'Fire hotspots', group: 'Live data', color: '#c47a1d', dataPage: '/data/fires',
+    legend: 'Satellite heat detections, last 7 days (NASA FIRMS). Red = last 24 hours',
+    live: { slug: 'fires', credit: '<a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener">NASA FIRMS</a>', toGeoJSON: firesToGeoJSON },
+    layers: [
+      {
+        id: 'ov-fires-dot', type: 'circle', source: 'live-fires',
+        layout: { 'circle-sort-key': ['case', ['get', 'recent'], 1, 0] },
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 11, 6],
+          'circle-color': ['case', ['get', 'recent'], '#b3253a', '#c47a1d'],
+          'circle-opacity': ['case', ['get', 'recent'], 0.9, 0.6],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.6,
+        },
+      },
+    ],
+    clickLayers: ['ov-fires-dot'],
+    popup: (p) => {
+      const rows: [string, string][] = [];
+      if (num(p.timeMs)) rows.push(['Detected', nepalTime(Number(p.timeMs))]);
+      if (str(p.near_name) && num(p.near_km) != null) rows.push(['Near', `${whole(Number(p.near_km))} km from ${p.near_name}`]);
+      if (num(p.frp) != null) rows.push(['Power', `${Number(p.frp).toFixed(1)} MW`]);
+      rows.push(['Pass', p.night === true ? 'Night' : 'Day']);
+      return { title: 'Fire hotspot', rows, link: { href: '/data/fires', label: 'About this data' } };
+    },
+  },
+  {
+    key: 'air', label: 'Air quality', group: 'Live data', color: '#b3253a', dataPage: '/data/air',
+    legend: 'US AQI right now in 17 cities (Open-Meteo)',
+    live: { slug: 'weather', credit: '<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)', toGeoJSON: (e) => airToGeoJSON(e) },
+    layers: [
+      {
+        id: 'ov-air-dot', type: 'circle', source: 'live-air',
+        paint: { 'circle-radius': 15, 'circle-color': AQI_COLOR as never, 'circle-opacity': 0.92, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5 },
+      },
+      {
+        id: 'ov-air-label', type: 'symbol', source: 'live-air',
+        layout: { 'text-field': ['to-string', ['get', 'aqi']], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
+        paint: { 'text-color': '#ffffff' },
+      },
+    ],
+    clickLayers: ['ov-air-dot'],
+    popup: (p) => {
+      const rows: [string, string][] = [];
+      if (num(p.aqi) != null) rows.push(['US AQI', `${p.aqi} · ${str(p.band) ?? ''}`]);
+      if (num(p.pm25) != null) rows.push(['PM2.5', `${p.pm25} µg/m³`]);
+      return { title: str(p.name) ?? 'Air quality', rows, link: { href: '/data/air', label: 'Air quality data' } };
+    },
+  },
+  {
+    key: 'weather', label: 'Weather now', group: 'Live data', color: '#0e7490', dataPage: '/data/weather',
+    legend: 'Current temperature in 17 cities (Open-Meteo)',
+    live: { slug: 'weather', credit: '<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)', toGeoJSON: (e) => weatherToGeoJSON(e) },
+    layers: [
+      {
+        id: 'ov-weather-dot', type: 'circle', source: 'live-weather',
+        paint: { 'circle-radius': 15, 'circle-color': '#ffffff', 'circle-opacity': 0.95, 'circle-stroke-color': '#0e7490', 'circle-stroke-width': 1.5, 'circle-translate': [0, -34] },
+      },
+      {
+        id: 'ov-weather-label', type: 'symbol', source: 'live-weather',
+        layout: { 'text-field': ['get', 'temp_label'], 'text-font': FONT_MEDIUM, 'text-size': 12, 'text-allow-overlap': true, 'text-ignore-placement': true, 'text-offset': [0, -2.85] },
+        paint: { 'text-color': '#155e75' },
+      },
+    ],
+    clickLayers: ['ov-weather-dot'],
+    popup: (p) => {
+      const rows: [string, string][] = [];
+      if (str(p.temp_label)) rows.push(['Now', [p.temp_label, str(p.condition)].filter(Boolean).join(' · ')]);
+      if (num(p.maxC) != null && num(p.minC) != null) rows.push(['Today', `${p.maxC}° / ${p.minC}°`]);
+      return { title: str(p.name) ?? 'Weather', rows, link: { href: '/data/weather', label: '7-day forecast' } };
+    },
+  },
+];
+
+/**
+ * Click-for-details for provinces and districts: they have no fill of their
+ * own, so the answer comes from the local level under the click.
+ */
+export function adminPopup(localLevel: Props | undefined | null, active: readonly OverlayKey[]): PopupContent | null {
+  const district = str(localLevel?.district);
+  const province = str(localLevel?.province);
+  if (active.includes('districts') && district) {
+    return { title: `${district} District`, rows: province ? [['Province', province]] : [] };
+  }
+  if (active.includes('provinces') && province) return { title: `${province} Province`, rows: [] };
+  return null;
+}
+
+const BY_LAYER = new Map<string, OverlayDef>(OVERLAYS.flatMap((o) => o.layers.map((l) => [l.id, o] as const)));
+
+export function overlayByLayerId(layerId: string): OverlayDef | undefined {
+  return BY_LAYER.get(layerId);
+}
+
+/**
+ * Always-present invisible layer over the local levels, so "what's here" can
+ * name the municipality under a point even when that overlay is switched off.
+ */
+export const LOCALLEVELS_HIT_LAYER: LayerSpecification = {
+  id: 'locallevels-hit', type: 'fill', source: 'overlays', 'source-layer': 'locallevels', paint: { 'fill-opacity': 0 },
+};

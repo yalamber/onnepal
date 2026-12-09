@@ -8,6 +8,7 @@ export default async function sitemap() {
     { url: 'https://onnepal.com', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 1 },
     // Open data portal
     { url: 'https://onnepal.com/data', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.95 },
+    { url: 'https://onnepal.com/map', lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 0.9 },
     ...['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'economy'].map((slug) => ({
       url: `https://onnepal.com/data/${slug}`,
       lastModified: new Date(),

@@ -1,0 +1,165 @@
+import { describe, test, expect } from 'vitest';
+import {
+  OVERLAYS, overlayByLayerId, quakesToGeoJSON, firesToGeoJSON, airToGeoJSON, weatherToGeoJSON, adminPopup,
+} from '@/lib/map/overlays';
+import { OVERLAY_KEYS } from '@/lib/map/hash';
+
+const NOW = Date.parse('2026-12-09T12:00:00Z');
+const def = (key: string) => OVERLAYS.find((o) => o.key === key)!;
+
+const quakeEnv = { data: { quakes: [
+  { mag: 5.3, place: '67 km WNW of Mangan, India', timeMs: NOW - 3 * 86_400_000, depthKm: 10, url: 'https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i', id: 'us6000ud3i', lon: 87.9467, lat: 27.8328 },
+  { mag: 4.1, place: '35 km SE of Dārchulā, Nepal', timeMs: NOW - 40 * 86_400_000, depthKm: 10.4, url: 'javascript:alert(1)', id: 'x', lon: 80.8, lat: 29.6 },
+  { mag: 4.0, place: 'broken', timeMs: 1, id: 'y' },
+] } };
+
+const fireEnv = { data: { hotspots: [
+  { lat: 27.12, lon: 84.94, timeMs: NOW - 2 * 3_600_000, frp: 0.52, confidence: 'nominal', night: true, near: { slug: 'birgunj', name: 'Birgunj', km: 14 } },
+  { lat: 26.64, lon: 85.96, timeMs: NOW - 5 * 86_400_000, frp: 3.4, confidence: 'high', night: false, near: null },
+] } };
+
+const weatherEnv = { data: { places: [
+  { slug: 'kathmandu', name: 'Kathmandu', lat: 27.7172, lon: 85.324, tempC: 8.3, weatherCode: 45, aqi: 171, pm25: 132.2, forecast: [{ day: '2026-12-09', code: 45, maxC: 18, minC: 6, rainPct: 0 }] },
+  { slug: 'jumla', name: 'Jumla', lat: 29.27, lon: 82.18, tempC: null, weatherCode: null, aqi: null, pm25: null, forecast: [] },
+] } };
+
+describe('overlay catalogue', () => {
+  test('every overlay key has exactly one definition, with layers and a legend', () => {
+    expect(OVERLAYS.map((o) => o.key).sort()).toEqual([...OVERLAY_KEYS].sort());
+    for (const o of OVERLAYS) {
+      expect(o.layers.length, o.key).toBeGreaterThan(0);
+      expect(o.legend, o.key).toBeTruthy();
+      for (const l of o.layers) expect(l.id.startsWith(`ov-${o.key}-`), l.id).toBe(true);
+      for (const id of o.clickLayers) expect(o.layers.some((l) => l.id === id), id).toBe(true);
+    }
+  });
+
+  test('vector overlays read from the overlay tiles; live ones from their own source', () => {
+    expect((def('treks').layers[0] as { source: string; 'source-layer': string })['source-layer']).toBe('treks');
+    expect((def('quakes').layers[0] as { source: string }).source).toBe('live-quakes');
+    expect(def('quakes').live?.slug).toBe('earthquakes');
+    expect(def('air').live?.slug).toBe('weather');
+    expect(def('provinces').live).toBeUndefined();
+  });
+
+  test('a clicked layer id leads back to its overlay', () => {
+    expect(overlayByLayerId(def('peaks').clickLayers[0])?.key).toBe('peaks');
+    expect(overlayByLayerId('roads_major')).toBeUndefined();
+  });
+});
+
+describe('live data → GeoJSON', () => {
+  test('earthquakes: one point each, entries without coordinates dropped', () => {
+    const fc = quakesToGeoJSON(quakeEnv);
+    expect(fc.features).toHaveLength(2);
+    expect(fc.features[0].geometry).toEqual({ type: 'Point', coordinates: [87.9467, 27.8328] });
+    expect(fc.features[0].properties).toMatchObject({ mag: 5.3, place: '67 km WNW of Mangan, India', depthKm: 10 });
+  });
+
+  test('fires: flat properties (tiles can’t carry nested objects) and a recent flag', () => {
+    const fc = firesToGeoJSON(fireEnv, NOW);
+    expect(fc.features.map((f) => f.properties)).toEqual([
+      { timeMs: NOW - 2 * 3_600_000, frp: 0.52, night: true, recent: true, near_name: 'Birgunj', near_km: 14 },
+      { timeMs: NOW - 5 * 86_400_000, frp: 3.4, night: false, recent: false, near_name: null, near_km: null },
+    ]);
+  });
+
+  test('air: only places with an AQI, with its band', () => {
+    const fc = airToGeoJSON(weatherEnv);
+    expect(fc.features).toHaveLength(1);
+    expect(fc.features[0].properties).toMatchObject({ name: 'Kathmandu', aqi: 171, pm25: 132.2, tone: 'bad', band: 'Unhealthy' });
+  });
+
+  test('weather: only places with a temperature, with a readable condition', () => {
+    const fc = weatherToGeoJSON(weatherEnv);
+    expect(fc.features).toHaveLength(1);
+    expect(fc.features[0].properties).toMatchObject({ name: 'Kathmandu', tempC: 8.3, temp_label: '8°', condition: 'Fog', maxC: 18, minC: 6 });
+  });
+
+  test('a dataset that is down or empty yields no features, never an error', () => {
+    const empties = [null, undefined, {}, { data: null }, { data: {} }, { data: { quakes: 'x', hotspots: 3, places: [] } }, 'oops'];
+    for (const env of empties) {
+      expect(quakesToGeoJSON(env).features).toEqual([]);
+      expect(firesToGeoJSON(env, NOW).features).toEqual([]);
+      expect(airToGeoJSON(env).features).toEqual([]);
+      expect(weatherToGeoJSON(env).features).toEqual([]);
+    }
+  });
+});
+
+describe('popups', () => {
+  test('peak', () => {
+    expect(def('peaks').popup({ name: 'Sagarmatha', name_ne: 'सगरमाथा', ele: 8848.86 })).toEqual({
+      title: 'Sagarmatha', subtitle: 'सगरमाथा', rows: [['Elevation', '8,849 m']],
+    });
+    expect(def('peaks').popup({ ele: 5000 }).title).toBe('Unnamed peak');
+  });
+
+  test('local level', () => {
+    expect(def('locallevels').popup({ name: 'Byas', type: 'Rural Municipality', district: 'Darchula', province: 'Sudurpashchim' })).toEqual({
+      title: 'Byas', rows: [['Type', 'Rural Municipality'], ['District', 'Darchula'], ['Province', 'Sudurpashchim']],
+    });
+  });
+
+  test('trek', () => {
+    const p = def('treks').popup({ name: 'Annapurna Circuit', length_km: 231.4 });
+    expect(p.title).toBe('Annapurna Circuit');
+    expect(p.rows).toContainEqual(['Length mapped', '231 km']);
+  });
+
+  test('earthquake links to its USGS page, but only a real https USGS link', () => {
+    const [good, bad] = quakesToGeoJSON(quakeEnv).features.map((f) => def('quakes').popup(f.properties as Record<string, unknown>));
+    expect(good.title).toBe('M5.3 earthquake');
+    expect(good.rows[0]).toEqual(['Where', '67 km WNW of Mangan, India']);
+    expect(good.link).toEqual({ href: 'https://earthquake.usgs.gov/earthquakes/eventpage/us6000ud3i', label: 'USGS event page' });
+    expect(bad.link).toBeUndefined();
+  });
+
+  test('fire, air and weather point at their data pages', () => {
+    const fire = def('fires').popup(firesToGeoJSON(fireEnv, NOW).features[0].properties as Record<string, unknown>);
+    expect(fire.rows).toContainEqual(['Near', '14 km from Birgunj']);
+    expect(fire.link?.href).toBe('/data/fires');
+    const air = def('air').popup(airToGeoJSON(weatherEnv).features[0].properties as Record<string, unknown>);
+    expect(air.rows).toContainEqual(['US AQI', '171 · Unhealthy']);
+    expect(air.link?.href).toBe('/data/air');
+    const wx = def('weather').popup(weatherToGeoJSON(weatherEnv).features[0].properties as Record<string, unknown>);
+    expect(wx.rows).toContainEqual(['Now', '8° · Fog']);
+    expect(wx.rows).toContainEqual(['Today', '18° / 6°']);
+  });
+});
+
+describe('review fixes', () => {
+  const here = { name: 'Byas', type: 'Rural Municipality', district: 'Darchula', province: 'Sudurpashchim' };
+
+  test('clicking inside a district or province names it', () => {
+    expect(adminPopup(here, ['districts', 'provinces'])).toEqual({ title: 'Darchula District', rows: [['Province', 'Sudurpashchim']] });
+    expect(adminPopup(here, ['provinces'])).toEqual({ title: 'Sudurpashchim Province', rows: [] });
+    expect(adminPopup(here, ['treks'])).toBeNull();
+    expect(adminPopup({}, ['districts'])).toBeNull();
+    expect(adminPopup(undefined, ['provinces'])).toBeNull();
+  });
+
+  test('every live overlay credits its source with a link', () => {
+    for (const o of OVERLAYS.filter((x) => x.live)) {
+      expect(o.live!.credit, o.key).toMatch(/<a href="https:\/\/[^"]+"/);
+    }
+    expect(def('quakes').live!.credit).toContain('USGS');
+    expect(def('fires').live!.credit).toContain('NASA FIRMS');
+    expect(def('air').live!.credit).toContain('Open-Meteo');
+  });
+
+  test('labels only ever draw the Latin label property', () => {
+    for (const id of ['ov-health-label', 'ov-peaks-label', 'ov-treks-label']) {
+      const layer = OVERLAYS.flatMap((o) => o.layers).find((l) => l.id === id)!;
+      const json = JSON.stringify([layer.layout, (layer as { filter?: unknown }).filter]);
+      expect(json, id).toContain('"label"');
+      expect(json, id).not.toContain('["get","name"]');
+    }
+  });
+
+  test('weather rows from an older snapshot without coordinates are placed by city', () => {
+    const old = { data: { places: [{ slug: 'kathmandu', name: 'Kathmandu', tempC: 9, weatherCode: 0, aqi: 150, pm25: 60, forecast: [] }, { slug: 'nowhere', name: 'Nowhere', tempC: 1, aqi: 10 }] } };
+    expect(airToGeoJSON(old).features.map((f) => f.geometry.coordinates)).toEqual([[85.324, 27.7172]]);
+    expect(weatherToGeoJSON(old).features.map((f) => f.geometry.coordinates)).toEqual([[85.324, 27.7172]]);
+  });
+});

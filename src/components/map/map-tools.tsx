@@ -1,0 +1,518 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
+import { Crosshair, LocateFixed, MapPin, PenLine, Ruler, Upload } from 'lucide-react';
+import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
+import type { Feature } from 'geojson';
+import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
+import { sampleElevations } from '@/lib/map/elevation';
+import { fetchDemRaster } from '@/lib/map/dem-raster';
+import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
+import type { Place } from '@/lib/map/search';
+import { nearestPlace } from '@/lib/open-data-extra';
+import { popupNode } from './feature-popup';
+import { ProfilePanel } from './profile-panel';
+import { SearchBox } from './search-box';
+
+type Tool = null | 'measure' | 'route' | 'inspect';
+type MapLibre = typeof import('maplibre-gl');
+
+const ACCENT = '#0e7490';
+const INK = '#0f1419';
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+const fc = (features: Feature[]) => ({ type: 'FeatureCollection' as const, features });
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+function download(name: string, mime: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function boundsOf(points: LngLat[]): [[number, number], [number, number]] | null {
+  if (points.length === 0) return null;
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const [x, y] of points) {
+    if (x < w) w = x;
+    if (x > e) e = x;
+    if (y < s) s = y;
+    if (y > n) n = y;
+  }
+  return [[w, s], [e, n]];
+}
+
+export function MapTools(props: {
+  map: MlMap;
+  ml: MapLibre;
+  /** True while a tool owns map clicks (the parent skips feature popups). */
+  toolActiveRef: MutableRefObject<boolean>;
+  initialTracks: LngLat[][];
+  /** Visible tracks changed: the parent puts them in the shareable link. */
+  onTracksChange: (tracks: LngLat[][]) => void;
+  notify: (message: string) => void;
+}) {
+  const { map, ml, toolActiveRef, onTracksChange, notify } = props;
+  const [tool, setTool] = useState<Tool>(null);
+  const [draft, setDraft] = useState<LngLat[]>([]);
+  const [closed, setClosed] = useState(false);
+  const [tracks, setTracks] = useState<Track[]>(() =>
+    props.initialTracks.map((points, i) => ({ id: newId(), name: `Shared route ${i + 1}`, points })),
+  );
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(() => null);
+  /** The route being edited. It stays in `tracks` until Finish replaces it, so Cancel loses nothing. */
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const draftRef = useRef(draft);
+  draftRef.current = draft;
+  const closedRef = useRef(closed);
+  closedRef.current = closed;
+  const toolRef = useRef(tool);
+  toolRef.current = tool;
+  const popupRef = useRef<Popup | null>(null);
+  const meRef = useRef<Marker | null>(null);
+  const routeCount = useRef(0);
+
+  const selected = tracks.find((t) => t.id === selectedId && !hidden.includes(t.id)) ?? null;
+  const editingName = tracks.find((t) => t.id === editingId)?.name ?? null;
+
+  // ---- map sources and layers (once) ---------------------------------------
+  useEffect(() => {
+    if (map.getSource('tool-tracks')) return; // already set up on this map
+    map.addSource('tool-tracks', { type: 'geojson', data: fc([]) });
+    map.addSource('tool-draft', { type: 'geojson', data: fc([]) });
+    map.addSource('tool-marker', { type: 'geojson', data: fc([]) });
+    const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
+    map.addLayer({ id: 'tool-tracks-casing', type: 'line', source: 'tool-tracks', layout: round, paint: { 'line-color': '#ffffff', 'line-width': ['case', ['get', 'selected'], 7, 5], 'line-opacity': 0.85 } });
+    map.addLayer({ id: 'tool-tracks-line', type: 'line', source: 'tool-tracks', layout: round, paint: { 'line-color': ['case', ['get', 'selected'], ACCENT, '#2563eb'], 'line-width': ['case', ['get', 'selected'], 3.5, 2.5] } });
+    map.addLayer({ id: 'tool-draft-fill', type: 'fill', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': ACCENT, 'fill-opacity': 0.15 } });
+    map.addLayer({ id: 'tool-draft-line', type: 'line', source: 'tool-draft', filter: ['==', ['geometry-type'], 'LineString'], layout: round, paint: { 'line-color': INK, 'line-width': 2.5, 'line-dasharray': [1.5, 1.5] } });
+    map.addLayer({ id: 'tool-draft-points', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': INK, 'circle-stroke-width': 2 } });
+    // A generous, near-invisible grab area around each point, sized for fingers.
+    map.addLayer({ id: 'tool-draft-hit', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 18, 'circle-color': INK, 'circle-opacity': 0.01 } });
+    map.addLayer({ id: 'tool-marker', type: 'circle', source: 'tool-marker', paint: { 'circle-radius': 7, 'circle-color': INK, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } });
+    // The parent removes the whole map on unmount; nothing to tear down here.
+  }, [map]);
+
+  // ---- keep map data in step with state --------------------------------------
+  useEffect(() => {
+    (map.getSource('tool-tracks') as GeoJSONSource | undefined)?.setData(
+      fc(
+        tracks
+          .filter((t) => !hidden.includes(t.id) && t.id !== editingId)
+          .map((t) => ({
+            type: 'Feature' as const,
+            properties: { id: t.id, selected: t.id === selectedId },
+            geometry: { type: 'LineString' as const, coordinates: t.points },
+          })),
+      ),
+    );
+  }, [map, tracks, hidden, selectedId, editingId]);
+
+  useEffect(() => {
+    const features: Feature[] = [];
+    if (draft.length >= 2) {
+      features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: closed ? [...draft, draft[0]] : draft } });
+    }
+    if (closed && draft.length >= 3) {
+      features.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...draft, draft[0]]] } });
+    }
+    draft.forEach((pt, index) => features.push({ type: 'Feature', properties: { index }, geometry: { type: 'Point', coordinates: pt } }));
+    (map.getSource('tool-draft') as GeoJSONSource | undefined)?.setData(fc(features));
+  }, [map, draft, closed]);
+
+  useEffect(() => {
+    onTracksChange(tracks.filter((t) => !hidden.includes(t.id)).map((t) => t.points));
+  }, [tracks, hidden, onTracksChange]);
+
+  // ---- "what's here" -----------------------------------------------------------
+  const showInfo = useCallback(
+    (lngLat: { lng: number; lat: number }, point?: { x: number; y: number }) => {
+      const { lng, lat } = lngLat;
+      const rows: [string, string][] = [
+        ['Lat, lon', `${lat.toFixed(5)}, ${lng.toFixed(5)}`],
+        ['DMS', toDMS(lat, lng)],
+      ];
+      const u = toUTM(lat, lng);
+      rows.push(['UTM', `${u.zone}${u.hemisphere} ${Math.round(u.easting)} E ${Math.round(u.northing)} N`]);
+      rows.push(['Elevation', '…']);
+      const px = point ?? map.project([lng, lat]);
+      const admin = map.getLayer('locallevels-hit') ? map.queryRenderedFeatures([px.x, px.y], { layers: ['locallevels-hit'] })[0]?.properties : undefined;
+      if (admin?.name) {
+        rows.push(['Local level', `${admin.name}${admin.type ? ` (${admin.type})` : ''}`]);
+        if (admin.district) rows.push(['District', String(admin.district)]);
+        if (admin.province) rows.push(['Province', String(admin.province)]);
+      }
+      const near = nearestPlace(lat, lng);
+      if (near && near.km <= 150) rows.push(['Nearest town', near.km < 1 ? near.name : `${near.name}, ${near.km} km`]);
+
+      const node = popupNode({ title: 'What’s here', rows }, [
+        {
+          label: 'Copy coordinates',
+          onClick: () => {
+            navigator.clipboard?.writeText(`${lat.toFixed(5)}, ${lng.toFixed(5)}`).then(
+              () => notify('Coordinates copied'),
+              () => notify('Couldn’t copy; select the text instead'),
+            );
+          },
+        },
+      ]);
+      popupRef.current?.remove();
+      popupRef.current = new ml.Popup({ maxWidth: '300px', offset: 6 }).setLngLat([lng, lat]).setDOMContent(node).addTo(map);
+
+      // Elevation arrives a moment later; fill it into the open popup.
+      const cell = [...node.querySelectorAll('dt')].find((dt) => dt.textContent === 'Elevation')?.nextElementSibling;
+      sampleElevations([[lng, lat]], fetchDemRaster, 12)
+        .then(([e]) => { if (cell) cell.textContent = Number.isNaN(e) ? 'unavailable' : `${Math.round(e).toLocaleString('en-US')} m`; })
+        .catch(() => { if (cell) cell.textContent = 'unavailable'; });
+    },
+    [map, ml, notify],
+  );
+
+  // ---- map interaction ------------------------------------------------------------
+  useEffect(() => {
+    toolActiveRef.current = tool !== null;
+    map.getCanvas().style.cursor = tool ? 'crosshair' : '';
+    if (tool) popupRef.current?.remove();
+    const drawing = tool === 'measure' || tool === 'route';
+    let dragging: number | null = null;
+    let dragged = false;
+    let pressTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const onClick = (e: MapMouseEvent) => {
+      if (dragged) { dragged = false; return; }
+      if (toolRef.current === 'inspect') return showInfo(e.lngLat, e.point);
+      if (!drawing) return;
+      const d = draftRef.current;
+      if (toolRef.current === 'measure') {
+        if (closedRef.current) return;
+        if (d.length >= 3) {
+          const first = map.project(d[0]);
+          if (Math.hypot(first.x - e.point.x, first.y - e.point.y) < 14) return setClosed(true);
+        }
+      }
+      // A tap on an existing point is a grab, not a new point.
+      if (d.length && map.getLayer('tool-draft-hit') && map.queryRenderedFeatures(e.point, { layers: ['tool-draft-hit'] }).length) return;
+      setDraft([...d, [e.lngLat.lng, e.lngLat.lat]]);
+    };
+
+    const startDrag = (e: MapLayerMouseEvent | MapLayerTouchEvent) => {
+      if (!drawing) return;
+      const index = e.features?.[0]?.properties?.index;
+      if (typeof index !== 'number') return;
+      e.preventDefault(); // keep the map from panning
+      dragging = index;
+    };
+    const onDragMove = (e: MapMouseEvent | MapLayerTouchEvent) => {
+      if (dragging == null) return;
+      dragged = true;
+      const next = [...draftRef.current];
+      next[dragging] = [e.lngLat.lng, e.lngLat.lat];
+      setDraft(next);
+    };
+    const endDrag = () => {
+      dragging = null;
+      // A click follows mouseup: let it see `dragged`, then clear it.
+      setTimeout(() => { dragged = false; }, 0);
+    };
+    const onVertexContext = (e: MapLayerMouseEvent) => {
+      if (!drawing) return;
+      const index = e.features?.[0]?.properties?.index;
+      if (typeof index !== 'number') return;
+      e.preventDefault();
+      (e.originalEvent as MouseEvent).stopPropagation();
+      setDraft(draftRef.current.filter((_, i) => i !== index));
+      if (draftRef.current.length - 1 < 3) setClosed(false);
+    };
+
+    // Right-click / long-press anywhere (no drawing tool) → what's here.
+    const onContext = (e: MapMouseEvent) => {
+      if (drawing) return;
+      e.preventDefault();
+      showInfo(e.lngLat, e.point);
+    };
+    const cancelPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+    const onTouchStart = (e: MapLayerTouchEvent) => {
+      cancelPress();
+      if (drawing || e.originalEvent.touches.length !== 1) return;
+      const { lngLat, point } = e;
+      pressTimer = setTimeout(() => showInfo(lngLat, point), 650);
+    };
+
+    map.on('click', onClick);
+    map.on('mousedown', 'tool-draft-hit', startDrag);
+    map.on('touchstart', 'tool-draft-hit', startDrag);
+    map.on('mousemove', onDragMove);
+    map.on('touchmove', onDragMove);
+    map.on('mouseup', endDrag);
+    map.on('touchend', endDrag);
+    map.on('contextmenu', 'tool-draft-hit', onVertexContext);
+    map.on('contextmenu', onContext);
+    map.on('touchstart', onTouchStart);
+    map.on('touchmove', cancelPress);
+    map.on('touchend', cancelPress);
+    map.on('movestart', cancelPress);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && toolRef.current) setTool(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      cancelPress();
+      map.off('click', onClick);
+      map.off('mousedown', 'tool-draft-hit', startDrag);
+      map.off('touchstart', 'tool-draft-hit', startDrag);
+      map.off('mousemove', onDragMove);
+      map.off('touchmove', onDragMove);
+      map.off('mouseup', endDrag);
+      map.off('touchend', endDrag);
+      map.off('contextmenu', 'tool-draft-hit', onVertexContext);
+      map.off('contextmenu', onContext);
+      map.off('touchstart', onTouchStart);
+      map.off('touchmove', cancelPress);
+      map.off('touchend', cancelPress);
+      map.off('movestart', cancelPress);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [map, tool, showInfo, toolActiveRef]);
+
+  // Leaving a drawing tool discards its unfinished draft.
+  useEffect(() => {
+    if (tool !== 'measure' && tool !== 'route') {
+      setDraft([]);
+      setClosed(false);
+      setEditingId(null);
+    }
+  }, [tool]);
+
+  // ---- actions ----------------------------------------------------------------------
+  const pickTool = (t: Tool) => {
+    setDraft([]);
+    setClosed(false);
+    setEditingId(null);
+    setTool((cur) => (cur === t ? null : t));
+  };
+
+  const finishRoute = () => {
+    if (draft.length < 2) return;
+    const track: Track = {
+      id: editingId ?? newId(),
+      name: editingName ?? `Route ${++routeCount.current}`,
+      points: draft,
+    };
+    setTracks((cur) => upsertTrack(cur, track));
+    setSelectedId(track.id);
+    setTool(null);
+  };
+
+  // The original stays in the list (just not drawn) while its points are
+  // edited as the draft; only Finish writes the change back.
+  const editTrack = (t: Track) => {
+    setTool('route');
+    setDraft(t.points);
+    setEditingId(t.id);
+  };
+
+  const fit = (points: LngLat[]) => {
+    const b = boundsOf(points);
+    if (b) map.fitBounds(b, { padding: { top: 70, bottom: 220, left: 70, right: 70 }, maxZoom: 14, duration: 800 });
+  };
+
+  const importFiles = async (files: FileList | File[]) => {
+    const added: Track[] = [];
+    let unreadable = 0;
+    for (const file of Array.from(files)) {
+      if (file.size > MAX_FILE_BYTES) { unreadable++; continue; }
+      const found = parseTrackFile(file.name, await file.text());
+      if (found.length === 0) unreadable++;
+      added.push(...found);
+    }
+    if (added.length) {
+      setTracks((cur) => [...cur, ...added]);
+      setSelectedId(added[0].id);
+      fit(added.flatMap((t) => t.points));
+    }
+    const total = Array.from(files).length;
+    if (added.length === 0) notify(total > 1 ? 'No tracks found in those files. GPX, KML and GeoJSON lines are supported.' : 'No track found in that file. GPX, KML and GeoJSON lines are supported.');
+    else if (unreadable) notify(`Added ${added.length} track${added.length === 1 ? '' : 's'}; ${unreadable} file${unreadable === 1 ? '' : 's'} had nothing usable.`);
+    else notify(`Added ${added.length} track${added.length === 1 ? '' : 's'}.`);
+  };
+
+  // Drop files anywhere on the map.
+  useEffect(() => {
+    const el = map.getContainer();
+    const over = (e: DragEvent) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); };
+    const drop = (e: DragEvent) => {
+      if (!e.dataTransfer?.files.length) return;
+      e.preventDefault();
+      void importFiles(e.dataTransfer.files);
+    };
+    el.addEventListener('dragover', over);
+    el.addEventListener('drop', drop);
+    return () => {
+      el.removeEventListener('dragover', over);
+      el.removeEventListener('drop', drop);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [map]);
+
+  const locate = () => {
+    if (!navigator.geolocation) return notify('This browser can’t share your location.');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const at: [number, number] = [pos.coords.longitude, pos.coords.latitude];
+        meRef.current?.remove();
+        const dot = document.createElement('div');
+        dot.style.cssText = `width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px rgba(37,99,235,.35)`;
+        dot.setAttribute('aria-label', 'Your location');
+        meRef.current = new ml.Marker({ element: dot }).setLngLat(at).addTo(map);
+        map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 13), duration: 1200 });
+        notify(`You are here, to within about ${formatDistance(pos.coords.accuracy)}.`);
+      },
+      (err) => notify(err.code === err.PERMISSION_DENIED
+        ? 'Location is blocked. Allow location access for this site in your browser to use this.'
+        : 'Couldn’t get your location right now.'),
+      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 30_000 },
+    );
+  };
+
+  const onSearchPick = (p: Place) => {
+    popupRef.current?.remove();
+    if (p.bbox) map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: 60, maxZoom: 13, duration: 900 });
+    else map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), p.kind === 'peak' ? 12 : 11), duration: 900 });
+    popupRef.current = new ml.Popup({ maxWidth: '260px', offset: 8 })
+      .setLngLat([p.lon, p.lat])
+      .setDOMContent(popupNode({ title: p.name, subtitle: [p.nameNe, p.detail].filter(Boolean).join(' · ') || undefined, rows: [] }))
+      .addTo(map);
+  };
+
+  const onProfileHover = useCallback(
+    (pt: LngLat | null) => {
+      (map.getSource('tool-marker') as GeoJSONSource | undefined)?.setData(
+        fc(pt ? [{ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: pt } }] : []),
+      );
+    },
+    [map],
+  );
+
+  const exportTracks = (format: 'gpx' | 'kml' | 'geojson') => {
+    const list = tracks.filter((t) => !hidden.includes(t.id));
+    if (!list.length) return;
+    const base = list.length === 1 ? list[0].name.replace(/[^\w\- ]+/g, '').trim() || 'route' : 'onnepal-routes';
+    if (format === 'gpx') download(`${base}.gpx`, 'application/gpx+xml', toGPX(list));
+    else if (format === 'kml') download(`${base}.kml`, 'application/vnd.google-earth.kml+xml', toKML(list));
+    else download(`${base}.geojson`, 'application/geo+json', toGeoJSON(list));
+  };
+
+  const draftLength = useMemo(() => lineLengthMeters(closed ? [...draft, draft[0]] : draft), [draft, closed]);
+  const showDock = tool !== null || tracks.length > 0;
+
+  return (
+    <>
+      <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical">
+        <button type="button" className="nmap-btn" aria-pressed={tool === 'measure'} title="Measure distance and area" aria-label="Measure distance and area" onClick={() => pickTool('measure')}><Ruler aria-hidden="true" /></button>
+        <button type="button" className="nmap-btn" aria-pressed={tool === 'route'} title="Draw a route with elevation profile" aria-label="Draw a route with elevation profile" onClick={() => pickTool('route')}><PenLine aria-hidden="true" /></button>
+        <button type="button" className="nmap-btn" aria-pressed={tool === 'inspect'} title="What’s here? Coordinates, elevation, municipality" aria-label="What’s here? Coordinates, elevation, municipality" onClick={() => pickTool('inspect')}><MapPin aria-hidden="true" /></button>
+        <button type="button" className="nmap-btn" title="Import GPX, KML or GeoJSON" aria-label="Import GPX, KML or GeoJSON" onClick={() => fileRef.current?.click()}><Upload aria-hidden="true" /></button>
+        <button type="button" className="nmap-btn" title="Show my location" aria-label="Show my location" onClick={locate}><LocateFixed aria-hidden="true" /></button>
+        <input
+          ref={fileRef}
+          type="file"
+          hidden
+          multiple
+          accept=".gpx,.kml,.geojson,.json,application/gpx+xml,application/vnd.google-earth.kml+xml,application/geo+json"
+          onChange={(e) => { if (e.target.files?.length) void importFiles(e.target.files); e.target.value = ''; }}
+        />
+      </div>
+
+      <SearchBox onPick={onSearchPick} />
+
+      {showDock && (
+        <section className="nmap-card nmap-dock" aria-label={tool ? 'Tool' : 'Routes'}>
+          {tool === 'measure' && (
+            <>
+              <div className="nmap-dock-head">
+                <strong>Measure</strong>
+                <span style={{ display: 'flex', gap: 12 }}>
+                  <button type="button" className="nmap-link" disabled={!draft.length} onClick={() => { setClosed(false); setDraft(draft.slice(0, -1)); }}>Undo</button>
+                  <button type="button" className="nmap-link" disabled={!draft.length} onClick={() => { setDraft([]); setClosed(false); }}>Clear</button>
+                  <button type="button" className="nmap-link" onClick={() => setTool(null)}>Done</button>
+                </span>
+              </div>
+              {draft.length < 2 ? (
+                <p className="nmap-hint">Click the map to add points. Click the first point again to close a shape and get its area. Drag a point to move it.</p>
+              ) : (
+                <div className="nmap-stats" aria-live="polite">
+                  <span>{closed ? 'Perimeter' : 'Distance'} <strong>{formatDistance(draftLength)}</strong></span>
+                  {closed && <span>Area <strong>{formatArea(polygonAreaSqMeters(draft))}</strong></span>}
+                  {!closed && draft.length >= 3 && <span className="nmap-hint">Click the first point to measure area</span>}
+                </div>
+              )}
+            </>
+          )}
+
+          {tool === 'route' && (
+            <>
+              <div className="nmap-dock-head">
+                <strong>{editingName ? `Editing ${editingName}` : 'Draw a route'}</strong>
+                <span style={{ display: 'flex', gap: 12 }}>
+                  <button type="button" className="nmap-link" disabled={!draft.length} onClick={() => setDraft(draft.slice(0, -1))}>Undo</button>
+                  <button type="button" className="nmap-link" onClick={() => setTool(null)}>Cancel</button>
+                  <button type="button" className="nmap-btn" data-active="true" disabled={draft.length < 2} onClick={finishRoute}>Finish</button>
+                </span>
+              </div>
+              {draft.length < 2 ? (
+                <p className="nmap-hint">Click or tap along your route. Drag a point to move it; remove one with right-click, or Undo the last. Finish to see the elevation profile.</p>
+              ) : (
+                <div className="nmap-stats" aria-live="polite">
+                  <span>Distance so far <strong>{formatDistance(draftLength)}</strong></span>
+                  <span>{draft.length} points</span>
+                </div>
+              )}
+            </>
+          )}
+
+          {tool === 'inspect' && (
+            <div className="nmap-dock-head">
+              <p className="nmap-hint"><Crosshair aria-hidden="true" style={{ width: 14, height: 14, display: 'inline', verticalAlign: '-2px' }} /> Click anywhere for coordinates, elevation and the municipality. Right-click or long-press does the same at any time.</p>
+              <button type="button" className="nmap-link" onClick={() => setTool(null)}>Done</button>
+            </div>
+          )}
+
+          {tool === null && tracks.length > 0 && (
+            <>
+              <div className="nmap-dock-head">
+                <strong>Routes</strong>
+                <span style={{ display: 'flex', gap: 12 }}>
+                  <span className="nmap-hint">Export:</span>
+                  <button type="button" className="nmap-link" onClick={() => exportTracks('gpx')}>GPX</button>
+                  <button type="button" className="nmap-link" onClick={() => exportTracks('kml')}>KML</button>
+                  <button type="button" className="nmap-link" onClick={() => exportTracks('geojson')}>GeoJSON</button>
+                </span>
+              </div>
+              {tracks.map((t) => {
+                const isHidden = hidden.includes(t.id);
+                return (
+                  <div key={t.id} className="nmap-row">
+                    <span style={{ opacity: isHidden ? 0.5 : 1, fontWeight: t.id === selectedId ? 600 : 400 }}>{t.name} · {formatDistance(lineLengthMeters(t.points))}</span>
+                    <button type="button" className="nmap-link" onClick={() => { setHidden((h) => h.filter((x) => x !== t.id)); setSelectedId(t.id); fit(t.points); }}>Profile</button>
+                    {t.points.length <= 400 && <button type="button" className="nmap-link" onClick={() => editTrack(t)}>Edit</button>}
+                    <button type="button" className="nmap-link" onClick={() => setHidden((h) => (isHidden ? h.filter((x) => x !== t.id) : [...h, t.id]))}>{isHidden ? 'Show' : 'Hide'}</button>
+                    <button type="button" className="nmap-link" aria-label={`Remove ${t.name}`} onClick={() => { setTracks((cur) => cur.filter((x) => x.id !== t.id)); if (selectedId === t.id) setSelectedId(null); }}>Remove</button>
+                  </div>
+                );
+              })}
+              {selected && <ProfilePanel key={selected.id} points={selected.points} onHover={onProfileHover} />}
+            </>
+          )}
+        </section>
+      )}
+    </>
+  );
+}

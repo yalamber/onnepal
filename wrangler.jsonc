@@ -63,6 +63,12 @@
 		{
 			"binding": "IMAGES",
 			"bucket_name": "onnepal-images"
+		},
+		// Same bucket, read by the /tiles/ route in worker/index.ts: the map's
+		// PMTiles archives live under the tiles/ prefix.
+		{
+			"binding": "TILES",
+			"bucket_name": "onnepal-images"
 		}
 	],
 	/**

@@ -638,6 +638,9 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Footer ---------- */
 .onnepal-footer { background: var(--paper-2); border-top: var(--hairline); padding: 64px 32px 24px; }
+/* /map fills the viewport, so no footer under it. Hidden with CSS (not by
+   skipping the component) so server and client render the same tree. */
+body:has(.nmap-page) .onnepal-footer { display: none; }
 .footer-top {
   max-width: var(--container); margin: 0 auto;
   display: grid; grid-template-columns: 1.4fr 3fr; gap: 64px;

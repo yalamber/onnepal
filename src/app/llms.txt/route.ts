@@ -24,6 +24,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Weather](https://onnepal.com/data/weather): current conditions + 7-day forecast for 17 cities (Open-Meteo)
 - [Fire hotspots](https://onnepal.com/data/fires): satellite fire detections inside Nepal, last 7 days (NASA FIRMS)
 - [Economy](https://onnepal.com/data/economy): GDP, growth, inflation, remittances, population, electricity, internet since 2000 (World Bank WDI)
+- [Map of Nepal](https://onnepal.com/map): interactive open-source map — provinces, districts, 753 local levels, trekking routes, peaks, health facilities, live earthquakes/fires/air; measure, draw routes with elevation profiles, import/export GPX/KML
 - [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
 - [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
 

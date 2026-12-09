@@ -50,6 +50,8 @@ export function middleware(request: NextRequest) {
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/_next/') ||
     url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/tiles/') ||
+    url.pathname.startsWith('/map-assets/') ||
     url.pathname.startsWith('/favicon') ||
     url.pathname === '/icon.svg' ||
     url.pathname.startsWith('/_vinext')
@@ -63,5 +65,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|assets|static|_vinext|favicon\\.ico|icon\\.svg).*)'],
+  matcher: ['/((?!_next|api|assets|tiles|map-assets|static|_vinext|favicon\\.ico|icon\\.svg).*)'],
 };

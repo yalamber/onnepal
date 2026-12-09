@@ -47,6 +47,9 @@ export default async function EarthquakesPage() {
           Magnitude 4+ events in and around Nepal over the last 90 days, from the US
           Geological Survey&rsquo;s public-domain feed. For preparedness, not panic.
         </p>
+        <p className="mt-4">
+          <a href="/map#o=provinces,quakes" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+        </p>
       </div>
 
       <div className="page-shell pb-24 space-y-10">
