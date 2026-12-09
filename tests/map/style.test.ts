@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { buildStyle, baseVisibility, labelTextFields, satelliteDate, pitchForTerrainToggle } from '@/lib/map/style';
+import { buildStyle, baseVisibility, labelTextFields, satelliteDate, pitchForTerrainToggle, tileSourceFor, resolveTileSource } from '@/lib/map/style';
 import { BASE_KEYS } from '@/lib/map/hash';
 import { MAP_TILES } from '@/lib/map/manifest';
 
@@ -118,5 +118,41 @@ describe('buildStyle', () => {
     expect(pitchForTerrainToggle(true, 45)).toBeNull(); // already tilted: leave it
     expect(pitchForTerrainToggle(false, 45)).toBe(0);
     expect(pitchForTerrainToggle(false, 0)).toBeNull();
+  });
+
+  test('on the live site tiles are read straight from R2 (no Worker request per tile)', () => {
+    expect(tileSourceFor('onnepal.com')).toEqual({ mode: 'direct', base: 'https://images.onnepal.com/tiles' });
+    const s = buildStyle({ base: 'streets', origin, now, lang: 'en', tiles: tileSourceFor('onnepal.com') });
+    const src = s.sources as Record<string, { url?: string; attribution?: string }>;
+    expect(src.basemap.url).toBe(`pmtiles://https://images.onnepal.com/tiles/${MAP_TILES.basemap}.pmtiles`);
+    expect(src.overlays.url).toBe(`pmtiles://https://images.onnepal.com/tiles/${MAP_TILES.overlays}.pmtiles`);
+    // The archive protocol carries no credit of its own: the basemap must state it.
+    expect(src.basemap.attribution).toContain('OpenStreetMap');
+    expect(src.overlays.attribution).toContain('Open Knowledge Nepal');
+    // Fonts and icons still come from the site itself.
+    expect(s.glyphs).toBe(`${origin}/map-assets/fonts/{fontstack}/{range}.pbf`);
+  });
+
+  test('everywhere else (local dev, previews) tiles come through the site\'s own /tiles route', () => {
+    for (const host of ['localhost', '127.0.0.1', 'preview.example.workers.dev', 'shop.onnepal.com']) {
+      expect(tileSourceFor(host)).toEqual({ mode: 'worker' });
+    }
+    const s = buildStyle({ base: 'streets', origin, now, lang: 'en', tiles: { mode: 'worker' } });
+    expect((s.sources.basemap as { url: string }).url).toBe(`${origin}/tiles/${MAP_TILES.basemap}/tilejson.json`);
+  });
+
+  test('direct mode is used only if a test read from R2 succeeds; otherwise the Worker route', async () => {
+    const probed: string[] = [];
+    const ok = async (url: string) => { probed.push(url); return true; };
+    expect(await resolveTileSource('onnepal.com', ok)).toEqual({ mode: 'direct', base: 'https://images.onnepal.com/tiles' });
+    expect(probed).toEqual([`https://images.onnepal.com/tiles/${MAP_TILES.basemap}.pmtiles`]);
+
+    expect(await resolveTileSource('onnepal.com', async () => false)).toEqual({ mode: 'worker' });
+    expect(await resolveTileSource('onnepal.com', async () => { throw new Error('CORS'); })).toEqual({ mode: 'worker' });
+
+    // Other hosts never probe.
+    let called = false;
+    expect(await resolveTileSource('localhost', async () => { called = true; return true; })).toEqual({ mode: 'worker' });
+    expect(called).toBe(false);
   });
 });

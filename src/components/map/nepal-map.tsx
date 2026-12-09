@@ -5,7 +5,7 @@ import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
-import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, satelliteDate } from '@/lib/map/style';
+import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
@@ -132,6 +132,19 @@ export default function NepalMap() {
       ]);
       if (cancelled || !containerRef.current) return;
 
+      // On the live site, read the tile archives straight from R2.
+      // One 127-byte test read first; if it fails, tiles come through the Worker.
+      const tiles = await resolveTileSource(window.location.hostname, async (url) => {
+        const res = await fetch(url, { headers: { Range: 'bytes=0-126' }, signal: AbortSignal.timeout(4000) });
+        return res.status === 206 || res.status === 200;
+      });
+      if (tiles.mode === 'worker' && window.location.hostname === 'onnepal.com') console.warn('[map] direct tile read failed; using the Worker route');
+      if (tiles.mode === 'direct') {
+        const { Protocol } = await import('pmtiles');
+        maplibregl.addProtocol('pmtiles', new Protocol().tile);
+        if (cancelled || !containerRef.current) return;
+      }
+
       // Contour lines are computed in the browser from the same DEM tiles.
       const dem = new mlcontour.DemSource({ url: DEM_TILES, encoding: 'terrarium', maxzoom: 13, worker: true });
       dem.setupMaplibre(maplibregl);
@@ -142,7 +155,7 @@ export default function NepalMap() {
 
       map = new maplibregl.Map({
         container: containerRef.current,
-        style: buildStyle({ base: start.base, origin: window.location.origin, now: new Date(), lang: 'en', contourTiles }),
+        style: buildStyle({ base: start.base, origin: window.location.origin, now: new Date(), lang: 'en', contourTiles, tiles }),
         ...(start.fit
           ? { bounds: NEPAL_BOUNDS, fitBoundsOptions: { padding: 24 } }
           : { center: [start.lon, start.lat] as [number, number], zoom: start.zoom }),

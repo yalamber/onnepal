@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": ["https://onnepal.com"],
+        "methods": ["GET", "HEAD"],
+        "headers": ["range", "if-match", "if-none-match"]
+      },
+      "exposeHeaders": ["etag", "content-range", "accept-ranges", "content-length"],
+      "maxAgeSeconds": 86400
+    }
+  ]
+}
