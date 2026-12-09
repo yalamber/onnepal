@@ -78,7 +78,6 @@
     "react-server-dom-webpack": "^19.2.4",
     "tailwindcss": "^4",
     "topojson-client": "^3.1.0",
-    "tsx": "^4.23.15",
     "typescript": "^5",
     "vinext": "^0.0.39",
     "vite": "^8.0.3",
