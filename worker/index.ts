@@ -8,9 +8,12 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import type { ImageConfig } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { handleTileRequest, type BucketLike } from "../src/lib/map/tile-server";
 
 interface Env {
   ASSETS: Fetcher;
+  /** R2 bucket holding the map's PMTiles archives under tiles/ (see wrangler.jsonc). */
+  TILES?: BucketLike;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -55,6 +58,13 @@ export default {
           return result.response();
         },
       }, allowedWidths);
+    }
+
+    // Map vector tiles: decoded from PMTiles in R2, edge-cached per tile.
+    if (url.pathname.startsWith('/tiles/')) {
+      if (!env.TILES) return new Response('Tiles are not configured', { status: 503 });
+      const res = await handleTileRequest(request, env.TILES, (caches as unknown as { default: Cache }).default, (p) => ctx.waitUntil(p));
+      if (res) return res;
     }
 
     // Cache public GET API responses at the edge.
