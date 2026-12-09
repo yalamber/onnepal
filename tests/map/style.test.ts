@@ -1,0 +1,108 @@
+import { describe, test, expect } from 'vitest';
+import { buildStyle, baseVisibility, labelTextFields, satelliteDate, ATTRIBUTION } from '@/lib/map/style';
+import { BASE_KEYS } from '@/lib/map/hash';
+import { MAP_TILES } from '@/lib/map/manifest';
+
+const origin = 'https://onnepal.com';
+const now = new Date('2026-12-09T20:00:00Z'); // already Dec 10 in Nepal
+const style = (base: (typeof BASE_KEYS)[number], lang: 'en' | 'ne' = 'en') => buildStyle({ base, origin, now, lang });
+const vis = (s: ReturnType<typeof buildStyle>, id: string) =>
+  (s.layers.find((l) => l.id === id)?.layout as { visibility?: string } | undefined)?.visibility ?? 'visible';
+
+describe('satelliteDate', () => {
+  test("is yesterday's date in Nepal (today's passes are still arriving)", () => {
+    expect(satelliteDate(now)).toBe('2026-12-09');
+    expect(satelliteDate(new Date('2026-12-09T10:00:00Z'))).toBe('2026-12-08');
+    expect(satelliteDate(new Date('2026-03-01T00:00:00Z'))).toBe('2026-02-28');
+  });
+});
+
+describe('buildStyle', () => {
+  test('tiles, fonts and sprites come from our own origin', () => {
+    const s = style('streets');
+    expect(s.glyphs).toBe(`${origin}/map-assets/fonts/{fontstack}/{range}.pbf`);
+    expect(s.sprite).toBe(`${origin}/map-assets/sprites/v4/light`);
+    expect((s.sources.basemap as { url: string }).url).toBe(`${origin}/tiles/${MAP_TILES.basemap}/tilejson.json`);
+    expect((s.sources.overlays as { url: string }).url).toBe(`${origin}/tiles/${MAP_TILES.overlays}/tilejson.json`);
+  });
+
+  test("the basemap's own country border (OSM's line) is never drawn; ours always is", () => {
+    for (const base of BASE_KEYS) {
+      const s = style(base);
+      expect(s.layers.some((l) => l.id === 'boundaries_country')).toBe(false);
+      expect(vis(s, 'nepal-outline')).toBe('visible');
+      const outline = s.layers.find((l) => l.id === 'nepal-outline') as { source: string; 'source-layer': string };
+      expect([outline.source, outline['source-layer']]).toEqual(['overlays', 'outline']);
+    }
+  });
+
+  test('satellite uses NASA GIBS for the date, with y before x, up to zoom 9', () => {
+    const gibs = style('satellite').sources.gibs as { tiles: string[]; maxzoom: number; tileSize: number };
+    expect(gibs.tiles[0]).toBe(
+      'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-12-09/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
+    );
+    expect(gibs.maxzoom).toBe(9);
+  });
+
+  test('terrain DEM is the AWS terrarium tileset', () => {
+    const dem = style('terrain').sources.dem as { tiles: string[]; encoding: string; maxzoom: number };
+    expect(dem.tiles[0]).toBe('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png');
+    expect(dem.encoding).toBe('terrarium');
+  });
+
+  test('each base shows the right layers', () => {
+    const streets = style('streets');
+    expect(vis(streets, 'roads_major')).toBe('visible');
+    expect(vis(streets, 'hillshade')).toBe('none');
+    expect(vis(streets, 'satellite')).toBe('none');
+
+    const terrain = style('terrain');
+    expect(vis(terrain, 'hillshade')).toBe('visible');
+    expect(vis(terrain, 'roads_major')).toBe('visible');
+
+    const sat = style('satellite');
+    expect(vis(sat, 'satellite')).toBe('visible');
+    expect(vis(sat, 'earth')).toBe('none');
+    expect(vis(sat, 'landcover')).toBe('none');
+    expect(vis(sat, 'hillshade')).toBe('none');
+    expect(vis(sat, 'places_locality')).toBe('visible'); // labels stay on top of the imagery
+  });
+
+  test('baseVisibility matches what buildStyle sets, so switching needs no style reload', () => {
+    for (const base of BASE_KEYS) {
+      const s = buildStyle({ base, origin, now, lang: 'en', contourTiles: 'contour://{z}/{x}/{y}' });
+      const v = baseVisibility(base);
+      for (const [id, want] of Object.entries(v)) {
+        expect(s.layers.some((l) => l.id === id), `${id} exists`).toBe(true);
+        expect(vis(s, id), `${base}/${id}`).toBe(want);
+      }
+    }
+    // Every basemap layer is covered.
+    expect(Object.keys(baseVisibility('streets')).length).toBeGreaterThan(50);
+  });
+
+  test('contour lines are included on request and belong to terrain', () => {
+    const s = buildStyle({ base: 'terrain', origin, now, lang: 'en', contourTiles: 'contour://{z}/{x}/{y}?x=1' });
+    expect((s.sources.contours as { tiles: string[] }).tiles).toEqual(['contour://{z}/{x}/{y}?x=1']);
+    expect(vis(s, 'contour-lines')).toBe('visible');
+    expect(baseVisibility('streets')['contour-lines']).toBe('none');
+    expect(style('terrain').sources.contours).toBeUndefined();
+  });
+
+  test('Nepali labels: the language changes label text fields', () => {
+    const en = labelTextFields('en');
+    const ne = labelTextFields('ne');
+    expect(Object.keys(en)).toContain('places_locality');
+    expect(JSON.stringify(ne.places_locality)).not.toBe(JSON.stringify(en.places_locality));
+    expect(JSON.stringify(ne.places_locality)).toContain('name:ne');
+    const s = style('streets', 'ne');
+    const layer = s.layers.find((l) => l.id === 'places_locality') as { layout: { 'text-field': unknown } };
+    expect(JSON.stringify(layer.layout['text-field'])).toBe(JSON.stringify(ne.places_locality));
+  });
+
+  test('attribution names every source', () => {
+    for (const who of ['OpenStreetMap', 'Protomaps', 'AWS Terrain Tiles', 'NASA EOSDIS GIBS', 'Open Knowledge Nepal', 'USGS', 'NASA FIRMS', 'Open-Meteo']) {
+      expect(ATTRIBUTION).toContain(who);
+    }
+  });
+});
