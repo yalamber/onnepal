@@ -6,6 +6,20 @@ import { eq, desc } from 'drizzle-orm';
 export default async function sitemap() {
   const staticPages = [
     { url: 'https://onnepal.com', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 1 },
+    // Open data portal
+    { url: 'https://onnepal.com/data', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.95 },
+    ...['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'economy'].map((slug) => ({
+      url: `https://onnepal.com/data/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: (slug === 'economy' ? 'monthly' : 'daily') as 'monthly' | 'daily',
+      priority: 0.9,
+    })),
+    ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities'].map((section) => ({
+      url: `https://onnepal.com/${section}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 0.85,
+    })),
     { url: 'https://onnepal.com/directory', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.9 },
     { url: 'https://onnepal.com/classifieds', lastModified: new Date(), changeFrequency: 'hourly' as const, priority: 0.9 },
     { url: 'https://onnepal.com/jobs', lastModified: new Date(), changeFrequency: 'daily' as const, priority: 0.8 },

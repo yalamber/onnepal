@@ -4,13 +4,13 @@ import { ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbers } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getNepalWeatherCached, getEconomyCached, getFiresCached } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES } from '@/lib/open-data';
 
 export const metadata: Metadata = {
   title: 'Nepal Open Data — OnNepal',
   description:
-    'Live open datasets for Nepal: NRB exchange rates, gold price, Kalimati vegetable prices, earthquakes, Kathmandu air quality — plus the festival calendar and embassy directory. Attributed, linked, and served as JSON for agents.',
+    'Live open datasets for Nepal: NRB exchange rates, gold, Kalimati vegetable prices, fuel prices, earthquakes, fire hotspots, air quality, weather and World Bank indicators — plus the festival calendar and embassy directory. Attributed, linked, and served as JSON for agents.',
 };
 
 export const revalidate = 300;
@@ -26,10 +26,14 @@ function freshness(fetchedAt: number | undefined | null): string {
 
 export default async function DataCatalogPage() {
   const db = getDb(getD1Database());
-  const [numbers, kalimati, quakes] = await Promise.all([
+  const [numbers, kalimati, quakes, fuel, weather, economy, fires] = await Promise.all([
     getNumbers(db).catch(() => null),
     getKalimati(db).catch(() => null),
     getQuakes(db).catch(() => null),
+    getFuelCached(db).catch(() => null),
+    getNepalWeatherCached(db).catch(() => null),
+    getEconomyCached(db).catch(() => null),
+    getFiresCached(db).catch(() => null),
   ]);
 
   const live = [
@@ -37,7 +41,11 @@ export default async function DataCatalogPage() {
     { slug: 'gold', title: 'Gold & silver', blurb: 'Fine gold and silver per tola, as the bazaar prices from it.', fetchedAt: numbers?.fetchedAt },
     { slug: 'vegetables', title: 'Vegetable prices', blurb: `Kalimati wholesale table — ${kalimati?.rows.length ?? '100+'} commodities, daily.`, fetchedAt: kalimati?.fetchedAt },
     { slug: 'earthquakes', title: 'Earthquakes', blurb: 'M4+ events in and around Nepal, last 90 days.', fetchedAt: quakes?.fetchedAt },
-    { slug: 'air', title: 'Air & weather', blurb: 'Kathmandu AQI, PM2.5 and temperature, with daily history.', fetchedAt: numbers?.fetchedAt },
+    { slug: 'air', title: 'Air quality', blurb: 'AQI and PM2.5 across 17 cities; Kathmandu’s 3-month daily trend.', fetchedAt: numbers?.fetchedAt },
+    { slug: 'fuel', title: 'Fuel prices', blurb: 'NOC petrol, diesel, kerosene, LPG and jet fuel by depot, with every revision.', fetchedAt: fuel?.fetchedAt },
+    { slug: 'weather', title: 'Weather', blurb: 'Now and 7-day forecast for 17 cities, Terai to Khumbu.', fetchedAt: weather?.fetchedAt },
+    { slug: 'fires', title: 'Fire hotspots', blurb: 'Satellite-detected fires inside Nepal, last 7 days, mapped.', fetchedAt: fires?.fetchedAt },
+    { slug: 'economy', title: 'Economy', blurb: 'GDP, inflation, remittances, population and more since 2000.', fetchedAt: economy?.fetchedAt },
   ];
 
   const reference = [

@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database, getJwtSecret } from '@/lib/cloudflare';
 import { refreshNews, refreshNumbers } from '@/lib/db/queries/daily';
-import { refreshKalimati, refreshQuakes, recordNumbersHistory } from '@/lib/db/queries/open-data';
+import {
+  refreshKalimati, refreshQuakes, recordNumbersHistory,
+  getFuelFresh, getNepalWeatherFresh, getEconomyFresh, getFiresFresh,
+} from '@/lib/db/queries/open-data';
 
 // Internal refresh endpoint, invoked by the worker's `scheduled` handler
 // (see worker/index.ts) via an in-process synthetic request. Guarded by the
@@ -27,12 +30,29 @@ export async function POST(request: NextRequest) {
   const db = getDb(getD1Database());
   const now = new Date();
 
-  const [newsResult, numbersResult, kalimatiResult, quakesResult] = await Promise.allSettled([
+  // Heavy upstreams run from their own hourly trigger (see worker/index.ts).
+  if (request.nextUrl.searchParams.get('group') === 'heavy') {
+    const [economy, fires] = await Promise.allSettled([getEconomyFresh(db, now), getFiresFresh(db, now)]);
+    const describe = (r: PromiseSettledResult<{ fetchedAt: number } | null>) =>
+      r.status === 'fulfilled'
+        ? r.value ? `fetched ${Math.round((Date.now() - r.value.fetchedAt) / 60000)} min ago` : 'no data'
+        : `error: ${String(r.reason)}`;
+    const summary = { tookMs: Date.now() - startedAt, economy: describe(economy), fires: describe(fires) };
+    console.log('[cron/refresh heavy]', JSON.stringify(summary));
+    return NextResponse.json(summary);
+  }
+
+  const [newsResult, numbersResult, kalimatiResult, quakesResult, ...gated] = await Promise.allSettled([
     refreshNews(db),
     refreshNumbers(db, now),
     refreshKalimati(db, now),
     refreshQuakes(db, now),
+    // Snapshot-gated: each only hits its upstream once its snapshot is stale
+    // (fuel 6h, weather 1h).
+    getFuelFresh(db, now),
+    getNepalWeatherFresh(db, now),
   ]);
+  const gatedNames = ['fuel', 'weather'];
 
   // Gold/air daily history rides on the numbers refresh.
   if (numbersResult.status === 'fulfilled') {
@@ -56,6 +76,14 @@ export async function POST(request: NextRequest) {
         : `error: ${String(numbersResult.reason)}`,
     kalimati: kalimatiResult.status === 'fulfilled' ? kalimatiResult.value : `error: ${String(kalimatiResult.reason)}`,
     quakes: quakesResult.status === 'fulfilled' ? quakesResult.value : `error: ${String(quakesResult.reason)}`,
+    ...Object.fromEntries(
+      gated.map((r, i) => [
+        gatedNames[i],
+        r.status === 'fulfilled'
+          ? r.value ? `fetched ${Math.round((Date.now() - r.value.fetchedAt) / 60000)} min ago` : 'no data'
+          : `error: ${String(r.reason)}`,
+      ]),
+    ),
   };
   console.log('[cron/refresh]', JSON.stringify(summary));
   return NextResponse.json(summary);

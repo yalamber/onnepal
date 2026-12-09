@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
-import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple } from '@/lib/db/queries/open-data';
+import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
+  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 
@@ -61,6 +62,27 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: snap?.fetchedAt ?? null,
         data: { kathmandu: snap?.numbers.kathmandu ?? null, history },
+      };
+    }
+    case 'fuel': {
+      const snap = await getFuelFresh(db, now);
+      if (!snap) return { updatedAt: null, data: null };
+      const { fetchedAt, ...data } = snap;
+      return { updatedAt: fetchedAt, data };
+    }
+    case 'weather': {
+      const snap = await getNepalWeatherFresh(db, now);
+      return { updatedAt: snap?.fetchedAt ?? null, data: { places: snap?.places ?? [] } };
+    }
+    case 'economy': {
+      const snap = await getEconomyForPage(db, now);
+      return { updatedAt: snap?.fetchedAt ?? null, data: { country: 'NPL', indicators: snap?.indicators ?? [] } };
+    }
+    case 'fires': {
+      const [snap, history] = await Promise.all([getFiresForPage(db, now), getHistory(db, 'fires', 365)]);
+      return {
+        updatedAt: snap?.fetchedAt ?? null,
+        data: { hotspots: snap?.hotspots ?? [], dailyCounts: history.map((h) => ({ day: h.day, count: h.payload.count })) },
       };
     }
     default:

@@ -13,7 +13,7 @@ const SPEC = {
   info: {
     title: 'OnNepal Public API',
     description:
-      "Read-only public API for OnNepal, Nepal's open data portal. Live open data (NRB exchange rates, gold, Kalimati vegetable prices, earthquakes, Kathmandu air quality) under /api/data/{dataset} and /api/nepal-now, plus the content surfaces (voices, news, cities, and the legacy marketplace). All endpoints return JSON unless noted.",
+      "Read-only public API for OnNepal, Nepal's open data portal. Live open data (NRB exchange rates, gold, Kalimati vegetable prices, fuel prices, earthquakes, fire hotspots, air quality, weather, World Bank indicators) under /api/data/{dataset} and /api/nepal-now, plus the content surfaces (voices, news, cities, and the legacy marketplace). All endpoints return JSON unless noted.",
     version: '1.0.0',
     contact: { name: 'OnNepal', email: 'hello@onnepal.com', url: 'https://onnepal.com' },
     license: { name: 'See /llms.txt for content licensing' },
@@ -88,9 +88,9 @@ const SPEC = {
       get: {
         summary: 'Fetch one live open dataset with its source and license',
         description:
-          'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days), air (Kathmandu AQI/PM2.5/temperature + ~90 days of daily averages). Unknown datasets return 404 JSON.',
+          'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days), air (Kathmandu AQI/PM2.5/temperature + ~90 days of daily averages), fuel (NOC retail prices by depot + Kathmandu revisions), weather (current + 7-day forecast, 17 cities), fires (NASA FIRMS hotspots inside Nepal, last 7 days + daily counts), economy (World Bank indicators since 2000). Unknown datasets return 404 JSON.',
         parameters: [
-          { name: 'dataset', in: 'path', required: true, schema: { type: 'string', enum: ['forex', 'gold', 'vegetables', 'earthquakes', 'air'] } },
+          { name: 'dataset', in: 'path', required: true, schema: { type: 'string', enum: ['forex', 'gold', 'vegetables', 'earthquakes', 'air', 'fuel', 'weather', 'fires', 'economy'] } },
         ],
         responses: {
           '200': { description: 'Dataset envelope', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } } } },

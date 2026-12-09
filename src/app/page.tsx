@@ -4,7 +4,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { bsToday } from '@/lib/bs-date';
 import { getFestivalHint, countdownLabel } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
@@ -18,7 +18,11 @@ const DATASETS = [
   { slug: 'gold', title: 'Gold & silver', blurb: 'Per tola, as the bazaar prices from it.' },
   { slug: 'vegetables', title: 'Vegetable prices', blurb: 'Kalimati wholesale, 100+ commodities, daily.' },
   { slug: 'earthquakes', title: 'Earthquakes', blurb: 'M4+ in and around Nepal, last 90 days.' },
-  { slug: 'air', title: 'Air & weather', blurb: 'Kathmandu AQI, PM2.5, temperature.' },
+  { slug: 'air', title: 'Air quality', blurb: 'AQI across 17 cities; Kathmandu’s 3-month trend.' },
+  { slug: 'fuel', title: 'Fuel prices', blurb: 'NOC petrol, diesel, LPG by depot, with every revision.' },
+  { slug: 'weather', title: 'Weather', blurb: '7-day forecast for 17 cities, Terai to Khumbu.' },
+  { slug: 'fires', title: 'Fire hotspots', blurb: 'Satellite-detected fires inside Nepal, last 7 days.' },
+  { slug: 'economy', title: 'Economy', blurb: 'GDP, inflation, remittances — World Bank, since 2000.' },
 ];
 
 export default async function HomePage() {
@@ -27,13 +31,15 @@ export default async function HomePage() {
 
   // Cached snapshots only — never block the homepage on upstream APIs; the
   // cron and SWR paths keep these fresh.
-  const [numbersSnap, kalimati, quakes, newsItems, guides] = await Promise.all([
+  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel] = await Promise.all([
     getNumbers(db).catch((e) => { console.error('[home] numbers failed', e); return null as NumbersSnapshot | null; }),
     getKalimati(db).catch((e) => { console.error('[home] kalimati failed', e); return null as KalimatiSnapshot | null; }),
     getQuakes(db).catch((e) => { console.error('[home] quakes failed', e); return null as QuakesSnapshot | null; }),
     getNews(db, { limit: 12 }).catch((e) => { console.error('[home] news failed', e); return [] as NewsItem[]; }),
     getPublishedVoices(db, { category: 'Guide', limit: 3 }).catch((e) => { console.error('[home] guides failed', e); return [] as VoiceListItem[]; }),
+    getFuelCached(db).catch((e) => { console.error('[home] fuel failed', e); return null; }),
   ]);
+  const petrol = fuel?.depots.find((d) => d.depot === 'Kathmandu')?.prices.petrol;
 
   const bs = bsToday(now);
   const festival = getFestivalHint(now);
@@ -74,7 +80,7 @@ export default async function HomePage() {
 
           <div className="mt-6">
             <NepalNumbers snapshot={numbersSnap} bs={null} />
-            {(tomato || potato || recentQuake) && (
+            {(tomato || potato || petrol || recentQuake) && (
               <div className="nn-strip mt-2" role="list" aria-label="More of today's numbers">
                 {tomato && (
                   <Link href="/data/vegetables" className="nn-chip" title={`Kalimati wholesale avg — ${tomato.name}`}>
@@ -86,6 +92,12 @@ export default async function HomePage() {
                   <Link href="/data/vegetables" className="nn-chip" title={`Kalimati wholesale avg — ${potato.name}`}>
                     <span className="nn-chip-label">Potato · kg</span>
                     <span className="nn-chip-value">रू {potato.avg.toFixed(0)}</span>
+                  </Link>
+                )}
+                {petrol != null && (
+                  <Link href="/data/fuel" className="nn-chip" title="Nepal Oil Corporation retail price, Kathmandu">
+                    <span className="nn-chip-label">Petrol · litre</span>
+                    <span className="nn-chip-value">रू {petrol.toFixed(0)}</span>
                   </Link>
                 )}
                 {recentQuake && (
@@ -121,18 +133,6 @@ export default async function HomePage() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/festivals"
-                  className="flex items-start justify-between gap-3 p-5 h-full rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
-                >
-                  <span>
-                    <span className="t-display block" style={{ fontSize: 20 }}>Festival calendar</span>
-                    <span className="text-[var(--ink-500)] text-sm mt-1.5 block">BS dates and countdowns, all year.</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1.5 transition-colors" />
-                </Link>
-              </li>
             </ul>
           </section>
 
