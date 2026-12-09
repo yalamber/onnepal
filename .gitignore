@@ -47,3 +47,4 @@ next-env.d.ts
 
 # vinext build cache
 /.vinext/
+map-build/
