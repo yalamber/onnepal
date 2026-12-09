@@ -19,6 +19,16 @@ describe('pointInNepal', () => {
   });
 });
 
+describe('pointInNepal: official 2020 border', () => {
+  test('Kalapani–Lipulekh–Limpiyadhura area is inside', () => {
+    expect(pointInNepal(80.86, 30.18)).toBe(true); // Gunji
+    expect(pointInNepal(80.77, 30.34)).toBe(true); // Kuti
+  });
+  test('still outside: Pithoragarh', () => {
+    expect(pointInNepal(80.22, 29.58)).toBe(false);
+  });
+});
+
 describe('nearestPlace', () => {
   test('names the closest reference town', () => {
     expect(nearestPlace(27.72, 85.33)?.slug).toBe('kathmandu');
