@@ -65,7 +65,7 @@ export function TrendBlock({
         <circle cx={x(points.length - 1)} cy={y(last)} r="3.5" fill="var(--accent)" />
       </svg>
 
-      <div className="flex justify-between t-meta mt-1">
+      <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 t-meta mt-1">
         <span>{points[0].label} · {unit} {fmt(first)}</span>
         <span>low {unit} {fmt(min)} · high {unit} {fmt(max)}</span>
         <span>{points[points.length - 1].label} · {unit} {fmt(last)}</span>

@@ -6,7 +6,7 @@ import { NextResponse } from 'next/server';
 
 const LLMS_TXT = `# OnNepal
 
-> Nepal's open data portal — live, attributed datasets (NRB exchange rates, gold, Kalimati vegetable prices, earthquakes, Kathmandu air quality), the Bikram Sambat festival calendar, the embassy directory, aggregated news, and practical guides. Nepal, in numbers.
+> Nepal's open data portal — live, attributed datasets (NRB exchange rates, gold, Kalimati vegetable prices, fuel, earthquakes, fire hotspots, air quality, weather, World Bank indicators), the Bikram Sambat festival calendar, the embassy directory, aggregated news, and practical guides. Nepal, in numbers.
 
 OnNepal serves Nepal's daily numbers as open data, for people and for AI agents. Every live dataset names and links its source of record (NRB, FENEGOSIDA, Kalimati Market Development Board, USGS, Open-Meteo) and is served as JSON.
 
@@ -19,7 +19,11 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
 - [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily
 - [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS)
-- [Air & weather](https://onnepal.com/data/air): Kathmandu US AQI, PM2.5, temperature + ~90 days of daily averages
+- [Air quality](https://onnepal.com/data/air): US AQI and PM2.5 for 17 cities; Kathmandu temperature + ~90 days of daily averages
+- [Fuel prices](https://onnepal.com/data/fuel): Nepal Oil Corporation petrol, diesel, kerosene, LP gas, jet fuel by depot, with Kathmandu revisions
+- [Weather](https://onnepal.com/data/weather): current conditions + 7-day forecast for 17 cities (Open-Meteo)
+- [Fire hotspots](https://onnepal.com/data/fires): satellite fire detections inside Nepal, last 7 days (NASA FIRMS)
+- [Economy](https://onnepal.com/data/economy): GDP, growth, inflation, remittances, population, electricity, internet since 2000 (World Bank WDI)
 - [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
 - [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
 
@@ -48,7 +52,7 @@ Previously registered businesses keep their vanity pages at \`<subdomain>.onnepa
 
 All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page=<n>&limit=<n>\` (default 20). City filter is \`?city=<Name>\` (proper-case).
 
-- [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
+- [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, economy — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
 - [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
 - [Classifieds](https://onnepal.com/api/classifieds): \`?search&category&city&page&limit\` (legacy)
 - [Jobs](https://onnepal.com/api/jobs): \`?search&category&city&page&limit\`

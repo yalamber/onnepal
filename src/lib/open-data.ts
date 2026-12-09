@@ -31,6 +31,10 @@ export const DATASET_SOURCES: Record<string, DatasetSource> = {
   vegetables: { name: 'Kalimati Fruits & Vegetable Market Development Board', url: 'https://kalimatimarket.gov.np', license: 'Government-published factual prices, attributed' },
   earthquakes: { name: 'USGS Earthquake Hazards Program', url: 'https://earthquake.usgs.gov', license: 'Public domain (US government work)' },
   air: { name: 'Open-Meteo', url: 'https://open-meteo.com', license: 'CC BY 4.0, attributed' },
+  fuel: { name: 'Nepal Oil Corporation', url: 'https://noc.org.np/retailprice', license: 'Government-published factual prices, attributed' },
+  weather: { name: 'Open-Meteo', url: 'https://open-meteo.com', license: 'CC BY 4.0, attributed' },
+  economy: { name: 'World Bank, World Development Indicators', url: 'https://data.worldbank.org/country/nepal', license: 'CC BY 4.0, attributed' },
+  fires: { name: 'NASA FIRMS (NOAA-20 VIIRS)', url: 'https://firms.modaps.eosdis.nasa.gov', license: 'NASA open data, attributed (LANCE FIRMS / ESDIS)' },
 };
 
 // ---- Devanagari numerals ---------------------------------------------------

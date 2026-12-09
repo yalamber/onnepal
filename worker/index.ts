@@ -39,6 +39,8 @@ interface ExecutionContext {
 const CACHEABLE_API = ['/api/classifieds', '/api/jobs', '/api/events', '/api/lost-found', '/api/directory'];
 const CACHE_TTL = 300; // 5 minutes
 
+const HEAVY_CRON = '10 * * * *'; // must match wrangler.jsonc
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -111,19 +113,23 @@ export default {
   // so `@/` aliases don't resolve), we invoke our own API route in-process
   // with a synthetic request. The route authenticates via the JWT_SECRET
   // header so external callers can't trigger fetch storms.
-  async scheduled(_controller: unknown, env: Env, ctx: ExecutionContext): Promise<void> {
+  async scheduled(controller: { cron?: string }, env: Env, ctx: ExecutionContext): Promise<void> {
     const secret = (env as unknown as { JWT_SECRET?: string }).JWT_SECRET;
     if (!secret) {
       console.error('[worker] scheduled: JWT_SECRET not bound, skipping refresh');
       return;
     }
-    const request = new Request('https://onnepal.com/api/cron/refresh', {
+    // The hourly ":10" trigger runs the heavy upstreams (1.3 MB FIRMS CSV,
+    // World Bank) in their own invocation, so their CPU/time can never cost
+    // the 20-minute refresh of everything else.
+    const group = controller.cron === HEAVY_CRON ? '?group=heavy' : '';
+    const request = new Request(`https://onnepal.com/api/cron/refresh${group}`, {
       method: 'POST',
       headers: { 'x-cron-secret': secret },
     });
     try {
       const res = await handler.fetch(request, env, ctx);
-      console.log('[worker] scheduled refresh →', res.status, await res.text());
+      console.log(`[worker] scheduled refresh${group} →`, res.status, await res.text());
     } catch (err) {
       console.error('[worker] scheduled refresh failed', err);
     }

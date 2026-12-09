@@ -5,6 +5,10 @@ import { fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishNa
 import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
+import {
+  fetchNocFuel, fetchNepalWeather, fetchWorldBank, fetchNepalFires,
+  type FuelData, type PlaceWeather, type Indicator, type Hotspot,
+} from '@/lib/open-data-extra';
 
 /**
  * Open-data layer: refresh pipelines (cron + SWR fallbacks) and reads for
@@ -251,4 +255,103 @@ export async function recordNumbersHistory(db: Database, snap: NumbersSnapshot, 
       tempC: snap.numbers.kathmandu.tempC,
     });
   }
+}
+
+// ---- Generic snapshot-gated datasets (fuel, weather, World Bank, fires) ------
+
+/**
+ * Serve the cached snapshot while it's fresh; otherwise fetch, store, and
+ * return the new one. A fetcher returns null on upstream failure (it never
+ * throws), and then the stale snapshot is served — stale beats empty.
+ */
+async function getDatasetFresh<T extends object>(
+  db: Database,
+  key: string,
+  staleSeconds: number,
+  fetcher: () => Promise<T | null>,
+  now: Date,
+): Promise<(T & { fetchedAt: number }) | null> {
+  const snap = await readSnapshot<T>(db, key);
+  if (snap && !isStale(snap.fetchedAt, staleSeconds)) return snap;
+  try {
+    const fresh = await fetcher();
+    if (fresh) {
+      await writeSnapshot(db, key, fresh, now);
+      return { ...fresh, fetchedAt: now.getTime() };
+    }
+  } catch (err) {
+    console.error(`[open-data] ${key} refresh failed, serving stale`, err);
+  }
+  return snap;
+}
+
+export type FuelSnapshot = FuelData & { fetchedAt: number };
+export type NepalWeatherSnapshot = { places: PlaceWeather[]; fetchedAt: number };
+export type EconomySnapshot = { indicators: Indicator[]; fetchedAt: number };
+export type FiresSnapshot = { hotspots: Hotspot[]; fetchedAt: number };
+
+export function getFuelFresh(db: Database, now: Date): Promise<FuelSnapshot | null> {
+  return getDatasetFresh(db, 'fuel', 6 * 60 * 60, () => fetchNocFuel(kathmanduDayIso(now)), now);
+}
+
+export function getNepalWeatherFresh(db: Database, now: Date): Promise<NepalWeatherSnapshot | null> {
+  return getDatasetFresh(db, 'nepal-weather', 60 * 60, async () => {
+    const places = await fetchNepalWeather();
+    return places.length > 0 ? { places } : null;
+  }, now);
+}
+
+export function getEconomyFresh(db: Database, now: Date): Promise<EconomySnapshot | null> {
+  // The World Bank revises a few times a year; weekly is plenty.
+  return getDatasetFresh(db, 'worldbank', 7 * 24 * 60 * 60, async () => {
+    const indicators = await fetchWorldBank();
+    return indicators.length > 0 ? { indicators } : null;
+  }, now);
+}
+
+const MAX_STORED_HOTSPOTS = 4000; // keeps the snapshot row well under D1 limits in peak fire season
+
+/**
+ * Last 7 days of hotspots. Each fetch also records per-day counts for the
+ * days the 7-day file covers completely (not its first or the current day),
+ * so the history fills in by itself and late satellite passes are re-counted.
+ */
+export function getFiresFresh(db: Database, now: Date): Promise<FiresSnapshot | null> {
+  return getDatasetFresh(db, 'fires', 3 * 60 * 60, async () => {
+    const hotspots = await fetchNepalFires();
+    if (!hotspots) return null;
+    const counts = new Map<string, number>();
+    for (const h of hotspots) {
+      const day = kathmanduDayIso(new Date(h.timeMs));
+      counts.set(day, (counts.get(day) ?? 0) + 1);
+    }
+    // Days -5..-1: safely inside the file's 7×24h window whatever the hour.
+    const today = kathmanduDayIso(now);
+    for (let t = now.getTime() - 5 * 86_400_000; t < now.getTime(); t += 86_400_000) {
+      const day = kathmanduDayIso(new Date(t));
+      if (day >= today) continue;
+      await upsertHistoryRow(db, 'fires', day, { count: counts.get(day) ?? 0 });
+    }
+    return { hotspots: hotspots.slice(0, MAX_STORED_HOTSPOTS) };
+  }, now);
+}
+
+// Cached-only reads for surfaces that must never wait on an upstream
+// (homepage, catalog): the cron keeps these warm.
+export const getFuelCached = (db: Database) => readSnapshot<FuelData>(db, 'fuel');
+export const getNepalWeatherCached = (db: Database) => readSnapshot<{ places: PlaceWeather[] }>(db, 'nepal-weather');
+export const getEconomyCached = (db: Database) => readSnapshot<{ indicators: Indicator[] }>(db, 'worldbank');
+export const getFiresCached = (db: Database) => readSnapshot<{ hotspots: Hotspot[] }>(db, 'fires');
+
+/**
+ * For slow upstreams (FIRMS ~1.3 MB, World Bank): pages serve whatever is
+ * cached, however old, and leave refreshing to the cron. Only an empty cache
+ * makes a reader wait on the upstream.
+ */
+export async function getFiresForPage(db: Database, now: Date): Promise<FiresSnapshot | null> {
+  return (await getFiresCached(db)) ?? getFiresFresh(db, now);
+}
+
+export async function getEconomyForPage(db: Database, now: Date): Promise<EconomySnapshot | null> {
+  return (await getEconomyCached(db)) ?? getEconomyFresh(db, now);
 }
