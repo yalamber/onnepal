@@ -7,7 +7,9 @@ import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre
 import { DEFAULT_STATE, decodeState, encodeState, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { ATTRIBUTION, DEM_TILES, baseVisibility, buildStyle, labelTextFields, satelliteDate } from '@/lib/map/style';
 import { LOCALLEVELS_HIT_LAYER, OVERLAYS, overlayByLayerId } from '@/lib/map/overlays';
+import type { LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
+import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 
 const STORAGE_KEY = 'onnepal-map-state';
@@ -48,11 +50,19 @@ export default function NepalMap() {
   const mlRef = useRef<typeof import('maplibre-gl') | null>(null);
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
+  const [initialTracks, setInitialTracks] = useState<LngLat[][]>([]);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Latest state for the hash writer, which runs from map events.
   const stateRef = useRef({ base, overlays, terrain3d });
   stateRef.current = { base, overlays, terrain3d };
   const hashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notifyRef = useRef<(m: string) => void>(() => {});
+  const tracksRef = useRef<LngLat[][]>([]);
+  /** The hash we last wrote, to tell our own updates from a pasted/clicked link. */
+  const lastHash = useRef('');
+  const droppedNotified = useRef(false);
 
   const writeHash = useCallback(() => {
     if (hashTimer.current) clearTimeout(hashTimer.current);
@@ -63,9 +73,14 @@ export default function NepalMap() {
       const s: MapState = {
         zoom: map.getZoom(), lat: c.lat, lon: c.lng, bearing: map.getBearing(), pitch: map.getPitch(),
         base: stateRef.current.base, overlays: stateRef.current.overlays, terrain3d: stateRef.current.terrain3d,
-        tracks: [],
+        tracks: tracksRef.current,
       };
-      const { hash } = encodeState(s);
+      const { hash, tracksDropped } = encodeState(s);
+      lastHash.current = hash;
+      if (tracksDropped && !droppedNotified.current) {
+        droppedNotified.current = true;
+        notifyRef.current('Route too long to put in the link; export it as GPX instead.');
+      }
       window.history.replaceState(null, '', `#${hash}`);
       try {
         window.localStorage.setItem(STORAGE_KEY, hash);
@@ -74,6 +89,18 @@ export default function NepalMap() {
       }
     }, 300);
   }, []);
+
+  const onTracksChange = useCallback((tracks: LngLat[][]) => {
+    tracksRef.current = tracks;
+    droppedNotified.current = false;
+    writeHash();
+  }, [writeHash]);
+  const notify = useCallback((message: string) => {
+    setToast(message);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 5000);
+  }, []);
+  notifyRef.current = notify;
 
   // Create the map once.
   useEffect(() => {
@@ -89,6 +116,8 @@ export default function NepalMap() {
       setBase(start.base);
       setOverlays(start.overlays);
       setTerrain3d(start.terrain3d);
+      tracksRef.current = start.tracks;
+      setInitialTracks(start.tracks);
       setPanelOpen(window.matchMedia('(min-width: 768px)').matches);
 
       const [{ default: maplibregl }, { default: mlcontour }] = await Promise.all([
@@ -121,6 +150,11 @@ export default function NepalMap() {
       map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
       map.on('load', () => {
         if (cancelled || !map) return;
+        // On phones the expanded credit line covers a third of the map: start
+        // it collapsed (the ⓘ button opens it).
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+        }
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         for (const o of OVERLAYS) {
@@ -144,6 +178,26 @@ export default function NepalMap() {
       mapRef.current = null;
     };
   }, [writeHash]);
+
+  // A link opened in this same tab (pasted URL, "View on the map" from history):
+  // apply it. Links that carry a route reload, so the route is drawn fresh.
+  useEffect(() => {
+    const onHashChange = () => {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (!raw || raw === lastHash.current) return;
+      const next = decodeState(raw);
+      if (next.tracks) return window.location.reload();
+      const map = mapRef.current;
+      if (map && next.zoom != null && next.lat != null && next.lon != null) {
+        map.jumpTo({ center: [next.lon, next.lat], zoom: next.zoom, bearing: next.bearing ?? 0, pitch: next.pitch ?? 0 });
+      }
+      if (next.base) setBase(next.base);
+      if (next.overlays) setOverlays(next.overlays);
+      if (next.terrain3d != null) setTerrain3d(next.terrain3d);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Base map: flip layer visibility, no style reload.
   useEffect(() => {
@@ -256,6 +310,17 @@ export default function NepalMap() {
         <div className="nmap-status" data-error={!!error} role="status">
           {error ?? 'Loading the map…'}
         </div>
+      )}
+      {toast && <div className="nmap-card nmap-toast" role="status" aria-live="polite">{toast}</div>}
+      {ready && mapRef.current && mlRef.current && (
+        <MapTools
+          map={mapRef.current}
+          ml={mlRef.current}
+          toolActiveRef={toolActiveRef}
+          initialTracks={initialTracks}
+          onTracksChange={onTracksChange}
+          notify={notify}
+        />
       )}
       {ready && (
         <LayersPanel

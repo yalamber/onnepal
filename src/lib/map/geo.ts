@@ -35,13 +35,15 @@ export function polygonAreaSqMeters(ring: LngLat[]): number {
 
 export function formatDistance(m: number): string {
   if (m < 1000) return `${Math.round(m)} m`;
-  return `${(m / 1000).toFixed(m < 100_000 ? 1 : 0)} km`;
+  if (m < 100_000) return `${(m / 1000).toFixed(1)} km`;
+  return `${Math.round(m / 1000).toLocaleString('en-US')} km`;
 }
 
 export function formatArea(m2: number): string {
   if (m2 < 10_000) return `${Math.round(m2).toLocaleString('en-US')} m²`;
   if (m2 < 1_000_000) return `${(m2 / 10_000).toFixed(1)} ha`;
-  return `${(m2 / 1_000_000).toFixed(1)} km²`;
+  if (m2 < 100_000_000) return `${(m2 / 1_000_000).toFixed(1)} km²`;
+  return `${Math.round(m2 / 1_000_000).toLocaleString('en-US')} km²`;
 }
 
 function dms(value: number, pos: string, neg: string): string {

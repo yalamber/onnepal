@@ -15,7 +15,6 @@ export function popupNode(content: PopupContent, actions: Array<{ label: string;
   if (content.subtitle) {
     const sub = document.createElement('div');
     sub.className = 'ne';
-    sub.lang = 'ne';
     sub.textContent = content.subtitle;
     root.appendChild(sub);
   }

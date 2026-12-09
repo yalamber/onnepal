@@ -1,8 +1,5 @@
 /* /map only. Uses the site tokens from globals.css. */
 
-/* The map fills the viewport: no footer under it. Hidden with CSS (not by
-   skipping the component) so server and client render the same tree. */
-body:has(.nmap) .onnepal-footer { display: none; }
 .nmap { position: relative; width: 100%; height: calc(100dvh - var(--nmap-top, 65px)); min-height: 320px; background: var(--paper-2); overflow: hidden; }
 .nmap-canvas { position: absolute; inset: 0; }
 .nmap-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--ink-500); font-size: 14px; pointer-events: none; }
@@ -59,6 +56,11 @@ body:has(.nmap) .onnepal-footer { display: none; }
 .nmap-popup .actions { display: flex; gap: 12px; margin-top: 8px; }
 
 @media (max-width: 767px) {
-  .nmap-layers { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 9; }
+  .nmap-layers { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 9; background: var(--paper); }
+  /* Icon-only, so it doesn't collide with the search box. */
+  .nmap-layers-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nmap-search { width: calc(100% - 64px - 60px); }
+  .nmap-row { flex-wrap: wrap; }
+  .nmap-row > span:first-child { flex-basis: 100%; }
   .nmap-dock { bottom: 30px; max-height: 44%; }
 }

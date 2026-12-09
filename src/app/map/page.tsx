@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import NepalMap from '@/components/map/nepal-map';
+import Link from 'next/link';
+import NepalMapLoader from '@/components/map/nepal-map-loader';
 
 export const metadata: Metadata = {
   title: 'Map of Nepal — Trekking Routes, Peaks, Boundaries & Live Data',
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function MapPage() {
   return (
-    <main aria-label="Map of Nepal">
+    <main className="nmap-page" aria-label="Map of Nepal">
       <h1 className="sr-only">Map of Nepal</h1>
-      <NepalMap />
+      <NepalMapLoader />
       <noscript>
-        <p className="page-shell py-10">The map needs JavaScript. The same data is available as tables under <a href="/data">Data</a>.</p>
+        <p className="page-shell py-10">The map needs JavaScript. The same data is available as tables under <Link href="/data">Data</Link>.</p>
       </noscript>
     </main>
   );

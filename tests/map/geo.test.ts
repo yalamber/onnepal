@@ -38,6 +38,8 @@ describe('formatting', () => {
     expect(formatArea(4_200)).toBe('4,200 m²');
     expect(formatArea(23_000)).toBe('2.3 ha');
     expect(formatArea(4_100_000)).toBe('4.1 km²');
+    expect(formatArea(4_503_400_000)).toBe('4,503 km²'); // big areas: whole numbers with separators
+    expect(formatDistance(1_234_000)).toBe('1,234 km');
   });
   test('DMS', () => {
     expect(toDMS(27.7172, 85.324)).toBe('27°43′02″N 85°19′26″E');
