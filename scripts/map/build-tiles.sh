@@ -28,7 +28,9 @@ if [ ! -f "$BUILD/$BASEMAP.pmtiles" ]; then
 fi
 
 echo "== overlay tiles"
-OVERLAYS="nepal-overlays-$DATE"
+# Stamped with the run time, not the basemap date: tiles are cached as
+# immutable under this name, so two builds must never share one.
+OVERLAYS="nepal-overlays-$(date -u +%Y%m%d-%H%M)"
 T="$BUILD/tmp"; rm -rf "$T"; mkdir -p "$T"
 COMMON=(--force --quiet --no-tile-compression)
 # Boundaries: shared borders must stay aligned between neighbours.

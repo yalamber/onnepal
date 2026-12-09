@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { buildStyle, baseVisibility, labelTextFields, satelliteDate, ATTRIBUTION } from '@/lib/map/style';
+import { buildStyle, baseVisibility, labelTextFields, satelliteDate, pitchForTerrainToggle } from '@/lib/map/style';
 import { BASE_KEYS } from '@/lib/map/hash';
 import { MAP_TILES } from '@/lib/map/manifest';
 
@@ -100,9 +100,23 @@ describe('buildStyle', () => {
     expect(JSON.stringify(layer.layout['text-field'])).toBe(JSON.stringify(ne.places_locality));
   });
 
-  test('attribution names every source', () => {
-    for (const who of ['OpenStreetMap', 'Protomaps', 'AWS Terrain Tiles', 'NASA EOSDIS GIBS', 'Open Knowledge Nepal', 'USGS', 'NASA FIRMS', 'Open-Meteo']) {
-      expect(ATTRIBUTION).toContain(who);
-    }
+  test('each source carries its own credit, so the map shows credits for what is on screen', () => {
+    const src = style('streets').sources as Record<string, { attribution?: string }>;
+    expect(src.overlays.attribution).toContain('Open Knowledge Nepal');
+    // The overlay source is always in use (the national outline), so the
+    // basemap maker's credit rides on it and is always shown.
+    expect(src.overlays.attribution).toContain('href="https://protomaps.com"');
+    expect(src.overlays.attribution).toContain('OpenStreetMap');
+    expect(src.dem.attribution).toContain('AWS Terrain Tiles');
+    expect(src.dem.attribution).toContain('href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"');
+    expect(src.dem3d.attribution).toContain('AWS Terrain Tiles');
+    expect(src.gibs.attribution).toContain('NASA EOSDIS GIBS');
+  });
+
+  test('toggling 3D tilts or flattens the camera; a shared link keeps its own pitch', () => {
+    expect(pitchForTerrainToggle(true, 0)).toBe(60);
+    expect(pitchForTerrainToggle(true, 45)).toBeNull(); // already tilted: leave it
+    expect(pitchForTerrainToggle(false, 45)).toBe(0);
+    expect(pitchForTerrainToggle(false, 0)).toBeNull();
   });
 });

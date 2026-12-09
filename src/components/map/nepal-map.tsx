@@ -4,10 +4,10 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
-import { DEFAULT_STATE, decodeState, encodeState, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
-import { ATTRIBUTION, DEM_TILES, baseVisibility, buildStyle, labelTextFields, satelliteDate } from '@/lib/map/style';
-import { LOCALLEVELS_HIT_LAYER, OVERLAYS, overlayByLayerId } from '@/lib/map/overlays';
-import type { LngLat } from '@/lib/map/geo';
+import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
+import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, satelliteDate } from '@/lib/map/style';
+import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
+import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
@@ -17,19 +17,25 @@ const LIVE_TTL_MS = 10 * 60_000;
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
 const PANEL_OPTIONS = OVERLAYS.map(({ key, label, group, legend, color, dataPage }) => ({ key, label, group, legend, color, dataPage }));
 // Keep people on the part of the world our basemap covers.
-const MAX_BOUNDS: [[number, number], [number, number]] = [[77, 24], [91.5, 33]];
+// Tall on purpose: on a narrow phone, fitting Nepal's width shows about 14° of
+// latitude, and a tighter limit would force the zoom in and cut the country off.
+const MAX_BOUNDS: [[number, number], [number, number]] = [[72, 17], [96, 39]];
 
-/** State to start from: the link if it has one, else the last visit, else defaults. */
-function initialState(): MapState {
+/**
+ * State to start from: the link if it has one, else the last visit, else
+ * defaults. `fit` is true when nothing says where to look, and the map then
+ * fits all of Nepal to whatever screen it is on.
+ */
+function initialState(): MapState & { fit: boolean } {
   const fromHash = decodeState(window.location.hash);
-  if (Object.keys(fromHash).length > 0) return { ...DEFAULT_STATE, ...fromHash };
+  if (Object.keys(fromHash).length > 0) return { ...DEFAULT_STATE, ...fromHash, fit: !hasExplicitView(fromHash) };
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) return { ...DEFAULT_STATE, ...decodeState(saved), tracks: [] };
+    const saved = decodeState(window.localStorage.getItem(STORAGE_KEY) ?? '');
+    if (Object.keys(saved).length > 0) return { ...DEFAULT_STATE, ...saved, tracks: [], fit: !hasExplicitView(saved) };
   } catch {
     // private mode etc.: defaults are fine
   }
-  return DEFAULT_STATE;
+  return { ...DEFAULT_STATE, fit: true };
 }
 
 export default function NepalMap() {
@@ -137,7 +143,10 @@ export default function NepalMap() {
       map = new maplibregl.Map({
         container: containerRef.current,
         style: buildStyle({ base: start.base, origin: window.location.origin, now: new Date(), lang: 'en', contourTiles }),
-        center: [start.lon, start.lat], zoom: start.zoom, bearing: start.bearing, pitch: start.pitch,
+        ...(start.fit
+          ? { bounds: NEPAL_BOUNDS, fitBoundsOptions: { padding: 24 } }
+          : { center: [start.lon, start.lat] as [number, number], zoom: start.zoom }),
+        bearing: start.bearing, pitch: start.pitch,
         minZoom: 4.5, maxZoom: 18, maxPitch: 75, maxBounds: MAX_BOUNDS,
         attributionControl: false,
       });
@@ -145,20 +154,26 @@ export default function NepalMap() {
       mlRef.current = maplibregl as unknown as typeof import('maplibre-gl');
       // Handy for debugging and for automated checks.
       (window as unknown as { __onnepalMap?: MlMap }).__onnepalMap = map;
-      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: ATTRIBUTION }), 'bottom-right');
+      // Credits come from the sources in use. Default behaviour: always
+      // expanded on wide screens; on narrow ones shown at first, then
+      // collapsed behind the ⓘ button once the map is moved.
+      map.addControl(new maplibregl.AttributionControl(), 'bottom-right');
       map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
       map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+      // The first fit can be computed before the stylesheet has sized the
+      // container; redo it at load unless the user has already moved the map.
+      let userMoved = false;
+      map.once('movestart', (e) => { if ((e as { originalEvent?: unknown }).originalEvent) userMoved = true; });
       map.on('load', () => {
         if (cancelled || !map) return;
-        // On phones the expanded credit line covers a third of the map: start
-        // it collapsed (the ⓘ button opens it).
-        if (window.matchMedia('(max-width: 767px)').matches) {
-          map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+        if (start.fit && !userMoved) {
+          map.resize();
+          map.fitBounds(NEPAL_BOUNDS, { padding: 24, animate: false });
         }
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         for (const o of OVERLAYS) {
-          if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY });
+          if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
         }
         setReady(true);
@@ -212,15 +227,18 @@ export default function NepalMap() {
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    if (terrain3d) {
-      map.setTerrain({ source: 'dem3d', exaggeration: 1.3 });
-      if (map.getPitch() < 30) map.easeTo({ pitch: 60, duration: 800 });
-    } else {
-      map.setTerrain(null);
-      if (map.getPitch() > 0) map.easeTo({ pitch: 0, duration: 500 });
-    }
+    // Terrain only: the camera is left alone here so a shared link (or the
+    // last visit) keeps its pitch. The toggle itself tilts; see onTerrain3d.
+    map.setTerrain(terrain3d ? { source: 'dem3d', exaggeration: 1.3 } : null);
     writeHash();
   }, [terrain3d, ready, writeHash]);
+
+  const onTerrain3d = useCallback((on: boolean) => {
+    setTerrain3d(on);
+    const map = mapRef.current;
+    const pitch = map ? pitchForTerrainToggle(on, map.getPitch()) : null;
+    if (map && pitch != null) map.easeTo({ pitch, duration: 700 });
+  }, []);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -275,21 +293,38 @@ export default function NepalMap() {
     const ml = mlRef.current;
     if (!ready || !map || !ml) return;
     const clickable = OVERLAYS.filter((o) => overlays.includes(o.key)).flatMap((o) => o.clickLayers);
-    const hit = (e: MapMouseEvent) =>
-      clickable.length ? map.queryRenderedFeatures(e.point, { layers: clickable.filter((id) => map.getLayer(id)) }) : [];
+    // Dots are a few pixels wide: search a box around the pointer (wider for
+    // fingers) and take the nearest one. Areas still need the exact point.
+    const pad = window.matchMedia('(pointer: coarse)').matches ? 14 : 5;
+    const hit = (e: MapMouseEvent) => {
+      const layers = clickable.filter((id) => map.getLayer(id));
+      if (!layers.length) return [];
+      const { x, y } = e.point;
+      const near = map.queryRenderedFeatures([[x - pad, y - pad], [x + pad, y + pad]], { layers });
+      const dots = near.filter((f) => f.geometry.type === 'Point');
+      if (dots.length) {
+        const i = nearestIndex(dots.map((f) => map.project((f.geometry as GeoJSON.Point).coordinates as [number, number])), e.point);
+        return [dots[i]];
+      }
+      const line = near.find((f) => f.geometry.type.endsWith('LineString'));
+      return line ? [line] : map.queryRenderedFeatures(e.point, { layers });
+    };
 
     const onClick = (e: MapMouseEvent) => {
       if (toolActiveRef.current) return;
       const f = hit(e)[0];
-      if (!f) return;
-      const def = overlayByLayerId(f.layer.id);
-      if (!def) return;
-      const at = f.geometry.type === 'Point' ? (f.geometry.coordinates as [number, number]) : e.lngLat;
+      const def = f ? overlayByLayerId(f.layer.id) : undefined;
+      // Nothing under the pointer: with provinces or districts on, say which one this is.
+      const content = f && def
+        ? def.popup((f.properties ?? {}) as Record<string, unknown>)
+        : adminPopup(
+            map.getLayer('locallevels-hit') ? map.queryRenderedFeatures(e.point, { layers: ['locallevels-hit'] })[0]?.properties : undefined,
+            overlays,
+          );
+      if (!content) return;
+      const at = f?.geometry.type === 'Point' ? (f.geometry.coordinates as [number, number]) : e.lngLat;
       popupRef.current?.remove();
-      popupRef.current = new ml.Popup({ maxWidth: '280px', offset: 8 })
-        .setLngLat(at)
-        .setDOMContent(popupNode(def.popup((f.properties ?? {}) as Record<string, unknown>)))
-        .addTo(map);
+      popupRef.current = new ml.Popup({ maxWidth: '280px', offset: 8 }).setLngLat(at).setDOMContent(popupNode(content)).addTo(map);
     };
     const onMove = (e: MapMouseEvent) => {
       if (toolActiveRef.current) return;
@@ -330,7 +365,7 @@ export default function NepalMap() {
           onBase={setBase}
           satelliteDay={satDay}
           terrain3d={terrain3d}
-          onTerrain3d={setTerrain3d}
+          onTerrain3d={onTerrain3d}
           lang={lang}
           onLang={setLang}
           options={PANEL_OPTIONS}

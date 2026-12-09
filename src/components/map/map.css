@@ -60,6 +60,9 @@
   /* Icon-only, so it doesn't collide with the search box. */
   .nmap-layers-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .nmap-search { width: calc(100% - 64px - 60px); }
+  /* 16px stops iOS Safari zooming the page when the box is focused (the map
+     would then swallow the pinch needed to zoom back out). */
+  .nmap-input { font-size: 16px; }
   .nmap-row { flex-wrap: wrap; }
   .nmap-row > span:first-child { flex-basis: 100%; }
   .nmap-dock { bottom: 30px; max-height: 44%; }

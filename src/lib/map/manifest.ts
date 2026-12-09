@@ -6,7 +6,7 @@
  */
 export const MAP_TILES = {
   basemap: 'nepal-basemap-20261209',
-  overlays: 'nepal-overlays-20261209',
+  overlays: 'nepal-overlays-20261209-1834',
   /** Search index, fonts and sprites are static files under this path (public/map-assets). */
   assets: '/map-assets',
   built: '2026-12-09',

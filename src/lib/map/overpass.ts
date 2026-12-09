@@ -10,10 +10,27 @@ type Tags = Record<string, string | undefined>;
 
 const DEVANAGARI = /[ऀ-ॿ]/;
 
-function names(tags: Tags): { name: string | null; name_ne: string | null } {
-  const name = tags['name:en'] ?? tags.name ?? null;
+/**
+ * The part of a name the map can draw as a label. MapLibre has no text
+ * shaping, so Devanagari, Tibetan or Chinese would come out as broken glyphs;
+ * those names are shown in popups (browser-rendered) instead.
+ */
+export function latinLabel(name: string | null | undefined): string | null {
+  if (!name) return null;
+  const latin = name
+    .replace(/[^\u0020-\u024F\u1E00-\u1EFF\u2010-\u2019]+/g, ' ') // keep Latin, digits, punctuation
+    .replace(/\(\s*\)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s\-–,;:/|]+|[\s\-–,;:/|]+$/g, '')
+    .replace(/^\((.*)\)$/, '$1')
+    .trim();
+  return (latin.match(/\p{L}/gu)?.length ?? 0) >= 2 ? latin : null;
+}
+
+function names(tags: Tags): { name: string | null; name_ne: string | null; label: string | null } {
+  const name = (tags['name:en'] ?? tags.name ?? null)?.trim() || null;
   const ne = tags['name:ne'] ?? (tags.name && DEVANAGARI.test(tags.name) ? tags.name : null);
-  return { name: name?.trim() || null, name_ne: ne?.trim() || null };
+  return { name, name_ne: ne?.trim() || null, label: latinLabel(name) };
 }
 
 function elementsOf(json: unknown): Array<Record<string, unknown>> {

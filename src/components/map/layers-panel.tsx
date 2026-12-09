@@ -97,6 +97,9 @@ export function LayersPanel(props: {
               ))}
             </div>
           ))}
+          <p className="nmap-hint" style={{ marginTop: 14 }}>
+            Open data, open source. <a href="/map-assets/CREDITS.txt" target="_blank" rel="noopener" style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Data credits &amp; licences</a>
+          </p>
         </section>
       )}
     </>

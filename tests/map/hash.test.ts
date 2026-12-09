@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { DEFAULT_STATE, encodePolyline, decodePolyline, encodeState, decodeState, type MapState } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, hasExplicitView, encodePolyline, decodePolyline, encodeState, decodeState, type MapState } from '@/lib/map/hash';
 import type { LngLat } from '@/lib/map/geo';
 
 describe('polyline', () => {
@@ -72,5 +72,21 @@ describe('map state in the URL hash', () => {
 
   test('a hostile 50 KB track parameter is ignored', () => {
     expect(decodeState(`t=${'_p~iF~ps|U'.repeat(5000)}`)).toEqual({});
+  });
+});
+
+describe('starting view', () => {
+  test('a link that only names layers has no view: the map fits all of Nepal instead', () => {
+    expect(hasExplicitView(decodeState('o=provinces,quakes'))).toBe(false);
+    expect(hasExplicitView(decodeState(''))).toBe(false);
+    expect(hasExplicitView(decodeState('map=8/95/84/0/0'))).toBe(false);
+  });
+  test('a link with a view keeps it', () => {
+    expect(hasExplicitView(decodeState('map=9.5/28.2/83.9/0/45&o=treks'))).toBe(true);
+  });
+  test('the fit covers the whole country, far west to far east', () => {
+    const [[w, s2], [e, n]] = NEPAL_BOUNDS;
+    expect(w).toBeLessThanOrEqual(80.06); expect(e).toBeGreaterThanOrEqual(88.2);
+    expect(s2).toBeLessThanOrEqual(26.35); expect(n).toBeGreaterThanOrEqual(30.47);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import {
-  OVERLAYS, overlayByLayerId, quakesToGeoJSON, firesToGeoJSON, airToGeoJSON, weatherToGeoJSON,
+  OVERLAYS, overlayByLayerId, quakesToGeoJSON, firesToGeoJSON, airToGeoJSON, weatherToGeoJSON, adminPopup,
 } from '@/lib/map/overlays';
 import { OVERLAY_KEYS } from '@/lib/map/hash';
 
@@ -125,5 +125,41 @@ describe('popups', () => {
     const wx = def('weather').popup(weatherToGeoJSON(weatherEnv).features[0].properties as Record<string, unknown>);
     expect(wx.rows).toContainEqual(['Now', '8° · Fog']);
     expect(wx.rows).toContainEqual(['Today', '18° / 6°']);
+  });
+});
+
+describe('review fixes', () => {
+  const here = { name: 'Byas', type: 'Rural Municipality', district: 'Darchula', province: 'Sudurpashchim' };
+
+  test('clicking inside a district or province names it', () => {
+    expect(adminPopup(here, ['districts', 'provinces'])).toEqual({ title: 'Darchula District', rows: [['Province', 'Sudurpashchim']] });
+    expect(adminPopup(here, ['provinces'])).toEqual({ title: 'Sudurpashchim Province', rows: [] });
+    expect(adminPopup(here, ['treks'])).toBeNull();
+    expect(adminPopup({}, ['districts'])).toBeNull();
+    expect(adminPopup(undefined, ['provinces'])).toBeNull();
+  });
+
+  test('every live overlay credits its source with a link', () => {
+    for (const o of OVERLAYS.filter((x) => x.live)) {
+      expect(o.live!.credit, o.key).toMatch(/<a href="https:\/\/[^"]+"/);
+    }
+    expect(def('quakes').live!.credit).toContain('USGS');
+    expect(def('fires').live!.credit).toContain('NASA FIRMS');
+    expect(def('air').live!.credit).toContain('Open-Meteo');
+  });
+
+  test('labels only ever draw the Latin label property', () => {
+    for (const id of ['ov-health-label', 'ov-peaks-label', 'ov-treks-label']) {
+      const layer = OVERLAYS.flatMap((o) => o.layers).find((l) => l.id === id)!;
+      const json = JSON.stringify([layer.layout, (layer as { filter?: unknown }).filter]);
+      expect(json, id).toContain('"label"');
+      expect(json, id).not.toContain('["get","name"]');
+    }
+  });
+
+  test('weather rows from an older snapshot without coordinates are placed by city', () => {
+    const old = { data: { places: [{ slug: 'kathmandu', name: 'Kathmandu', tempC: 9, weatherCode: 0, aqi: 150, pm25: 60, forecast: [] }, { slug: 'nowhere', name: 'Nowhere', tempC: 1, aqi: 10 }] } };
+    expect(airToGeoJSON(old).features.map((f) => f.geometry.coordinates)).toEqual([[85.324, 27.7172]]);
+    expect(weatherToGeoJSON(old).features.map((f) => f.geometry.coordinates)).toEqual([[85.324, 27.7172]]);
   });
 });

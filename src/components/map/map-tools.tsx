@@ -7,7 +7,7 @@ import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
-import { parseTrackFile, toGPX, toGeoJSON, toKML, type Track } from '@/lib/map/tracks';
+import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
 import type { Place } from '@/lib/map/search';
 import { nearestPlace } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
@@ -66,7 +66,8 @@ export function MapTools(props: {
   );
   const [hidden, setHidden] = useState<string[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(() => null);
-  const [editingName, setEditingName] = useState<string | null>(null);
+  /** The route being edited. It stays in `tracks` until Finish replaces it, so Cancel loses nothing. */
+  const [editingId, setEditingId] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const draftRef = useRef(draft);
   draftRef.current = draft;
@@ -79,9 +80,11 @@ export function MapTools(props: {
   const routeCount = useRef(0);
 
   const selected = tracks.find((t) => t.id === selectedId && !hidden.includes(t.id)) ?? null;
+  const editingName = tracks.find((t) => t.id === editingId)?.name ?? null;
 
   // ---- map sources and layers (once) ---------------------------------------
   useEffect(() => {
+    if (map.getSource('tool-tracks')) return; // already set up on this map
     map.addSource('tool-tracks', { type: 'geojson', data: fc([]) });
     map.addSource('tool-draft', { type: 'geojson', data: fc([]) });
     map.addSource('tool-marker', { type: 'geojson', data: fc([]) });
@@ -91,6 +94,8 @@ export function MapTools(props: {
     map.addLayer({ id: 'tool-draft-fill', type: 'fill', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': ACCENT, 'fill-opacity': 0.15 } });
     map.addLayer({ id: 'tool-draft-line', type: 'line', source: 'tool-draft', filter: ['==', ['geometry-type'], 'LineString'], layout: round, paint: { 'line-color': INK, 'line-width': 2.5, 'line-dasharray': [1.5, 1.5] } });
     map.addLayer({ id: 'tool-draft-points', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': INK, 'circle-stroke-width': 2 } });
+    // A generous, near-invisible grab area around each point, sized for fingers.
+    map.addLayer({ id: 'tool-draft-hit', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 18, 'circle-color': INK, 'circle-opacity': 0.01 } });
     map.addLayer({ id: 'tool-marker', type: 'circle', source: 'tool-marker', paint: { 'circle-radius': 7, 'circle-color': INK, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } });
     // The parent removes the whole map on unmount; nothing to tear down here.
   }, [map]);
@@ -100,7 +105,7 @@ export function MapTools(props: {
     (map.getSource('tool-tracks') as GeoJSONSource | undefined)?.setData(
       fc(
         tracks
-          .filter((t) => !hidden.includes(t.id))
+          .filter((t) => !hidden.includes(t.id) && t.id !== editingId)
           .map((t) => ({
             type: 'Feature' as const,
             properties: { id: t.id, selected: t.id === selectedId },
@@ -108,7 +113,7 @@ export function MapTools(props: {
           })),
       ),
     );
-  }, [map, tracks, hidden, selectedId]);
+  }, [map, tracks, hidden, selectedId, editingId]);
 
   useEffect(() => {
     const features: Feature[] = [];
@@ -192,6 +197,8 @@ export function MapTools(props: {
           if (Math.hypot(first.x - e.point.x, first.y - e.point.y) < 14) return setClosed(true);
         }
       }
+      // A tap on an existing point is a grab, not a new point.
+      if (d.length && map.getLayer('tool-draft-hit') && map.queryRenderedFeatures(e.point, { layers: ['tool-draft-hit'] }).length) return;
       setDraft([...d, [e.lngLat.lng, e.lngLat.lat]]);
     };
 
@@ -239,13 +246,13 @@ export function MapTools(props: {
     };
 
     map.on('click', onClick);
-    map.on('mousedown', 'tool-draft-points', startDrag);
-    map.on('touchstart', 'tool-draft-points', startDrag);
+    map.on('mousedown', 'tool-draft-hit', startDrag);
+    map.on('touchstart', 'tool-draft-hit', startDrag);
     map.on('mousemove', onDragMove);
     map.on('touchmove', onDragMove);
     map.on('mouseup', endDrag);
     map.on('touchend', endDrag);
-    map.on('contextmenu', 'tool-draft-points', onVertexContext);
+    map.on('contextmenu', 'tool-draft-hit', onVertexContext);
     map.on('contextmenu', onContext);
     map.on('touchstart', onTouchStart);
     map.on('touchmove', cancelPress);
@@ -259,13 +266,13 @@ export function MapTools(props: {
     return () => {
       cancelPress();
       map.off('click', onClick);
-      map.off('mousedown', 'tool-draft-points', startDrag);
-      map.off('touchstart', 'tool-draft-points', startDrag);
+      map.off('mousedown', 'tool-draft-hit', startDrag);
+      map.off('touchstart', 'tool-draft-hit', startDrag);
       map.off('mousemove', onDragMove);
       map.off('touchmove', onDragMove);
       map.off('mouseup', endDrag);
       map.off('touchend', endDrag);
-      map.off('contextmenu', 'tool-draft-points', onVertexContext);
+      map.off('contextmenu', 'tool-draft-hit', onVertexContext);
       map.off('contextmenu', onContext);
       map.off('touchstart', onTouchStart);
       map.off('touchmove', cancelPress);
@@ -280,7 +287,7 @@ export function MapTools(props: {
     if (tool !== 'measure' && tool !== 'route') {
       setDraft([]);
       setClosed(false);
-      setEditingName(null);
+      setEditingId(null);
     }
   }, [tool]);
 
@@ -288,24 +295,28 @@ export function MapTools(props: {
   const pickTool = (t: Tool) => {
     setDraft([]);
     setClosed(false);
-    setEditingName(null);
+    setEditingId(null);
     setTool((cur) => (cur === t ? null : t));
   };
 
   const finishRoute = () => {
     if (draft.length < 2) return;
-    const track: Track = { id: newId(), name: editingName ?? `Route ${++routeCount.current}`, points: draft };
-    setTracks((cur) => [...cur, track]);
+    const track: Track = {
+      id: editingId ?? newId(),
+      name: editingName ?? `Route ${++routeCount.current}`,
+      points: draft,
+    };
+    setTracks((cur) => upsertTrack(cur, track));
     setSelectedId(track.id);
     setTool(null);
   };
 
+  // The original stays in the list (just not drawn) while its points are
+  // edited as the draft; only Finish writes the change back.
   const editTrack = (t: Track) => {
-    setTracks((cur) => cur.filter((x) => x.id !== t.id));
-    if (selectedId === t.id) setSelectedId(null);
     setTool('route');
-    // After the tool-change effect has cleared the draft.
-    setTimeout(() => { setDraft(t.points); setEditingName(t.name); }, 0);
+    setDraft(t.points);
+    setEditingId(t.id);
   };
 
   const fit = (points: LngLat[]) => {
@@ -457,7 +468,7 @@ export function MapTools(props: {
                 </span>
               </div>
               {draft.length < 2 ? (
-                <p className="nmap-hint">Click along your route. Drag a point to move it; right-click a point to remove it. Finish to see the elevation profile.</p>
+                <p className="nmap-hint">Click or tap along your route. Drag a point to move it; remove one with right-click, or Undo the last. Finish to see the elevation profile.</p>
               ) : (
                 <div className="nmap-stats" aria-live="polite">
                   <span>Distance so far <strong>{formatDistance(draftLength)}</strong></span>

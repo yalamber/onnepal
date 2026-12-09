@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, parseEle } from '@/lib/map/overpass';
+import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, parseEle, latinLabel } from '@/lib/map/overpass';
 
 describe('overpassRoutesToGeoJSON', () => {
   const json = {
@@ -56,7 +56,7 @@ describe('overpassPointsToGeoJSON', () => {
     expect(fc.features[0]).toEqual({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [86.925, 27.988] },
-      properties: { name: 'Mount Everest', name_ne: 'सगरमाथा', ele: 8848.86 },
+      properties: { name: 'Mount Everest', name_ne: 'सगरमाथा', label: 'Mount Everest', ele: 8848.86 },
     });
     expect(fc.features[1].properties).toMatchObject({ name: 'Hill', ele: null });
   });
@@ -69,8 +69,8 @@ describe('overpassPointsToGeoJSON', () => {
       ],
     }, 'health');
     expect(fc.features.map((f) => f.properties)).toEqual([
-      { name: 'Bir Hospital', name_ne: null, type: 'hospital' },
-      { name: null, name_ne: null, type: 'clinic' },
+      { name: 'Bir Hospital', name_ne: null, label: 'Bir Hospital', type: 'hospital' },
+      { name: null, name_ne: null, label: null, type: 'clinic' },
     ]);
   });
 });
@@ -83,5 +83,28 @@ describe('parseEle', () => {
     expect(parseEle('abc')).toBeNull();
     expect(parseEle(undefined)).toBeNull();
     expect(parseEle('99999')).toBeNull(); // higher than anything on Earth
+  });
+});
+
+describe('latinLabel (what the map may draw as a label)', () => {
+  test('Latin names pass through, diacritics included', () => {
+    expect(latinLabel('Bir Hospital')).toBe('Bir Hospital');
+    expect(latinLabel('Dārchulā')).toBe('Dārchulā');
+    expect(latinLabel('Annapurna II (7,937 m)')).toBe('Annapurna II (7,937 m)');
+  });
+  test('Devanagari, Tibetan and Chinese names give no label: MapLibre cannot shape them', () => {
+    expect(latinLabel('वीर अस्पताल')).toBeNull();
+    expect(latinLabel('ཇོ་མོ་གླང་མ')).toBeNull();
+    expect(latinLabel('珠穆朗玛峰')).toBeNull();
+    expect(latinLabel(null)).toBeNull();
+  });
+  test('mixed names keep their Latin part', () => {
+    expect(latinLabel('Bir Hospital वीर अस्पताल')).toBe('Bir Hospital');
+    expect(latinLabel('सगरमाथा (Everest)')).toBe('Everest');
+    expect(latinLabel('वीर - 2')).toBeNull(); // nothing readable left
+  });
+  test('a Devanagari-only OSM name stays out of labels but keeps its popup name', () => {
+    const fc = overpassPointsToGeoJSON({ elements: [{ type: 'node', id: 1, lat: 27.7, lon: 85.3, tags: { name: 'वीर अस्पताल', amenity: 'hospital' } }] }, 'health');
+    expect(fc.features[0].properties).toEqual({ name: 'वीर अस्पताल', name_ne: 'वीर अस्पताल', label: null, type: 'hospital' });
   });
 });

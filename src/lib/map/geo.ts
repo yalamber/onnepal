@@ -99,3 +99,14 @@ export function toUTM(lat: number, lon: number): UTM {
   if (lat < 0) northing += 10_000_000;
   return { zone, hemisphere: lat >= 0 ? 'N' : 'S', easting, northing };
 }
+
+/** Index of the screen point closest to `at` (-1 if there are none). */
+export function nearestIndex(points: Array<{ x: number; y: number }>, at: { x: number; y: number }): number {
+  let best = -1;
+  let bestD = Infinity;
+  points.forEach((p, i) => {
+    const d = (p.x - at.x) ** 2 + (p.y - at.y) ** 2;
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  return best;
+}

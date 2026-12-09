@@ -135,3 +135,8 @@ export function toGeoJSON(tracks: Track[]): string {
     })),
   });
 }
+
+/** Replace the track with the same id (keeping its place), or append a new one. */
+export function upsertTrack(tracks: Track[], track: Track): Track[] {
+  return tracks.some((t) => t.id === track.id) ? tracks.map((t) => (t.id === track.id ? track : t)) : [...tracks, track];
+}

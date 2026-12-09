@@ -13,6 +13,7 @@ import type { LayerSpecification } from 'maplibre-gl';
 import type { OverlayKey } from './hash';
 import { aqiLabel } from '@/lib/nepal-data';
 import { weatherLabel } from '@/lib/open-data';
+import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 export interface PopupContent {
   title: string;
@@ -31,7 +32,12 @@ export interface OverlayDef {
   layers: LayerSpecification[];
   /** Layers that answer clicks with a popup. */
   clickLayers: string[];
-  live?: { slug: string; toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point> };
+  live?: {
+    slug: string;
+    /** Attribution HTML for the map's credit line while this overlay is on. */
+    credit: string;
+    toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point>;
+  };
   popup: (props: Record<string, unknown>) => PopupContent;
 }
 
@@ -59,11 +65,15 @@ function listOf(envelope: unknown, key: string): Props[] {
   return Array.isArray(list) ? (list.filter((x) => x && typeof x === 'object') as Props[]) : [];
 }
 
+const CITY_AT = new Map(WEATHER_PLACES.map((p) => [p.slug, { lat: p.lat, lon: p.lon }]));
+
 function points(items: Props[], toProps: (item: Props) => Props | null): FeatureCollection<Point> {
   const features: FeatureCollection<Point>['features'] = [];
   for (const item of items) {
-    const lon = num(item.lon);
-    const lat = num(item.lat);
+    // Weather rows cached before they carried coordinates: place them by city.
+    const known = typeof item.slug === 'string' ? CITY_AT.get(item.slug) : undefined;
+    const lon = num(item.lon) ?? known?.lon ?? null;
+    const lat = num(item.lat) ?? known?.lat ?? null;
     if (lon == null || lat == null) continue;
     const properties = toProps(item);
     if (properties) features.push({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] }, properties });
@@ -192,8 +202,8 @@ export const OVERLAYS: OverlayDef[] = [
       { id: 'ov-treks-casing', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 5] } },
       { id: 'ov-treks-line', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#c2410c', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.2, 12, 2.8] } },
       {
-        id: 'ov-treks-label', type: 'symbol', ...tiles('treks'), minzoom: 8, filter: ['has', 'name'],
-        layout: { 'symbol-placement': 'line', 'text-field': ['get', 'name'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'symbol-spacing': 420 },
+        id: 'ov-treks-label', type: 'symbol', ...tiles('treks'), minzoom: 8, filter: ['has', 'label'],
+        layout: { 'symbol-placement': 'line', 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'symbol-spacing': 420 },
         paint: { 'text-color': '#9a3412', ...HALO },
       },
     ],
@@ -218,9 +228,9 @@ export const OVERLAYS: OverlayDef[] = [
       },
       {
         id: 'ov-peaks-label', type: 'symbol', ...tiles('peaks'),
-        filter: ['all', ['has', 'name'], ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]]],
+        filter: ['all', ['has', 'label'], ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]]],
         layout: {
-          'text-field': ['case', ['has', 'ele'], ['concat', ['get', 'name'], '\n', ['number-format', ['get', 'ele'], { 'max-fraction-digits': 0 }], ' m'], ['get', 'name']],
+          'text-field': ['case', ['has', 'ele'], ['concat', ['get', 'label'], '\n', ['number-format', ['get', 'ele'], { 'max-fraction-digits': 0 }], ' m'], ['get', 'label']],
           'text-font': FONT, 'text-size': 11, 'text-offset': [0, 0.7], 'text-anchor': 'top', 'text-max-width': 8,
           'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'ele'], 0]],
         },
@@ -250,8 +260,8 @@ export const OVERLAYS: OverlayDef[] = [
         },
       },
       {
-        id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'name'],
-        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 0.8], 'text-anchor': 'top', 'text-max-width': 9 },
+        id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'label'],
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 0.8], 'text-anchor': 'top', 'text-max-width': 9 },
         paint: { 'text-color': '#9f1239', ...HALO },
       },
     ],
@@ -265,7 +275,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     key: 'quakes', label: 'Earthquakes', group: 'Live data', color: '#7c2d12', dataPage: '/data/earthquakes',
     legend: 'Magnitude 4+ in the last 90 days (USGS)',
-    live: { slug: 'earthquakes', toGeoJSON: (e) => quakesToGeoJSON(e) },
+    live: { slug: 'earthquakes', credit: '<a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS</a> (public domain)', toGeoJSON: (e) => quakesToGeoJSON(e) },
     layers: [
       {
         id: 'ov-quakes-dot', type: 'circle', source: 'live-quakes',
@@ -300,7 +310,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     key: 'fires', label: 'Fire hotspots', group: 'Live data', color: '#c47a1d', dataPage: '/data/fires',
     legend: 'Satellite heat detections, last 7 days (NASA FIRMS). Red = last 24 hours',
-    live: { slug: 'fires', toGeoJSON: firesToGeoJSON },
+    live: { slug: 'fires', credit: '<a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener">NASA FIRMS</a>', toGeoJSON: firesToGeoJSON },
     layers: [
       {
         id: 'ov-fires-dot', type: 'circle', source: 'live-fires',
@@ -326,7 +336,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     key: 'air', label: 'Air quality', group: 'Live data', color: '#b3253a', dataPage: '/data/air',
     legend: 'US AQI right now in 17 cities (Open-Meteo)',
-    live: { slug: 'weather', toGeoJSON: (e) => airToGeoJSON(e) },
+    live: { slug: 'weather', credit: '<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)', toGeoJSON: (e) => airToGeoJSON(e) },
     layers: [
       {
         id: 'ov-air-dot', type: 'circle', source: 'live-air',
@@ -349,7 +359,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     key: 'weather', label: 'Weather now', group: 'Live data', color: '#0e7490', dataPage: '/data/weather',
     legend: 'Current temperature in 17 cities (Open-Meteo)',
-    live: { slug: 'weather', toGeoJSON: (e) => weatherToGeoJSON(e) },
+    live: { slug: 'weather', credit: '<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)', toGeoJSON: (e) => weatherToGeoJSON(e) },
     layers: [
       {
         id: 'ov-weather-dot', type: 'circle', source: 'live-weather',
@@ -370,6 +380,20 @@ export const OVERLAYS: OverlayDef[] = [
     },
   },
 ];
+
+/**
+ * Click-for-details for provinces and districts: they have no fill of their
+ * own, so the answer comes from the local level under the click.
+ */
+export function adminPopup(localLevel: Props | undefined | null, active: readonly OverlayKey[]): PopupContent | null {
+  const district = str(localLevel?.district);
+  const province = str(localLevel?.province);
+  if (active.includes('districts') && district) {
+    return { title: `${district} District`, rows: province ? [['Province', province]] : [] };
+  }
+  if (active.includes('provinces') && province) return { title: `${province} Province`, rows: [] };
+  return null;
+}
 
 const BY_LAYER = new Map<string, OverlayDef>(OVERLAYS.flatMap((o) => o.layers.map((l) => [l.id, o] as const)));
 

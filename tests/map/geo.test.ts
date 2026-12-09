@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import {
-  haversineMeters, lineLengthMeters, polygonAreaSqMeters, formatDistance, formatArea, toDMS, toUTM,
+  haversineMeters, lineLengthMeters, polygonAreaSqMeters, formatDistance, formatArea, toDMS, toUTM, nearestIndex,
 } from '@/lib/map/geo';
 
 const KTM: [number, number] = [85.324, 27.7172];
@@ -62,5 +62,14 @@ describe('UTM', () => {
     expect(l.zone).toBe(18);
     expect(l.easting).toBeCloseTo(580735.9, 0);
     expect(l.northing).toBeCloseTo(4504695.2, 0);
+  });
+});
+
+describe('nearestIndex (which dot a tap meant)', () => {
+  test('picks the closest candidate', () => {
+    expect(nearestIndex([{ x: 0, y: 0 }, { x: 10, y: 10 }, { x: 4, y: 5 }], { x: 5, y: 5 })).toBe(2);
+  });
+  test('none to choose from', () => {
+    expect(nearestIndex([], { x: 1, y: 1 })).toBe(-1);
   });
 });

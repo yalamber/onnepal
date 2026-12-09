@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { DOMParser } from '@xmldom/xmldom';
-import { parseTrackFile, toGPX, toKML, toGeoJSON, type Track } from '@/lib/map/tracks';
+import { parseTrackFile, toGPX, toKML, toGeoJSON, upsertTrack, type Track } from '@/lib/map/tracks';
 import type { LngLat } from '@/lib/map/geo';
 
 const parseXml = (t: string) => new DOMParser().parseFromString(t, 'text/xml') as unknown as Document;
@@ -85,5 +85,22 @@ describe('export', () => {
   test('GeoJSON round-trips', () => {
     const back = parseTrackFile('out.geojson', toGeoJSON(tracks), parseXml);
     expect(back.map((t) => [t.name, t.points])).toEqual(tracks.map((t) => [t.name, t.points]));
+  });
+});
+
+describe('upsertTrack (editing a route)', () => {
+  const a: Track = { id: 'a', name: 'Route 1', points: [[85, 27], [85.1, 27.1]] };
+  const b: Track = { id: 'b', name: 'Route 2', points: [[84, 28], [84.1, 28.1]] };
+  test('finishing an edit replaces the route in place, keeping its position', () => {
+    const edited: Track = { ...a, points: [[85, 27], [85.2, 27.2], [85.3, 27.3]] };
+    expect(upsertTrack([a, b], edited)).toEqual([edited, b]);
+  });
+  test('a new route is appended', () => {
+    expect(upsertTrack([a], b)).toEqual([a, b]);
+  });
+  test('does not mutate its input (cancelling an edit leaves the list untouched)', () => {
+    const list = [a, b];
+    upsertTrack(list, { ...a, name: 'x' });
+    expect(list).toEqual([a, b]);
   });
 });

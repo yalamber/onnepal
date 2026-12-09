@@ -8,8 +8,25 @@ import type { LayerSpecification, StyleSpecification } from 'maplibre-gl';
 import type { BaseKey } from './hash';
 import { MAP_TILES } from './manifest';
 
-export const ATTRIBUTION =
-  '© OpenStreetMap contributors (ODbL) · Protomaps · Terrain: Mapzen / AWS Terrain Tiles · Imagery: NASA EOSDIS GIBS · Boundaries: Open Knowledge Nepal (MIT) · USGS · NASA FIRMS · Open-Meteo';
+// Credits live on the sources, so the map shows them for what is on screen
+// (MapLibre lists the attribution of every source a visible layer uses).
+// The basemap's own credit (Protomaps, © OpenStreetMap) comes from its TileJSON.
+const CREDIT = {
+  overlays:
+    '<a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a> · Boundaries: <a href="https://github.com/openknowledgenp/localboundaries" target="_blank" rel="noopener">Open Knowledge Nepal</a> (MIT) · Treks, peaks, health: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+  dem: 'Terrain: Mapzen / AWS Terrain Tiles (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">sources</a>)',
+  gibs: 'Imagery: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA EOSDIS GIBS</a>',
+};
+
+/**
+ * Camera pitch to ease to when the user switches 3D terrain on or off, or
+ * null to leave it alone. Only for the user's own toggle: a shared link keeps
+ * the pitch it was shared with.
+ */
+export function pitchForTerrainToggle(on: boolean, pitch: number): number | null {
+  if (on) return pitch < 30 ? 60 : null;
+  return pitch > 0 ? 0 : null;
+}
 
 export const DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 export const DEM_MAXZOOM = 15;
@@ -145,11 +162,11 @@ export function buildStyle(o: {
     sprite: `${o.origin}${MAP_TILES.assets}/sprites/v4/light`,
     sources: {
       basemap: { type: 'vector', url: `${o.origin}/tiles/${MAP_TILES.basemap}/tilejson.json` },
-      overlays: { type: 'vector', url: `${o.origin}/tiles/${MAP_TILES.overlays}/tilejson.json` },
+      overlays: { type: 'vector', url: `${o.origin}/tiles/${MAP_TILES.overlays}/tilejson.json`, attribution: CREDIT.overlays },
       // Two DEM sources on purpose: MapLibre recommends not sharing one
       // between hillshade and 3D terrain.
-      dem: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAXZOOM },
-      dem3d: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 13 },
+      dem: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAXZOOM, attribution: CREDIT.dem },
+      dem3d: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 13, attribution: CREDIT.dem },
       gibs: {
         type: 'raster',
         tiles: [
@@ -157,8 +174,9 @@ export function buildStyle(o: {
         ],
         tileSize: 256,
         maxzoom: 9,
+        attribution: CREDIT.gibs,
       },
-      ...(o.contourTiles ? { contours: { type: 'vector' as const, tiles: [o.contourTiles], maxzoom: 15 } } : {}),
+      ...(o.contourTiles ? { contours: { type: 'vector' as const, tiles: [o.contourTiles], maxzoom: 15, attribution: CREDIT.dem } } : {}),
     },
     layers,
   };

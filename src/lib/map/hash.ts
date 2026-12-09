@@ -32,6 +32,14 @@ export const DEFAULT_STATE: MapState = {
   base: 'streets', overlays: ['provinces'], tracks: [], terrain3d: false,
 };
 
+/** All of Nepal (official outline), [[west, south], [east, north]]: the view when a link names none. */
+export const NEPAL_BOUNDS: [[number, number], [number, number]] = [[80.0, 26.3], [88.25, 30.5]];
+
+/** True when the decoded link (or saved state) says where to look. */
+export function hasExplicitView(p: Partial<MapState>): boolean {
+  return p.zoom != null && p.lat != null && p.lon != null;
+}
+
 /** Budget for all encoded tracks in one link; longer routes are exported as GPX instead. */
 export const MAX_TRACK_CHARS = 1500;
 
