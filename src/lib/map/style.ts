@@ -18,6 +18,38 @@ const CREDIT = {
   gibs: 'Imagery: <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA EOSDIS GIBS</a>',
 };
 
+/** Where vector tiles come from: our Worker route, or the archives in R2 directly. */
+export type TileSource = { mode: 'worker' } | { mode: 'direct'; base: string };
+
+/**
+ * Direct on the live site (no Worker request per tile); the /tiles route
+ * elsewhere, so local dev and preview builds work without the bucket's CORS rule.
+ */
+export function tileSourceFor(hostname: string): TileSource {
+  return (MAP_TILES.directHosts as readonly string[]).includes(hostname)
+    ? { mode: 'direct', base: MAP_TILES.publicBase }
+    : { mode: 'worker' };
+}
+
+/**
+ * tileSourceFor, plus a safety check: direct mode is used only if one small
+ * test read of the basemap archive succeeds (`probe`). If the bucket is
+ * unreachable from the browser for any reason (CORS rule removed, file
+ * missing, network policy), the map falls back to the Worker route.
+ */
+export async function resolveTileSource(hostname: string, probe: (url: string) => Promise<boolean>): Promise<TileSource> {
+  const wanted = tileSourceFor(hostname);
+  if (wanted.mode !== 'direct') return wanted;
+  try {
+    if (await probe(`${wanted.base}/${MAP_TILES.basemap}.pmtiles`)) return wanted;
+  } catch {
+    // fall through
+  }
+  return { mode: 'worker' };
+}
+
+const OSM_CREDIT = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+
 /**
  * Camera pitch to ease to when the user switches 3D terrain on or off, or
  * null to leave it alone. Only for the user's own toggle: a shared link keeps
@@ -85,7 +117,12 @@ export function buildStyle(o: {
   lang: 'en' | 'ne';
   /** Tile URL template from maplibre-contour; omit to leave contour lines out. */
   contourTiles?: string;
+  /** Defaults to the Worker route. Direct mode needs the pmtiles protocol registered with MapLibre. */
+  tiles?: TileSource;
 }): StyleSpecification {
+  const tiles = o.tiles ?? { mode: 'worker' };
+  const archive = (name: string) =>
+    tiles.mode === 'direct' ? `pmtiles://${tiles.base}/${name}.pmtiles` : `${o.origin}/tiles/${name}/tilejson.json`;
   const visibility = baseVisibility(o.base);
   const withVisibility = <T extends LayerSpecification>(l: T): T =>
     ({ ...l, layout: { ...(l.layout ?? {}), visibility: visibility[l.id] ?? 'visible' } }) as T;
@@ -161,8 +198,10 @@ export function buildStyle(o: {
     glyphs: `${o.origin}${MAP_TILES.assets}/fonts/{fontstack}/{range}.pbf`,
     sprite: `${o.origin}${MAP_TILES.assets}/sprites/v4/light`,
     sources: {
-      basemap: { type: 'vector', url: `${o.origin}/tiles/${MAP_TILES.basemap}/tilejson.json` },
-      overlays: { type: 'vector', url: `${o.origin}/tiles/${MAP_TILES.overlays}/tilejson.json`, attribution: CREDIT.overlays },
+      // Through the Worker, the basemap's credit arrives in its TileJSON; read
+      // directly, the archive protocol carries none, so it is stated here.
+      basemap: { type: 'vector', url: archive(MAP_TILES.basemap), ...(tiles.mode === 'direct' ? { attribution: OSM_CREDIT } : {}) },
+      overlays: { type: 'vector', url: archive(MAP_TILES.overlays), attribution: CREDIT.overlays },
       // Two DEM sources on purpose: MapLibre recommends not sharing one
       // between hillshade and 3D terrain.
       dem: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAXZOOM, attribution: CREDIT.dem },

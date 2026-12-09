@@ -10,4 +10,12 @@ export const MAP_TILES = {
   /** Search index, fonts and sprites are static files under this path (public/map-assets). */
   assets: '/map-assets',
   built: '2026-12-09',
-} as const;
+  /**
+   * The bucket's public address. On the live site the browser reads the
+   * archives from here by HTTP range request, so tiles never touch the Worker
+   * (the bucket's CORS rule allows https://onnepal.com: scripts/map/r2-cors.json).
+   */
+  publicBase: 'https://images.onnepal.com/tiles',
+  /** Hosts that read tiles directly; everything else uses the /tiles route. */
+  directHosts: ['onnepal.com'],
+} as const satisfies Record<string, string | readonly string[]>;
