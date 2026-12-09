@@ -53,6 +53,9 @@ export default async function AirPage() {
           US AQI, PM2.5 and temperature for the valley — the number that decides whether
           it&rsquo;s a morning-walk day or a mask day.
         </p>
+        <p className="mt-4">
+          <a href="/map#o=provinces,air" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+        </p>
       </div>
 
       <div className="page-shell pb-24 space-y-14">

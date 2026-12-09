@@ -268,6 +268,8 @@ export interface ForecastDay {
 export interface PlaceWeather {
   slug: string;
   name: string;
+  lat: number;
+  lon: number;
   tempC: number | null;
   weatherCode: number | null;
   aqi: number | null;
@@ -304,6 +306,8 @@ export function parseNepalWeather(places: Place[], wx: unknown, aq: unknown): Pl
     return {
       slug: p.slug,
       name: p.name,
+      lat: p.lat,
+      lon: p.lon,
       tempC: t == null ? null : Math.round(t * 10) / 10,
       weatherCode: num(w?.current?.weather_code),
       aqi: aqi == null ? null : Math.round(aqi),

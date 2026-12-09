@@ -98,6 +98,8 @@ describe('parseNepalWeather', () => {
     const r = parseNepalWeather(places, wx, aq);
     expect(r).toHaveLength(2);
     expect(r[0]).toMatchObject({ slug: places[0].slug, tempC: 10, weatherCode: 3, aqi: 152, pm25: 80 });
+    // Rows carry their coordinates so the map can place them.
+    expect(r.map((p) => [p.lat, p.lon])).toEqual(places.map((p) => [p.lat, p.lon]));
     expect(r[0].forecast).toEqual([{ day: '2026-12-09', code: 0, maxC: 20, minC: 4, rainPct: 0 }]);
   });
 

@@ -57,6 +57,9 @@ export default async function FiresPage() {
           Heat anomalies detected inside Nepal by the NOAA-20 satellite over the last seven days.
           Fire season peaks March–May, when it also drives the valley&rsquo;s worst air.
         </p>
+        <p className="mt-4">
+          <a href="/map#o=provinces,fires" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+        </p>
       </div>
 
       <div className="page-shell pb-24 space-y-14">
