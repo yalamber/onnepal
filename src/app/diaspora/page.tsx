@@ -68,6 +68,8 @@ export default async function DiasporaPage() {
           <p className="t-meta mt-2">
             Forex: Nepal Rastra Bank official rates · Gold: FENEGOSIDA · Updated through the day ·{' '}
             <Link href="/data/forex" className="underline underline-offset-4 text-[var(--accent)]">All rates + 30-day trends →</Link>
+            {' · '}
+            <a href="/festivals.ics" className="underline underline-offset-4 text-[var(--accent)]">Nepal&rsquo;s festivals in your calendar</a>
           </p>
         </section>
 

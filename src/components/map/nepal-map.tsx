@@ -40,9 +40,14 @@ function initialState(): MapState & { fit: boolean } {
 
 /** Show these lines on a small, view-only map (a trek page): no tools, no link or storage writes. */
 export interface MapEmbed {
+  /** Lines to draw (a trek's sections); may be empty. */
   sections: LngLat[][];
   /** [west, south, east, north] */
   bbox: [number, number, number, number];
+  /** Base map; terrain when not given. */
+  base?: BaseKey;
+  /** Overlays to switch on (a city page shows clinics, treks and boundaries). */
+  overlays?: OverlayKey[];
 }
 
 export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
@@ -134,8 +139,8 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
       const em = embedRef.current;
       // Read now: the first map movement rewrites the link, dropping `trek=`.
       const trekSlug = em ? null : trekSlugFromHash(window.location.hash);
-      // Embedded: terrain base (it is a trek), nothing else switched on, fitted to the lines.
-      const start = em ? { ...DEFAULT_STATE, base: 'terrain' as BaseKey, overlays: [] as OverlayKey[], tracks: [] as LngLat[][], fit: true } : initialState();
+      // Embedded: the base map and overlays the page asks for (terrain and none by default), fitted to its box.
+      const start = em ? { ...DEFAULT_STATE, base: em.base ?? ('terrain' as BaseKey), overlays: em.overlays ?? ([] as OverlayKey[]), tracks: [] as LngLat[][], fit: true } : initialState();
       const fitTo: [[number, number], [number, number]] = em ? [[em.bbox[0], em.bbox[1]], [em.bbox[2], em.bbox[3]]] : NEPAL_BOUNDS;
       setBase(start.base);
       setOverlays(start.overlays);
@@ -234,7 +239,7 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
           target.addLayer({ id: 'embed-lines-casing', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.9 } });
           target.addLayer({ id: 'embed-lines', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#c2410c', 'line-width': 3 } });
         };
-        if (em) drawLines(map, em.sections);
+        if (em && em.sections.length > 0) drawLines(map, em.sections);
         // /map#trek=<slug>: show that trek's line and go to it.
         if (trekSlug) {
           fetch(`/map-assets/treks/${trekSlug}.json`)

@@ -81,6 +81,17 @@ describe('parseNocFuel', () => {
 });
 
 describe('parseNepalWeather', () => {
+  test('one place: Open-Meteo answers with a single object instead of a list', () => {
+    const one = [{ slug: 'pokhara', name: 'Pokhara', lat: 28.2096, lon: 83.9856 }];
+    const wxOne = { current: { temperature_2m: 15.7, weather_code: 0 }, daily: { time: ['2026-12-10', '2026-12-11'], weather_code: [0, 3], temperature_2m_max: [19.4, 18.2], temperature_2m_min: [7.1, 6.8], precipitation_probability_max: [0, 20] } };
+    const aqOne = { current: { us_aqi: 132, pm2_5: 48 } };
+    const r = parseNepalWeather(one, wxOne, aqOne);
+    expect(r).toHaveLength(1);
+    expect(r[0].tempC).toBe(15.7);
+    expect(r[0].aqi).toBe(132);
+    expect(r[0].forecast).toHaveLength(2);
+    expect(r[0].forecast[1]).toMatchObject({ day: '2026-12-11', code: 3, maxC: 18, minC: 7, rainPct: 20 });
+  });
   const places = WEATHER_PLACES.slice(0, 2);
   const wx = places.map((_, i) => ({
     current: { temperature_2m: 10.04 + i, weather_code: 3 },

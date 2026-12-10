@@ -124,8 +124,9 @@ export const DIASPORA_CITIES: DiasporaCity[] = [
 
 /**
  * Coordinates for city pages' live local numbers (Open-Meteo weather/AQI,
- * nearby-quake filtering). Curated for the cities people actually open;
- * a city without an entry simply shows no local-numbers strip.
+ * nearby-quake filtering, the city map, district and elevation). Every Nepal
+ * city has an entry, placed by hand at the town itself: a name match against
+ * municipalities put Patan in Baitadi and Tatopani in Jumla.
  */
 const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
   // Nepal — majors
@@ -156,6 +157,46 @@ const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
   'mahendranagar': { lat: 28.9634, lon: 80.1823 },
   'jumla': { lat: 29.2742, lon: 82.1838 },
   'namche-bazaar': { lat: 27.8069, lon: 86.714 },
+  // Towns and trekking hubs that are not a municipality of the same name
+  'damauli': { lat: 27.9667, lon: 84.2833 },
+  'thamel': { lat: 27.7154, lon: 85.3123 },
+  'lukla': { lat: 27.6869, lon: 86.7298 },
+  'manang': { lat: 28.6667, lon: 84.0167 },
+  'mustang': { lat: 29.183, lon: 83.957 }, // Lo Manthang
+  'jomsom': { lat: 28.7806, lon: 83.7231 },
+  'nagarkot': { lat: 27.7155, lon: 85.5205 },
+  'daman': { lat: 27.6085, lon: 85.0936 },
+  'besisahar': { lat: 28.2333, lon: 84.3833 },
+  'dailekh': { lat: 28.844, lon: 81.71 },
+  'darchula': { lat: 29.8477, lon: 80.552 }, // Khalanga, on the Nepal bank of the Mahakali
+  'charikot': { lat: 27.6667, lon: 86.0333 },
+  'malangwa': { lat: 26.8566, lon: 85.5586 },
+  'lekhnath': { lat: 28.15, lon: 84.0667 },
+  'palpa': { lat: 27.8667, lon: 83.55 }, // Tansen
+  'kapilvastu': { lat: 27.55, lon: 83.05 }, // Taulihawa
+  'bardiya': { lat: 28.2333, lon: 81.3333 }, // Gulariya
+  'solukhumbu': { lat: 27.505, lon: 86.585 }, // Salleri
+  // Towns whose name is also a (larger or different) municipality: placed at the bazaar
+  'patan': { lat: 27.6727, lon: 85.3253 }, // Patan Durbar Square, Lalitpur (not Patan in Baitadi)
+  'tatopani': { lat: 28.4959, lon: 83.6558 }, // the hot springs in Myagdi (not Tatopani in Jumla)
+  'dang': { lat: 28.0333, lon: 82.4833 }, // Ghorahi, the district headquarters
+  'siddharthanagar': { lat: 27.5065, lon: 83.4517 },
+  'tansen': { lat: 27.8673, lon: 83.5467 },
+  'dhankuta': { lat: 26.9833, lon: 87.3333 },
+  'rajbiraj': { lat: 26.54, lon: 86.75 },
+  'lahan': { lat: 26.72, lon: 86.4833 },
+  'gaur': { lat: 26.7667, lon: 85.2833 },
+  'kalaiya': { lat: 27.0333, lon: 85.0 },
+  'mechinagar': { lat: 26.65, lon: 88.15 }, // Kakarbhitta
+  'banepa': { lat: 27.6297, lon: 85.5211 },
+  'dhulikhel': { lat: 27.619, lon: 85.553 },
+  'bandipur': { lat: 27.9383, lon: 84.4083 },
+  'tikapur': { lat: 28.5333, lon: 81.1167 },
+  'bhadrapur': { lat: 26.544, lon: 88.094 },
+  'birtamod': { lat: 26.644, lon: 87.992 },
+  'inaruwa': { lat: 26.605, lon: 87.148 },
+  'bidur': { lat: 27.9167, lon: 85.15 },
+  'waling': { lat: 27.9833, lon: 83.7667 },
   // Diaspora
   'doha': { lat: 25.2854, lon: 51.531 },
   'dubai': { lat: 25.2048, lon: 55.2708 },
@@ -184,7 +225,7 @@ const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
 };
 
 export function cityCoords(slug: string): { lat: number; lon: number } | null {
-  return CITY_COORDS[slug] ?? null;
+  return Object.prototype.hasOwnProperty.call(CITY_COORDS, slug) ? CITY_COORDS[slug] : null;
 }
 
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */

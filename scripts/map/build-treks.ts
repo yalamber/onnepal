@@ -13,15 +13,14 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { haversineMeters, lineLengthMeters, type LngLat } from '../../src/lib/map/geo';
-import { densify, profileStats, sampleElevations, type Raster } from '../../src/lib/map/elevation';
+import { densify, profileStats, sampleElevations } from '../../src/lib/map/elevation';
 import { encodePolyline } from '../../src/lib/map/hash';
 import { simplifyLine } from '../../src/lib/map/saved-routes';
-import { DEM_TILES } from '../../src/lib/map/style';
 import { pointInNepal } from '../../src/lib/open-data-extra';
 import type { Place } from '../../src/lib/map/search';
 import { completeness, joinPieces, shareInside } from '../../src/lib/treks/join';
 import { assignSlugs, containing, passesThrough, sampleProfile, type NamedArea } from '../../src/lib/treks/facts';
-import { decodePng } from '../../src/lib/treks/png';
+import { getTile } from './dem-tiles';
 import type { TrekEntry, TrekGeometry, TrekIndex } from '../../src/lib/treks/types';
 
 const BUILD = new URL('../../map-build/', import.meta.url);
@@ -30,7 +29,6 @@ const INDEX = new URL('../../src/lib/treks/index.json', import.meta.url);
 const IDS = new URL('../../src/lib/treks/ids.json', import.meta.url);
 const PLACES = new URL('../../public/map-assets/places.json', import.meta.url);
 const CURATION = new URL('./trek-curation.json', import.meta.url);
-const UA = { 'User-Agent': 'OnNepalBot/1.0 (+https://onnepal.com/about)' };
 
 const MIN_KM = 3;
 const MIN_INSIDE = 0.9;
@@ -52,53 +50,10 @@ function areas(file: string, nameOf: (p: Record<string, unknown>) => string): Na
   }));
 }
 
-// ---- terrain tiles: fetched once each, a few at a time, cached on disk ------
-const cacheDir = new URL('dem-cache/', BUILD);
-let running = 0;
-const waiting: Array<() => void> = [];
-async function limited<T>(task: () => Promise<T>): Promise<T> {
-  if (running >= 4) await new Promise<void>((go) => waiting.push(go));
-  running++;
-  try {
-    return await task();
-  } finally {
-    running--;
-    waiting.shift()?.();
-  }
-}
-const rasters = new Map<string, Promise<Raster>>();
-function getTile(z: number, x: number, y: number): Promise<Raster> {
-  const key = `${z}-${x}-${y}`;
-  let hit = rasters.get(key);
-  if (!hit) {
-    hit = limited(async () => {
-      const file = new URL(`${key}.png`, cacheDir);
-      let bytes: Uint8Array | null = existsSync(file) ? new Uint8Array(readFileSync(file)) : null;
-      for (let attempt = 0; !bytes && attempt < 2; attempt++) {
-        try {
-          const res = await fetch(DEM_TILES.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)), { headers: UA, signal: AbortSignal.timeout(20_000) });
-          if (res.ok) {
-            bytes = new Uint8Array(await res.arrayBuffer());
-            writeFileSync(file, bytes);
-          }
-        } catch {
-          // try once more, then give up on this tile
-        }
-      }
-      if (!bytes) throw new Error(`terrain tile ${key} unavailable`);
-      const png = decodePng(bytes);
-      return { width: png.width, height: png.height, data: new Uint8ClampedArray(png.data.buffer, png.data.byteOffset, png.data.length) };
-    });
-    rasters.set(key, hit);
-  }
-  return hit;
-}
-
 const r5 = (n: number) => Math.round(n * 1e5) / 1e5;
 const km1 = (m: number) => Math.round(m / 100) / 10;
 
 async function main() {
-  mkdirSync(cacheDir, { recursive: true });
   mkdirSync(GEOMETRY, { recursive: true });
 
   const curation = readJson<Curation>(CURATION);

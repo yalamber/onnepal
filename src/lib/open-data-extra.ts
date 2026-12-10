@@ -99,6 +99,11 @@ function withCoords(pairs: Array<[string, string]>): Place[] {
 
 export const WEATHER_PLACES: Place[] = withCoords(WEATHER_SLUGS);
 
+/** City pages named after a district are measured from, and called by, their town. */
+const TOWN_NAMES: Record<string, string> = {
+  palpa: 'Tansen', kapilvastu: 'Taulihawa', bardiya: 'Gulariya', solukhumbu: 'Salleri', mustang: 'Lo Manthang',
+};
+
 /** Every Nepal place we have coordinates for — reference points for "near X". */
 const REFERENCE_PLACES: Place[] = (() => {
   const seen = new Set<string>();
@@ -106,7 +111,8 @@ const REFERENCE_PLACES: Place[] = (() => {
   for (const p of [...WEATHER_PLACES, ...withCoords(NEPAL_CITIES.map((c) => [c.slug, c.name]))]) {
     if (seen.has(p.slug)) continue;
     seen.add(p.slug);
-    out.push(p);
+    if (p.slug === 'thamel' || p.slug === 'dang' || p.slug === 'patan') continue; // a neighbourhood, or the same spot as another entry (Ghorahi, Lalitpur)
+    out.push(TOWN_NAMES[p.slug] ? { ...p, name: TOWN_NAMES[p.slug] } : p);
   }
   return out;
 })();
@@ -285,6 +291,10 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
  * must line up with `places` or the whole parse is rejected.
  */
 export function parseNepalWeather(places: Place[], wx: unknown, aq: unknown): PlaceWeather[] {
+  // For a single location Open-Meteo answers with one object, not a list.
+  const single = places.length === 1;
+  if (single && wx && typeof wx === 'object' && !Array.isArray(wx)) wx = [wx];
+  if (single && aq && typeof aq === 'object' && !Array.isArray(aq)) aq = [aq];
   if (!Array.isArray(wx) || wx.length !== places.length) return [];
   const air = Array.isArray(aq) && aq.length === places.length ? aq : null;
   return places.map((p, i) => {

@@ -7,7 +7,7 @@ import { dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Petrol, Diesel & LPG Prices in Nepal Today — OnNepal Data',
+  title: 'Petrol, Diesel & LPG Prices in Nepal Today (पेट्रोल, डिजेल, ग्यास)',
   description: 'Nepal Oil Corporation retail fuel prices — petrol, diesel, kerosene, LP gas and jet fuel — for Kathmandu and every depot, with each price revision. Nepal open data.',
 };
 
