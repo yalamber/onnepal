@@ -7,13 +7,13 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getApprovedTrek } from '@/lib/db/queries/shared-treks';
 import { decodePolyline } from '@/lib/map/hash';
-import { trekTitle } from '@/lib/treks/copy';
+import { sharedTrekTitle } from '@/lib/treks/shared';
 import '../../treks.css';
 
 interface Props { params: Promise<{ slug: string }> }
 
-// Short: when a trek is taken down or withdrawn, its page should go within a minute.
-export const revalidate = 60;
+// Never cached: a trek that is taken down or withdrawn must stop being served at once.
+export const dynamic = 'force-dynamic';
 
 const m = (n: number) => `${n.toLocaleString('en-US')} m`;
 const km = (lengthM: number) => Math.round(lengthM / 100) / 10;
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trek = await load(slug);
   if (!trek) return { title: 'Trek not found', robots: { index: false } };
   return {
-    title: trekTitle(trek.name),
-    description: `${trek.name} in Nepal, ${km(trek.lengthM)} km: a recording shared by a member of OnNepal, with a map, an elevation profile and GPX and KML downloads.`,
+    title: sharedTrekTitle(trek.name, !!trek.stats && trek.stats.profile.length >= 2),
+    description: `${trek.name} in Nepal, ${km(trek.lengthM)} km: a recording shared by a member of OnNepal, with a map and GPX and KML downloads.`,
     alternates: { canonical: `https://onnepal.com/treks/shared/${trek.slug}` },
   };
 }
@@ -55,8 +55,8 @@ export default async function SharedTrekPage({ params }: Props) {
         <h1 className="t-display trek-title">{trek.name}</h1>
         <p className="trek-lead">
           {km(trek.lengthM)} km{trek.stats ? `, highest point ${m(trek.stats.highM)}` : ''}. Shared by {trek.by}.
-          {trek.note ? ` ${trek.note}` : ''}
         </p>
+        {trek.note && <p className="trek-quote">{trek.by} says: &ldquo;{trek.note}&rdquo;</p>}
 
         <div className="trek-actions">
           <a className="btn btn-primary" href={`/treks/shared/${trek.slug}.gpx`} download>Download GPX</a>
@@ -101,7 +101,7 @@ export default async function SharedTrekPage({ params }: Props) {
           For planning. Do not rely on it for navigation: trails change, and a recording carries its maker&rsquo;s detours and mistakes.
           Recording © {trek.by}, shared under the{' '}
           <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0</a> licence (credit &ldquo;{trek.by} via OnNepal&rdquo;).
-          Heights from Mapzen/AWS terrain tiles.{' '}
+          {trek.stats ? 'Heights from Mapzen/AWS terrain tiles. ' : ''}
           <Link href="/treks/suggest">Share a trek of your own</Link>.
         </p>
       </div>

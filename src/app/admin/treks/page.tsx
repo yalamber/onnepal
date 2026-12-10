@@ -53,6 +53,7 @@ export default function AdminTreksPage() {
     try {
       // Heights and the profile are read from the terrain tiles here, once, at approval.
       const stats = next === 'approved' ? await computeTrekStats(decodePolyline(row.geometry)).catch(() => null) : null;
+      if (next === 'approved' && !stats && !window.confirm('The heights could not be read from the terrain just now. Publish without an elevation profile? (Cancel to try again in a moment.)')) return;
       const res = await fetch(`/api/admin/treks/${encodeURIComponent(row.id)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },

@@ -3,7 +3,8 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-export function useRequireAuth(): { ready: boolean } {
+/** Sends signed-out visitors to sign in; with `next`, they come back to that path afterwards. */
+export function useRequireAuth(next?: string): { ready: boolean } {
   const [ready, setReady] = useState(false);
   const router = useRouter();
 
@@ -11,15 +12,15 @@ export function useRequireAuth(): { ready: boolean } {
     fetch('/api/auth/me')
       .then((res) => {
         if (!res.ok) {
-          router.replace('/login');
+          router.replace(next ? `/login?next=${encodeURIComponent(next)}` : '/login');
           return;
         }
         setReady(true);
       })
       .catch(() => {
-        router.replace('/login');
+        router.replace(next ? `/login?next=${encodeURIComponent(next)}` : '/login');
       });
-  }, [router]);
+  }, [router, next]);
 
   return { ready };
 }

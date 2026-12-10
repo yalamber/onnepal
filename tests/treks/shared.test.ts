@@ -4,8 +4,9 @@ import type { LngLat } from '@/lib/map/geo';
 import { parseTrackFile } from '@/lib/map/tracks';
 import {
   MAX_PENDING_SUGGESTIONS, MIN_SHARED_TREK_M, cleanTrekName, cleanTrekNote, cleanTrekStats,
-  sharedTrekFileRequest, sharedTrekGpx, sharedTrekKml, sharedTrekSlug,
+  cleanCreditName, sharedTrekFileRequest, sharedTrekGpx, sharedTrekKml, sharedTrekSlug, sharedTrekTitle,
 } from '@/lib/treks/shared';
+import { sharedTreksMissing } from '@/lib/db/queries/shared-treks';
 
 const parseXml = (t: string) => new DOMParser().parseFromString(t, 'text/xml') as unknown as Document;
 
@@ -75,5 +76,32 @@ describe('downloads of a shared trek', () => {
     for (const bad of ['/treks/shared/a.txt', '/treks/shared/../x.gpx', '/treks/shared/A.gpx', '/treks/shared/a/b.gpx', '/treks/pikey.gpx', '/treks/shared/.gpx']) {
       expect(sharedTrekFileRequest(bad), bad).toBeNull();
     }
+  });
+});
+
+describe('the credit name is fixed when the trek is sent', () => {
+  test('tidied, never empty, never longer than 80 characters, no control characters', () => {
+    expect(cleanCreditName('  Asha   Rai ')).toBe('Asha Rai');
+    expect(cleanCreditName('Asha\u0000\u0007 Rai')).toBe('Asha Rai');
+    expect(cleanCreditName('x'.repeat(200))).toHaveLength(80);
+    expect(cleanCreditName('')).toBe('a member');
+    expect(cleanCreditName(null)).toBe('a member');
+  });
+});
+
+describe('sharedTrekTitle', () => {
+  test('promises an elevation profile only when there is one', () => {
+    expect(sharedTrekTitle('Pikey Peak', true)).toBe('Pikey Peak trek: map, elevation profile and GPX');
+    expect(sharedTrekTitle('Pikey Peak', false)).toBe('Pikey Peak trek: map and GPX');
+    expect(sharedTrekTitle('Dudh Kunda Trek', false)).toBe('Dudh Kunda Trek: map and GPX');
+  });
+});
+
+describe('sharedTreksMissing', () => {
+  test('recognises the table not being there yet, through a wrapping error too', () => {
+    expect(sharedTreksMissing(new Error('D1_ERROR: no such table: trek_suggestions: SQLITE_ERROR'))).toBe(true);
+    expect(sharedTreksMissing(new Error('Failed query', { cause: new Error('no such table: trek_suggestions') }))).toBe(true);
+    expect(sharedTreksMissing(new Error('no such table: users'))).toBe(false);
+    expect(sharedTreksMissing('no such table: trek_suggestions')).toBe(false);
   });
 });

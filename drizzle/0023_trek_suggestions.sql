@@ -7,6 +7,8 @@ CREATE TABLE IF NOT EXISTS `trek_suggestions` (
 	`slug` text NOT NULL,
 	`name` text NOT NULL,
 	`note` text,
+	`credit_name` text NOT NULL,
+	`agreed_at` integer NOT NULL,
 	`geometry` text NOT NULL,
 	`point_count` integer NOT NULL,
 	`length_m` integer NOT NULL,

@@ -30,6 +30,23 @@ export function cleanTrekNote(raw: unknown): string | null {
   return note.length <= MAX_TREK_NOTE ? note : null;
 }
 
+/**
+ * The name a trek is credited to, fixed when it is sent: the member's
+ * display name at that moment, tidied. A later change of display name does
+ * not alter a published credit (and so cannot put unreviewed text on a
+ * published page).
+ */
+export function cleanCreditName(raw: unknown): string {
+  if (typeof raw !== 'string') return 'a member';
+  const name = raw.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).trim();
+  return name || 'a member';
+}
+
+/** The page title: promises an elevation profile only when there is one. */
+export function sharedTrekTitle(name: string, hasProfile: boolean): string {
+  return `${name}${/trek|trail/i.test(name) ? '' : ' trek'}: ${hasProfile ? 'map, elevation profile and GPX' : 'map and GPX'}`;
+}
+
 /** A readable address that cannot collide: the name plus the start of the id. */
 export function sharedTrekSlug(name: string, id: string): string {
   const tail = id.replace(/[^a-z0-9]/gi, '').slice(0, 6).toLowerCase();

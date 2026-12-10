@@ -21,10 +21,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const stats = body.status === 'approved' ? cleanTrekStats(body.stats) : null;
     const row = await reviewSuggestion(auth.db, id, auth.session.userId, body.status, stats);
     if (!row) return json({ error: 'Not found' }, 404);
+    if (row.was === body.status) return json({ ok: true, slug: row.slug }); // nothing changed: no second notification
 
     await createNotification(auth.db, body.status === 'approved'
       ? { userId: row.userId, type: 'trek_approved', title: 'Your trek is published', body: `"${row.name}" is now on OnNepal.`, linkHref: `/treks/shared/${row.slug}` }
-      : { userId: row.userId, type: 'trek_rejected', title: 'Your trek was not published', body: `"${row.name}" wasn’t approved. You can send a corrected recording.`, linkHref: '/treks/suggest' },
+      : row.was === 'approved'
+        ? { userId: row.userId, type: 'trek_rejected', title: 'Your trek was taken down', body: `"${row.name}" is no longer on OnNepal. You can send a corrected recording.`, linkHref: '/treks/suggest' }
+        : { userId: row.userId, type: 'trek_rejected', title: 'Your trek was not published', body: `"${row.name}" wasn’t approved. You can send a corrected recording.`, linkHref: '/treks/suggest' },
     ).catch((e) => console.error('[api/admin/treks] notify failed', e));
     return json({ ok: true, slug: row.slug });
   } catch (error) {

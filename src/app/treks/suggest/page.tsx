@@ -22,7 +22,7 @@ function boundsOf(points: LngLat[]): [number, number, number, number] {
 }
 
 export default function SuggestTrekPage() {
-  const { ready } = useRequireAuth();
+  const { ready } = useRequireAuth('/treks/suggest');
   const [points, setPoints] = useState<LngLat[] | null>(null);
   const [name, setName] = useState('');
   const [note, setNote] = useState('');
@@ -67,7 +67,7 @@ export default function SuggestTrekPage() {
       const res = await fetch('/api/treks/suggestions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: cleanName, note: cleanNote, geometry: encodePolyline(fitted.points) }),
+        body: JSON.stringify({ name: cleanName, note: cleanNote, geometry: encodePolyline(fitted.points), agreed: true }),
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) return setMessage({ kind: 'error', text: data.error || 'It could not be sent. Try again.' });
@@ -125,8 +125,8 @@ export default function SuggestTrekPage() {
                 <label className="trek-check">
                   <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
                   <span>
-                    This is my own recording, or I have the right to share it. OnNepal may publish it with my display name for anyone
-                    to download and reuse, under the Creative Commons Attribution licence (CC BY 4.0).
+                    This is my own recording, or I have the right to share it. OnNepal may publish it, credited to my display name
+                    as it is today, for anyone to download and reuse under the Creative Commons Attribution licence (CC BY 4.0).
                   </span>
                 </label>
                 <div className="trek-actions">
@@ -159,7 +159,8 @@ export default function SuggestTrekPage() {
 
         <p className="trek-source">
           A shared trek is checked for obvious problems (wrong place, not a trek, someone else&rsquo;s file) but not walked,
-          and its page says so. You can withdraw it at any time from this page.
+          and its page says so. You can withdraw it at any time from this page: its page and downloads go at once, though
+          copies people have already downloaded stay under the licence.
         </p>
       </div>
     </main>

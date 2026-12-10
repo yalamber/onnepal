@@ -517,6 +517,10 @@ export const trekSuggestions = sqliteTable('trek_suggestions', {
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
   note: text('note'),
+  // The member's display name when they sent it: what the trek is credited to.
+  creditName: text('credit_name').notNull(),
+  // When they confirmed it is theirs to share under CC BY 4.0 (epoch seconds).
+  agreedAt: integer('agreed_at').notNull(),
   geometry: text('geometry').notNull(), // encoded polyline, precision 5
   pointCount: integer('point_count').notNull(),
   lengthM: integer('length_m').notNull(),

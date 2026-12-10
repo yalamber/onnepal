@@ -5,6 +5,7 @@
 .trek-crumb a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .trek-title { font-size: clamp(32px, 5vw, 56px); line-height: 1.04; margin-top: 10px; overflow-wrap: anywhere; }
 .trek-deva { font-size: 18px; color: var(--ink-500); margin-top: 6px; }
+.trek-quote { font-size: 16px; line-height: 1.5; color: var(--ink-700); margin-top: 10px; max-width: 62ch; }
 .trek-lead { font-size: 18px; line-height: 1.5; color: var(--ink-700); margin-top: 14px; max-width: 62ch; }
 
 .trek-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
