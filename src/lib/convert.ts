@@ -10,6 +10,20 @@ export interface Quote {
   unit: number;
 }
 
+/**
+ * A typed amount as a number: spaces and grouping commas are dropped
+ * ("1,000", "12,50,000"); a single comma followed by one or two digits is a
+ * decimal comma ("12,5"). Null for anything that is not a non-negative number.
+ */
+export function parseAmount(text: string): number | null {
+  let t = text.replace(/\s/g, '');
+  if (t === '') return null;
+  t = /^\d+,\d{1,2}$/.test(t) ? t.replace(',', '.') : t.replace(/,/g, '');
+  if (!/^\d*\.?\d+$|^\d+\.$/.test(t)) return null;
+  const n = Number(t);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
 const ok = (n: number) => Number.isFinite(n) && n >= 0;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 

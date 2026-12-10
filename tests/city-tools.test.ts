@@ -1,24 +1,32 @@
 import { describe, test, expect } from 'vitest';
-import { treksNear } from '@/lib/treks/near';
-import { fromNpr, toNpr } from '@/lib/convert';
+import { treksNearCity } from '@/lib/treks/near';
+import { fromNpr, parseAmount, toNpr } from '@/lib/convert';
 import { festivalsIcs } from '@/lib/festivals-ics';
 import type { Festival } from '@/lib/festivals';
 
-describe('treksNear', () => {
-  test('finds treks around a city, nearest first, with the distance', () => {
-    const near = treksNear(28.2096, 83.9856, 40); // Pokhara
+describe('treksNearCity (true distance to the mapped line)', () => {
+  const slugs = (city: string) => treksNearCity(city).map((n) => n.trek.slug);
+  test('nearest first, each within 40 km, with the distance', () => {
+    const near = treksNearCity('pokhara');
     expect(near.length).toBeGreaterThan(0);
-    expect(near.map((n) => n.trek.slug)).toContain('annapurna-base-camp-trek');
     for (let i = 1; i < near.length; i++) expect(near[i].km).toBeGreaterThanOrEqual(near[i - 1].km);
     expect(near.every((n) => n.km <= 40)).toBe(true);
+    expect(slugs('pokhara')).toContain('annapurna-base-camp-trek');
   });
-  test('Everest Base Camp is near Lukla and not near Kathmandu', () => {
-    expect(treksNear(27.6857, 86.7278, 20).map((n) => n.trek.slug)).toContain('everest-base-camp-trek');
-    expect(treksNear(27.7172, 85.324, 40).map((n) => n.trek.slug)).not.toContain('everest-base-camp-trek');
+  test('Everest Base Camp starts at Lukla and is nowhere near Kathmandu', () => {
+    const ebc = treksNearCity('lukla').find((n) => n.trek.slug === 'everest-base-camp-trek');
+    expect(ebc?.km).toBeLessThanOrEqual(2);
+    expect(slugs('kathmandu')).not.toContain('everest-base-camp-trek');
   });
-  test('nothing near a point far from any trek; the list can be capped', () => {
-    expect(treksNear(26.45, 87.27, 20)).toEqual([]); // Biratnagar plain
-    expect(treksNear(28.2096, 83.9856, 200, 3)).toHaveLength(3);
+  test('a trek whose box comes close but whose line does not is left out', () => {
+    expect(slugs('damauli')).not.toContain('manaslu-circuit'); // the line is about 53 km away
+    const fromPokhara = treksNearCity('pokhara', 20).find((n) => n.trek.slug === 'annapurna-circuit');
+    if (fromPokhara) expect(fromPokhara.km).toBeGreaterThan(15); // about 23 km, not 5
+  });
+  test('nothing for a plains city far from any trek, for a city abroad, or an unknown name', () => {
+    expect(treksNearCity('biratnagar')).toEqual([]);
+    expect(treksNearCity('sydney')).toEqual([]);
+    expect(treksNearCity('nope')).toEqual([]);
   });
 });
 
@@ -32,6 +40,15 @@ describe('currency conversion at Nepal Rastra Bank reference rates', () => {
   test('rupees into foreign money uses the selling rate', () => {
     expect(fromNpr(9780, aud)).toBe(100);
     expect(fromNpr(956, jpy)).toBe(1000);
+  });
+  test('reads amounts the way people type them', () => {
+    expect(parseAmount('1,000')).toBe(1000);
+    expect(parseAmount('12,50,000')).toBe(1250000); // Nepali grouping
+    expect(parseAmount(' 1 000.5 ')).toBe(1000.5);
+    expect(parseAmount('12,5')).toBe(12.5); // a decimal comma
+    expect(parseAmount('')).toBeNull();
+    expect(parseAmount('abc')).toBeNull();
+    expect(parseAmount('-5')).toBeNull();
   });
   test('bad input gives nothing rather than NaN', () => {
     expect(toNpr(Number.NaN, aud)).toBeNull();
@@ -62,6 +79,11 @@ describe('festivalsIcs', () => {
     expect(ics).toContain('URL:https://onnepal.com/festival/dashain');
     expect(ics.split('\r\n').length).toBeGreaterThan(15);
     expect(ics.replace(/\r\n/g, '')).not.toContain('\n');
+  });
+  test('semicolons and backslashes in text are escaped', () => {
+    const odd = festivalsIcs([{ ...festivals[0], name: 'A; B', blurb: 'Tika; feasts \\ kites' }], new Date('2026-12-10T05:00:00Z'));
+    expect(odd).toContain('SUMMARY:A\\; B (दशैं)');
+    expect(odd).toContain('DESCRIPTION:Tika\\; feasts \\\\ kites');
   });
   test('no line is longer than 75 bytes (long descriptions are folded)', () => {
     const long = festivalsIcs([{ ...festivals[0], blurb: 'x'.repeat(300) }], new Date('2026-12-10T05:00:00Z'));

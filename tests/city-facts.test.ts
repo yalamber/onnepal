@@ -32,6 +32,11 @@ describe('cityFacts', () => {
       lukla: 'Solukhumbu', jomsom: 'Mustang', mustang: 'Mustang', manang: 'Manang', damauli: 'Tanahu', besisahar: 'Lamjung',
       charikot: 'Dolakha', nagarkot: 'Bhaktapur', thamel: 'Kathmandu', palpa: 'Palpa', kapilvastu: 'Kapilbastu', bardiya: 'Bardiya',
       solukhumbu: 'Solukhumbu', darchula: 'Darchula', dailekh: 'Dailekh', malangwa: 'Sarlahi', lekhnath: 'Kaski', daman: 'Makawanpur',
+      // Names shared with a municipality elsewhere, or with a different centre: placed by hand.
+      patan: 'Lalitpur', tatopani: 'Myagdi', dang: 'Dang',
+      siddharthanagar: 'Rupandehi', tansen: 'Palpa', dhankuta: 'Dhankuta', rajbiraj: 'Saptari', lahan: 'Siraha', gaur: 'Rautahat',
+      kalaiya: 'Bara', mechinagar: 'Jhapa', banepa: 'Kabhrepalanchok', dhulikhel: 'Kabhrepalanchok', bandipur: 'Tanahu',
+      tikapur: 'Kailali', bhadrapur: 'Jhapa', birtamod: 'Jhapa', inaruwa: 'Sunsari', bidur: 'Nuwakot', waling: 'Syangja',
     };
     for (const [slug, district] of Object.entries(expected)) expect(cityFacts(slug)?.district, slug).toBe(district);
   });
@@ -39,5 +44,12 @@ describe('cityFacts', () => {
     expect(cityFacts('sydney')).toBeNull();
     expect(cityFacts('nope')).toBeNull();
     expect(cityFacts('__proto__')).toBeNull();
+  });
+});
+
+describe('hill towns sit at their bazaar, not the middle of the municipality', () => {
+  test('Bandipur and Dhulikhel', () => {
+    expect(cityFacts('bandipur')!.elevationM).toBeGreaterThan(900);
+    expect(cityFacts('dhulikhel')!.elevationM).toBeGreaterThan(1400);
   });
 });

@@ -10,10 +10,10 @@ export interface CityFacts {
   municipality: string | null;
   district: string;
   province: string;
-  /** Metres above sea level at the city's reference point; null if unread. */
+  /** Metres above sea level at the town's point in CITY_COORDS; null if unread. */
   elevationM: number | null;
-  /** [lon, lat] for cities placed by their municipality rather than by hand. */
-  at?: [number, number];
+  /** Treks whose mapped line comes within 40 km: [slug, km to the nearest part of the line], nearest first. */
+  near: Array<[string, number]>;
 }
 
 const facts = data as unknown as Record<string, CityFacts>;

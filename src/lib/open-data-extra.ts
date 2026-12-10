@@ -99,6 +99,11 @@ function withCoords(pairs: Array<[string, string]>): Place[] {
 
 export const WEATHER_PLACES: Place[] = withCoords(WEATHER_SLUGS);
 
+/** City pages named after a district are measured from, and called by, their town. */
+const TOWN_NAMES: Record<string, string> = {
+  palpa: 'Tansen', kapilvastu: 'Taulihawa', bardiya: 'Gulariya', solukhumbu: 'Salleri', mustang: 'Lo Manthang',
+};
+
 /** Every Nepal place we have coordinates for — reference points for "near X". */
 const REFERENCE_PLACES: Place[] = (() => {
   const seen = new Set<string>();
@@ -106,8 +111,8 @@ const REFERENCE_PLACES: Place[] = (() => {
   for (const p of [...WEATHER_PLACES, ...withCoords(NEPAL_CITIES.map((c) => [c.slug, c.name]))]) {
     if (seen.has(p.slug)) continue;
     seen.add(p.slug);
-    if (p.slug === 'thamel') continue; // a neighbourhood of Kathmandu, not a town to measure from
-    out.push(p);
+    if (p.slug === 'thamel' || p.slug === 'dang' || p.slug === 'patan') continue; // a neighbourhood, or the same spot as another entry (Ghorahi, Lalitpur)
+    out.push(TOWN_NAMES[p.slug] ? { ...p, name: TOWN_NAMES[p.slug] } : p);
   }
   return out;
 })();

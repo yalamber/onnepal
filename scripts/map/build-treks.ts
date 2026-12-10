@@ -29,7 +29,6 @@ const INDEX = new URL('../../src/lib/treks/index.json', import.meta.url);
 const IDS = new URL('../../src/lib/treks/ids.json', import.meta.url);
 const PLACES = new URL('../../public/map-assets/places.json', import.meta.url);
 const CURATION = new URL('./trek-curation.json', import.meta.url);
-const UA = { 'User-Agent': 'OnNepalBot/1.0 (+https://onnepal.com/about)' };
 
 const MIN_KM = 3;
 const MIN_INSIDE = 0.9;

@@ -1,6 +1,6 @@
 import type { Festival } from './festivals';
 
-const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const ymd = (iso: string) => iso.replace(/-/g, '');
 
 /** The day after an ISO date, as YYYYMMDD (an all-day event's end is exclusive). */

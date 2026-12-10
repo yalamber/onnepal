@@ -1,18 +1,16 @@
-import { haversineMeters } from '@/lib/map/geo';
-import { TREKS, type TrekEntry } from './index';
+import { cityFacts } from '@/lib/city-facts';
+import { trekBySlug, type TrekEntry } from './index';
 
 /**
- * Treks whose mapped area comes within `km` of a point, nearest first.
- * Distance is to the nearest edge of the trek's bounding box, so it is a
- * "reaches about this close" figure, not a walking distance.
+ * Treks whose mapped line comes within about 40 km of a Nepal city, nearest
+ * first. Distances are straight-line kilometres to the nearest part of the
+ * line, worked out from the trek geometry by scripts/map/build-city-facts.ts.
  */
-export function treksNear(lat: number, lon: number, km: number, limit = 8): Array<{ trek: TrekEntry; km: number }> {
+export function treksNearCity(citySlug: string, limit = 6): Array<{ trek: TrekEntry; km: number }> {
   const out: Array<{ trek: TrekEntry; km: number }> = [];
-  for (const trek of TREKS) {
-    const [w, s, e, n] = trek.bbox;
-    const nearest: [number, number] = [Math.min(e, Math.max(w, lon)), Math.min(n, Math.max(s, lat))];
-    const d = haversineMeters([lon, lat], nearest) / 1000;
-    if (d <= km) out.push({ trek, km: Math.round(d) });
+  for (const [slug, km] of cityFacts(citySlug)?.near ?? []) {
+    const trek = trekBySlug(slug);
+    if (trek) out.push({ trek, km });
   }
-  return out.sort((a, b) => a.km - b.km || b.trek.lengthKm - a.trek.lengthKm).slice(0, limit);
+  return out.slice(0, limit);
 }

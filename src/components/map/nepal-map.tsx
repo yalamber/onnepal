@@ -139,7 +139,7 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
       const em = embedRef.current;
       // Read now: the first map movement rewrites the link, dropping `trek=`.
       const trekSlug = em ? null : trekSlugFromHash(window.location.hash);
-      // Embedded: terrain base (it is a trek), nothing else switched on, fitted to the lines.
+      // Embedded: the base map and overlays the page asks for (terrain and none by default), fitted to its box.
       const start = em ? { ...DEFAULT_STATE, base: em.base ?? ('terrain' as BaseKey), overlays: em.overlays ?? ([] as OverlayKey[]), tracks: [] as LngLat[][], fit: true } : initialState();
       const fitTo: [[number, number], [number, number]] = em ? [[em.bbox[0], em.bbox[1]], [em.bbox[2], em.bbox[3]]] : NEPAL_BOUNDS;
       setBase(start.base);

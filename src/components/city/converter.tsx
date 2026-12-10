@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { fromNpr, toNpr, type Quote } from '@/lib/convert';
+import { fromNpr, parseAmount, toNpr, type Quote } from '@/lib/convert';
 
 /** Two linked boxes: local money on one side, rupees on the other, at NRB reference rates. */
 export function Converter({ currency, quote, rateDate }: { currency: string; quote: Quote; rateDate: string }) {
@@ -10,13 +10,15 @@ export function Converter({ currency, quote, rateDate }: { currency: string; quo
 
   const onForeign = (v: string) => {
     setForeign(v);
-    const n = toNpr(Number(v), quote);
-    setRupees(v.trim() === '' || n == null ? '' : String(n));
+    const amount = parseAmount(v);
+    const n = amount == null ? null : toNpr(amount, quote);
+    setRupees(n == null ? '' : String(n));
   };
   const onRupees = (v: string) => {
     setRupees(v);
-    const n = fromNpr(Number(v), quote);
-    setForeign(v.trim() === '' || n == null ? '' : String(n));
+    const amount = parseAmount(v);
+    const n = amount == null ? null : fromNpr(amount, quote);
+    setForeign(n == null ? '' : String(n));
   };
 
   return (
@@ -34,7 +36,7 @@ export function Converter({ currency, quote, rateDate }: { currency: string; quo
       </div>
       <p>
         Nepal Rastra Bank reference rates for {rateDate}: a bank buys {quote.unit} {currency} at रू {quote.buy.toFixed(2)} and sells at रू {quote.sell.toFixed(2)}.
-        {' '}{currency} to rupees uses the buying rate; rupees to {currency} the selling rate. Banks and remittance companies set their own rates and fees, so expect a small difference.
+        {' '}{currency} to rupees uses the buying rate; rupees to {currency} the selling rate. These are reference rates, not an offer: banks and remittance companies use their own rate and charge fees, so what arrives will be less.
       </p>
     </div>
   );

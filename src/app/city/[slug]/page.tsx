@@ -13,14 +13,15 @@ import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
 import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
-import { treksNear } from '@/lib/treks/near';
+import { treksNearCity } from '@/lib/treks/near';
 import { CityMap } from '@/components/city/city-map';
 import { Converter } from '@/components/city/converter';
 import './../city.css';
 
 // Local conditions come from Open-Meteo at render time; one rate-limited
 // refresh per revalidation window, never per request.
-export const revalidate = 900;
+// Hourly: the forecast and the rate do not need more, and each render asks Open-Meteo.
+export const revalidate = 3600;
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -78,7 +79,7 @@ export default async function CityPage({ params }: Props) {
   const conditions = wx && wx.tempC != null ? { tempC: wx.tempC, weatherCode: wx.weatherCode ?? 0, aqi: wx.aqi } : null;
   const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
   const facts = known ? cityFacts(slug) : null;
-  const nearbyTreks = known && coords ? treksNear(coords.lat, coords.lon, 40, 6) : [];
+  const nearbyTreks = known ? treksNearCity(slug) : [];
 
   // Diaspora: the corridor currency's NRB rate ("what your earnings are worth today").
   const currency = abroad ? countryCurrency(abroad.country) : null;
@@ -179,14 +180,14 @@ export default async function CityPage({ params }: Props) {
                   {facts.elevationM != null && <div><dt>Elevation</dt><dd>{facts.elevationM.toLocaleString('en-US')} m</dd></div>}
                 </dl>
                 <p className="city-note">
-                  Boundaries from Open Knowledge Nepal; elevation from a terrain model at the town&rsquo;s reference point, so the
-                  figure for a hill town can differ from the bazaar or the viewpoint.
+                  Boundaries from Open Knowledge Nepal. Elevation is read from a terrain model at one point in the town, so a
+                  hill town&rsquo;s bazaar, bus park and viewpoint can each differ from it by a hundred metres or more.
                 </p>
               </section>
             )}
             {forecast.length > 0 && (
               <section className="city-section" aria-labelledby="city-forecast-h">
-                <h2 id="city-forecast-h">Weather, next {forecast.length} days</h2>
+                <h2 id="city-forecast-h">{forecast.length}-day forecast</h2>
                 <table className="city-forecast">
                   <thead>
                     <tr><th scope="col">Day</th><th scope="col">Sky</th><th scope="col" className="num">High / low</th><th scope="col" className="num">Rain</th></tr>
@@ -215,21 +216,23 @@ export default async function CityPage({ params }: Props) {
               {nearbyTreks.map(({ trek, km }) => (
                 <li key={trek.slug}>
                   <Link href={`/treks/${trek.slug}`}>{trek.name}</Link>
-                  <span>{trek.lengthKm} km{trek.highM != null ? `, up to ${trek.highM.toLocaleString('en-US')} m` : ''}{km > 0 ? `, about ${km} km away` : ''}</span>
+                  <span>{trek.lengthKm} km{trek.highM != null ? `, up to ${trek.highM.toLocaleString('en-US')} m` : ''}, {km < 1 ? 'passes through or beside the town' : `about ${km} km away`}</span>
                 </li>
               ))}
             </ul>
             <p className="city-note">
-              Routes mapped in OpenStreetMap that come within about 40 km of {city}; distances are to the nearest part of the route, in a straight line.{' '}
+              Routes mapped in OpenStreetMap whose line comes within about 40 km of {city}. Distances are in a straight line to the nearest mapped part of the route, which is not always where the trek starts.{' '}
               <Link href="/treks">All treks</Link>
             </p>
           </section>
         )}
 
-        {abroad && rate && currency && numbersSnap?.numbers.forex && (
+        {abroad && (
           <section className="city-section" aria-labelledby="city-money-h">
-            <h2 id="city-money-h">{currency} and Nepali rupees</h2>
-            <Converter currency={currency} quote={{ buy: rate.buy, sell: rate.sell, unit: rate.unit }} rateDate={numbersSnap.numbers.forex.date} />
+            <h2 id="city-money-h">{rate && currency ? `${currency} and Nepali rupees` : 'Rates and dates'}</h2>
+            {rate && currency && numbersSnap?.numbers.forex && (
+              <Converter currency={currency} quote={{ buy: rate.buy, sell: rate.sell, unit: rate.unit }} rateDate={numbersSnap.numbers.forex.date} />
+            )}
             <p className="city-links">
               <Link href="/data/forex">All rates and 30-day trends</Link>
               <a href="/festivals.ics">Add Nepal&rsquo;s festivals to your calendar</a>
