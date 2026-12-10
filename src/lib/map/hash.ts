@@ -170,3 +170,17 @@ export function decodeState(hash: string): Partial<MapState> {
   }
   return out;
 }
+
+/**
+ * The id of a saved route to open (`#r=<id>`), or null. Read once on load;
+ * it is not part of the map state and is never written back into the link.
+ */
+export function savedRouteIdFromHash(hash: string): string | null {
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+  for (const part of raw.split('&')) {
+    if (!part.startsWith('r=')) continue;
+    const id = part.slice(2);
+    return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? id : null;
+  }
+  return null;
+}

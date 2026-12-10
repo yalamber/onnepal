@@ -103,3 +103,15 @@ export function simplifyToCap(points: LngLat[], cap = MAX_ROUTE_POINTS): { point
   }
   return { points: [points[0], points[points.length - 1]], simplified: true };
 }
+
+/**
+ * The saved route a line on the map most likely is: same number of points
+ * and same length to the metre. Used after a reload, when routes come back
+ * from the link without their account id. `taken` holds ids already linked
+ * to another line.
+ */
+export function matchSavedRoute(points: LngLat[], routes: SavedRouteSummary[], taken: Set<string>): SavedRouteSummary | null {
+  if (points.length < 2) return null;
+  const lengthM = Math.round(lineLengthMeters(points));
+  return routes.find((r) => !taken.has(r.id) && r.pointCount === points.length && r.lengthM === lengthM) ?? null;
+}

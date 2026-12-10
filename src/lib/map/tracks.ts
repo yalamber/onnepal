@@ -9,6 +9,10 @@ export interface Track {
   id: string;
   name: string;
   points: LngLat[];
+  /** Id of this route in the member's account, once saved. */
+  savedId?: string;
+  /** Edited since it was last saved. */
+  dirty?: boolean;
 }
 
 type Format = 'gpx' | 'kml' | 'geojson' | null;

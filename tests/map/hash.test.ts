@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { DEFAULT_STATE, NEPAL_BOUNDS, hasExplicitView, encodePolyline, decodePolyline, encodeState, decodeState, type MapState } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, hasExplicitView, encodePolyline, decodePolyline, encodeState, decodeState, type MapState, savedRouteIdFromHash } from '@/lib/map/hash';
 import type { LngLat } from '@/lib/map/geo';
 
 describe('polyline', () => {
@@ -88,5 +88,19 @@ describe('starting view', () => {
     const [[w, s2], [e, n]] = NEPAL_BOUNDS;
     expect(w).toBeLessThanOrEqual(80.06); expect(e).toBeGreaterThanOrEqual(88.2);
     expect(s2).toBeLessThanOrEqual(26.35); expect(n).toBeGreaterThanOrEqual(30.47);
+  });
+});
+
+describe('savedRouteIdFromHash', () => {
+  test('reads the id of a saved route to open', () => {
+    expect(savedRouteIdFromHash('#map=7/28/84&r=abc_123')).toBe('abc_123');
+    expect(savedRouteIdFromHash('#r=00854fcb-ab43-4a76-8988-7b849c0eb591')).toBe('00854fcb-ab43-4a76-8988-7b849c0eb591');
+  });
+  test('ignores a missing, empty, malformed or overlong id', () => {
+    expect(savedRouteIdFromHash('#map=7/28/84')).toBeNull();
+    expect(savedRouteIdFromHash('#r=')).toBeNull();
+    expect(savedRouteIdFromHash('#r=a b')).toBeNull();
+    expect(savedRouteIdFromHash('#r=../x')).toBeNull();
+    expect(savedRouteIdFromHash('#r=' + 'x'.repeat(65))).toBeNull();
   });
 });
