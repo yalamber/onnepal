@@ -28,6 +28,12 @@ describe('retiredRedirect', () => {
     expect(r('shop.localhost:5180', '/')).toBe('http://localhost:5180/');
   });
 
+  test('the images host (R2: images and map tiles) is never redirected', () => {
+    expect(r('images.onnepal.com', '/')).toBeNull();
+    expect(r('images.onnepal.com', '/tiles/nepal-basemap.pmtiles')).toBeNull();
+    expect(r('images.onnepal.com', '/uploads/a.jpg')).toBeNull();
+  });
+
   test('www and the bare domain are not redirected; neither is a preview host', () => {
     expect(r('www.onnepal.com', '/map')).toBeNull();
     expect(r('onnepal.com', '/map')).toBeNull();

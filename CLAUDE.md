@@ -72,7 +72,7 @@ Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` 
 ## Cloudflare
 
 - D1 `onnepal-db` as `DB`; R2 `onnepal-images` as `IMAGES` and `TILES`; secret `JWT_SECRET`
-- Routes `onnepal.com/*` and `*.onnepal.com/*`; any subdomain other than `www` redirects to the main site
+- Routes `onnepal.com/*` and `*.onnepal.com` (root address only, so `images.onnepal.com/<key>` goes straight to R2). The root of any subdomain other than `www` and `images` redirects to the main site. Do not widen the subdomain route to `/*` without checking it does not take over the images host
 - Deploys automatically on push to `main` (Workers Builds). **Read the PR's "Workers Builds" check before merging**: a failed build does not deploy
 
 ## Design System

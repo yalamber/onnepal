@@ -10,6 +10,12 @@ const RETIRED_PREFIXES = [
 
 const APEX = 'onnepal.com';
 
+/**
+ * Subdomains that are not old business pages. `images` is the R2 bucket's
+ * public address (images and map tiles): it must never be redirected.
+ */
+const KEPT_SUBDOMAINS = new Set(['www', 'images']);
+
 /** Hosts that are the site itself; any other *.onnepal.com was a business page. */
 function subdomainOf(host: string): { sub: string; apexOrigin: string } | null {
   const [name, port] = host.toLowerCase().split(':');
@@ -28,7 +34,7 @@ function subdomainOf(host: string): { sub: string; apexOrigin: string } | null {
  */
 export function retiredRedirect(host: string, pathname: string): string | null {
   const sub = subdomainOf(host);
-  if (sub && sub.sub !== 'www') return `${sub.apexOrigin}/`;
+  if (sub && !KEPT_SUBDOMAINS.has(sub.sub)) return `${sub.apexOrigin}/`;
 
   const hit = RETIRED_PREFIXES.find((p) => pathname === p || pathname.startsWith(`${p}/`));
   if (!hit) return null;
