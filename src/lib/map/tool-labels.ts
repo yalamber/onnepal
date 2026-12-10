@@ -1,0 +1,15 @@
+/**
+ * The map's tool buttons: the word shown under each icon, and the fuller
+ * description used for the hover text and the spoken name. The description
+ * always contains the label, so what is seen and what is announced agree.
+ */
+export const TOOL_BUTTONS = {
+  measure: { label: 'Measure', description: 'Measure distance and area' },
+  route: { label: 'Draw', description: 'Draw a route and see its elevation profile' },
+  inspect: { label: 'What’s here', description: 'What’s here? Coordinates, elevation and municipality of a point' },
+  import: { label: 'Import', description: 'Import a GPX, KML or GeoJSON file' },
+  saved: { label: 'Saved', description: 'My saved routes' },
+  locate: { label: 'Locate', description: 'Locate me on the map' },
+} as const satisfies Record<string, { label: string; description: string }>;
+
+export type ToolButtonKey = keyof typeof TOOL_BUTTONS;
