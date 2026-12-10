@@ -1,0 +1,108 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import NotFound from '@/app/not-found';
+import { ProfileChart } from '@/components/treks/profile-chart';
+import { SaveTrek } from '@/components/treks/save-trek';
+import { TrekMap } from '@/components/treks/trek-map';
+import { TREKS_BUILT, trekBySlug } from '@/lib/treks';
+import { completenessNote, factLine, listNames } from '@/lib/treks/copy';
+import '../treks.css';
+
+interface Props { params: Promise<{ slug: string }> }
+
+const m = (n: number | null) => (n == null ? '—' : `${n.toLocaleString('en-US')} m`);
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const trek = trekBySlug(slug);
+  if (!trek) return { title: 'Trek not found — OnNepal', robots: { index: false } };
+  return {
+    title: `${trek.name}: map, elevation profile and GPX — OnNepal`,
+    description: `${trek.name} in Nepal: ${factLine(trek)}. Map, elevation profile and free GPX and KML downloads, from OpenStreetMap.`,
+    alternates: { canonical: `https://onnepal.com/treks/${trek.slug}` },
+  };
+}
+
+export default async function TrekPage({ params }: Props) {
+  const { slug } = await params;
+  const trek = trekBySlug(slug);
+  if (!trek) return <NotFound />;
+
+  const note = completenessNote(trek);
+  const oneLine = trek.sections === 1;
+  const sameEnds = trek.start && trek.start === trek.end;
+  const built = new Date(`${TREKS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+  return (
+    <main>
+      <div className="trek-hero">
+        <p className="trek-crumb"><Link href="/treks">Treks of Nepal</Link>{trek.provinces.length > 0 && ` / ${listNames(trek.provinces)}`}</p>
+        <h1 className="t-display trek-title">{trek.name}</h1>
+        {trek.nameNe && <p className="trek-deva t-deva" lang="ne">{trek.nameNe}</p>}
+        <p className="trek-lead">{factLine(trek)}.</p>
+
+        <div className="trek-actions">
+          <a className="btn btn-primary" href={`/treks/${trek.slug}.gpx`} download>Download GPX</a>
+          <a className="btn btn-ghost" href={`/treks/${trek.slug}.kml`} download>Download KML</a>
+          <SaveTrek slug={trek.slug} name={trek.name} sections={trek.sections} />
+          <Link className="trek-link" href={`/map#trek=${trek.slug}`}>Open on the full map</Link>
+        </div>
+
+        {note && <p className="trek-note">{note}</p>}
+      </div>
+
+      <div className="trek-shell">
+        <TrekMap slug={trek.slug} bbox={trek.bbox} />
+
+        {trek.profile.length >= 2 && (
+          <section className="trek-section" aria-labelledby="profile-h">
+            <h2 id="profile-h">Elevation profile</h2>
+            <ProfileChart
+              profile={trek.profile}
+              label={oneLine ? 'Height along the trek' : `Height along the longest mapped section (${trek.longestKm} km)`}
+            />
+          </section>
+        )}
+
+        <section className="trek-section" aria-labelledby="facts-h">
+          <h2 id="facts-h">Facts</h2>
+          <dl className="trek-facts">
+            <dt>Length</dt>
+            <dd>{trek.lengthKm} km<small>Length of the line as mapped in OpenStreetMap{oneLine ? '' : `, in ${trek.sections} sections`}.</small></dd>
+            <dt>Highest point</dt>
+            <dd>{m(trek.highM)}</dd>
+            <dt>Lowest point</dt>
+            <dd>{m(trek.lowM)}</dd>
+            {trek.climbM != null && trek.descentM != null && (
+              <>
+                <dt>Climb and descent</dt>
+                <dd>
+                  About {m(trek.climbM)} up and {m(trek.descentM)} down
+                  <small>
+                    {oneLine ? 'In the direction the line is drawn; walked the other way, the two swap. ' : 'Summed over the mapped sections. '}
+                    Approximate: worked out from the terrain model.
+                  </small>
+                </dd>
+              </>
+            )}
+            {trek.districts.length > 0 && (<><dt>{trek.districts.length === 1 ? 'District' : 'Districts'}</dt><dd>{listNames(trek.districts)}</dd></>)}
+            {trek.protectedAreas.length > 0 && (<><dt>Passes through</dt><dd>{listNames(trek.protectedAreas)}</dd></>)}
+            {trek.start && (
+              <>
+                <dt>Ends of the line</dt>
+                <dd>{sameEnds ? <>Both in {trek.start}</> : <>{trek.start}<br />{trek.end}</>}{!oneLine && <small>Of the longest mapped section.</small>}</dd>
+              </>
+            )}
+          </dl>
+        </section>
+
+        <p className="trek-source">
+          For planning. Do not rely on it for navigation: trails change, and this line was drawn by volunteers.
+          Trek line © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, Open Database License
+          (<a href={`https://www.openstreetmap.org/relation/${trek.osmId}`} rel="noopener">relation {trek.osmId}</a>; improve it there and it improves here).
+          Heights from Mapzen/AWS terrain tiles. Data as of {built}.
+        </p>
+      </div>
+    </main>
+  );
+}

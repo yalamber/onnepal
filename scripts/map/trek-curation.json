@@ -1,11 +1,51 @@
 {
   "//": "Hand-kept decisions about OpenStreetMap hiking relations, keyed by relation id. exclude: no page (give the reason). name: display name. partial: an unbroken line that is plainly only part of the trek.",
-  "17675930": { "exclude": "Everest North Col: a climbing route, and it lies in Tibet" },
-  "17822898": { "exclude": "Everest South Col: a climbing route, not a trek" },
-  "18216676": { "exclude": "a rural road (gramin sadak), not a trek" },
-  "19876603": { "exclude": "duplicate of Manaslu Circuit (1328173), which is longer" },
-  "19876645": { "exclude": "ambiguous duplicate of Annapurna Circuit (1187310)" },
-  "19875975": { "exclude": "duplicate of Kanchendjunga 2: Taplejung - Base Camp (12664914), which is longer" },
-  "17386992": { "exclude": "duplicate of Piplang to Siraanchaur (17388964), which is longer" },
-  "11109999": { "name": "Dhorpatan Trek" }
+  "17675930": {
+    "exclude": "Everest North Col: a climbing route, and it lies in Tibet"
+  },
+  "17822898": {
+    "exclude": "Everest South Col: a climbing route, not a trek"
+  },
+  "18216676": {
+    "exclude": "a rural road (gramin sadak), not a trek"
+  },
+  "19876603": {
+    "exclude": "duplicate of Manaslu Circuit (1328173), which is longer"
+  },
+  "19876645": {
+    "exclude": "ambiguous duplicate of Annapurna Circuit (1187310)"
+  },
+  "19875975": {
+    "exclude": "duplicate of Kanchendjunga 2: Taplejung - Base Camp (12664914), which is longer"
+  },
+  "17386992": {
+    "exclude": "duplicate of Piplang to Siraanchaur (17388964), which is longer"
+  },
+  "11109999": {
+    "name": "Dhorpatan Trek"
+  },
+  "//superroutes": "Treks OpenStreetMap stores as a 'superroute': a relation whose members are unnamed route relations. Listed by hand with their members (already present in map-build/treks.geojson), checked 2026-12-10.",
+  "superroutes": {
+    "1189003": {
+      "name": "Everest Base Camp Trek",
+      "members": [
+        20257603,
+        20257598,
+        20257597,
+        20257596
+      ]
+    },
+    "3777292": {
+      "name": "Three Passes Trek",
+      "members": [
+        20257603,
+        20257602,
+        20257601,
+        20257600,
+        19876374,
+        20257599,
+        20257598
+      ]
+    }
+  }
 }

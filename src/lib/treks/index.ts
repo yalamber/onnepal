@@ -12,7 +12,10 @@ export const TREKS: TrekEntry[] = index.treks;
 export const TREKS_BUILT: string = index.built;
 
 const bySlug = new Map(TREKS.map((t) => [t.slug, t]));
-const byOsmId = new Map(TREKS.map((t) => [t.osmId, t]));
+const byOsmId = new Map<number, TrekEntry>();
+// A leg shared by two treks leads to the first listed; a trek's own id always wins.
+for (const t of TREKS) for (const id of t.memberIds ?? []) if (!byOsmId.has(id)) byOsmId.set(id, t);
+for (const t of TREKS) byOsmId.set(t.osmId, t);
 
 export function trekBySlug(slug: string): TrekEntry | null {
   return bySlug.get(slug) ?? null;

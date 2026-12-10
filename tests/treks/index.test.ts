@@ -37,6 +37,19 @@ describe('the committed trek index', () => {
     expect(t?.districts).toContain('Gorkha');
     expect(t?.profile.length).toBeGreaterThan(50);
   });
+  test('treks OpenStreetMap stores as a route of routes are included: Everest Base Camp and Three Passes', () => {
+    const ebc = trekBySlug('everest-base-camp-trek');
+    expect(ebc?.lengthKm).toBeGreaterThan(45);
+    expect(ebc?.lengthKm).toBeLessThan(65);
+    expect(ebc?.highM).toBeGreaterThan(5200);
+    expect(ebc?.highM).toBeLessThan(5500);
+    expect(ebc?.memberIds).toContain(20257596);
+    expect(trekBySlug('three-passes-trek')?.lengthKm).toBeGreaterThan(80);
+  });
+  test('a line on the map that is one leg of such a trek leads to the trek', () => {
+    expect(trekByOsmId(20257596)?.slug).toBe('everest-base-camp-trek');
+    expect(trekByOsmId(1189003)?.slug).toBe('everest-base-camp-trek');
+  });
   test('an unknown slug finds nothing', () => {
     expect(trekBySlug('nope')).toBeNull();
     expect(trekBySlug('__proto__')).toBeNull();

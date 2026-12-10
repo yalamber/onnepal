@@ -38,7 +38,8 @@ const SAMPLE_STEP_M = 50;
 const PROFILE_POINTS = 120;
 const SIMPLIFY_DEG = 4.5e-5; // about 5 m
 
-type Curation = Record<string, { exclude?: string; name?: string; partial?: boolean } | string>;
+type Rule = { exclude?: string; name?: string; partial?: boolean };
+type Curation = Record<string, Rule | string | Record<string, { name: string; members: number[] }>> & { superroutes?: Record<string, { name: string; members: number[] }> };
 
 const readJson = <T,>(url: URL): T => JSON.parse(readFileSync(url, 'utf8')) as T;
 
@@ -102,7 +103,7 @@ async function main() {
   const curation = readJson<Curation>(CURATION);
   const rule = (id: number) => {
     const c = curation[String(id)];
-    return typeof c === 'object' ? c : {};
+    return typeof c === 'object' ? (c as Rule) : {};
   };
   const previous: Record<number, string> = {};
   if (existsSync(INDEX)) for (const t of readJson<TrekIndex>(INDEX).treks) previous[t.osmId] = t.slug;
@@ -114,19 +115,29 @@ async function main() {
 
   const source = readJson<FeatureCollection<MultiLineString>>(new URL('treks.geojson', BUILD));
   const dropped: string[] = [];
-  const kept: Array<{ f: Feature<MultiLineString>; osmId: number; name: string; sections: LngLat[][] }> = [];
+  const kept: Array<{ osmId: number; name: string; nameNe?: string; memberIds?: number[]; sections: LngLat[][] }> = [];
+  const byId = new Map(source.features.map((f) => [Number(f.properties?.osm_id), f as Feature<MultiLineString>]));
+  // Named relations, then the hand-listed routes of routes (whose legs are unnamed relations).
+  const candidates: Array<{ osmId: number; rawName: string; nameNe?: string; memberIds?: number[]; parts: LngLat[][] }> = [];
   for (const f of source.features) {
-    const osmId = Number(f.properties?.osm_id);
     const rawName = (f.properties?.name as string | null) ?? null;
-    if (!rawName) continue; // unnamed relations never had a search entry either
+    if (!rawName) continue; // an unnamed relation is at most a leg of a superroute
+    candidates.push({ osmId: Number(f.properties?.osm_id), rawName, nameNe: (f.properties?.name_ne as string | null) ?? undefined, parts: f.geometry.coordinates as LngLat[][] });
+  }
+  for (const [id, sr] of Object.entries(curation.superroutes ?? {})) {
+    const missing = sr.members.filter((m) => !byId.has(m));
+    if (missing.length) { dropped.push(`${sr.name} (${id}): legs missing from treks.geojson: ${missing.join(', ')}`); continue; }
+    candidates.push({ osmId: Number(id), rawName: sr.name, memberIds: sr.members, parts: sr.members.flatMap((m) => byId.get(m)!.geometry.coordinates as LngLat[][]) });
+  }
+  for (const { osmId, rawName, nameNe, memberIds, parts } of candidates) {
     const c = rule(osmId);
     if (c.exclude) { dropped.push(`${rawName} (${osmId}): ${c.exclude}`); continue; }
-    const sections = joinPieces(f.geometry.coordinates as LngLat[][]);
+    const sections = joinPieces(parts);
     const lengthM = sections.reduce((s, l) => s + lineLengthMeters(l), 0);
     if (lengthM < MIN_KM * 1000) { dropped.push(`${rawName} (${osmId}): only ${km1(lengthM)} km mapped`); continue; }
     const inside = shareInside(sections, pointInNepal);
     if (inside < MIN_INSIDE) { dropped.push(`${rawName} (${osmId}): ${Math.round(inside * 100)}% inside Nepal`); continue; }
-    kept.push({ f, osmId, name: c.name ?? rawName, sections });
+    kept.push({ osmId, name: c.name ?? rawName, nameNe, memberIds, sections });
   }
 
   const slugs = assignSlugs(kept.map((k) => ({ osmId: k.osmId, name: k.name })), previous);
@@ -134,17 +145,25 @@ async function main() {
   for (const k of kept) {
     const slug = slugs[k.osmId];
     const lengths = k.sections.map(lineLengthMeters);
-    const longest = k.sections[0];
-
     // Heights: every section sampled about every 50 m.
     let high: number | null = null;
     let low: number | null = null;
     let climb: number | null = 0;
     let descent: number | null = 0;
     let profile: Array<[number, number]> = [];
-    for (const [i, section] of k.sections.entries()) {
-      const samples = densify(section, SAMPLE_STEP_M, 100_000);
-      const elev = await sampleElevations(samples.map((s) => s.pt), getTile, DEM_ZOOM);
+    for (const [i, original] of k.sections.entries()) {
+      let section = original;
+      let samples = densify(section, SAMPLE_STEP_M, 100_000);
+      let elev = await sampleElevations(samples.map((s) => s.pt), getTile, DEM_ZOOM);
+      // A single-line trek is stored from its lower end, the way most are
+      // walked, so "climb" and the profile read the usual way round.
+      const known = elev.filter((v) => !Number.isNaN(v));
+      if (k.sections.length === 1 && known.length > 1 && known[0] > known[known.length - 1] + 50) {
+        section = [...original].reverse();
+        k.sections[i] = section;
+        samples = densify(section, SAMPLE_STEP_M, 100_000);
+        elev = await sampleElevations(samples.map((s) => s.pt), getTile, DEM_ZOOM);
+      }
       if (elev.every((v) => Number.isNaN(v))) { climb = descent = null; continue; }
       const stats = profileStats(elev, 7);
       high = high == null ? stats.max : Math.max(high, stats.max);
@@ -157,15 +176,15 @@ async function main() {
     }
     if (high == null) climb = descent = null;
 
+    const longest = k.sections[0]; // read after the heights pass, which may have turned it round
     const passed = passesThrough(k.sections, districts);
     const mid = longest[Math.floor(longest.length / 2)];
     let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
     for (const sec of k.sections) for (const [x, y] of sec) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y; }
 
     const c = rule(k.osmId);
-    const nameNe = (k.f.properties?.name_ne as string | null) ?? undefined;
     treks.push({
-      slug, osmId: k.osmId, name: k.name, ...(nameNe ? { nameNe } : {}),
+      slug, osmId: k.osmId, name: k.name, ...(k.nameNe ? { nameNe: k.nameNe } : {}), ...(k.memberIds ? { memberIds: k.memberIds } : {}),
       lengthKm: km1(lengths.reduce((a, b) => a + b, 0)),
       sections: k.sections.length,
       longestKm: km1(lengths[0]),
@@ -198,9 +217,14 @@ async function main() {
   writeFileSync(INDEX, JSON.stringify(index));
 
   // The search index: each trek entry learns its page.
-  const places = readJson<Place[]>(PLACES);
+  const superNames = new Set(treks.filter((t) => t.memberIds).map((t) => t.name));
+  const places = readJson<Place[]>(PLACES).filter((p) => !(p.kind === 'trek' && superNames.has(p.name)));
+  // Routes of routes are not in fetch-overlays' search entries: add them.
+  for (const t of treks.filter((x) => x.memberIds)) {
+    places.push({ name: t.name, kind: 'trek', lon: t.mid[0], lat: t.mid[1], bbox: t.bbox, detail: `Trek · ${t.lengthKm} km`, slug: t.slug });
+  }
   for (const p of places) {
-    if (p.kind !== 'trek') continue;
+    if (p.kind !== 'trek' || superNames.has(p.name)) continue;
     delete p.slug;
     const same = treks.filter((t) => t.name === p.name || source.features.some((f) => f.properties?.name === p.name && Number(f.properties?.osm_id) === t.osmId));
     const best = same.sort((a, b) => haversineMeters(a.mid, [p.lon, p.lat]) - haversineMeters(b.mid, [p.lon, p.lat]))[0];

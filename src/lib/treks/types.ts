@@ -7,6 +7,8 @@ export interface TrekEntry {
   osmId: number;
   name: string;
   nameNe?: string;
+  /** For a trek stored as a route of routes: the OpenStreetMap ids of its legs (the lines on the map carry these). */
+  memberIds?: number[];
   /** Length of all mapped sections together. */
   lengthKm: number;
   sections: number;

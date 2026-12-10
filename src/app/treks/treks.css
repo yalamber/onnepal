@@ -1,0 +1,53 @@
+/* Trek list and trek pages. Plain classes on the site's tokens (globals.css). */
+.trek-shell { max-width: 960px; margin: 0 auto; padding: 0 24px 96px; }
+.trek-hero { max-width: 960px; margin: 0 auto; padding: 48px 24px 20px; }
+.trek-crumb { font-size: 14px; color: var(--ink-500); }
+.trek-crumb a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.trek-title { font-size: clamp(32px, 5vw, 56px); line-height: 1.04; margin-top: 10px; overflow-wrap: anywhere; }
+.trek-deva { font-size: 18px; color: var(--ink-500); margin-top: 6px; }
+.trek-lead { font-size: 18px; line-height: 1.5; color: var(--ink-700); margin-top: 14px; max-width: 62ch; }
+
+.trek-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.trek-actions a.trek-link, .trek-saved a, .trek-note a, .trek-source a, .trek-list a, .trek-sort a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.trek-saved { font-size: 14px; color: var(--ink-700); }
+
+.trek-note { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--ink-200); border-left: 3px solid var(--ink-900); border-radius: var(--r-sm); font-size: 15px; line-height: 1.5; color: var(--ink-700); max-width: 72ch; }
+.trek-section { margin-top: 40px; }
+.trek-section > h2 { font-size: 15px; font-weight: 600; color: var(--ink-900); padding-bottom: 10px; border-bottom: 1px solid var(--ink-900); margin-bottom: 16px; }
+
+.trek-profile { margin: 0; }
+.trek-profile-box { position: relative; height: 170px; border-bottom: 1px solid var(--ink-200); }
+.trek-profile-box svg { display: block; width: 100%; height: 100%; }
+.trek-profile-area { fill: var(--accent-soft); }
+.trek-profile-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.trek-profile-y { position: absolute; left: 0; font-size: 12px; color: var(--ink-500); font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--paper) 82%, transparent); padding: 1px 4px; border-radius: var(--r-xs); }
+.trek-profile-y.is-top { top: 2px; }
+.trek-profile-y.is-bottom { bottom: 4px; }
+.trek-profile-x { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-500); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.trek-profile figcaption { font-size: 13px; color: var(--ink-500); margin-top: 10px; line-height: 1.5; max-width: 72ch; }
+
+.trek-facts { display: grid; grid-template-columns: minmax(120px, 200px) 1fr; margin: 0; }
+.trek-facts dt, .trek-facts dd { padding: 10px 0; border-bottom: 1px solid var(--ink-100); margin: 0; font-size: 15px; line-height: 1.45; }
+.trek-facts dt { color: var(--ink-500); padding-right: 16px; }
+.trek-facts dd { color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.trek-facts small { display: block; font-size: 13px; color: var(--ink-500); margin-top: 2px; }
+.trek-source { margin-top: 32px; font-size: 13px; line-height: 1.6; color: var(--ink-500); max-width: 72ch; }
+
+/* The list */
+.trek-sort { font-size: 14px; color: var(--ink-500); margin-top: 20px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.trek-sort [aria-current="true"] { color: var(--ink-900); font-weight: 600; text-decoration: none; }
+.trek-list { width: 100%; border-collapse: collapse; font-size: 15px; }
+.trek-list th { text-align: left; font-weight: 400; font-size: 13px; color: var(--ink-500); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink-200); }
+.trek-list td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--ink-100); vertical-align: baseline; }
+.trek-list .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trek-list th.num { text-align: right; }
+.trek-list td:last-child, .trek-list th:last-child { padding-right: 0; color: var(--ink-500); font-size: 13px; }
+.trek-list a { font-weight: 500; }
+
+@media (max-width: 640px) {
+  .trek-hero { padding-top: 32px; }
+  .trek-facts { grid-template-columns: 1fr; }
+  .trek-facts dt { border-bottom: 0; padding-bottom: 0; font-size: 13px; }
+  .trek-facts dd { padding-top: 2px; }
+  .trek-list .hide-narrow { display: none; }
+}
