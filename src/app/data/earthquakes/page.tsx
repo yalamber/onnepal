@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data';
@@ -48,7 +49,7 @@ export default async function EarthquakesPage() {
           Geological Survey&rsquo;s public-domain feed. For preparedness, not panic.
         </p>
         <p className="mt-4">
-          <a href="/map#o=provinces,quakes" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+          <Link href="/map#o=provinces,quakes" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</Link>
         </p>
       </div>
 

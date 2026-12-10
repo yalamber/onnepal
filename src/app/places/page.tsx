@@ -3,7 +3,6 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getPlaces, getPlacesCount } from '@/lib/db/queries/places';
 import PlacesClient from './places-client';
 import type { Metadata } from 'next';
-import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Places — Discover Hidden Gems in Nepal',
@@ -29,5 +28,5 @@ export default async function PlacesPage() {
     console.error('Places SSR error:', e);
   }
 
-  return (<><LegacyNotice /><PlacesClient initialData={initialData} /></>);
+  return <PlacesClient initialData={initialData} />;
 }

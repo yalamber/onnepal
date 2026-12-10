@@ -3,9 +3,8 @@ import { resolveCity } from '@/lib/helpers/city';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPlaces, getPlacesCount, createPlace } from '@/lib/db/queries/places';
-import { getSession } from '@/lib/auth/session';
+import { requireAdmin } from '@/lib/helpers/admin-auth';
 import { createPlaceSchema } from '@/lib/validators/listings';
-import { checkRateLimit, tooManyRequests } from '@/lib/rate-limit';
 
 export async function GET(request: NextRequest) {
   try {
@@ -36,13 +35,12 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    // Only admins add places: the site has no moderation queue for them.
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
+    const session = admin.session;
 
     const d1 = getD1Database();
-    const rl = await checkRateLimit(d1, 'place:create', session.userId, 5, 86400);
-    if (!rl.allowed) return tooManyRequests(86400);
-
     const body = await request.json();
     const validation = createPlaceSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ error: 'Invalid input', details: validation.error.flatten() }, { status: 400 });

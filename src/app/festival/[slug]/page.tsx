@@ -151,9 +151,9 @@ export default async function FestivalPage({ params }: Props) {
         <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="t-display" style={{ fontSize: 26 }}>Hosting something for {festival.name}?</h2>
-            <p className="text-[var(--ink-500)] mt-1">Post your event and it&rsquo;ll appear here and on the events calendar.</p>
+            <p className="text-[var(--ink-500)] mt-1">Gatherings for {festival.name} are listed on the events calendar.</p>
           </div>
-          <Link href="/events/post/new" className="btn btn-primary">Post an event →</Link>
+          <Link href="/events" className="btn btn-primary">See events</Link>
         </section>
       </div>
     </main>

@@ -5,7 +5,9 @@ import { Upload, X, Loader2, ChevronLeft, ChevronRight, Star } from 'lucide-reac
 // `imageUrl` lives in @/lib/image-utils so it stays a plain (non-client) helper
 // callable from server components. Re-exported here so existing
 // `import { imageUrl } from '@/components/image-upload'` callers keep working.
-export { imageUrl } from '@/lib/image-utils';
+import { imageUrl } from '@/lib/image-utils';
+
+export { imageUrl };
 
 interface ImageUploadProps {
   value: string[];
@@ -104,70 +106,6 @@ export function ImageUpload({ value, onChange, max = 5, label = 'Upload images' 
 
       {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
       <p className="text-xs text-gray-300 mt-1">JPEG, PNG, WebP, GIF. Max 5MB each.</p>
-    </div>
-  );
-}
-
-interface SingleImageUploadProps {
-  value: string | null;
-  onChange: (url: string | null) => void;
-  label?: string;
-  target?: string;
-  businessId?: string;
-}
-
-export function SingleImageUpload({ value, onChange, label = 'Upload image', target, businessId }: SingleImageUploadProps) {
-  const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const handleFile = async (file: File) => {
-    setUploading(true);
-    setError('');
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      if (target) formData.append('target', target);
-      if (businessId) formData.append('businessId', businessId);
-      const res = await fetch('/api/upload', { method: 'POST', body: formData });
-      if (!res.ok) {
-        const data = await res.json() as { error?: string };
-        throw new Error(data.error || 'Upload failed');
-      }
-      const data = await res.json() as { url: string };
-      onChange(data.url);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Upload failed');
-    } finally {
-      setUploading(false);
-      if (inputRef.current) inputRef.current.value = '';
-    }
-  };
-
-  return (
-    <div>
-      <p className="text-sm font-medium text-gray-700 mb-2">{label}</p>
-      {value ? (
-        <div className="relative inline-block group">
-          <img src={imageUrl(value) || value} alt="" className="w-24 h-24 rounded-lg object-cover border border-gray-200" />
-          <button onClick={() => onChange(null)}
-            className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gray-950 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-            <X className="h-3 w-3" />
-          </button>
-        </div>
-      ) : (
-        <label className="inline-flex items-center gap-2 px-3 py-2 border border-dashed border-gray-300 rounded-lg text-sm text-gray-500 hover:text-gray-950 hover:border-gray-400 cursor-pointer transition-colors">
-          {uploading ? (
-            <><Loader2 className="h-4 w-4 animate-spin" /> Uploading...</>
-          ) : (
-            <><Upload className="h-4 w-4" /> Choose file</>
-          )}
-          <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif"
-            onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
-            disabled={uploading} className="hidden" />
-        </label>
-      )}
-      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
     </div>
   );
 }

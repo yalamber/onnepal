@@ -34,9 +34,7 @@ const COLS = [
   },
   {
     h: 'Cities',
-    // Links go to /city/<slug> (the dedicated city landing page) rather than
-    // /directory?city= so users land on a hub showing all content for the city,
-    // not just the business directory.
+    // Links go to /city/<slug>, the city's own landing page.
     items: [
       { label: 'Kathmandu', href: '/city/kathmandu' },
       { label: 'Lalitpur', href: '/city/lalitpur' },
@@ -63,7 +61,7 @@ const COLS = [
 
 export function SiteFooter() {
   const pathname = usePathname();
-  if (pathname.startsWith('/site/') || pathname.startsWith('/dashboard') || pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/admin')) {
     return null;
   }
 

@@ -7,7 +7,7 @@ import SearchClient from './search-client';
 
 export const metadata: Metadata = {
   title: 'Search — OnNepal',
-  description: 'Search across classifieds, jobs, events, lost & found, places, and businesses on OnNepal.',
+  description: 'Search guides, events and places on OnNepal.',
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; loc?: string }> }) {

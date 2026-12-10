@@ -36,7 +36,7 @@ export default async function WeatherPage() {
           in Nepal time.
         </p>
         <p className="mt-4">
-          <a href="/map#o=provinces,weather" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+          <Link href="/map#o=provinces,weather" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</Link>
         </p>
       </div>
 

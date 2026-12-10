@@ -3,12 +3,10 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Building2, Tag, Users, LayoutDashboard, Loader2, Shield, Feather } from 'lucide-react';
+import { Users, LayoutDashboard, Loader2, Shield, Feather } from 'lucide-react';
 
 const NAV = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
-  { href: '/admin/businesses', label: 'Businesses', icon: Building2, exact: false },
-  { href: '/admin/classifieds', label: 'Classifieds', icon: Tag, exact: false },
   { href: '/admin/voices', label: 'Voices', icon: Feather, exact: false },
   { href: '/admin/users', label: 'Users', icon: Users, exact: false },
 ];
@@ -25,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         const res = await fetch('/api/auth/me');
         if (!res.ok) { router.push('/login'); return; }
         const data = await res.json() as { user: { isAdmin?: boolean } };
-        if (!data.user.isAdmin) { router.push('/dashboard'); return; }
+        if (!data.user.isAdmin) { router.push('/'); return; }
         setAuthorized(true);
       } catch { router.push('/login'); }
       finally { setLoading(false); }
@@ -63,7 +61,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               })}
             </nav>
             <div className="mt-6 pt-6 border-t border-gray-100">
-              <Link href="/dashboard" className="text-sm text-gray-400 hover:text-gray-950 transition-colors">&larr; Dashboard</Link>
+              <Link href="/" className="text-sm text-gray-400 hover:text-gray-950 transition-colors">&larr; Back to the site</Link>
             </div>
           </aside>
 

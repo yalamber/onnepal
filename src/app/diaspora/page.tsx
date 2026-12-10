@@ -75,8 +75,8 @@ export default async function DiasporaPage() {
         <section>
           <h2 className="t-eyebrow mb-2">Your city&rsquo;s Nepali community</h2>
           <p className="text-[var(--ink-500)] text-sm mb-6 max-w-xl">
-            Events, rooms, Nepali businesses, and classifieds where you live. Pick your city —
-            then post what&rsquo;s happening there.
+            Today&rsquo;s rupee rate, the embassy that serves you, and the paperwork guides,
+            for the city you live in.
           </p>
           <div className="space-y-8">
             {regions.map((region) => {
@@ -135,12 +135,12 @@ export default async function DiasporaPage() {
                 {festival.festival.emoji} {festival.festival.name} is {countdownLabel(festival).toLowerCase()}.
               </h2>
               <p className="text-[var(--ink-500)] mt-1">
-                Hosting a {festival.festival.name} gathering in your city? Post it so Nepalis near you can find it.
+                {festival.festival.name} gatherings near you are listed on the events calendar.
               </p>
             </div>
             <div className="flex gap-3">
               <Link href={`/festival/${festival.festival.slug}`} className="btn btn-ghost">About the festival</Link>
-              <Link href="/events/post/new" className="btn btn-primary">Post an event →</Link>
+              <Link href="/events" className="btn btn-primary">See events</Link>
             </div>
           </section>
         )}

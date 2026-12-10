@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getFiresForPage, getHistory, type FiresSnapshot } from '@/lib/db/queries/open-data';
@@ -58,7 +59,7 @@ export default async function FiresPage() {
           Fire season peaks March–May, when it also drives the valley&rsquo;s worst air.
         </p>
         <p className="mt-4">
-          <a href="/map#o=provinces,fires" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+          <Link href="/map#o=provinces,fires" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</Link>
         </p>
       </div>
 

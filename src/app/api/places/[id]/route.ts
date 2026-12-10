@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPlaceById, deletePlace, updatePlace } from '@/lib/db/queries/places';
 import { z } from 'zod';
-import { getSession, isAdmin } from '@/lib/auth/session';
+import { requireAdmin } from '@/lib/helpers/admin-auth';
 
 const updateSchema = z.object({
   title: z.string().min(3).max(200).optional(),
@@ -35,17 +35,16 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    // Only admins change places, the same as adding them.
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
     const { id } = await params;
     const body = await request.json();
     const validation = updateSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
-    const d1 = await getD1Database();
-    const db = getDb(d1);
-    const admin = await isAdmin(session.userId);
-    const item = admin ? await getPlaceById(db, id) : null;
-    await updatePlace(db, id, admin && item ? item.userId : session.userId, validation.data);
+    const item = await getPlaceById(admin.db, id);
+    if (!item) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    await updatePlace(admin.db, id, item.userId, validation.data);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Update place error:', error);
@@ -55,14 +54,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
     const { id } = await params;
-    const d1 = await getD1Database();
-    const db = getDb(d1);
-    const admin = await isAdmin(session.userId);
-    const item = admin ? await getPlaceById(db, id) : null;
-    await deletePlace(db, id, admin && item ? item.userId : session.userId);
+    const item = await getPlaceById(admin.db, id);
+    if (!item) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    await deletePlace(admin.db, id, item.userId);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Delete place error:', error);

@@ -36,6 +36,9 @@ export async function POST(request: NextRequest) {
     if (!targetType || !targetId) {
       return NextResponse.json({ error: 'Missing targetType or targetId' }, { status: 400 });
     }
+    if (targetType !== 'event' && targetType !== 'place') {
+      return NextResponse.json({ error: 'Only events and places can be saved' }, { status: 400 });
+    }
 
     const d1 = getD1Database();
     const db = getDb(d1);

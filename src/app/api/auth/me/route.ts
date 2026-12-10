@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getUserById } from '@/lib/db/queries/users';
-import { getBusinessesByUserId } from '@/lib/db/queries/businesses';
 import { getSession } from '@/lib/auth/session';
 
 export async function GET() {
@@ -21,8 +20,6 @@ export async function GET() {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const businesses = await getBusinessesByUserId(db, session.userId);
-
     return NextResponse.json({
       user: {
         id: user.id,
@@ -35,7 +32,6 @@ export async function GET() {
         isAdmin: user.isAdmin,
         createdAt: user.createdAt,
       },
-      businesses,
     });
   } catch (error) {
     console.error('Get user error:', error);

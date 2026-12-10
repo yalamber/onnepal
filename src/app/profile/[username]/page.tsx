@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
     const name = user.displayName || username;
     return {
       title: `${name} (@${username}) on OnNepal`,
-      description: user.bio || `View ${name}'s profile, listings, and businesses on OnNepal.`,
+      description: user.bio || `${name} on OnNepal: guides and posts.`,
       openGraph: {
         title: `${name} on OnNepal`,
         description: user.bio || `View ${name}'s profile on OnNepal.`,
@@ -42,9 +42,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
           ...user,
           createdAt: serializeDate(user.createdAt),
         },
-        businesses: listings.businesses,
-        classifieds: listings.classifieds.map((i) => ({ ...i, createdAt: serializeDate(i.createdAt) })),
-        jobs: listings.jobs.map((i) => ({ ...i, createdAt: serializeDate(i.createdAt) })),
+        voices: listings.voices.map((v) => ({ id: v.id, slug: v.slug, title: v.title, excerpt: v.excerpt, category: v.category })),
         events: listings.events.map((i) => ({ ...i, createdAt: serializeDate(i.createdAt) })),
         places: listings.places.map((i) => ({ ...i, createdAt: serializeDate(i.createdAt) })),
       };

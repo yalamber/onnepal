@@ -3,6 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getEventById, deleteEvent, updateEvent } from '@/lib/db/queries/events';
 import { z } from 'zod';
+import { requireAdmin } from '@/lib/helpers/admin-auth';
 
 const updateSchema = z.object({
   title: z.string().min(3).max(200).optional(),
@@ -21,7 +22,6 @@ const updateSchema = z.object({
   imageUrls: z.array(z.string().max(500)).max(5).nullish(),
   status: z.enum(['upcoming', 'ongoing', 'completed', 'cancelled']).optional(),
 });
-import { getSession, isAdmin } from '@/lib/auth/session';
 
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -39,17 +39,16 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    // Only admins change events, the same as adding them.
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
     const { id } = await params;
     const body = await request.json();
     const validation = updateSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
-    const d1 = await getD1Database();
-    const db = getDb(d1);
-    const admin = await isAdmin(session.userId);
-    const item = admin ? await getEventById(db, id) : null;
-    await updateEvent(db, id, admin && item ? item.userId : session.userId, validation.data);
+    const item = await getEventById(admin.db, id);
+    if (!item) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    await updateEvent(admin.db, id, item.userId, validation.data);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Update event error:', error);
@@ -59,14 +58,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
     const { id } = await params;
-    const d1 = await getD1Database();
-    const db = getDb(d1);
-    const admin = await isAdmin(session.userId);
-    const item = admin ? await getEventById(db, id) : null;
-    await deleteEvent(db, id, admin && item ? item.userId : session.userId);
+    const item = await getEventById(admin.db, id);
+    if (!item) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    await deleteEvent(admin.db, id, item.userId);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Delete event error:', error);

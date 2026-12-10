@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { useCurrentUser } from '@/hooks/use-current-user';
 import { Plus, MapPin, Loader2 } from 'lucide-react';
 import { PLACE_CATEGORIES } from '@/lib/place-categories';
 import { firstImageUrl } from '@/lib/image-utils';
@@ -35,6 +36,7 @@ export interface PlacesInitialData {
 
 
 export default function PlacesClient({ initialData, initialCategory }: { initialData: PlacesInitialData; initialCategory?: string }) {
+  const { isAdmin } = useCurrentUser();
   const [items, setItems] = useState<Place[]>(initialData.items);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -84,10 +86,12 @@ export default function PlacesClient({ initialData, initialCategory }: { initial
             <h1 className="page-hero-title">Hidden <em>places</em></h1>
             <p className="text-sm text-gray-500 mt-0.5">Discover hidden gems across Nepal</p>
           </div>
-          <Link href="/places/post/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-700 text-white text-sm font-medium rounded-md hover:bg-teal-800 transition-colors">
-            <Plus className="h-4 w-4" /> Add place
-          </Link>
+          {isAdmin && (
+            <Link href="/places/post/new"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-700 text-white text-sm font-medium rounded-md hover:bg-teal-800 transition-colors">
+              <Plus className="h-4 w-4" /> Add place
+            </Link>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
@@ -115,7 +119,7 @@ export default function PlacesClient({ initialData, initialCategory }: { initial
         {loading ? (
           <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>
         ) : items.length === 0 ? (
-          <EmptyState icon={MapPin} title="No places found" subtitle="Be the first to share a hidden gem" />
+          <EmptyState icon={MapPin} title="No places found" subtitle="Try another city or category" />
         ) : (
           <>
             <p className="text-xs text-gray-400 mb-3">{total} {total === 1 ? 'place' : 'places'}</p>

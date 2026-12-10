@@ -13,7 +13,7 @@ const SPEC = {
   info: {
     title: 'OnNepal Public API',
     description:
-      "Read-only public API for OnNepal, Nepal's open data portal. Live open data (NRB exchange rates, gold, Kalimati vegetable prices, fuel prices, earthquakes, fire hotspots, air quality, weather, World Bank indicators) under /api/data/{dataset} and /api/nepal-now, plus the content surfaces (voices, news, cities, and the legacy marketplace). All endpoints return JSON unless noted.",
+      "Read-only public API for OnNepal, Nepal's open data portal. Live open data (NRB exchange rates, gold, Kalimati vegetable prices, fuel prices, earthquakes, fire hotspots, air quality, weather, World Bank indicators) under /api/data/{dataset} and /api/nepal-now, plus the content surfaces (voices, news, events, places, cities). All endpoints return JSON unless noted.",
     version: '1.0.0',
     contact: { name: 'OnNepal', email: 'hello@onnepal.com', url: 'https://onnepal.com' },
     license: { name: 'See /llms.txt for content licensing' },
@@ -69,17 +69,6 @@ const SPEC = {
           authorUsername: { type: 'string', nullable: true },
         },
       },
-      Business: {
-        type: 'object',
-        properties: {
-          id: { type: 'string' },
-          subdomain: { type: 'string' },
-          businessName: { type: 'string' },
-          businessCategory: { type: 'string', nullable: true },
-          description: { type: 'string', nullable: true },
-          logoUrl: { type: 'string', nullable: true },
-        },
-      },
       Error: { type: 'object', properties: { error: { type: 'string' } } },
     },
   },
@@ -98,27 +87,6 @@ const SPEC = {
         },
       },
     },
-    '/api/directory': {
-      get: {
-        summary: 'List published businesses',
-        parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Category' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated businesses', content: { 'application/json': { schema: { $ref: '#/components/schemas/PaginatedResponse' } } } } },
-      },
-    },
-    '/api/classifieds': {
-      get: {
-        summary: 'List active classified ads',
-        parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Category' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated classifieds' } },
-      },
-    },
-    '/api/jobs': {
-      get: {
-        summary: 'List active job postings',
-        parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Category' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated jobs' } },
-      },
-    },
     '/api/events': {
       get: {
         summary: 'List upcoming events',
@@ -130,28 +98,7 @@ const SPEC = {
       get: {
         summary: 'List published places',
         parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Category' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated places' } },
-      },
-    },
-    '/api/services': {
-      get: {
-        summary: 'List pros / freelancers (path is /services for backwards compatibility; product name is "Pros")',
-        parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Category' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated pros' } },
-      },
-    },
-    '/api/lost-found': {
-      get: {
-        summary: 'List active lost & found posts',
-        parameters: [{ name: 'type', in: 'query', schema: { type: 'string', enum: ['lost', 'found'] } }, { $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/City' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated lost & found' } },
-      },
-    },
-    '/api/discussions': {
-      get: {
-        summary: 'List community discussion threads',
-        parameters: [{ $ref: '#/components/parameters/Search' }, { $ref: '#/components/parameters/Page' }, { $ref: '#/components/parameters/Limit' }],
-        responses: { '200': { description: 'Paginated discussions' } },
+        responses: { '200': { description: 'Paginated events' } },
       },
     },
     '/api/voices': {
@@ -212,19 +159,12 @@ const SPEC = {
     },
     '/api/search': {
       get: {
-        summary: 'Cross-surface full-text search',
+        summary: 'Search guides, events and places',
         parameters: [
           { name: 'q', in: 'query', schema: { type: 'string' }, required: true },
           { name: 'loc', in: 'query', schema: { type: 'string' }, description: 'Optional city filter' },
         ],
-        responses: { '200': { description: 'Mixed result set across listings + voices + businesses' } },
-      },
-    },
-    '/api/site/{subdomain}': {
-      get: {
-        summary: 'Public business page payload (used by *.onnepal.com SSR)',
-        parameters: [{ name: 'subdomain', in: 'path', required: true, schema: { type: 'string' } }],
-        responses: { '200': { description: 'Business + related modules', content: { 'application/json': { schema: { type: 'object' } } } } },
+        responses: { '200': { description: 'Guides, events and places matching the query, grouped by type' } },
       },
     },
   },

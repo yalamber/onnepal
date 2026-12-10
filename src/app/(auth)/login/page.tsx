@@ -32,7 +32,7 @@ export default function LoginPage() {
       }
 
       window.dispatchEvent(new Event('auth-change'));
-      router.push('/dashboard');
+      router.push('/');
     } catch {
       setError('Something went wrong');
     } finally {

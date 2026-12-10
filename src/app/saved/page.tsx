@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, Loader2, MapPin, Calendar, Briefcase, ShoppingBag, HelpCircle, Compass } from 'lucide-react';
+import { Bookmark, Loader2, MapPin, Calendar, Compass } from 'lucide-react';
 import { timeAgo } from '@/lib/time-ago';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { EmptyState } from '@/components/empty-state';
@@ -19,10 +19,7 @@ interface BookmarkItem {
 }
 
 const TYPE_CONFIG: Record<string, { label: string; icon: typeof Bookmark; color: string; pathPrefix: string }> = {
-  classified: { label: 'Classified', icon: ShoppingBag, color: 'bg-blue-50 text-blue-600', pathPrefix: '/classifieds/post/' },
-  job: { label: 'Job', icon: Briefcase, color: 'bg-purple-50 text-purple-600', pathPrefix: '/jobs/' },
   event: { label: 'Event', icon: Calendar, color: 'bg-amber-50 text-amber-600', pathPrefix: '/events/' },
-  'lost-found': { label: 'Lost & Found', icon: HelpCircle, color: 'bg-red-50 text-red-600', pathPrefix: '/lost-found/post/' },
   place: { label: 'Place', icon: Compass, color: 'bg-teal-50 text-teal-600', pathPrefix: '/places/' },
 };
 
@@ -41,14 +38,15 @@ export default function SavedPage() {
       const res = await fetch('/api/bookmarks');
       if (!res.ok) return;
       const data = await res.json() as { bookmarks: BookmarkItem[] };
-      const bmarks = data.bookmarks || [];
+      // Saved items from sections that no longer exist are left out.
+      const bmarks = (data.bookmarks || []).filter((b) => TYPE_CONFIG[b.targetType]);
 
       const resolved = await Promise.all(
         bmarks.map(async (b) => {
           const config = TYPE_CONFIG[b.targetType];
           if (!config) return { ...b, href: '#', title: 'Unknown item' };
           try {
-            const apiPath = b.targetType === 'classified' ? 'classifieds' : b.targetType === 'lost-found' ? 'lost-found' : b.targetType + 's';
+            const apiPath = b.targetType + 's';
             const r = await fetch(`/api/${apiPath}/${b.targetId}`);
             if (!r.ok) return { ...b, href: config.pathPrefix + b.targetId, title: 'Item not available' };
             const d = await r.json();
