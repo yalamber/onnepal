@@ -12,6 +12,7 @@ import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from
 import type { Place } from '@/lib/map/search';
 import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { singleFlight } from '@/lib/single-flight';
+import { TOOL_BUTTONS, type ToolButtonKey } from '@/lib/map/tool-labels';
 import { nearestPlace } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
@@ -513,18 +514,27 @@ export function MapTools(props: {
     else download(`${base}.geojson`, 'application/geo+json', toGeoJSON(list));
   };
 
+  // A toolbar button: icon with its name underneath, so the tools explain
+  // themselves on phones too (hover text never shows there).
+  const toolButton = (key: ToolButtonKey, icon: React.ReactNode, onClick: () => void, pressed?: boolean) => (
+    <button type="button" className="nmap-btn nmap-tool" aria-pressed={pressed} title={TOOL_BUTTONS[key].description} aria-label={TOOL_BUTTONS[key].description} onClick={onClick}>
+      {icon}
+      <span>{TOOL_BUTTONS[key].label}</span>
+    </button>
+  );
+
   const draftLength = useMemo(() => lineLengthMeters(closed ? [...draft, draft[0]] : draft), [draft, closed]);
   const showDock = tool !== null || tracks.length > 0 || savedOpen;
 
   return (
     <>
       <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical">
-        <button type="button" className="nmap-btn" aria-pressed={tool === 'measure'} title="Measure distance and area" aria-label="Measure distance and area" onClick={() => pickTool('measure')}><Ruler aria-hidden="true" /></button>
-        <button type="button" className="nmap-btn" aria-pressed={tool === 'route'} title="Draw a route with elevation profile" aria-label="Draw a route with elevation profile" onClick={() => pickTool('route')}><PenLine aria-hidden="true" /></button>
-        <button type="button" className="nmap-btn" aria-pressed={tool === 'inspect'} title="What’s here? Coordinates, elevation, municipality" aria-label="What’s here? Coordinates, elevation, municipality" onClick={() => pickTool('inspect')}><MapPin aria-hidden="true" /></button>
-        <button type="button" className="nmap-btn" title="Import GPX, KML or GeoJSON" aria-label="Import GPX, KML or GeoJSON" onClick={() => fileRef.current?.click()}><Upload aria-hidden="true" /></button>
-        <button type="button" className="nmap-btn" aria-pressed={savedOpen} title="My saved routes" aria-label="My saved routes" onClick={toggleSaved}><Bookmark aria-hidden="true" /></button>
-        <button type="button" className="nmap-btn" title="Show my location" aria-label="Show my location" onClick={locate}><LocateFixed aria-hidden="true" /></button>
+        {toolButton('measure', <Ruler aria-hidden="true" />, () => pickTool('measure'), tool === 'measure')}
+        {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
+        {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
+        {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
+        {toolButton('saved', <Bookmark aria-hidden="true" />, toggleSaved, savedOpen)}
+        {toolButton('locate', <LocateFixed aria-hidden="true" />, locate)}
         <input
           ref={fileRef}
           type="file"

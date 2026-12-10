@@ -167,7 +167,7 @@ export default function NepalMap() {
         const inset = el ? parseFloat(getComputedStyle(el).getPropertyValue('--nmap-inset-bottom')) || 0 : 0;
         const narrow = window.matchMedia('(max-width: 767px)').matches;
         // Left: the tool rail. Right: the layers panel when it starts open.
-        return { top: narrow ? 64 : 28, bottom: 28 + inset, left: narrow ? 16 : 72, right: narrow ? 16 : layersOpen ? 316 : 28 };
+        return { top: narrow ? 64 : 28, bottom: 28 + inset, left: narrow ? 16 : 98, right: narrow ? 16 : layersOpen ? 316 : 28 };
       };
 
       map = new maplibregl.Map({
