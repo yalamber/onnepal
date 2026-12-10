@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { safeNextPath } from '@/lib/helpers/safe-next';
 import { Loader2, Mail, Lock } from 'lucide-react';
 import { Logo } from '@/components/logo';
 
@@ -32,7 +33,10 @@ export default function LoginPage() {
       }
 
       window.dispatchEvent(new Event('auth-change'));
-      router.push('/');
+      // Back to where they came from (e.g. the map with their route), if the link says so.
+      const next = safeNextPath(new URLSearchParams(window.location.search).get('next'));
+      if (next === '/') router.push('/');
+      else window.location.assign(next);
     } catch {
       setError('Something went wrong');
     } finally {

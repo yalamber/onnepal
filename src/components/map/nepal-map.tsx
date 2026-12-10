@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
-import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
@@ -57,6 +57,8 @@ export default function NepalMap() {
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
   const [initialTracks, setInitialTracks] = useState<LngLat[][]>([]);
+  /** `#r=<id>`: a saved route to open, read once before the link is rewritten. */
+  const [openSavedId] = useState(() => savedRouteIdFromHash(window.location.hash));
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -384,6 +386,7 @@ export default function NepalMap() {
           initialTracks={initialTracks}
           onTracksChange={onTracksChange}
           notify={notify}
+          openSavedId={openSavedId}
         />
       )}
       {ready && (

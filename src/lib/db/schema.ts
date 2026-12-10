@@ -494,6 +494,21 @@ export const bookmarksRelations = relations(bookmarks, ({ one }) => ({
   user: one(users, { fields: [bookmarks.userId], references: [users.id] }),
 }));
 
+// Routes a member saved from the map. Private to the member: the API only
+// ever reads rows by user_id, and the name is never shown to anyone else.
+export const savedRoutes = sqliteTable('saved_routes', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(),
+  geometry: text('geometry').notNull(), // encoded polyline, precision 5
+  pointCount: integer('point_count').notNull(),
+  lengthM: integer('length_m').notNull(),
+  createdAt: integer('created_at').notNull(), // epoch seconds
+  updatedAt: integer('updated_at').notNull(), // epoch seconds
+}, (table) => ([
+  index('saved_routes_user_idx').on(table.userId),
+]));
+
 // Discussions
 export const discussions = sqliteTable('discussions', {
   id: text('id').primaryKey(),

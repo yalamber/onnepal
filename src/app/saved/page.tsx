@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, Loader2, MapPin, Calendar, Compass } from 'lucide-react';
-import { timeAgo } from '@/lib/time-ago';
+import { Bookmark, Loader2, Calendar, Compass } from 'lucide-react';
 import { useRequireAuth } from '@/hooks/use-require-auth';
-import { EmptyState } from '@/components/empty-state';
+import { SavedRoutes } from './saved-routes';
+import './saved.css';
 import { toast } from 'sonner';
 
 interface BookmarkItem {
@@ -49,13 +49,14 @@ export default function SavedPage() {
             const apiPath = b.targetType + 's';
             const r = await fetch(`/api/${apiPath}/${b.targetId}`);
             if (!r.ok) return { ...b, href: config.pathPrefix + b.targetId, title: 'Item not available' };
-            const d = await r.json();
-            const item = d.item || d.listing || d;
+            type Item = { title?: string; name?: string; location?: string; venue?: string; category?: string };
+            const d = (await r.json()) as { item?: Item };
+            const item: Item = d.item ?? {};
             return {
               ...b,
               href: config.pathPrefix + b.targetId,
               title: item.title || item.name || 'Untitled',
-              subtitle: item.company || item.location || item.venue || item.category || undefined,
+              subtitle: item.location || item.venue || item.category || undefined,
               createdAt: typeof b.createdAt === 'number' ? new Date(b.createdAt * 1000).toISOString() : b.createdAt,
             };
           } catch {
@@ -80,18 +81,22 @@ export default function SavedPage() {
     }
   };
 
-  if (!ready || loading) return <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>;
+  if (!ready) return <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>;
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-        <h1 className="text-2xl font-bold text-gray-950 tracking-tight mb-1">Saved items</h1>
-        <p className="text-sm text-gray-500 mb-8">Your bookmarked listings</p>
+    <div className="saved-page">
+      <h1 className="t-display saved-title">Saved</h1>
 
-        {items.length === 0 ? (
-          <EmptyState icon={Bookmark} title="No saved items" subtitle="Bookmark listings to find them here later" />
+      <SavedRoutes />
+
+      <section className="saved-section" aria-labelledby="saved-items-h">
+        <h2 id="saved-items-h">Events and places</h2>
+        {loading ? (
+          <p className="saved-note">Loading…</p>
+        ) : items.length === 0 ? (
+          <p className="saved-note">Nothing saved yet. Use the bookmark on an <Link href="/events">event</Link> or a <Link href="/places">place</Link> to keep it here.</p>
         ) : (
-          <div className="space-y-2">
+          <div className="space-y-2 pt-4">
             {items.map((item) => {
               const config = TYPE_CONFIG[item.targetType];
               const Icon = config?.icon || Bookmark;
@@ -119,7 +124,7 @@ export default function SavedPage() {
             })}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

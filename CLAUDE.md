@@ -52,6 +52,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Pure, tested logic lives in `src/lib/map/` (geo, hash state, elevation, tracks, search, style, overlays). UI in `src/components/map/`. The map component is lazy-loaded and compiled out of the server bundle (`nepal-map-loader.tsx`).
 - Border: Nepal's official 2020 map (includes Kalapani, Lipulekh, Limpiyadhura). The basemap's own country line is hidden; ours is drawn from the overlay tiles.
 - Fonts, sprites and the search index are static files in `public/map-assets/`.
+- Saved routes: signed-in members keep routes in `saved_routes` (encoded polyline, private to the member) through `/api/routes`; rules in `src/lib/map/saved-routes.ts`, client hook `src/components/map/use-saved-routes.ts`. `/map#r=<id>` opens one for its owner. Route names are never shown to anyone else.
 
 ### Homepage
 
@@ -59,13 +60,13 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ### Auth and accounts
 
-- Sign-up: display name, email, password. Login and sign-up return to `/`.
+- Sign-up: display name, email, password. Login and sign-up return to `/`, or to a same-site `?next=` path (`safeNextPath`).
 - `getSession()` reads the `auth_token` cookie. `requireAdmin()` (`src/lib/helpers/admin-auth.ts`) guards admin APIs and event/place posting.
-- `/account` is the account settings page. `/saved` lists saved events and places. `/admin` covers voices and users.
+- `/account` is the account settings page. `/saved` lists saved routes, events and places. `/admin` covers voices and users.
 
 ## Database
 
-Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
+Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
 
 Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` → apply to production D1 (the owner may need to run remote writes) → build → push.
 
@@ -89,7 +90,7 @@ Older pages (events, places, account, admin) still use plain Tailwind greys; mov
 - **Zod for nullable DB fields**: use `.nullish()`. Image fields store the R2 key, not a URL (`z.string().max(500)`); render with `imageUrl(key)`.
 - **Do not add `tsx` (or anything bundling another esbuild) as a dependency**: it breaks clean installs on Cloudflare. Run scripts with `npx --yes tsx`.
 - **Browser-only libraries must stay out of the worker bundle**: load them behind `import.meta.env.SSR ? null : lazy(...)`.
-- **Local dev**: POST requests with a JSON body return 500 from the dev server (tooling quirk; production is fine). The in-app browser pane must be visible for the map to render.
+- **Local dev**: a non-GET API request that is answered with 401 shows as a 500 "fetch failed" (the dev tooling cannot relay a 401 for a request with a body; production is fine). Signed-in requests work: sign up a throwaway local account. Sign-in needs `JWT_SECRET` in a git-ignored `.dev.vars`. The in-app browser pane must be visible for the map to render.
 - **MapLibre cannot shape Devanagari** for our own layers: draw Latin `label` properties on the map and show Nepali names in popups.
 - **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; re-verify each April.
 

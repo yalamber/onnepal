@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
-import { Crosshair, LocateFixed, MapPin, PenLine, Ruler, Upload } from 'lucide-react';
+import Link from 'next/link';
+import { Bookmark, Crosshair, LocateFixed, MapPin, PenLine, Ruler, Upload } from 'lucide-react';
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
@@ -9,10 +10,13 @@ import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
 import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
 import type { Place } from '@/lib/map/search';
+import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
+import { singleFlight } from '@/lib/single-flight';
 import { nearestPlace } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
 import { SearchBox } from './search-box';
+import { useSavedRoutes } from './use-saved-routes';
 
 type Tool = null | 'measure' | 'route' | 'inspect';
 type MapLibre = typeof import('maplibre-gl');
@@ -56,6 +60,8 @@ export function MapTools(props: {
   /** Visible tracks changed: the parent puts them in the shareable link. */
   onTracksChange: (tracks: LngLat[][]) => void;
   notify: (message: string) => void;
+  /** A saved route to put on the map at start (`#r=<id>`), for its owner. */
+  openSavedId: string | null;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const [tool, setTool] = useState<Tool>(null);
@@ -68,6 +74,13 @@ export function MapTools(props: {
   const [selectedId, setSelectedId] = useState<string | null>(() => null);
   /** The route being edited. It stays in `tracks` until Finish replaces it, so Cancel loses nothing. */
   const [editingId, setEditingId] = useState<string | null>(null);
+  /** The "My saved routes" list is open in the dock. */
+  const [savedOpen, setSavedOpen] = useState(false);
+  /** Ids (track or saved route) with a request in flight: their buttons are disabled. */
+  const [busy, setBusy] = useState<string[]>([]);
+  // Ask for the member's saved routes only once the route tools are in use.
+  const saved = useSavedRoutes(tracks.length > 0 || savedOpen || props.openSavedId != null);
+  const openedSaved = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const draftRef = useRef(draft);
   draftRef.current = draft;
@@ -301,10 +314,13 @@ export function MapTools(props: {
 
   const finishRoute = () => {
     if (draft.length < 2) return;
+    const before = tracks.find((t) => t.id === editingId);
     const track: Track = {
       id: editingId ?? newId(),
       name: editingName ?? `Route ${++routeCount.current}`,
       points: draft,
+      // An edited saved route keeps its link to the account and offers "Save changes".
+      ...(before?.savedId ? { savedId: before.savedId, dirty: true } : {}),
     };
     setTracks((cur) => upsertTrack(cur, track));
     setSelectedId(track.id);
@@ -401,6 +417,93 @@ export function MapTools(props: {
     [map],
   );
 
+  // ---- saved routes (signed-in members) --------------------------------------
+  // One request per route at a time: a double click must not save twice.
+  const withBusy = useMemo(() => singleFlight(setBusy), []);
+
+  const unlinkSaved = (savedId: string) =>
+    setTracks((cur) => cur.map((x) => (x.savedId === savedId ? { ...x, savedId: undefined, dirty: undefined } : x)));
+
+  const saveTrack = (t: Track) =>
+    withBusy(t.id, async () => {
+      const created = t.savedId ? null : await saved.save(t.name, t.points);
+      const r = created ?? (await saved.update(t.savedId as string, { points: t.points }));
+      if (r.ok) {
+        const savedId = created?.ok ? created.value.id : (t.savedId as string);
+        setTracks((cur) => cur.map((x) => (x.id === t.id ? { ...x, savedId, dirty: false } : x)));
+        notify(r.value.simplified ? 'Saved to your account (simplified to fit).' : 'Saved to your account.');
+      } else if (r.status === 401) {
+        notify('Sign in again to save this route.');
+      } else if (r.status === 404 && t.savedId) {
+        unlinkSaved(t.savedId);
+        notify('That saved route no longer exists. Save it again to keep it.');
+      } else {
+        notify(r.error);
+      }
+    });
+
+  const showSaved = (route: { id: string }, missing = 'That saved route no longer exists.') =>
+    withBusy(route.id, async () => {
+      const r = await saved.load(route.id);
+      if (!r.ok) {
+        notify(loadFailureNotice(r.status, missing, r.error));
+        if (r.status === 404) saved.reload();
+        return;
+      }
+      const track: Track = { id: newId(), name: r.value.name, points: r.value.points, savedId: route.id };
+      setTracks((cur) => (cur.some((x) => x.savedId === route.id) ? cur : [...cur, track]));
+      setSelectedId(track.id);
+      fit(track.points);
+    });
+
+  const deleteSaved = (route: SavedRouteSummary) => {
+    if (!window.confirm(`Delete “${route.name}” from your account? This can’t be undone.`)) return;
+    void withBusy(route.id, async () => {
+      const r = await saved.remove(route.id);
+      if (r.ok || r.status === 404) {
+        unlinkSaved(route.id);
+        notify('Deleted from your account.');
+      } else {
+        notify(r.status === 401 ? 'Sign in again to manage your saved routes.' : r.error);
+      }
+    });
+  };
+
+  // A link to one saved route (`#r=<id>`): put it on the map once we know who is asking.
+  useEffect(() => {
+    if (!props.openSavedId || openedSaved.current) return;
+    if (saved.status === 'loading') return;
+    openedSaved.current = true;
+    const unavailable = 'That saved route isn’t available on this account.';
+    if (saved.status === 'signed-out') notify('Sign in to open that saved route.');
+    else void showSaved({ id: props.openSavedId }, unavailable);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.openSavedId, saved.status]);
+
+  // Each time the saved list arrives: routes that came back from the link
+  // after a reload are recognised as saved, and a route whose saved copy was
+  // deleted elsewhere stops claiming to be saved.
+  useEffect(() => {
+    if (saved.status !== 'ready') return;
+    setTracks((cur) => reconcileWithSaved(cur, saved.routes));
+  }, [saved.status, saved.routes]);
+
+  // Opening the list asks for it afresh: routes saved or deleted on another
+  // device show up without a page reload.
+  const toggleSaved = () => {
+    if (!savedOpen && saved.status !== 'loading') saved.reload();
+    setSavedOpen(!savedOpen);
+  };
+
+  // Sign in and come straight back to this view, with whatever fits in the link.
+  const signIn = (e: React.MouseEvent) => {
+    e.preventDefault();
+    // A saved route they came to open is still waiting: carry its id along.
+    window.location.assign(signInHref(window.location.pathname, window.location.hash, saved.status === 'signed-out' ? props.openSavedId : null));
+  };
+
+  const savedOffMap = saved.routes.filter((r) => !tracks.some((t) => t.savedId === r.id));
+
   const exportTracks = (format: 'gpx' | 'kml' | 'geojson') => {
     const list = tracks.filter((t) => !hidden.includes(t.id));
     if (!list.length) return;
@@ -411,7 +514,7 @@ export function MapTools(props: {
   };
 
   const draftLength = useMemo(() => lineLengthMeters(closed ? [...draft, draft[0]] : draft), [draft, closed]);
-  const showDock = tool !== null || tracks.length > 0;
+  const showDock = tool !== null || tracks.length > 0 || savedOpen;
 
   return (
     <>
@@ -420,6 +523,7 @@ export function MapTools(props: {
         <button type="button" className="nmap-btn" aria-pressed={tool === 'route'} title="Draw a route with elevation profile" aria-label="Draw a route with elevation profile" onClick={() => pickTool('route')}><PenLine aria-hidden="true" /></button>
         <button type="button" className="nmap-btn" aria-pressed={tool === 'inspect'} title="What’s here? Coordinates, elevation, municipality" aria-label="What’s here? Coordinates, elevation, municipality" onClick={() => pickTool('inspect')}><MapPin aria-hidden="true" /></button>
         <button type="button" className="nmap-btn" title="Import GPX, KML or GeoJSON" aria-label="Import GPX, KML or GeoJSON" onClick={() => fileRef.current?.click()}><Upload aria-hidden="true" /></button>
+        <button type="button" className="nmap-btn" aria-pressed={savedOpen} title="My saved routes" aria-label="My saved routes" onClick={toggleSaved}><Bookmark aria-hidden="true" /></button>
         <button type="button" className="nmap-btn" title="Show my location" aria-label="Show my location" onClick={locate}><LocateFixed aria-hidden="true" /></button>
         <input
           ref={fileRef}
@@ -504,12 +608,57 @@ export function MapTools(props: {
                     <button type="button" className="nmap-link" onClick={() => { setHidden((h) => h.filter((x) => x !== t.id)); setSelectedId(t.id); fit(t.points); }}>Profile</button>
                     {t.points.length <= 400 && <button type="button" className="nmap-link" onClick={() => editTrack(t)}>Edit</button>}
                     <button type="button" className="nmap-link" onClick={() => setHidden((h) => (isHidden ? h.filter((x) => x !== t.id) : [...h, t.id]))}>{isHidden ? 'Show' : 'Hide'}</button>
-                    <button type="button" className="nmap-link" aria-label={`Remove ${t.name}`} onClick={() => { setTracks((cur) => cur.filter((x) => x.id !== t.id)); if (selectedId === t.id) setSelectedId(null); }}>Remove</button>
+                    <button type="button" className="nmap-link" aria-label={`Remove ${t.name} from the map`} onClick={() => { setTracks((cur) => cur.filter((x) => x.id !== t.id)); if (selectedId === t.id) setSelectedId(null); }}>Remove</button>
+                    {(() => {
+                      const state = routeSaveState(saved.status, t);
+                      if (state === 'saved') return <span className="nmap-saved">Saved</span>;
+                      if (state === 'loading') return <span className="nmap-saved" aria-hidden="true">…</span>;
+                      if (state !== 'save' && state !== 'changed') return null;
+                      return <button type="button" className="nmap-link nmap-save" disabled={busy.includes(t.id)} aria-label={state === 'changed' ? `Save changes to ${t.name}` : `Save ${t.name} to your account`} onClick={() => void saveTrack(t)}>{busy.includes(t.id) ? 'Saving…' : state === 'changed' ? 'Save changes' : 'Save'}</button>;
+                    })()}
                   </div>
                 );
               })}
               {selected && <ProfilePanel key={selected.id} points={selected.points} onHover={onProfileHover} />}
+              {saved.status === 'error' && !savedOpen && (
+                <p className="nmap-hint nmap-saved-note">Couldn’t reach your account, so routes can’t be saved right now. <button type="button" className="nmap-link" onClick={() => saved.reload()}>Retry</button></p>
+              )}
+              {saved.status === 'signed-out' && !savedOpen && (
+                <p className="nmap-hint nmap-saved-note"><Link className="nmap-link" href="/login?next=/map" onClick={signIn}>Sign in</Link> to keep routes on all your devices</p>
+              )}
             </>
+          )}
+
+          {tool === null && savedOpen && (
+            <div className={tracks.length > 0 ? 'nmap-saved-block' : undefined}>
+              <div className="nmap-dock-head">
+                <strong>My saved routes</strong>
+                <button type="button" className="nmap-link" onClick={() => setSavedOpen(false)}>Close</button>
+              </div>
+              {saved.status === 'loading' && <p className="nmap-hint">Loading…</p>}
+              {saved.status === 'signed-out' && (
+                <p className="nmap-hint"><Link className="nmap-link" href="/login?next=/map" onClick={signIn}>Sign in</Link> to keep routes on all your devices</p>
+              )}
+              {saved.status === 'error' && (
+                <p className="nmap-hint">Couldn’t load your saved routes. <button type="button" className="nmap-link" onClick={() => saved.reload()}>Retry</button></p>
+              )}
+              {saved.status === 'ready' && saved.routes.length === 0 && (
+                <p className="nmap-hint">Nothing saved yet. Draw or import a route, then press Save.</p>
+              )}
+              {saved.status === 'ready' && saved.routes.length > 0 && savedOffMap.length === 0 && (
+                <p className="nmap-hint">All your saved routes are on the map.</p>
+              )}
+              {saved.status === 'ready' && savedOffMap.map((r) => (
+                <div key={r.id} className="nmap-row">
+                  <span>{r.name} · {formatDistance(r.lengthM)}</span>
+                  <button type="button" className="nmap-link" disabled={busy.includes(r.id)} aria-label={`Show ${r.name} on the map`} onClick={() => void showSaved(r)}>Show</button>
+                  <button type="button" className="nmap-link" disabled={busy.includes(r.id)} aria-label={`Delete ${r.name} from your account`} onClick={() => deleteSaved(r)}>Delete</button>
+                </div>
+              ))}
+              {saved.status === 'ready' && saved.routes.length > 0 && (
+                <p className="nmap-hint nmap-saved-note"><Link className="nmap-link" href="/saved">Rename or download them</Link> on your Saved page</p>
+              )}
+            </div>
           )}
         </section>
       )}
