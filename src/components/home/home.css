@@ -18,6 +18,23 @@
 .home-map { position: relative; min-width: 0; height: 100%; }
 .home-map .nmap, .home-map .nmap-placeholder { height: 100%; min-height: 0; }
 
+/* Wide screens: the seam between panel and map is rounded. The map's two
+   corners on the panel side are curved and the panel's paper fills them, so
+   the panel reads as curving in around the map. */
+@media (min-width: 900px) {
+  .home { background: var(--paper); }
+  .home-map {
+    border-radius: var(--r-xl) 0 0 var(--r-xl);
+    overflow: hidden;
+    /* Keeps the WebGL canvas inside the curve in Safari. */
+    isolation: isolate;
+    box-shadow: 0 0 0 1px var(--ink-200);
+    transition: border-radius 0.22s ease;
+  }
+  .home .home-panel { border-right: 0; }
+  .home[data-collapsed="true"] .home-map { border-radius: 0; box-shadow: none; }
+}
+
 /* ---- Panel (wide screens: a column; phones: a bottom sheet, below) ---- */
 .home-panel {
   position: relative;
