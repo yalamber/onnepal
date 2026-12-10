@@ -18,7 +18,7 @@ export function middleware(request: NextRequest) {
   // The marketplace sections and business pages (including the old
   // <name>.onnepal.com subdomains) are retired: send their addresses on.
   const target = retiredRedirect(request.headers.get('host') || '', url.pathname);
-  if (target) return NextResponse.redirect(target, 301);
+  if (target) return NextResponse.redirect(new URL(target, request.nextUrl.origin), 301);
 
   return NextResponse.next();
 }

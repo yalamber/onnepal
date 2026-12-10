@@ -39,7 +39,7 @@ export async function searchAll(db: Database, query: string, location?: string):
       .from(voices)
       .where(
         loc
-          ? sql`${voices.status} = 'published' AND (${voices.title} LIKE ${pattern} COLLATE NOCASE OR ${voices.excerpt} LIKE ${pattern} COLLATE NOCASE) AND ${voices.city} LIKE ${loc} COLLATE NOCASE`
+          ? sql`${voices.status} = 'published' AND (${voices.title} LIKE ${pattern} COLLATE NOCASE OR ${voices.excerpt} LIKE ${pattern} COLLATE NOCASE) AND (${voices.city} IS NULL OR ${voices.city} LIKE ${loc} COLLATE NOCASE)`
           : sql`${voices.status} = 'published' AND (${voices.title} LIKE ${pattern} COLLATE NOCASE OR ${voices.excerpt} LIKE ${pattern} COLLATE NOCASE)`,
       )
       .limit(5),
@@ -48,7 +48,7 @@ export async function searchAll(db: Database, query: string, location?: string):
       .from(events)
       .where(
         loc
-          ? sql`${events.status} IN ('upcoming', 'ongoing') AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE) AND (${events.city} LIKE ${loc} COLLATE NOCASE OR ${events.location} LIKE ${loc} COLLATE NOCASE)`
+          ? sql`${events.status} IN ('upcoming', 'ongoing') AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE) AND (${events.city} LIKE ${loc} COLLATE NOCASE OR ${events.location} LIKE ${loc} COLLATE NOCASE OR ${events.venue} LIKE ${loc} COLLATE NOCASE)`
           : sql`${events.status} IN ('upcoming', 'ongoing') AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE)`,
       )
       .limit(5),

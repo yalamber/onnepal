@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
-  Bell, Check, Star, Calendar, MessageCircle,
-  Feather, AlertTriangle, Loader2,
+  Bell, Check, Feather, Loader2,
 } from 'lucide-react';
 import type { NotificationType } from '@/lib/db/queries/notifications';
 

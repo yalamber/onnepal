@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 interface CurrentUser {
   userId: string | null;
   isAdmin: boolean;
   loading: boolean;
-  isOwner: (ownerId: string) => boolean;
 }
 
 export function useCurrentUser(): CurrentUser {
@@ -30,13 +29,5 @@ export function useCurrentUser(): CurrentUser {
       .finally(() => setLoading(false));
   }, []);
 
-  const isOwner = useCallback(
-    (ownerId: string) => {
-      if (!userId) return false;
-      return userId === ownerId || isAdmin;
-    },
-    [userId, isAdmin]
-  );
-
-  return { userId, isAdmin, loading, isOwner };
+  return { userId, isAdmin, loading };
 }

@@ -135,12 +135,12 @@ export default async function DiasporaPage() {
                 {festival.festival.emoji} {festival.festival.name} is {countdownLabel(festival).toLowerCase()}.
               </h2>
               <p className="text-[var(--ink-500)] mt-1">
-                Hosting a {festival.festival.name} gathering in your city? Post it so Nepalis near you can find it.
+                {festival.festival.name} gatherings near you are listed on the events calendar.
               </p>
             </div>
             <div className="flex gap-3">
               <Link href={`/festival/${festival.festival.slug}`} className="btn btn-ghost">About the festival</Link>
-              <Link href="/events/post/new" className="btn btn-primary">Post an event →</Link>
+              <Link href="/events" className="btn btn-primary">See events</Link>
             </div>
           </section>
         )}

@@ -5,7 +5,6 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getEvents, getEventsCount, createEvent } from '@/lib/db/queries/events';
 import { requireAdmin } from '@/lib/helpers/admin-auth';
 import { createEventSchema } from '@/lib/validators/listings';
-import { checkRateLimit, tooManyRequests } from '@/lib/rate-limit';
 
 export async function GET(request: NextRequest) {
   try {
@@ -42,9 +41,6 @@ export async function POST(request: NextRequest) {
     const session = admin.session;
 
     const d1 = getD1Database();
-    const rl = await checkRateLimit(d1, 'event:create', session.userId, 5, 86400);
-    if (!rl.allowed) return tooManyRequests(86400);
-
     const body = await request.json();
     const validation = createEventSchema.safeParse(body);
     if (!validation.success) return NextResponse.json({ error: 'Invalid input', details: validation.error.flatten() }, { status: 400 });

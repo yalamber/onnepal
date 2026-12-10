@@ -29,18 +29,18 @@ function subdomainOf(host: string): { sub: string; apexOrigin: string } | null {
 }
 
 /**
- * The absolute URL to redirect to, or null when the request should be served
- * normally.
+ * Where to send the request, or null when it should be served normally.
+ * An old business subdomain gets the main site's absolute URL; a retired
+ * section gets a path on the same host (the caller resolves it against the
+ * request, so this never has to guess the scheme from the Host header).
  */
 export function retiredRedirect(host: string, pathname: string): string | null {
   const sub = subdomainOf(host);
   if (sub && !KEPT_SUBDOMAINS.has(sub.sub)) return `${sub.apexOrigin}/`;
 
-  const hit = RETIRED_PREFIXES.find((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const hit = RETIRED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   if (!hit) return null;
 
-  const origin = sub ? sub.apexOrigin : host.toLowerCase().startsWith('localhost') ? `http://${host}` : `https://${host}`;
   // Account settings used to live inside the business dashboard.
-  if (pathname === '/dashboard/account') return `${origin}/account`;
-  return `${origin}/`;
+  return pathname === '/dashboard/account' ? '/account' : '/';
 }

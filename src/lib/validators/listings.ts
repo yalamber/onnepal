@@ -12,12 +12,6 @@ const requiredCity = z
   .max(100)
   .refine((v) => KNOWN_CITY_NAMES.has(v), { message: 'Pick a city from the list' });
 
-const optionalCity = z
-  .string()
-  .max(100)
-  .refine((v) => v === '' || KNOWN_CITY_NAMES.has(v), { message: 'Pick a city from the list' })
-  .nullish();
-
 export const createEventSchema = z.object({
   title: z.string().min(3).max(200),
   description: z.string().max(2000).nullish(),

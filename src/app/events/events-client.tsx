@@ -123,7 +123,7 @@ export default function EventsClient({ initialData, initialCategory }: { initial
         {loading ? (
           <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>
         ) : items.length === 0 ? (
-          <EmptyState icon={Calendar} title="No events found" subtitle="Be the first to post an event" />
+          <EmptyState icon={Calendar} title="No events found" subtitle="Try another city or category" />
         ) : (
           <>
             <p className="text-xs text-gray-400 mb-3">{total} {total === 1 ? 'event' : 'events'}</p>

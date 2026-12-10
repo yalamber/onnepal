@@ -1,10 +1,11 @@
-import { and, desc, eq, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { notifications, notificationPreferences, users } from '../schema';
 import type { Database } from '../index';
 import { generateId } from '@/lib/utils';
 
-// Rows of older types (reviews, bookings, comments, messages, reports) may
-// still exist in the database; the UI shows them with a fallback icon.
+// Rows of older types (reviews, bookings, comments, messages, reports) still
+// exist in the database. They point at retired pages, so the read queries
+// below only return the types listed here.
 export type NotificationType =
   | 'voice_approved'
   | 'voice_rejected'
@@ -128,7 +129,7 @@ export async function getUnreadCount(db: Database, userId: string): Promise<numb
   const rows = await db
     .select({ c: sql<number>`count(*)` })
     .from(notifications)
-    .where(and(eq(notifications.userId, userId), eq(notifications.isRead, false)));
+    .where(and(eq(notifications.userId, userId), eq(notifications.isRead, false), inArray(notifications.type, ALL_NOTIFICATION_TYPES)));
   return Number(rows[0]?.c ?? 0);
 }
 
@@ -139,7 +140,7 @@ export async function getNotifications(
 ): Promise<NotificationRow[]> {
   const { unreadOnly = false, page = 1, limit = 20 } = opts;
   const offset = (page - 1) * limit;
-  const conditions = [eq(notifications.userId, userId)];
+  const conditions = [eq(notifications.userId, userId), inArray(notifications.type, ALL_NOTIFICATION_TYPES)];
   if (unreadOnly) conditions.push(eq(notifications.isRead, false));
 
   const rows = await db
@@ -153,7 +154,7 @@ export async function getNotifications(
 }
 
 export async function getNotificationsCount(db: Database, userId: string, opts: { unreadOnly?: boolean } = {}): Promise<number> {
-  const conditions = [eq(notifications.userId, userId)];
+  const conditions = [eq(notifications.userId, userId), inArray(notifications.type, ALL_NOTIFICATION_TYPES)];
   if (opts.unreadOnly) conditions.push(eq(notifications.isRead, false));
   const rows = await db
     .select({ c: sql<number>`count(*)` })

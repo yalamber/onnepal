@@ -119,7 +119,7 @@ export default function PlacesClient({ initialData, initialCategory }: { initial
         {loading ? (
           <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>
         ) : items.length === 0 ? (
-          <EmptyState icon={MapPin} title="No places found" subtitle="Be the first to share a hidden gem" />
+          <EmptyState icon={MapPin} title="No places found" subtitle="Try another city or category" />
         ) : (
           <>
             <p className="text-xs text-gray-400 mb-3">{total} {total === 1 ? 'place' : 'places'}</p>

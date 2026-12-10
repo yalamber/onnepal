@@ -27,7 +27,7 @@ interface Event {
 export default function EventDetailPage({ initialData }: { initialData?: Event | null }) {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { isOwner } = useCurrentUser();
+  const { isAdmin } = useCurrentUser();
   const [item, setItem] = useState<Event | null>(initialData || null);
   const [loading, setLoading] = useState(!initialData);
 
@@ -36,7 +36,7 @@ export default function EventDetailPage({ initialData }: { initialData?: Event |
       .then((d: { item: Event } | null) => { if (d) setItem(d.item); }).finally(() => setLoading(false));
   }, [id]);
 
-  const owner = item && isOwner(item.userId);
+  const owner = item && isAdmin;
   const deleteItem = async () => {
     if (!confirm('Delete this event?')) return;
     const res = await fetch(`/api/events/${id}`, { method: 'DELETE' });

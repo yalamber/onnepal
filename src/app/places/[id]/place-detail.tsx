@@ -27,7 +27,7 @@ interface Place {
 export default function PlaceDetailPage({ initialData }: { initialData?: Place | null }) {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { isOwner } = useCurrentUser();
+  const { isAdmin } = useCurrentUser();
   const [item, setItem] = useState<Place | null>(initialData || null);
   const [loading, setLoading] = useState(!initialData);
 
@@ -36,7 +36,7 @@ export default function PlaceDetailPage({ initialData }: { initialData?: Place |
       .then((d: { item: Place } | null) => { if (d) setItem(d.item); }).finally(() => setLoading(false));
   }, [id]);
 
-  const owner = item && isOwner(item.userId);
+  const owner = item && isAdmin;
   const deleteItem = async () => {
     if (!confirm('Delete this place?')) return;
     const res = await fetch(`/api/places/${id}`, { method: 'DELETE' });
