@@ -14,6 +14,9 @@ const n6 = (v: number) => String(Math.round(v * 1e6) / 1e6);
 const pageUrl = (trek: TrekEntry) => `https://onnepal.com/treks/${trek.slug}`;
 
 function describe(trek: TrekEntry): string {
+  if (trek.traced) {
+    return `${trek.name}: ${trek.lengthKm} km, traced by OnNepal along paths mapped in OpenStreetMap (there is no OpenStreetMap route for this trek). ${TREK_WARNING} ${TREK_CREDIT}. ${pageUrl(trek)}`;
+  }
   const parts = trek.sections > 1 ? ` Mapped in ${trek.sections} separate sections, kept here as separate segments.` : '';
   return `${trek.name}: ${trek.lengthKm} km as mapped in OpenStreetMap.${parts} ${TREK_WARNING} ${TREK_CREDIT}. ${pageUrl(trek)}`;
 }

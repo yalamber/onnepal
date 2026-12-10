@@ -54,6 +54,7 @@ describe('the committed trek index', () => {
   });
   test('the small id table the map carries agrees with the index', () => {
     for (const t of TREKS) {
+      if (t.traced) continue; // traced treks have no OpenStreetMap relation
       expect(trekPageForOsmId(t.osmId), t.slug).toEqual({ slug: t.slug, name: t.name });
       for (const id of t.memberIds ?? []) expect(TREKS.some((x) => x.slug === trekPageForOsmId(id)?.slug && x.memberIds?.includes(id)), String(id)).toBe(true);
     }
@@ -73,6 +74,60 @@ describe('the committed trek index', () => {
   test('the profile reaches the highest point of the section it draws', () => {
     const t = trekBySlug('manaslu-circuit')!;
     expect(Math.max(...t.profile.map((p) => p[1]))).toBe(t.highM);
+  });
+  test('treks traced by OnNepal are included, labelled, and plausible', () => {
+    const gokyo = trekBySlug('gokyo-lakes-trek')!;
+    expect(gokyo.traced?.via[0]).toBe('Namche Bazaar');
+    expect(gokyo.traced?.via.at(-1)).toBe('Gokyo Ri');
+    expect(gokyo.lengthKm).toBeGreaterThan(24);
+    expect(gokyo.lengthKm).toBeLessThan(27);
+    expect(gokyo.highM).toBeGreaterThan(5250);
+    expect(gokyo.highM).toBeLessThan(5400);
+    const poon = trekBySlug('ghorepani-poon-hill-trek')!;
+    expect(poon.lengthKm).toBeGreaterThan(46);
+    expect(poon.lengthKm).toBeLessThan(51);
+    expect(poon.highM).toBeGreaterThan(3150);
+    expect(poon.highM).toBeLessThan(3260);
+    const mustang = trekBySlug('upper-mustang-trek')!;
+    expect(mustang.lengthKm).toBeGreaterThan(70);
+    expect(mustang.lengthKm).toBeLessThan(75);
+    expect(mustang.highM).toBeGreaterThan(3980);
+    expect(mustang.highM).toBeLessThan(4090);
+    expect(mustang.traced?.roads).toBe(true);
+    for (const t of [gokyo, poon, mustang]) {
+      expect(t.sections).toBe(1);
+      expect(t.osmId).toBeLessThan(0);
+      expect(trekPageForOsmId(t.osmId)).toBeNull(); // not an OpenStreetMap relation
+    }
+  });
+  test('the map id table holds only real OpenStreetMap ids', () => {
+    const ids = JSON.parse(readFileSync('src/lib/treks/ids.json', 'utf8')) as Record<string, unknown>;
+    for (const key of Object.keys(ids)) expect(Number(key), key).toBeGreaterThan(0);
+  });
+  test('the traced lines start and end where they say, and have no there-and-back stubs', () => {
+    const line = (slug: string) => decodePolyline((JSON.parse(readFileSync(geometryFile(slug), 'utf8')) as { sections: string[] }).sections[0]);
+    const near = (p: [number, number], lon: number, lat: number) => lineLengthMeters([p, [lon, lat]]) < 150;
+    const gokyo = line('gokyo-lakes-trek');
+    expect(near(gokyo[0], 86.714, 27.8069)).toBe(true); // Namche Bazaar
+    expect(near(gokyo[gokyo.length - 1], 86.68298, 27.96112)).toBe(true); // Gokyo Ri
+    const poon = line('ghorepani-poon-hill-trek');
+    expect(near(poon[0], 83.76791, 28.29814)).toBe(true); // Nayapul
+    expect(lineLengthMeters([poon[0], poon[poon.length - 1]])).toBeLessThan(60); // a closed loop
+    const mustang = line('upper-mustang-trek');
+    expect(near(mustang[0], 83.7305, 28.78381)).toBe(true); // Jomsom
+    expect(near(mustang[mustang.length - 1], 83.9563, 29.18284)).toBe(true); // Lo Manthang
+    for (const l of [gokyo, poon, mustang]) {
+      // No point where the line turns straight back on itself within 150 m and returns to the same spot.
+      let stubs = 0;
+      for (let i = 1; i < l.length - 1; i++) {
+        if (lineLengthMeters([l[i - 1], l[i + 1]]) < 1 && lineLengthMeters([l[i - 1], l[i]]) < 150) {
+          let k = 1;
+          while (i - k - 1 >= 0 && i + k + 1 < l.length && lineLengthMeters([l[i - k - 1], l[i + k + 1]]) < 1) k++;
+          if (lineLengthMeters(l.slice(i - k, i + 1)) <= 150) stubs++;
+        }
+      }
+      expect(stubs).toBe(0);
+    }
   });
   test('an unknown slug finds nothing', () => {
     expect(trekBySlug('nope')).toBeNull();

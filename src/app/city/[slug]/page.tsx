@@ -216,12 +216,12 @@ export default async function CityPage({ params }: Props) {
               {nearbyTreks.map(({ trek, km }) => (
                 <li key={trek.slug}>
                   <Link href={`/treks/${trek.slug}`}>{trek.name}</Link>
-                  <span>{trek.lengthKm} km{trek.highM != null ? `, up to ${trek.highM.toLocaleString('en-US')} m` : ''}, {km < 1 ? 'passes through or beside the town' : `about ${km} km away`}</span>
+                  <span>{trek.lengthKm} km{trek.highM != null ? `, up to ${trek.highM.toLocaleString('en-US')} m` : ''}, {km < 1 ? 'passes through or beside the town' : `about ${km} km away`}{trek.traced ? ', traced by OnNepal' : ''}</span>
                 </li>
               ))}
             </ul>
             <p className="city-note">
-              Routes mapped in OpenStreetMap whose line comes within about 40 km of {city}. Distances are in a straight line to the nearest mapped part of the route, which is not always where the trek starts.{' '}
+              Trekking routes whose line comes within about 40 km of {city}: those mapped in OpenStreetMap, and a few traced by OnNepal along its paths (marked). Distances are in a straight line to the nearest mapped part of the route, which is not always where the trek starts.{' '}
               <Link href="/treks">All treks</Link>
             </p>
           </section>

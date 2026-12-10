@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { completenessNote, endsOfLine, factLine, listNames, mappedAs, profilePath, trekTitle } from '@/lib/treks/copy';
+import { completenessNote, endsOfLine, factLine, listNames, mappedAs, profilePath, tracedNote, trekTitle } from '@/lib/treks/copy';
 import type { TrekEntry } from '@/lib/treks/types';
 
 const trek = (over: Partial<TrekEntry> = {}): TrekEntry => ({
@@ -95,5 +95,32 @@ describe('mappedAs', () => {
     expect(mappedAs(trek({ completeness: 'sections', sections: 4 }))).toBe('4 sections');
     expect(mappedAs(trek({ completeness: 'fragmentary', sections: 15 }))).toBe('Partly mapped');
     expect(mappedAs(trek({ partial: true }))).toBe('Partly mapped');
+  });
+});
+
+describe('treks traced by OnNepal', () => {
+  const traced = trek({ traced: { via: ['Jomsom', 'Kagbeni', 'Lo Manthang'], on: '2026-12-10', roads: true } });
+  test('the page says who drew the line, through where, and that it follows a road in places', () => {
+    const note = tracedNote(traced)!;
+    expect(note).toContain('OpenStreetMap has no route for this trek');
+    expect(note).toContain('traced by OnNepal');
+    expect(note).toContain('Jomsom, Kagbeni and Lo Manthang');
+    expect(note).toContain('motor road');
+  });
+  test('no road sentence when it keeps to trails; nothing for an ordinary trek', () => {
+    expect(tracedNote(trek({ traced: { via: ['A', 'B'], on: '2026-12-10', roads: false } }))).not.toContain('motor road');
+    expect(tracedNote(trek())).toBeNull();
+  });
+  test('the list marks it', () => expect(mappedAs(traced)).toBe('Traced by OnNepal'));
+});
+
+describe('ends of a traced line are the places it was traced between', () => {
+  test('one way: first and last place; a loop: where it starts and ends', () => {
+    expect(endsOfLine(trek({ start: 'X Rural Municipality, Y', end: 'X Rural Municipality, Y', traced: { via: ['Namche Bazaar', 'Gokyo', 'Gokyo Ri'], on: '2026-12-10', roads: false } }))).toEqual(['Namche Bazaar', 'Gokyo Ri']);
+    expect(endsOfLine(trek({ traced: { via: ['Nayapul', 'Ghorepani', 'Nayapul'], on: '2026-12-10', roads: false } }))).toEqual(['Starts and ends at Nayapul']);
+  });
+  test('the note lists a place once even when the loop passes it twice', () => {
+    const note = tracedNote(trek({ traced: { via: ['Nayapul', 'Ghorepani', 'Poon Hill', 'Ghorepani', 'Nayapul'], on: '2026-12-10', roads: false } }))!;
+    expect(note).toContain('through Nayapul, Ghorepani and Poon Hill.');
   });
 });

@@ -39,6 +39,15 @@ describe('trekGpx', () => {
   });
 });
 
+describe('a traced trek as a file', () => {
+  test('says the line was traced by OnNepal, not that it is an OpenStreetMap route', () => {
+    const gpx = trekGpx(trek({ sections: 1, traced: { via: ['A', 'B'], on: '2026-12-10', roads: false } }), [sections[0]]);
+    expect(gpx).toContain('traced by OnNepal along paths mapped in OpenStreetMap');
+    expect(gpx).not.toContain('as mapped in OpenStreetMap.');
+    expect(gpx).toContain('For planning. Do not rely on it for navigation.');
+  });
+});
+
 describe('trekKml', () => {
   const kml = trekKml(trek(), sections);
   test('one placemark holding every section, readable back', () => {

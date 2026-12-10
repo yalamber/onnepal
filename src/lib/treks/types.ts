@@ -3,7 +3,7 @@ import type { Completeness } from './join';
 /** One trek in the committed index (`index.json`), written by scripts/map/build-treks.ts. */
 export interface TrekEntry {
   slug: string;
-  /** OpenStreetMap relation id. */
+  /** OpenStreetMap relation id (negative for a trek traced by OnNepal). */
   osmId: number;
   name: string;
   nameNe?: string;
@@ -14,6 +14,13 @@ export interface TrekEntry {
   sections: number;
   longestKm: number;
   completeness: Completeness;
+  /**
+   * Set when OpenStreetMap has no route relation for this trek and the line
+   * was traced by OnNepal along paths mapped in OpenStreetMap: the places it
+   * was routed through, the date, and whether some legs follow a motor road.
+   * `osmId` is then a negative number of our own.
+   */
+  traced?: { via: string[]; on: string; roads: boolean; summary?: string };
   /** Curated: an unbroken line that is plainly only part of the trek. */
   partial?: boolean;
   /** Heights are null when the terrain tiles could not be read at build time. */
