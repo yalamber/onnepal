@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { retiredRedirect } from '@/lib/retired-routes';
+import { trekFileRequest } from '@/lib/treks/files';
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
@@ -12,6 +13,13 @@ export function middleware(request: NextRequest) {
   const mdMatch = url.pathname.match(/^\/voices\/([a-z0-9-]+)\.md$/);
   if (mdMatch) {
     url.pathname = `/api/voices/${mdMatch[1]}/md`;
+    return NextResponse.rewrite(url);
+  }
+
+  // Trek downloads: /treks/<slug>.gpx|kml → /api/treks/<slug>/<format>.
+  const trekFile = trekFileRequest(url.pathname);
+  if (trekFile) {
+    url.pathname = `/api/treks/${trekFile.slug}/${trekFile.format}`;
     return NextResponse.rewrite(url);
   }
 
