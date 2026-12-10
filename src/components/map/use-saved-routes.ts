@@ -3,11 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { decodePolyline, encodePolyline } from '@/lib/map/hash';
 import type { LngLat } from '@/lib/map/geo';
-import { simplifyToCap, type SavedRouteSummary } from '@/lib/map/saved-routes';
+import { latestOnly, simplifyToCap, type SavedRouteSummary, type SavedRoutesStatus } from '@/lib/map/saved-routes';
 
 export type Result<T> = { ok: true; value: T } | { ok: false; status: number; error: string };
-
-export type SavedRoutesStatus = 'signed-out' | 'loading' | 'ready' | 'error';
 
 async function call<T>(url: string, init: RequestInit | undefined, pick: (body: Record<string, unknown>) => T): Promise<Result<T>> {
   let res: Response;
@@ -45,9 +43,14 @@ export function useSavedRoutes(enabled = true) {
   const [status, setStatus] = useState<SavedRoutesStatus>('loading');
   const [routes, setRoutes] = useState<SavedRouteSummary[]>([]);
   const started = useRef(false);
+  const order = useRef(latestOnly());
 
   const reload = useCallback(async () => {
-    const r = await call('/api/routes', undefined, (b) => (Array.isArray(b.routes) ? (b.routes as SavedRouteSummary[]) : []));
+    const token = order.current.start();
+    setStatus((s) => (s === 'error' ? 'loading' : s)); // a retry shows it is trying
+    // A list that hangs must not leave the Save buttons waiting for ever.
+    const r = await call('/api/routes', { signal: AbortSignal.timeout(15_000) }, (b) => (Array.isArray(b.routes) ? (b.routes as SavedRouteSummary[]) : []));
+    if (!order.current.isCurrent(token)) return; // a newer request is on its way: its answer wins
     if (r.ok) {
       setRoutes(r.value);
       setStatus('ready');
@@ -102,6 +105,7 @@ export function useSavedRoutes(enabled = true) {
       return { name: typeof route.name === 'string' ? route.name : 'Saved route', points: typeof route.geometry === 'string' ? decodePolyline(route.geometry) : [] };
     });
     if (r.ok && r.value.points.length < 2) return { ok: false, status: 404, error: 'That saved route no longer exists.' };
+    if (!r.ok && r.status === 401) setStatus('signed-out');
     return r;
   }, []);
 

@@ -1,6 +1,6 @@
 import { cleanRouteName, parseRouteGeometry, MAX_SAVED_ROUTES } from '@/lib/map/saved-routes';
 import { countRoutes, createRoute, listRoutes } from '@/lib/db/queries/saved-routes';
-import { forMember, json, readBody } from '@/lib/helpers/routes-api';
+import { forMember, json, readBody, tooLarge } from '@/lib/helpers/routes-api';
 
 /** The member's saved routes, newest first, without geometry. */
 export async function GET() {
@@ -14,6 +14,7 @@ export async function GET() {
 export async function POST(request: Request) {
   return forMember(async ({ db, userId }) => {
     const body = await readBody(request);
+    if (body === 'too-large') return tooLarge();
     if (!body) return json({ error: 'Send the route as JSON.' }, 400);
     const name = cleanRouteName(body.name);
     if (!name) return json({ error: 'Give the route a name of 1 to 80 characters.' }, 400);

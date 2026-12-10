@@ -115,3 +115,89 @@ export function matchSavedRoute(points: LngLat[], routes: SavedRouteSummary[], t
   const lengthM = Math.round(lineLengthMeters(points));
   return routes.find((r) => !taken.has(r.id) && r.pointCount === points.length && r.lengthM === lengthM) ?? null;
 }
+
+/** Where the member's list of saved routes stands in the browser. */
+export type SavedRoutesStatus = 'signed-out' | 'loading' | 'ready' | 'error';
+
+/**
+ * What a route row on the map offers. The row never goes blank for a
+ * signed-in member: while the list loads or after it failed, it says so.
+ */
+export function routeSaveState(
+  status: SavedRoutesStatus,
+  track: { savedId?: string; dirty?: boolean },
+): 'hidden' | 'loading' | 'unavailable' | 'save' | 'saved' | 'changed' {
+  if (status === 'signed-out') return 'hidden';
+  if (status === 'loading') return 'loading';
+  if (status === 'error') return 'unavailable';
+  if (!track.savedId) return 'save';
+  return track.dirty ? 'changed' : 'saved';
+}
+
+/**
+ * Bring the routes on the map in line with the member's saved list:
+ * a route whose saved copy no longer exists loses its link (so Save is
+ * offered again), and a route that came back from the link without its
+ * account id is linked to the saved route it matches. Returns the same
+ * array when nothing changes.
+ */
+export function reconcileWithSaved<T extends { name: string; points: LngLat[]; savedId?: string; dirty?: boolean }>(
+  tracks: T[],
+  routes: SavedRouteSummary[],
+): T[] {
+  const known = new Set(routes.map((r) => r.id));
+  const taken = new Set(tracks.map((t) => t.savedId).filter((id): id is string => !!id && known.has(id)));
+  let changed = false;
+  const next = tracks.map((t) => {
+    if (t.savedId) {
+      if (known.has(t.savedId)) return t;
+      changed = true;
+      return { ...t, savedId: undefined, dirty: undefined };
+    }
+    const hit = matchSavedRoute(t.points, routes, taken);
+    if (!hit) return t;
+    taken.add(hit.id);
+    changed = true;
+    return { ...t, savedId: hit.id, name: hit.name, dirty: false };
+  });
+  return changed ? next : tracks;
+}
+
+/**
+ * Tells a slow response from the newest one: `start()` before a request,
+ * `isCurrent(token)` when it lands. A list that arrives late must not
+ * overwrite a newer one.
+ */
+export function latestOnly() {
+  let latest = 0;
+  return {
+    start: () => ++latest,
+    isCurrent: (token: number) => token === latest,
+  };
+}
+
+/** What to tell the member when a saved route could not be opened. */
+export function loadFailureNotice(status: number, missing: string, error: string): string {
+  if (status === 401) return 'Sign in again to open your saved routes.';
+  if (status === 404) return missing;
+  return error;
+}
+
+/**
+ * The sign-in link from the map: comes back to the same view, and keeps a
+ * saved route (`r=<id>`) that is still waiting to be opened.
+ */
+export function signInHref(pathname: string, hash: string, pendingSavedId: string | null): string {
+  let back = pathname + hash;
+  if (pendingSavedId) back += `${hash.length > 1 ? '&' : '#'}r=${pendingSavedId}`;
+  return `/login?next=${encodeURIComponent(back)}`;
+}
+
+/** Largest request body the saved-routes API reads (a full route is under 200 KB). */
+export const MAX_BODY_BYTES = 300_000;
+
+/** True when the request declares a body larger than the API will read. */
+export function tooLargeBody(contentLength: string | null): boolean {
+  const n = Number(contentLength);
+  return contentLength != null && Number.isFinite(n) && n > MAX_BODY_BYTES;
+}

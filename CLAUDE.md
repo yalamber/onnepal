@@ -60,9 +60,9 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ### Auth and accounts
 
-- Sign-up: display name, email, password. Login and sign-up return to `/`.
+- Sign-up: display name, email, password. Login and sign-up return to `/`, or to a same-site `?next=` path (`safeNextPath`).
 - `getSession()` reads the `auth_token` cookie. `requireAdmin()` (`src/lib/helpers/admin-auth.ts`) guards admin APIs and event/place posting.
-- `/account` is the account settings page. `/saved` lists saved routes, events and places. Login and sign-up honour a same-site `?next=` path (`safeNextPath`). `/admin` covers voices and users.
+- `/account` is the account settings page. `/saved` lists saved routes, events and places. `/admin` covers voices and users.
 
 ## Database
 

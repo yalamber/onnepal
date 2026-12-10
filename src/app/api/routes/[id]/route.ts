@@ -1,6 +1,6 @@
 import { cleanRouteName, parseRouteGeometry } from '@/lib/map/saved-routes';
 import { deleteRoute, getRoute, updateRoute } from '@/lib/db/queries/saved-routes';
-import { forMember, json, readBody } from '@/lib/helpers/routes-api';
+import { forMember, json, readBody, tooLarge } from '@/lib/helpers/routes-api';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -22,6 +22,7 @@ export async function PATCH(request: Request, { params }: Ctx) {
   const { id } = await params;
   return forMember(async ({ db, userId }) => {
     const body = await readBody(request);
+    if (body === 'too-large') return tooLarge();
     if (!body) return json({ error: 'Send the change as JSON.' }, 400);
     const patch: { name?: string; geometry?: string; pointCount?: number; lengthM?: number } = {};
     if (body.name !== undefined) {
