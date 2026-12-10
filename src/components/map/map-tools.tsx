@@ -18,6 +18,7 @@ import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
 import { SearchBox } from './search-box';
 import { useSavedRoutes } from './use-saved-routes';
+import { trekLinks } from '@/lib/treks/ids';
 
 type Tool = null | 'measure' | 'route' | 'inspect';
 type MapLibre = typeof import('maplibre-gl');
@@ -405,7 +406,7 @@ export function MapTools(props: {
     else map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), p.kind === 'peak' ? 12 : 11), duration: 900 });
     popupRef.current = new ml.Popup({ maxWidth: '260px', offset: 8 })
       .setLngLat([p.lon, p.lat])
-      .setDOMContent(popupNode({ title: p.name, subtitle: [p.nameNe, p.detail].filter(Boolean).join(' · ') || undefined, rows: [] }))
+      .setDOMContent(popupNode({ title: p.name, subtitle: [p.nameNe, p.detail].filter(Boolean).join(' · ') || undefined, rows: [], ...(p.kind === 'trek' && p.slug ? { links: trekLinks(p.slug) } : {}) }))
       .addTo(map);
   };
 

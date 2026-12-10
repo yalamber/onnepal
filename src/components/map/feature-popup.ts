@@ -32,7 +32,7 @@ export function popupNode(content: PopupContent, actions: Array<{ label: string;
     root.appendChild(dl);
   }
 
-  if (content.link || actions.length) {
+  if (content.link || content.links?.length || actions.length) {
     const row = document.createElement('div');
     row.className = 'actions';
     if (content.link) {
@@ -43,6 +43,13 @@ export function popupNode(content: PopupContent, actions: Array<{ label: string;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
       }
+      row.appendChild(a);
+    }
+    for (const l of content.links ?? []) {
+      const a = document.createElement('a');
+      a.href = l.href;
+      a.textContent = l.label;
+      if (l.download) a.download = '';
       row.appendChild(a);
     }
     for (const act of actions) {

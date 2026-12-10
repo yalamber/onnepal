@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { DEFAULT_STATE, NEPAL_BOUNDS, hasExplicitView, encodePolyline, decodePolyline, encodeState, decodeState, type MapState, savedRouteIdFromHash } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, hasExplicitView, encodePolyline, decodePolyline, encodeState, decodeState, type MapState, savedRouteIdFromHash, trekSlugFromHash } from '@/lib/map/hash';
 import type { LngLat } from '@/lib/map/geo';
 
 describe('polyline', () => {
@@ -102,5 +102,15 @@ describe('savedRouteIdFromHash', () => {
     expect(savedRouteIdFromHash('#r=a b')).toBeNull();
     expect(savedRouteIdFromHash('#r=../x')).toBeNull();
     expect(savedRouteIdFromHash('#r=' + 'x'.repeat(65))).toBeNull();
+  });
+});
+
+describe('trekSlugFromHash', () => {
+  test('reads the trek to show', () => {
+    expect(trekSlugFromHash('#trek=manaslu-circuit')).toBe('manaslu-circuit');
+    expect(trekSlugFromHash('#map=7/28/84/0/0&trek=everest-base-camp-trek')).toBe('everest-base-camp-trek');
+  });
+  test('ignores a missing, malformed or overlong slug', () => {
+    for (const bad of ['#map=7/28/84', '#trek=', '#trek=A', '#trek=a b', '#trek=../x', '#trek=' + 'a'.repeat(81)]) expect(trekSlugFromHash(bad), bad).toBeNull();
   });
 });

@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
-import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
@@ -132,6 +132,8 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
 
     (async () => {
       const em = embedRef.current;
+      // Read now: the first map movement rewrites the link, dropping `trek=`.
+      const trekSlug = em ? null : trekSlugFromHash(window.location.hash);
       // Embedded: terrain base (it is a trek), nothing else switched on, fitted to the lines.
       const start = em ? { ...DEFAULT_STATE, base: 'terrain' as BaseKey, overlays: [] as OverlayKey[], tracks: [] as LngLat[][], fit: true } : initialState();
       const fitTo: [[number, number], [number, number]] = em ? [[em.bbox[0], em.bbox[1]], [em.bbox[2], em.bbox[3]]] : NEPAL_BOUNDS;
@@ -221,15 +223,32 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
         }
-        if (em) {
-          map.addSource('embed-lines', {
+        // View-only lines: a trek on its own page, or one opened here by link.
+        const drawLines = (target: MlMap, sections: LngLat[][]) => {
+          target.addSource('embed-lines', {
             type: 'geojson',
-            data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: em.sections } },
+            data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: sections } },
             attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
           });
           const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
-          map.addLayer({ id: 'embed-lines-casing', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.9 } });
-          map.addLayer({ id: 'embed-lines', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#c2410c', 'line-width': 3 } });
+          target.addLayer({ id: 'embed-lines-casing', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.9 } });
+          target.addLayer({ id: 'embed-lines', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#c2410c', 'line-width': 3 } });
+        };
+        if (em) drawLines(map, em.sections);
+        // /map#trek=<slug>: show that trek's line and go to it.
+        if (trekSlug) {
+          fetch(`/map-assets/treks/${trekSlug}.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
+            .then((g) => {
+              const target = mapRef.current;
+              const sections = g.sections.map((sec) => decodePolyline(sec)).filter((sec) => sec.length >= 2);
+              if (cancelled || !target || sections.length === 0) return;
+              drawLines(target, sections);
+              let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+              for (const sec of sections) for (const [x, y] of sec) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y; }
+              target.fitBounds([[w, s], [e, n]], { padding: fitPadding(), maxZoom: 14, duration: 0 });
+            })
+            .catch(() => notifyRef.current('That trek isn’t available on the map.'));
         }
         setReady(true);
       });

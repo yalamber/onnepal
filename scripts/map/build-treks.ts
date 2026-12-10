@@ -27,6 +27,7 @@ import type { TrekEntry, TrekGeometry, TrekIndex } from '../../src/lib/treks/typ
 const BUILD = new URL('../../map-build/', import.meta.url);
 const GEOMETRY = new URL('../../public/map-assets/treks/', import.meta.url);
 const INDEX = new URL('../../src/lib/treks/index.json', import.meta.url);
+const IDS = new URL('../../src/lib/treks/ids.json', import.meta.url);
 const PLACES = new URL('../../public/map-assets/places.json', import.meta.url);
 const CURATION = new URL('./trek-curation.json', import.meta.url);
 const UA = { 'User-Agent': 'OnNepalBot/1.0 (+https://onnepal.com/about)' };
@@ -215,6 +216,12 @@ async function main() {
   treks.sort((a, b) => b.lengthKm - a.lengthKm);
   const index: TrekIndex = { built: new Date().toISOString().slice(0, 10), treks };
   writeFileSync(INDEX, JSON.stringify(index));
+
+  // OpenStreetMap id → page, for the map's popups (small: the map does not load the whole index).
+  const ids: Record<string, [string, string]> = {};
+  for (const t of treks) for (const id of t.memberIds ?? []) ids[id] ??= [t.slug, t.name];
+  for (const t of treks) ids[t.osmId] = [t.slug, t.name];
+  writeFileSync(IDS, JSON.stringify(ids));
 
   // The search index: each trek entry learns its page.
   const superNames = new Set(treks.filter((t) => t.memberIds).map((t) => t.name));
