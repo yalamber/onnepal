@@ -35,6 +35,13 @@
   .home[data-collapsed="true"] .home-map { border-radius: 0; box-shadow: none; }
 }
 
+/* Wide screens: the header loses its bottom line on this page, so header and
+   panel read as one sheet of paper with the map set into it. The map's own
+   outline is the only edge. */
+@media (min-width: 900px) {
+  body:has(.home) .onnepal-header { background: var(--paper); border-bottom-color: transparent; }
+}
+
 /* Wide screens: the panel's scrollbar sits on its outer (left) edge, away
    from the seam with the map, and stays quiet until the panel is in use:
    no track, a pale thumb that darkens on hover or keyboard focus.
