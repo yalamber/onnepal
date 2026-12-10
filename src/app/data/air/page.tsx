@@ -54,7 +54,7 @@ export default async function AirPage() {
           it&rsquo;s a morning-walk day or a mask day.
         </p>
         <p className="mt-4">
-          <a href="/map#o=provinces,air" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</a>
+          <Link href="/map#o=provinces,air" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</Link>
         </p>
       </div>
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
+import { useCurrentUser } from '@/hooks/use-current-user';
 import { Plus, MapPin, Calendar, Clock, Loader2 } from 'lucide-react';
 import { EVENT_CATEGORIES } from '@/lib/event-categories';
 import { firstImageUrl } from '@/lib/image-utils';
@@ -38,6 +39,7 @@ export interface EventsInitialData {
 }
 
 export default function EventsClient({ initialData, initialCategory }: { initialData: EventsInitialData; initialCategory?: string }) {
+  const { isAdmin } = useCurrentUser();
   const [items, setItems] = useState<Event[]>(initialData.items);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -88,10 +90,12 @@ export default function EventsClient({ initialData, initialCategory }: { initial
             <h1 className="page-hero-title">What&apos;s <em>on</em></h1>
             <p className="text-sm text-gray-500 mt-0.5">Discover events happening in Nepal</p>
           </div>
-          <Link href="/events/post/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-700 text-white text-sm font-medium rounded-md hover:bg-teal-800 transition-colors">
-            <Plus className="h-4 w-4" /> Post event
-          </Link>
+          {isAdmin && (
+            <Link href="/events/post/new"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-teal-700 text-white text-sm font-medium rounded-md hover:bg-teal-800 transition-colors">
+              <Plus className="h-4 w-4" /> Post event
+            </Link>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 mb-6">

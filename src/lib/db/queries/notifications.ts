@@ -3,44 +3,30 @@ import { notifications, notificationPreferences, users } from '../schema';
 import type { Database } from '../index';
 import { generateId } from '@/lib/utils';
 
-// `message_received` was removed in favour of the dedicated MessagesBell which
-// owns the unread-thread badge for messages. Existing rows in the DB with
-// type='message_received' keep working (they'll render with the fallback
-// icon/tone in the UI). New events of that kind no longer flow into the bell.
+// Rows of older types (reviews, bookings, comments, messages, reports) may
+// still exist in the database; the UI shows them with a fallback icon.
 export type NotificationType =
-  | 'review_received'
-  | 'booking_received'
-  | 'comment_received'
   | 'voice_approved'
   | 'voice_rejected'
-  | 'voice_pending'   // admin-only
-  | 'report_received'; // admin-only
+  | 'voice_pending'; // admin-only
 
 export const ALL_NOTIFICATION_TYPES: NotificationType[] = [
-  'review_received',
-  'booking_received',
-  'comment_received',
   'voice_approved',
   'voice_rejected',
   'voice_pending',
-  'report_received',
 ];
 
 // Human-readable labels used in the prefs UI and the popover empty-state
 // fallback when a notification has a type we somehow forgot to label.
 export const NOTIFICATION_LABELS: Record<NotificationType, string> = {
-  review_received: 'New reviews on my businesses',
-  booking_received: 'New booking inquiries',
-  comment_received: 'Replies and comments',
   voice_approved: 'When my voice is published',
   voice_rejected: 'When my voice is rejected',
   voice_pending: 'New voices to moderate',
-  report_received: 'New reports to review',
 };
 
 // Admin-only types — these are inserted into rows for users where is_admin = 1
 // and should be hidden in the prefs UI for non-admins.
-export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending', 'report_received'];
+export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending'];
 
 export interface NotificationRow {
   id: string;

@@ -1,15 +1,8 @@
 import type { D1Database } from '@cloudflare/workers-types';
 
 const RATE_CONFIGS: Record<string, { table: string; column: string }> = {
-  'classified:create': { table: 'classifieds', column: 'user_id' },
-  'job:create': { table: 'jobs', column: 'user_id' },
   'event:create': { table: 'events', column: 'user_id' },
-  'lost-found:create': { table: 'lost_found', column: 'user_id' },
-  'comment:create': { table: 'comments', column: 'user_id' },
   'place:create': { table: 'places', column: 'user_id' },
-  'discussion:create': { table: 'discussions', column: 'user_id' },
-  'message:send': { table: 'messages', column: 'sender_id' },
-  'review:create': { table: 'reviews', column: 'business_id' },
 };
 
 export async function checkRateLimit(

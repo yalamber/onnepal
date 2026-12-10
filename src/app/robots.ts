@@ -7,7 +7,7 @@ export default function robots() {
   // Surfaces we never want crawled regardless of crawler.
   // Note we no longer disallow `/api/` wholesale — public GETs are
   // discoverable, and write endpoints are auth-protected anyway.
-  const PRIVATE = ['/dashboard/', '/admin/', '/onboarding/', '/api/auth/', '/api/upload', '/(auth)/'];
+  const PRIVATE = ['/account', '/admin/', '/api/auth/', '/api/upload', '/(auth)/'];
 
   // Named AI bots get an explicit allow so operators can tell at a glance
   // that we're agent-friendly. Same effective ruleset as the wildcard.

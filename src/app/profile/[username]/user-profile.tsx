@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { User, ArrowLeft, Briefcase, Calendar, MapPin, Store } from 'lucide-react';
+import { User, ArrowLeft, BookOpen, Calendar, MapPin } from 'lucide-react';
 import { imageUrl } from '@/components/image-upload';
-import { timeAgo } from '@/lib/time-ago';
 
 interface UserData {
   id: string;
@@ -14,17 +13,9 @@ interface UserData {
   createdAt: string;
 }
 
-interface Business {
-  id: string; subdomain: string; businessName: string;
-  businessCategory: string | null; logoUrl: string | null;
-}
-interface Classified {
-  id: string; title: string; price: string | null;
-  category: string; location: string | null; createdAt: string;
-}
-interface Job {
-  id: string; title: string; company: string; category: string;
-  location: string | null; salary: string | null; type: string; createdAt: string;
+interface Voice {
+  id: string; slug: string; title: string;
+  excerpt: string | null; category: string | null;
 }
 interface Event {
   id: string; title: string; category: string; startDate: string;
@@ -37,9 +28,7 @@ interface Place {
 
 interface ProfileData {
   user: UserData;
-  businesses: Business[];
-  classifieds: Classified[];
-  jobs: Job[];
+  voices: Voice[];
   events: Event[];
   places: Place[];
 }
@@ -60,7 +49,7 @@ export default function UserProfile({ initialData }: { initialData: ProfileData 
     );
   }
 
-  const { user, businesses, classifieds, jobs, events, places } = initialData;
+  const { user, voices, events, places } = initialData;
   const displayName = user.displayName || 'Anonymous';
   const avatar = user.avatarUrl ? imageUrl(user.avatarUrl) : null;
 
@@ -89,65 +78,17 @@ export default function UserProfile({ initialData }: { initialData: ProfileData 
           </div>
         </div>
 
-        {/* Business pages */}
-        {businesses.length > 0 && (
+        {voices.length > 0 && (
           <section className="mb-8">
             <h2 className="text-sm font-semibold text-gray-950 mb-3 flex items-center gap-2">
-              <Store className="h-4 w-4 text-gray-400" /> Business Pages
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {businesses.map((b) => (
-                <a key={b.id} href={`https://${b.subdomain}.onnepal.com`} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:border-gray-300 transition-colors group">
-                  {b.logoUrl ? (
-                    <img src={imageUrl(b.logoUrl)!} alt="" className="w-10 h-10 rounded-lg object-cover flex-shrink-0" />
-                  ) : (
-                    <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0 text-gray-400 text-sm font-bold">
-                      {b.businessName.charAt(0)}
-                    </div>
-                  )}
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-950 group-hover:text-gray-700 truncate">{b.businessName}</p>
-                    {b.businessCategory && <p className="text-xs text-gray-400 truncate">{b.businessCategory}</p>}
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {classifieds.length > 0 && (
-          <section className="mb-8">
-            <h2 className="text-sm font-semibold text-gray-950 mb-3">Classifieds</h2>
-            <div className="space-y-1">
-              {classifieds.map((c) => (
-                <Link key={c.id} href={`/classifieds/post/${c.id}`}
-                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors group">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-950 group-hover:text-gray-700 truncate">{c.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{c.location && <>{c.location} &middot; </>}{timeAgo(c.createdAt)}</p>
-                  </div>
-                  {c.price && <span className="text-sm font-semibold text-gray-950 flex-shrink-0">Rs. {c.price}</span>}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {jobs.length > 0 && (
-          <section className="mb-8">
-            <h2 className="text-sm font-semibold text-gray-950 mb-3 flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-gray-400" /> Jobs
+              <BookOpen className="h-4 w-4 text-gray-400" /> Guides and voices
             </h2>
             <div className="space-y-1">
-              {jobs.map((j) => (
-                <Link key={j.id} href={`/jobs/${j.id}`}
-                  className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors group">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-950 group-hover:text-gray-700 truncate">{j.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{j.company}{j.location && <> &middot; {j.location}</>}</p>
-                  </div>
-                  {j.salary && <span className="text-xs text-gray-500 flex-shrink-0">{j.salary}</span>}
+              {voices.map((v) => (
+                <Link key={v.id} href={`/voices/${v.slug}`}
+                  className="block px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors group">
+                  <p className="text-sm font-medium text-gray-950 group-hover:text-gray-700">{v.title}</p>
+                  {v.excerpt && <p className="text-xs text-gray-400 mt-0.5 line-clamp-2">{v.excerpt}</p>}
                 </Link>
               ))}
             </div>
@@ -192,11 +133,11 @@ export default function UserProfile({ initialData }: { initialData: ProfileData 
           </section>
         )}
 
-        {businesses.length === 0 && classifieds.length === 0 && jobs.length === 0 && events.length === 0 && places.length === 0 && (
+        {voices.length === 0 && events.length === 0 && places.length === 0 && (
           <div className="text-center py-12 border-2 border-dashed border-gray-200 rounded-lg">
             <User className="h-10 w-10 text-gray-300 mx-auto mb-3" />
-            <p className="text-sm font-medium text-gray-950">No public listings</p>
-            <p className="text-sm text-gray-400 mt-1">This user hasn&apos;t posted anything yet.</p>
+            <p className="text-sm font-medium text-gray-950">Nothing published yet</p>
+            <p className="text-sm text-gray-400 mt-1">Guides this member writes will appear here.</p>
           </div>
         )}
       </div>

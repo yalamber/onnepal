@@ -75,8 +75,8 @@ export default async function DiasporaPage() {
         <section>
           <h2 className="t-eyebrow mb-2">Your city&rsquo;s Nepali community</h2>
           <p className="text-[var(--ink-500)] text-sm mb-6 max-w-xl">
-            Events, rooms, Nepali businesses, and classifieds where you live. Pick your city —
-            then post what&rsquo;s happening there.
+            Today&rsquo;s rupee rate, the embassy that serves you, and the paperwork guides,
+            for the city you live in.
           </p>
           <div className="space-y-8">
             {regions.map((region) => {

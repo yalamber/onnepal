@@ -31,7 +31,7 @@ export default function SignupPage() {
       }
 
       window.dispatchEvent(new Event('auth-change'));
-      router.push('/dashboard');
+      router.push('/');
     } catch {
       setError('Something went wrong');
     } finally {

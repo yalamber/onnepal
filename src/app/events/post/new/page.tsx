@@ -9,7 +9,7 @@ import { ImageUpload } from '@/components/image-upload';
 import { CityField } from '@/components/city-field';
 import { DatePicker } from '@/components/date-picker';
 import { TimePicker } from '@/components/time-picker';
-import { useRequireAuth } from '@/hooks/use-require-auth';
+import { useRequireAdmin } from '@/hooks/use-require-auth';
 import { PillSelector } from '@/components/pill-selector';
 import { ExpandableSection } from '@/components/expandable-section';
 import { SubmitButton } from '@/components/form-buttons';
@@ -17,7 +17,7 @@ import { toast } from 'sonner';
 
 export default function PostEventPage() {
   const router = useRouter();
-  const { ready } = useRequireAuth();
+  const { ready, forbidden } = useRequireAdmin();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [form, setForm] = useState({
@@ -48,6 +48,15 @@ export default function PostEventPage() {
     } catch { setError('Something went wrong'); toast.error('Something went wrong'); } finally { setSubmitting(false); }
   };
 
+  if (forbidden) {
+    return (
+      <div className="max-w-md mx-auto px-4 py-20 text-center">
+        <p className="text-sm font-medium text-gray-950">Only OnNepal admins can add events.</p>
+        <p className="text-sm text-gray-500 mt-1">You can still browse and save them.</p>
+        <Link href="/events" className="inline-block mt-4 text-sm underline underline-offset-4 text-gray-950">Back to events</Link>
+      </div>
+    );
+  }
   if (!ready) return <div className="flex justify-center py-20"><Loader2 className="h-5 w-5 animate-spin text-gray-400" /></div>;
   const inputClass = "w-full h-10 px-3 rounded-md border border-gray-200 text-sm placeholder:text-gray-300 focus:outline-none focus:border-gray-400 transition-colors";
 

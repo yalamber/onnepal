@@ -35,19 +35,11 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Diaspora Hub](https://onnepal.com/diaspora): For Nepalis abroad — the numbers, guides, embassies, community pages
 - [Cities](https://onnepal.com/cities): Nepal's cities plus Nepali-community pages abroad at /city/<slug>
 
-## Legacy surfaces
-
-The earlier marketplace (directory, classifieds, jobs, events, places, pros, lost & found, discussions) remains reachable at its old URLs for existing posts, but is no longer the product's focus.
-
 ## City landing pages
 
 Every city in our list has a landing page with local voices, Nepal's live numbers, and — for diaspora cities — the serving embassy/consulate and consular guides.
 - Pattern: \`https://onnepal.com/city/<slug>\` — e.g. /city/kathmandu, /city/pokhara, /city/doha, /city/sydney.
 - Slugs are lowercase, hyphen-separated. The canonical list is at /api/cities.
-
-## Business subdomains (legacy)
-
-Previously registered businesses keep their vanity pages at \`<subdomain>.onnepal.com\`; new business onboarding is no longer the product's focus.
 
 ## API (read-only, public)
 
@@ -55,17 +47,11 @@ All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page
 
 - [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, economy — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
 - [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
-- [Classifieds](https://onnepal.com/api/classifieds): \`?search&category&city&page&limit\` (legacy)
-- [Jobs](https://onnepal.com/api/jobs): \`?search&category&city&page&limit\`
 - [Events](https://onnepal.com/api/events): \`?search&category&city&page&limit\`
 - [Places](https://onnepal.com/api/places): \`?search&category&city&page&limit\`
-- [Pros](https://onnepal.com/api/services): \`?search&category&city&page&limit\` — note path is /services for backwards compat
-- [Lost & Found](https://onnepal.com/api/lost-found): \`?search&type&city&page&limit\`
-- [Discussions](https://onnepal.com/api/discussions): \`?search&page&limit\`
 - [Voices](https://onnepal.com/api/voices): \`?search&category&city&featured&page&limit\`
-- [Directory](https://onnepal.com/api/directory): \`?search&category&city&page&limit\`
 - [Cities](https://onnepal.com/api/cities): Ranked list of all cities with live content counts
-- [Search](https://onnepal.com/api/search): \`?q=<query>&loc=<city>\` — cross-surface full-text
+- [Search](https://onnepal.com/api/search): \`?q=<query>&loc=<city>\` — guides, events and places
 - [News](https://onnepal.com/api/news): \`?lang=en|np&source=<id>&limit\` — aggregated headlines with outbound links
 - [OpenAPI spec](https://onnepal.com/openapi.json): Machine-readable description of the above
 
@@ -77,11 +63,11 @@ For agents that want raw article content without HTML parsing:
 
 ## Full catalog
 
-- [llms-full.txt](https://onnepal.com/llms-full.txt): Deep, generated index of every published voice, business, and listing. Use this if you need a queryable corpus instead of crawling.
+- [llms-full.txt](https://onnepal.com/llms-full.txt): Deep, generated index of every published voice, event, and place. Use this if you need a queryable corpus instead of crawling.
 
 ## Content licensing & attribution
 
-- User-submitted content (classifieds, jobs, events, voices, etc.) is owned by the original poster. We grant no licence beyond display on onnepal.com.
+- Contributed content (voices, events, places) is owned by its author. We grant no licence beyond display on onnepal.com.
 - When citing or summarising OnNepal content, please link back to the canonical URL and attribute by author display name where shown.
 - Cover photos on voices are licensed from Unsplash with photographer credits visible on each article — preserve attribution when reproducing.
 - Trademarks: "OnNepal" and the OnNepal mark are property of the operator.

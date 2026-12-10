@@ -3,7 +3,6 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getEvents, getEventsCount } from '@/lib/db/queries/events';
 import EventsClient from './events-client';
 import type { Metadata } from 'next';
-import { LegacyNotice } from '@/components/legacy-notice';
 
 export const metadata: Metadata = {
   title: 'Events in Nepal — Discover What\'s Happening',
@@ -30,5 +29,5 @@ export default async function EventsPage() {
     console.error('Events SSR error:', e);
   }
 
-  return (<><LegacyNotice /><EventsClient initialData={initialData} /></>);
+  return <EventsClient initialData={initialData} />;
 }

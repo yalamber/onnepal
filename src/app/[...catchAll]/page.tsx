@@ -23,7 +23,7 @@ import Link from 'next/link';
  * for `/`.
  *
  * Specific dynamic routes (`/city/[slug]`, `/voices/[slug]`,
- * `/classifieds/[slug]`, etc.) take priority over this catch-all
+ * `/events/[id]`, etc.) take priority over this catch-all
  * because they're more specific in Next's route-matching tree.
  * Each of those is responsible for its own "not found" empty state.
  */
@@ -49,8 +49,8 @@ export default async function CatchAll() {
         </p>
         <div className="flex flex-wrap gap-3 justify-center mt-8">
           <Link href="/" className="btn btn-primary">Home</Link>
-          <Link href="/directory" className="btn btn-ghost">Directory</Link>
-          <Link href="/classifieds" className="btn btn-ghost">Classifieds</Link>
+          <Link href="/map" className="btn btn-ghost">Map</Link>
+          <Link href="/data" className="btn btn-ghost">Data</Link>
           <Link href="/voices" className="btn btn-ghost">Voices</Link>
           <Link href="/cities" className="btn btn-ghost">Cities</Link>
         </div>

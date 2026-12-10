@@ -39,7 +39,7 @@ interface ExecutionContext {
 // do NOT make the CDN cache Worker-generated responses. The Cache API
 // is required to explicitly store and serve cached responses.
 // Ref: https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers/
-const CACHEABLE_API = ['/api/classifieds', '/api/jobs', '/api/events', '/api/lost-found', '/api/directory'];
+const CACHEABLE_API = ['/api/events', '/api/places'];
 const CACHE_TTL = 300; // 5 minutes
 
 const HEAVY_CRON = '10 * * * *'; // must match wrangler.jsonc

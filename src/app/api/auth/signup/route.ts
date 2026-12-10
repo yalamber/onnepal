@@ -5,7 +5,7 @@ import { createUser, getUserByEmail } from '@/lib/db/queries/users';
 import { hashPassword } from '@/lib/auth/password';
 import { generateToken } from '@/lib/auth/jwt';
 import { setAuthCookie } from '@/lib/auth/session';
-import { signupSchema } from '@/lib/validators/business';
+import { signupSchema } from '@/lib/validators/auth';
 
 export async function POST(request: NextRequest) {
   try {

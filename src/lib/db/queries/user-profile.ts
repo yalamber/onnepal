@@ -1,5 +1,5 @@
 import { eq, and, desc, sql } from 'drizzle-orm';
-import { users, classifieds, jobs, events, places, businesses } from '../schema';
+import { users, events, places, voices } from '../schema';
 import type { Database } from '../index';
 
 export async function getUserPublicProfile(db: Database, userId: string) {
@@ -34,40 +34,15 @@ export async function getUserPublicProfileByUsername(db: Database, username: str
   return result[0] || null;
 }
 
+/** What a member has published: guides, plus any events and places they posted. */
 export async function getUserListings(db: Database, userId: string) {
-  const [classifiedRows, jobRows, eventRows, placeRows, businessRows] = await Promise.all([
+  const [voiceRows, eventRows, placeRows] = await Promise.all([
     db
-      .select({
-        id: classifieds.id,
-        title: classifieds.title,
-        description: classifieds.description,
-        price: classifieds.price,
-        category: classifieds.category,
-        location: classifieds.location,
-        imageUrls: classifieds.imageUrls,
-        createdAt: classifieds.createdAt,
-      })
-      .from(classifieds)
-      .where(and(eq(classifieds.userId, userId), eq(classifieds.status, 'active')))
-      .orderBy(desc(classifieds.createdAt))
-      .limit(10),
-
-    db
-      .select({
-        id: jobs.id,
-        title: jobs.title,
-        company: jobs.company,
-        category: jobs.category,
-        location: jobs.location,
-        salary: jobs.salary,
-        type: jobs.type,
-        createdAt: jobs.createdAt,
-      })
-      .from(jobs)
-      .where(and(eq(jobs.userId, userId), eq(jobs.status, 'open')))
-      .orderBy(desc(jobs.createdAt))
-      .limit(10),
-
+      .select({ id: voices.id, slug: voices.slug, title: voices.title, excerpt: voices.excerpt, category: voices.category, publishedAt: voices.publishedAt })
+      .from(voices)
+      .where(and(eq(voices.userId, userId), eq(voices.status, 'published')))
+      .orderBy(desc(voices.publishedAt))
+      .limit(20),
     db
       .select({
         id: events.id,
@@ -102,25 +77,7 @@ export async function getUserListings(db: Database, userId: string) {
       .where(and(eq(places.userId, userId), eq(places.status, 'active')))
       .orderBy(desc(places.createdAt))
       .limit(10),
-
-    db
-      .select({
-        id: businesses.id,
-        subdomain: businesses.subdomain,
-        businessName: businesses.businessName,
-        businessCategory: businesses.businessCategory,
-        logoUrl: businesses.logoUrl,
-      })
-      .from(businesses)
-      .where(and(eq(businesses.userId, userId), eq(businesses.isPublished, true)))
-      .limit(10),
   ]);
 
-  return {
-    classifieds: classifiedRows,
-    jobs: jobRows,
-    events: eventRows,
-    places: placeRows,
-    businesses: businessRows,
-  };
+  return { voices: voiceRows, events: eventRows, places: placeRows };
 }

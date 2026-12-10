@@ -2,9 +2,8 @@ import { NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices } from '@/lib/db/queries/voices';
-import { getPublishedBusinesses } from '@/lib/db/queries/directory';
 
-// Deep, generated catalog of every published voice + business on OnNepal.
+// Deep, generated catalog of every published voice on OnNepal.
 // Companion to /llms.txt (which is a short hand-curated index). Agents that
 // want a queryable corpus should pull this instead of crawling.
 //
@@ -21,16 +20,10 @@ export async function GET() {
 
   // Pull liberally — agents reading this expect a deep catalog. Caps keep us
   // out of pathological territory if content explodes.
-  const [voices, businesses] = await Promise.all([
-    getPublishedVoices(db, { limit: 1000 }).catch((e) => {
-      console.error('[llms-full] voices failed', e);
-      return [];
-    }),
-    getPublishedBusinesses(db, { page: 1, limit: 1000 }).catch((e) => {
-      console.error('[llms-full] businesses failed', e);
-      return [];
-    }),
-  ]);
+  const voices = await getPublishedVoices(db, { limit: 1000 }).catch((e) => {
+    console.error('[llms-full] voices failed', e);
+    return [];
+  });
 
   const lines: string[] = [
     '# OnNepal — full catalog',
@@ -53,31 +46,14 @@ export async function GET() {
     lines.push(`- [${v.title}](${url}) — ${summary}${meta ? ` · ${meta}` : ''} · [markdown](${mdUrl})`);
   }
 
-  lines.push('', `## Businesses (${businesses.length})`, '');
-  lines.push('Verified local businesses with vanity subdomain pages at `<subdomain>.onnepal.com`.', '');
-
-  for (const b of businesses) {
-    const url = `https://${b.subdomain}.onnepal.com`;
-    const summary = (b.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
-    const meta = b.businessCategory ?? '';
-    lines.push(`- [${b.businessName}](${url}) — ${summary}${meta ? ` · ${meta}` : ''}`);
-  }
-
-  // Listing-type indexes — agents can paginate these via the JSON API rather
-  // than us inlining thousands of classifieds in a text file.
+  // Listing indexes — agents paginate these via the JSON API.
   lines.push('', '## Listing indexes (JSON)', '');
   lines.push('Use the JSON APIs below to paginate full listing catalogs. See /openapi.json for the full schema.');
   lines.push('');
   for (const t of [
-    ['Classifieds', '/api/classifieds'],
-    ['Jobs', '/api/jobs'],
     ['Events', '/api/events'],
     ['Places', '/api/places'],
-    ['Pros (services)', '/api/services'],
-    ['Lost & Found', '/api/lost-found'],
-    ['Discussions', '/api/discussions'],
     ['Cities (ranked)', '/api/cities'],
-    ['Directory', '/api/directory'],
   ]) {
     lines.push(`- [${t[0]}](https://onnepal.com${t[1]}): paginate with \`?page=&limit=\`, filter with \`?city=&category=&search=\``);
   }

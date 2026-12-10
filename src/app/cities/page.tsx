@@ -10,7 +10,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'Cities — OnNepal',
-  description: 'Browse OnNepal by city. Every Nepal city we cover, with current listings, jobs, events, and businesses.',
+  description: 'Browse OnNepal by city: local weather and air, events, places and guides for every Nepal city we cover.',
 };
 
 interface CityRow extends CityCount { popular: boolean }
@@ -45,8 +45,8 @@ export default async function CitiesPage() {
         <div className="t-eyebrow"><span className="dot" /> {rows.length} cities · across Nepal</div>
         <h1 className="page-hero-title">Every <em>city,</em> mapped.</h1>
         <p className="page-hero-sub">
-          Pick a city to see everything happening there &mdash; classifieds, jobs, events,
-          businesses, voices. We add a city the moment its first listing goes up.
+          Pick a city for its weather and air today, nearby earthquakes, events, places
+          and local guides.
         </p>
       </div>
 
@@ -105,8 +105,8 @@ export default async function CitiesPage() {
         <section className="mt-16">
           <div className="t-eyebrow mb-2">Nepali community abroad</div>
           <p className="text-[var(--ink-500)] text-sm mb-5 max-w-xl">
-            Where Nepalis live and work around the world — events, rooms, businesses, and
-            community life in each hub, plus everything from home. <Link href="/diaspora" className="text-[var(--accent)] underline underline-offset-4">Visit the diaspora hub →</Link>
+            Where Nepalis live and work around the world — the local time and rupee rate,
+            the embassy that serves you, and the paperwork guides. <Link href="/diaspora" className="text-[var(--accent)] underline underline-offset-4">Visit the diaspora hub →</Link>
           </p>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2">
             {DIASPORA_CITIES.map((c) => (

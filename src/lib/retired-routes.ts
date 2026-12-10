@@ -1,0 +1,40 @@
+/**
+ * Where old addresses go now that the marketplace and business pages are
+ * retired. Pure, so the middleware stays a thin wrapper and this is testable.
+ */
+
+const RETIRED_PREFIXES = [
+  '/classifieds', '/jobs', '/lost-found', '/pros', '/discussions', '/directory',
+  '/dashboard', '/onboarding', '/create-business', '/site',
+];
+
+const APEX = 'onnepal.com';
+
+/** Hosts that are the site itself; any other *.onnepal.com was a business page. */
+function subdomainOf(host: string): { sub: string; apexOrigin: string } | null {
+  const [name, port] = host.toLowerCase().split(':');
+  if (name.endsWith(`.${APEX}`)) {
+    return { sub: name.slice(0, -(APEX.length + 1)), apexOrigin: `https://${APEX}` };
+  }
+  if (name.endsWith('.localhost')) {
+    return { sub: name.slice(0, -'.localhost'.length), apexOrigin: `http://localhost${port ? `:${port}` : ''}` };
+  }
+  return null;
+}
+
+/**
+ * The absolute URL to redirect to, or null when the request should be served
+ * normally.
+ */
+export function retiredRedirect(host: string, pathname: string): string | null {
+  const sub = subdomainOf(host);
+  if (sub && sub.sub !== 'www') return `${sub.apexOrigin}/`;
+
+  const hit = RETIRED_PREFIXES.find((p) => pathname === p || pathname.startsWith(`${p}/`));
+  if (!hit) return null;
+
+  const origin = sub ? sub.apexOrigin : host.toLowerCase().startsWith('localhost') ? `http://${host}` : `https://${host}`;
+  // Account settings used to live inside the business dashboard.
+  if (pathname === '/dashboard/account') return `${origin}/account`;
+  return `${origin}/`;
+}

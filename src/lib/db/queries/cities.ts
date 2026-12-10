@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { classifieds, jobs, events, places, lostFound } from '../schema';
+import { events, places, voices } from '../schema';
 import type { Database } from '../index';
 import { NEPAL_CITIES } from '@/lib/nepal-cities';
 
@@ -11,11 +11,11 @@ export interface CityCount {
 
 /**
  * Returns every city we know about (NEPAL_CITIES) annotated with a total
- * "live content" count summed across classifieds + jobs + events + places +
- * lost-found. Cheap: 5 GROUP BY queries, all in parallel.
+ * "live content" count summed across events + places + published voices.
+ * Cheap: 3 GROUP BY queries, all in parallel.
  *
  * Cities not in NEPAL_CITIES are dropped — we don't surface unknown city
- * strings stored in user-submitted listings as if they were real cities.
+ * strings stored on older rows as if they were real cities.
  */
 export async function getCitiesWithCounts(db: Database): Promise<CityCount[]> {
   const counts = new Map<string, number>();
@@ -28,17 +28,7 @@ export async function getCitiesWithCounts(db: Database): Promise<CityCount[]> {
     }
   };
 
-  const [c, j, e, p, l] = await Promise.all([
-    db
-      .select({ city: classifieds.city, c: sql<number>`count(*)` })
-      .from(classifieds)
-      .where(sql`${classifieds.status} = 'active'`)
-      .groupBy(classifieds.city),
-    db
-      .select({ city: jobs.city, c: sql<number>`count(*)` })
-      .from(jobs)
-      .where(sql`${jobs.status} = 'open'`)
-      .groupBy(jobs.city),
+  const [e, p, v] = await Promise.all([
     db
       .select({ city: events.city, c: sql<number>`count(*)` })
       .from(events)
@@ -50,12 +40,12 @@ export async function getCitiesWithCounts(db: Database): Promise<CityCount[]> {
       .where(sql`${places.status} = 'active'`)
       .groupBy(places.city),
     db
-      .select({ city: lostFound.city, c: sql<number>`count(*)` })
-      .from(lostFound)
-      .where(sql`${lostFound.status} = 'open'`)
-      .groupBy(lostFound.city),
+      .select({ city: voices.city, c: sql<number>`count(*)` })
+      .from(voices)
+      .where(sql`${voices.status} = 'published'`)
+      .groupBy(voices.city),
   ]);
-  accept(c); accept(j); accept(e); accept(p); accept(l);
+  accept(e); accept(p); accept(v);
 
   return NEPAL_CITIES.map((city) => ({
     name: city.name,

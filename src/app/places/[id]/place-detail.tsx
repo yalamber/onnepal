@@ -12,10 +12,8 @@ import { ImageGallery } from '@/components/image-gallery';
 import { OwnerActions } from '@/components/owner-actions';
 import { ContactLinks } from '@/components/contact-links';
 import { SaveCancelButtons } from '@/components/form-buttons';
-import { CommentSection } from '@/components/comment-section';
 import { CityField } from '@/components/city-field';
 import { BookmarkButton } from '@/components/bookmark-button';
-import { ReportButton } from '@/components/report-button';
 import { toast } from 'sonner';
 
 interface Place {
@@ -137,7 +135,6 @@ export default function PlaceDetailPage({ initialData }: { initialData?: Place |
                   <h1 className="text-xl sm:text-2xl font-bold text-gray-950">{item.title}</h1>
                   <div className="flex items-center gap-1 flex-shrink-0">
                     <BookmarkButton targetType="place" targetId={item.id} />
-                    <ReportButton targetType="place" targetId={item.id} />
                     {owner && <OwnerActions onEdit={startEdit} onDelete={deleteItem} />}
                   </div>
                 </div>
@@ -174,8 +171,6 @@ export default function PlaceDetailPage({ initialData }: { initialData?: Place |
         )}
 
         <p className="mt-4 text-xs text-gray-400">Posted by {item.userName || 'Anonymous'} · {new Date(item.createdAt).toLocaleDateString()}</p>
-
-        <CommentSection targetType="place" targetId={item.id} />
       </div>
     </div>
   );

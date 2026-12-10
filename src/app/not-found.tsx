@@ -18,16 +18,16 @@ export default function NotFound() {
           </Link>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-gray-500">
-          <Link href="/directory" className="hover:text-gray-950 transition-colors">
-            Directory
+          <Link href="/map" className="hover:text-gray-950 transition-colors">
+            Map
           </Link>
           <span className="text-gray-300">|</span>
-          <Link href="/classifieds" className="hover:text-gray-950 transition-colors">
-            Classifieds
+          <Link href="/data" className="hover:text-gray-950 transition-colors">
+            Data
           </Link>
           <span className="text-gray-300">|</span>
-          <Link href="/jobs" className="hover:text-gray-950 transition-colors">
-            Jobs
+          <Link href="/news" className="hover:text-gray-950 transition-colors">
+            News
           </Link>
           <span className="text-gray-300">|</span>
           <Link href="/events" className="hover:text-gray-950 transition-colors">

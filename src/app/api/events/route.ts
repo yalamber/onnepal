@@ -3,7 +3,7 @@ import { resolveCity } from '@/lib/helpers/city';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getEvents, getEventsCount, createEvent } from '@/lib/db/queries/events';
-import { getSession } from '@/lib/auth/session';
+import { requireAdmin } from '@/lib/helpers/admin-auth';
 import { createEventSchema } from '@/lib/validators/listings';
 import { checkRateLimit, tooManyRequests } from '@/lib/rate-limit';
 
@@ -36,8 +36,10 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getSession();
-    if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    // Only admins add events: the site has no moderation queue for them.
+    const admin = await requireAdmin();
+    if ('error' in admin) return admin.error;
+    const session = admin.session;
 
     const d1 = getD1Database();
     const rl = await checkRateLimit(d1, 'event:create', session.userId, 5, 86400);

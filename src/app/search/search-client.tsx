@@ -10,36 +10,27 @@ interface SearchResult {
   id: string;
   title: string;
   description: string | null;
-  type: 'classified' | 'job' | 'event' | 'lost-found' | 'place' | 'directory';
+  type: 'voice' | 'event' | 'place';
   imageUrl: string | null;
   href: string;
 }
 
 interface SearchResults {
-  classifieds: SearchResult[];
-  jobs: SearchResult[];
+  voices: SearchResult[];
   events: SearchResult[];
-  lostFound: SearchResult[];
   places: SearchResult[];
-  directory: SearchResult[];
 }
 
 const SECTION_CONFIG = [
-  { key: 'classifieds' as const, label: 'Classifieds', seeAllHref: '/classifieds' },
-  { key: 'jobs' as const, label: 'Jobs', seeAllHref: '/jobs' },
+  { key: 'voices' as const, label: 'Guides and voices', seeAllHref: '/voices' },
   { key: 'events' as const, label: 'Events', seeAllHref: '/events' },
-  { key: 'lostFound' as const, label: 'Lost & Found', seeAllHref: '/lost-found' },
   { key: 'places' as const, label: 'Places', seeAllHref: '/places' },
-  { key: 'directory' as const, label: 'Businesses', seeAllHref: '/directory' },
 ];
 
 const TYPE_BADGES: Record<string, string> = {
-  classified: 'Classified',
-  job: 'Job',
+  voice: 'Guide',
   event: 'Event',
-  'lost-found': 'Lost & Found',
   place: 'Place',
-  directory: 'Business',
 };
 
 export default function SearchClient({ initialQuery, initialLocation, initialResults }: { initialQuery?: string; initialLocation?: string; initialResults?: SearchResults }) {
@@ -94,7 +85,7 @@ export default function SearchClient({ initialQuery, initialLocation, initialRes
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search classifieds, jobs, events, businesses..."
+              placeholder="Search guides, events and places…"
               className="h-12 w-full rounded-[var(--r-pill)] border border-[var(--ink-200)] bg-[var(--paper)] pl-12 pr-4 text-base text-[var(--ink-900)] placeholder:text-[var(--ink-400)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             />
           </div>

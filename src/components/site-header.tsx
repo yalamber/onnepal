@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   Search, Menu, X, MapPin, ChevronDown, Check,
-  ArrowRight, LayoutDashboard, LogOut, Settings, Shield, User, Bookmark, Loader2, Globe,
+  ArrowRight, LogOut, Settings, Shield, User, Bookmark, Loader2, Globe,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import {
@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { NEPAL_CITIES } from '@/lib/nepal-cities';
 import { NotificationsBell } from '@/components/notifications-bell';
-import { MessagesBell } from '@/components/messages-bell';
 
 interface UserData {
   id: string;
@@ -51,7 +50,6 @@ export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const isSitePage = pathname.startsWith('/site/');
   const isAuthPage = pathname === '/login' || pathname === '/signup';
 
   const [user, setUser] = useState<UserData | null>(null);
@@ -68,7 +66,7 @@ export function SiteHeader() {
   const cityRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isSitePage || isAuthPage) {
+    if (isAuthPage) {
       setAuthLoading(false);
       return;
     }
@@ -87,7 +85,7 @@ export function SiteHeader() {
     const onAuth = () => fetchUser();
     window.addEventListener('auth-change', onAuth);
     return () => { cancelled = true; window.removeEventListener('auth-change', onAuth); };
-  }, [isSitePage, isAuthPage]);
+  }, [isAuthPage]);
 
   useEffect(() => {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('onnepal-city') : null;
@@ -152,7 +150,6 @@ export function SiteHeader() {
     return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
   }, []);
 
-  if (isSitePage) return null;
 
   const handleNav = (href: string) => {
     setMenuOpen(false);
@@ -161,10 +158,10 @@ export function SiteHeader() {
   };
 
   // Routes where we should stay-and-refilter rather than navigating to /city/<slug>.
-  // Detail pages (e.g. /classifieds/<id>) and the city page itself are excluded —
+  // Detail pages (e.g. /events/<id>) and the city page itself are excluded —
   // the former because the user is reading something specific, the latter because
   // it has its own city in the URL.
-  const LIST_PREFIXES = ['/directory', '/classifieds', '/jobs', '/events', '/places', '/pros', '/lost-found', '/discussions', '/voices', '/search'];
+  const LIST_PREFIXES = ['/events', '/places', '/voices', '/search'];
   const isListPage = (p: string) =>
     LIST_PREFIXES.some((pref) => p === pref || p === `${pref}/`);
 
@@ -194,7 +191,7 @@ export function SiteHeader() {
     //  - From a list page → keep the user where they are; just push ?city=<slug>
     //    into the URL and refresh server data.
     //  - From the homepage or a /city page → navigate to /city/<slug>.
-    //  - From anywhere else (detail pages, dashboard, admin, auth) → don't yank
+    //  - From anywhere else (detail pages, admin, auth) → don't yank
     //    them away. Cookie is set; refresh in place so any city-aware widgets
     //    (e.g. the live activity rail) re-render.
     if (isListPage(pathname)) {
@@ -423,7 +420,6 @@ export function SiteHeader() {
           <Link href="/search" className="icon-btn" aria-label="Search">
             <Search size={20} />
           </Link>
-          <MessagesBell enabled={!authLoading && !!user} />
           <NotificationsBell enabled={!authLoading && !!user} />
           <div className="header-divider" />
 
@@ -444,10 +440,7 @@ export function SiteHeader() {
                 <DropdownMenuItem onClick={() => router.push('/saved')}>
                   <Bookmark className="h-4 w-4 mr-2" /> Saved items
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push('/dashboard')}>
-                  <LayoutDashboard className="h-4 w-4 mr-2" /> Dashboard
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push('/dashboard/account')}>
+                <DropdownMenuItem onClick={() => router.push('/account')}>
                   <Settings className="h-4 w-4 mr-2" /> Account settings
                 </DropdownMenuItem>
                 {user.isAdmin && (
@@ -527,9 +520,9 @@ export function SiteHeader() {
               <button
                 type="button"
                 className="btn btn-ghost"
-                onClick={() => { setMenuOpen(false); router.push('/dashboard'); }}
+                onClick={() => { setMenuOpen(false); router.push('/account'); }}
               >
-                Dashboard
+                Account
               </button>
               <button
                 type="button"

@@ -23,23 +23,15 @@ const POLL_MS = 30_000;
 const POPOVER_LIMIT = 8;
 
 const ICON_FOR_TYPE: Record<NotificationType, React.ComponentType<{ size?: number; className?: string }>> = {
-  review_received: Star,
-  booking_received: Calendar,
-  comment_received: MessageCircle,
   voice_approved: Feather,
   voice_rejected: Feather,
   voice_pending: Feather,
-  report_received: AlertTriangle,
 };
 
 const TONE_FOR_TYPE: Record<NotificationType, string> = {
-  review_received: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
-  booking_received: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
-  comment_received: 'text-[var(--ink-700)] bg-[var(--ink-100)]',
   voice_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
   voice_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
   voice_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
-  report_received: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
 };
 
 function relativeTime(ms: number): string {

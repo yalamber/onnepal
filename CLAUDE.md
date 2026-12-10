@@ -4,263 +4,97 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**OnNepal.com** is Nepal's premier Yellow Pages and Classifieds platform. It combines three products:
+**OnNepal.com** is Nepal's open data and map portal ("Nepal, in numbers").
 
-1. **Business directory with vanity URLs** — every business gets `name.onnepal.com` hosting a single-page site with links, products, menu, gallery, announcements, reviews, team, FAQ, bookings.
-2. **Public directory** at `/directory` — browse/search/filter businesses by category and location.
-3. **Classifieds** at `/classifieds` — Craigslist-style buy/sell/rent/services listings with categories and location filters.
+1. **Homepage = the map**, with a "Today in Nepal" panel beside it (Nepali date, exchange rates, gold, fuel and vegetable prices, Kathmandu air and weather, headlines). On phones the panel is a bottom sheet.
+2. **Datasets** at `/data/<slug>`: forex, gold, vegetables, fuel, air, weather, earthquakes, fires, economy. Each has a page, a JSON API (`/api/data/<slug>`) and a source/licence line.
+3. **Map** at `/map`: self-hosted vector basemap, terrain, daily satellite, Nepal overlays and tools (measure, route + elevation profile, GPX/KML, search, share link).
+4. **Content**: voices/guides, news (RSS aggregation), festivals, embassies, cities and diaspora pages, events and places.
 
-**Vision**: The best Yellow Pages and classifieds platform for Nepal.
+The earlier marketplace (classifieds, jobs, lost and found, pros, discussions, business directory, business pages on subdomains, business dashboard) was **retired in December 2026**. Its routes and code are gone; its database tables remain. Old addresses redirect to the homepage (`src/lib/retired-routes.ts`).
+
+The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices are submitted by members and go live only after admin approval.
 
 ## Tech Stack
 
-- **Framework**: Next.js 15.4 App Router + Vite 8 + vinext (Cloudflare Workers adapter)
-- **Runtime**: React 19 on Cloudflare Workers (edge)
+- **Framework**: Next.js App Router on Vite + vinext (Cloudflare Workers adapter), React 19
 - **DB**: Drizzle ORM on Cloudflare D1 (SQLite)
-- **Storage**: Cloudflare R2 for images (bucket `onnepal-images`), served publicly at `https://images.onnepal.com/{key}`
-- **Auth**: JWT via `jose` library (HS256) in httpOnly cookies; bcryptjs for passwords
-- **Styling**: Tailwind CSS v4 via `@tailwindcss/vite` plugin
-- **Validation**: Zod v4
-- **Language**: TypeScript 5
+- **Storage**: Cloudflare R2 bucket `onnepal-images`, public at `https://images.onnepal.com/<key>`; map tile archives live under `tiles/`
+- **Map**: MapLibre GL v5, PMTiles, Protomaps basemap styles
+- **Auth**: JWT via `jose` (HS256) in an httpOnly cookie; bcryptjs for passwords. Do not use `jsonwebtoken` (not Workers-compatible)
+- **Styling**: Tailwind CSS v4 plus the site's own tokens and classes in `src/app/globals.css`
+- **Validation**: Zod v4. **Tests**: vitest (`tests/`)
 
 ## Common Commands
 
 ```bash
-npm run dev          # vite dev
-NODE_ENV=production npm run build   # production build (use this to verify CI)
-npm run deploy       # vinext deploy --skip-build
-npm run db:generate  # drizzle migration from schema.ts
-npm run lint         # eslint
+npm run dev                          # vite dev
+NODE_ENV=production npm run build    # production build (use this to verify)
+npx vitest run                       # tests
+npm run lint                         # eslint
+npm run db:generate                  # drizzle migration from schema.ts (may go interactive: hand-write SQL if so)
+bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pmtiles tippecanoe)
 ```
 
 ## Architecture
 
-### Multi-business model (important)
+### Open data (snapshots)
 
-Users and businesses are **separate tables**. One user can own up to 5 businesses.
-- `users` table: email, password, displayName, onboardingStep
-- `businesses` table: subdomain, businessName, category, colors, modules, etc. (foreign key `userId`)
-- JWT payload is `{ userId, email }` only — **no subdomain** (user may have many businesses)
-- Active business is tracked client-side in `localStorage.activeBusinessId`
-- `useActiveBusiness()` hook (from `src/app/dashboard/layout.tsx`) supplies `{ user, business, businesses, setBusiness }` to all dashboard pages
+- Fetchers and parsers: `src/lib/nepal-data.ts`, `src/lib/open-data.ts`, `src/lib/open-data-extra.ts`. Contract: 8–20 s timeout, never throw, return null/[] on failure, identify as OnNepalBot.
+- Storage: `data_snapshots` (latest payload per key) and `data_history` (one row per key per Kathmandu day; not safe to truncate). Queries in `src/lib/db/queries/daily.ts` and `open-data.ts`.
+- Refresh: Workers cron every 20 min → `scheduled` in `worker/index.ts` → `POST /api/cron/refresh` (guarded by `JWT_SECRET`). A second hourly trigger (`?group=heavy`) refreshes fires and World Bank. Pages use stale-while-revalidate getters (`get*Fresh`); the homepage reads cached snapshots only.
+- Every dataset names its source and licence in `DATASET_SOURCES`. Only factual, freely reusable data.
 
-### Business API route pattern
+### Map
 
-Every `/api/business/*` route takes `?businessId=<id>` in the query and validates ownership using the helper:
+- Tile archives are built by `scripts/map/build-tiles.sh` and uploaded to R2; their names are in `src/lib/map/manifest.ts` (versioned, cached as immutable).
+- On onnepal.com the browser reads the archives directly from `images.onnepal.com/tiles/` by range request (bucket CORS rule in `scripts/map/r2-cors.json`). Elsewhere, and as a fallback, tiles come from the worker's `/tiles/` route (`src/lib/map/tile-server.ts`).
+- Pure, tested logic lives in `src/lib/map/` (geo, hash state, elevation, tracks, search, style, overlays). UI in `src/components/map/`. The map component is lazy-loaded and compiled out of the server bundle (`nepal-map-loader.tsx`).
+- Border: Nepal's official 2020 map (includes Kalapani, Lipulekh, Limpiyadhura). The basemap's own country line is hidden; ours is drawn from the overlay tiles.
+- Fonts, sprites and the search index are static files in `public/map-assets/`.
 
-```ts
-// src/lib/helpers/business-auth.ts
-const auth = await getAuthenticatedBusiness(request);
-if (!auth.ok) return auth.response;   // 401/403 or 400
-const { user, business } = auth;       // both guaranteed
-```
+### Homepage
 
-Client calls always include it: `fetch(\`/api/business/products?businessId=${business.id}\`)`.
+`src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.
 
-### Module enable/disable system
+### Auth and accounts
 
-Each business has `enabledModules` — a JSON string array of module keys (`"products"`, `"menu"`, `"gallery"`, etc.). The public site renders a section only if its module is enabled.
+- Sign-up: display name, email, password. Login and sign-up return to `/`.
+- `getSession()` reads the `auth_token` cookie. `requireAdmin()` (`src/lib/helpers/admin-auth.ts`) guards admin APIs and event/place posting.
+- `/account` is the account settings page. `/saved` lists saved events and places. `/admin` covers voices and users.
 
-Dashboard section pages show an inline toggle at the top via `<ModuleToggle moduleKey="..." label="..." businessId={business.id} enabledModules={business.enabledModules} />`. Toggling PATCHes `/api/business/profile` to flip the key.
+## Database
 
-### Image upload flow
+Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
 
-1. Client POSTs a `File` to `/api/upload` → worker uploads to R2 and returns `{ key: "<userId>/<uuid>.<ext>" }`.
-2. **Store the key only in the DB** — never the full URL.
-3. At render time call `imageUrl(key)` from `src/components/image-upload.tsx`:
-   ```ts
-   imageUrl(key) // → "https://images.onnepal.com/<key>"
-   imageUrl("http://...")  // pass-through
-   imageUrl(null) // → null
-   ```
-4. Zod validators for image fields use `z.string().max(500).nullish()` — **not** `z.string().url()` (keys aren't URLs).
+Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` → apply to production D1 (the owner may need to run remote writes) → build → push.
 
-## Project Structure
+## Cloudflare
 
-```
-src/
-├── app/
-│   ├── api/
-│   │   ├── auth/            # signup, login, logout, me
-│   │   ├── subdomain/       # availability check
-│   │   ├── business/        # profile, links, announcements, products,
-│   │   │                    # menu, gallery, offers, reviews, team, faq,
-│   │   │                    # bookings, ctas, publish
-│   │   ├── directory/       # public directory listing API
-│   │   ├── classifieds/     # classifieds CRUD
-│   │   ├── admin/           # moderation endpoints
-│   │   ├── site/            # public business page data API
-│   │   ├── upload/          # R2 image upload (returns {key})
-│   │   └── images/          # on-the-fly image optimization via worker
-│   ├── site/[subdomain]/    # Public business page (server-rendered)
-│   ├── directory/           # Public directory + category pages
-│   ├── classifieds/         # Browse, category/[slug], post/new, [slug] detail
-│   ├── admin/               # Admin panel (businesses, classifieds, users)
-│   ├── onboarding/          # 3-step setup wizard
-│   ├── create-business/     # Add additional business (up to 5)
-│   ├── dashboard/
-│   │   ├── layout.tsx       # DashboardContext provider, sidebar, business switcher
-│   │   ├── page.tsx         # Overview
-│   │   ├── account/         # User profile + password
-│   │   ├── settings/        # Business profile + theme palette
-│   │   ├── links/           # Social links CRUD
-│   │   ├── products/        # Products (with edit + photo + availability toggle)
-│   │   ├── menu/            # Restaurant menu (categories, items, photos)
-│   │   ├── gallery/         # Photo gallery
-│   │   ├── announcements/   # Pinnable announcements
-│   │   ├── offers/          # Special offers / promotions
-│   │   ├── reviews/         # View submitted reviews
-│   │   ├── team/            # Team members with bios
-│   │   ├── faq/             # FAQ entries
-│   │   ├── bookings/        # Booking inquiries
-│   │   └── qr-sticker/      # Printable QR code with subdomain
-│   ├── login/
-│   ├── signup/              # Signup with subdomain claim
-│   ├── layout.tsx           # Root layout (Geist fonts)
-│   ├── page.tsx             # Homepage
-│   ├── globals.css
-│   └── icon.svg             # Favicon (excluded from subdomain middleware)
-├── components/
-│   ├── navbar.tsx           # Main nav (hidden on subdomain pages)
-│   ├── subdomain-checker.tsx
-│   ├── business-page.tsx    # Public subdomain page renderer (all sections)
-│   ├── business-card.tsx    # Directory card
-│   ├── cover-reposition.tsx # Facebook-style drag-to-reposition cover image
-│   ├── image-upload.tsx     # ImageUpload + imageUrl(key) helper
-│   ├── module-toggle.tsx    # Inline enable/disable toggle for section pages
-│   ├── review-form.tsx      # Public review submission form
-│   ├── scroll-animate.tsx
-│   └── ui/                  # shadcn/Radix primitives
-├── lib/
-│   ├── auth/                # jwt.ts (jose), session.ts, middleware.ts, password.ts
-│   ├── helpers/
-│   │   └── business-auth.ts # getAuthenticatedBusiness(request) helper
-│   ├── db/
-│   │   ├── schema.ts        # All Drizzle tables
-│   │   ├── index.ts
-│   │   └── queries/         # users, businesses, links, products, menu, gallery,
-│   │                        # announcements, offers, reviews, team, faq, bookings,
-│   │                        # ctas, classifieds, directory, analytics
-│   ├── validators/          # Zod schemas
-│   ├── themes.ts            # 10 curated business-page color palettes
-│   ├── cloudflare.ts        # Bindings accessors (DB, IMAGES, JWT_SECRET)
-│   └── utils.ts
-├── middleware.ts            # Subdomain routing (skips /assets, /_next, /_vinext, /api, /icon.svg)
-└── types/cloudflare.ts
-worker/
-└── index.ts                 # Worker entry (image optimization + vinext delegate)
-vite.config.ts               # base: "https://onnepal.com" in prod
-wrangler.jsonc               # D1, R2, routes, assets bindings
-```
-
-## Database Schema (`src/lib/db/schema.ts`)
-
-- `users` — email, password, displayName, onboardingStep
-- `businesses` — subdomain, businessName, category, description, logoUrl, coverImageUrl,
-  coverPosition, phone, address, businessHours (JSON), whatsappNumber, mapAddress,
-  bookingEnabled, **enabledModules** (JSON), primaryColor, accentColor, isPublished
-- `social_links` — platform, url, label, order
-- `products` — name, description, price, category, imageUrl, **isAvailable**
-- `menu_items` — category, name, description, price, imageUrl, isAvailable
-- `gallery_images` — imageUrl, caption
-- `announcements` — title, content, isPinned, expiresAt
-- `special_offers` — title, description, discount, validUntil
-- `reviews` — rating, author, content, isApproved
-- `team_members` — name, role, bio, imageUrl
-- `faqs` — question, answer
-- `bookings` — customer info + requested date/time + message (inquiries)
-- `cta_buttons` — label, url, style
-- `classifieds` — title, description, price, category, location, images, status
-- `page_views` — analytics
-
-All business-owned tables have FK `business_id` (not `user_id`) and are indexed.
-
-## Authentication
-
-1. **Signup**: email + password + businessName + subdomain claim → creates user + first business → JWT cookie
-2. **Login**: email + password → JWT cookie, redirects based on onboarding state
-3. **Session**: `getSession()` reads `auth_token` httpOnly cookie, verifies with `jose`
-4. **Token**: `{ userId, email }`, 7-day expiry, signed HS256
-
-**Do not use `jsonwebtoken`** — it's not Workers-compatible. Always use `jose`.
-
-## Subdomain Routing
-
-`src/middleware.ts` extracts subdomain from `Host` header and rewrites to `/site/[subdomain]`. Skip list: reserved names (`www`, `api`, `admin`, etc.), asset paths (`/assets/`, `/_next/`, `/_vinext/`, `/api/`, `/icon.svg`).
-
-- **Local dev**: `mybusiness.localhost:3000`
-- **Prod**: wildcard CNAME `*.onnepal.com → onnepal.com`
-- **Prod assets**: Vite `base: "https://onnepal.com"` so subdomain pages load JS/CSS from main domain
-
-## Cloudflare Configuration
-
-- D1: `onnepal-db` bound as `DB`
-- R2: `onnepal-images` bound as `IMAGES`, public at `https://images.onnepal.com/{key}`
-- Routes: `*.onnepal.com/*` and `onnepal.com/*`
-- Secret: `JWT_SECRET` (set via `wrangler secret put JWT_SECRET`)
-- Auto-deploy on push to main via Cloudflare Git integration
+- D1 `onnepal-db` as `DB`; R2 `onnepal-images` as `IMAGES` and `TILES`; secret `JWT_SECRET`
+- Routes `onnepal.com/*` and `*.onnepal.com/*`; any subdomain other than `www` redirects to the main site
+- Deploys automatically on push to `main` (Workers Builds). **Read the PR's "Workers Builds" check before merging**: a failed build does not deploy
 
 ## Design System
 
-The dashboard has converged on a **minimal black-and-white aesthetic**:
-- Primary action: `bg-gray-950 text-white hover:bg-gray-800` (flat, no gradients, no shadows)
-- Cards: `border border-gray-200 rounded-lg` (no shadow)
-- Empty states: `border-2 border-dashed border-gray-200`
-- Inputs: `h-9`, `border-gray-200`, neutral focus ring (`focus:ring-gray-950/10`)
-- Icons: lucide-react, `text-gray-400` defaults
-- Spinners: `text-gray-400`
-- Typography: Geist Sans
+The public site uses the editorial tokens in `globals.css`: paper background, Fraunces display serif (`.t-display`), Inter Tight body, JetBrains Mono for small meta labels (`.t-meta`, `.t-eyebrow`), teal accent (`--accent`), hairline borders, `--r-*` radii. Reuse `.page-hero`, `.page-shell`, `.btn`, `.pill` before inventing new patterns. Spacing on the map uses 12 px gaps between controls.
 
-**The user-facing public business page** still uses the business's chosen `primaryColor`/`accentColor` from their selected theme palette — those are dynamic.
-
-Older files (e.g. `settings`, some public pages) may still have indigo accents — migrate them toward the neutral palette when you touch them.
-
-### Theme palettes (`src/lib/themes.ts`)
-
-10 curated palettes (Ocean, Forest, Sunset, Berry, Rose, Slate, Midnight, Coffee, Teal, Coral) replace per-color pickers. Default: Ocean.
+Older pages (events, places, account, admin) still use plain Tailwind greys; move them toward the tokens when you touch them.
 
 ## Common Gotchas
 
-- **Zod for nullable DB fields**: use `.nullish()` (accepts null and undefined). `.optional()` alone rejects the `null` the DB returns.
-- **Image src in DB**: store the R2 key only, wrap with `imageUrl(key)` at render time. Validator is `z.string().max(500)`, not `.url()`.
-- **Business API routes**: always need `?businessId=...`. Use `getAuthenticatedBusiness()` to check ownership.
-- **Active business in dashboard**: read from `useActiveBusiness()`, not from a fetch — the layout already loads it.
-- **Refetch on business change**: section pages should `useEffect(() => { fetchX(); }, [business])` so switching business reloads data.
-- **Icon.svg**: must be in middleware skip list AND matcher regex or favicons 404 on subdomains.
-- **Classifieds form null handling**: empty fields send `null`; schema must use `.nullish()`.
-
-## Development Workflow
-
-1. Modify `src/lib/db/schema.ts`
-2. `npm run db:generate`
-3. `wrangler d1 execute onnepal-db --file=./drizzle/XXXX.sql` (and `--remote` for prod)
-4. Test: `npm run dev`
-5. Verify: `NODE_ENV=production npm run build`
-6. Push to main → auto-deploys
+- **vinext turns a thrown `notFound()`/`redirect()` into a 500.** Return JSX or a `Response` instead.
+- **D1**: at most 100 bound parameters per statement (chunk batch inserts); bind epoch integers, not `Date`s, in raw `sql`.
+- **Tailwind v4**: unlayered CSS beats utilities regardless of specificity (a `padding` shorthand in a plain class will zero a `pb-24`).
+- **Zod for nullable DB fields**: use `.nullish()`. Image fields store the R2 key, not a URL (`z.string().max(500)`); render with `imageUrl(key)`.
+- **Do not add `tsx` (or anything bundling another esbuild) as a dependency**: it breaks clean installs on Cloudflare. Run scripts with `npx --yes tsx`.
+- **Browser-only libraries must stay out of the worker bundle**: load them behind `import.meta.env.SSR ? null : lazy(...)`.
+- **Local dev**: POST requests with a JSON body return 500 from the dev server (tooling quirk; production is fine). The in-app browser pane must be visible for the map to render.
+- **MapLibre cannot shape Devanagari** for our own layers: draw Latin `label` properties on the map and show Nepali names in popups.
+- **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; re-verify each April.
 
 ## Git Workflow
 
 - Development branch: `claude/update-website-design-a6zzi` (per agent instructions)
 - Commit format: HEREDOC body, ending with a `https://claude.ai/code/...` session link
 - Do not skip hooks, do not force-push, do not amend published commits
-
-## Roadmap
-
-### Phase 1 (shipped) — Yellow Pages core
-- Vanity subdomain pages with 10+ content sections and module toggles
-- Public directory + category pages
-- Dashboard with multi-business switcher
-- Admin moderation panel
-
-### Phase 2 (shipped foundation, expanding) — Classifieds
-- Post ads with photos, price, category, location
-- Category + subcategory browsing
-- Contact via phone/WhatsApp
-
-### Phase 3 — Growth
-- Featured/promoted listings (paid)
-- SMS verification for businesses
-- Full-text search across directory + classifieds
-- Email/SMS notifications for bookings and reviews
-- Mobile app (PWA)
-- Advanced analytics
