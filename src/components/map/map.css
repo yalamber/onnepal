@@ -26,7 +26,9 @@
 
 /* Tool rail */
 .nmap-tools { position: absolute; top: 12px; left: 12px; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 6px; }
-.nmap-search { position: absolute; top: 12px; left: 64px; z-index: 6; width: min(320px, calc(100% - 140px)); }
+/* The tool column is 52px wide at left 12px; the search box starts one 12px
+   gap after it and stops one gap short of the Layers button. */
+.nmap-search { position: absolute; top: 12px; left: 76px; z-index: 6; width: min(320px, calc(100% - 76px - 122px)); }
 .nmap-input { width: 100%; height: 36px; padding: 0 12px; border-radius: var(--r-sm); border: 1px solid var(--ink-200); background: var(--paper); font-size: 14px; color: var(--ink-900); }
 .nmap-results { margin-top: 6px; padding: 4px; max-height: 320px; overflow-y: auto; }
 .nmap-results button { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: var(--r-sm); font-size: 14px; background: none; border: 0; cursor: pointer; color: var(--ink-900); }
@@ -37,7 +39,7 @@
 /* A host layout can reserve space at the bottom (the homepage's sheet on phones). */
 .nmap .maplibregl-ctrl-bottom-left, .nmap .maplibregl-ctrl-bottom-right { bottom: var(--nmap-inset-bottom, 0px); }
 .nmap-dock { position: absolute; left: 12px; right: 12px; bottom: calc(34px + var(--nmap-inset-bottom, 0px)); z-index: 5; padding: 12px 14px; max-height: 46%; overflow-y: auto; }
-@media (min-width: 768px) { .nmap-dock { left: 64px; right: auto; width: min(560px, calc(100% - 380px)); } }
+@media (min-width: 768px) { .nmap-dock { left: 76px; right: auto; width: min(560px, calc(100% - 380px)); } }
 .nmap-dock-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .nmap-stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-700); margin-top: 4px; }
 .nmap-stats strong { color: var(--ink-900); font-variant-numeric: tabular-nums; }
@@ -49,7 +51,22 @@
 
 /* MapLibre popup, restyled to the site */
 .nmap .maplibregl-popup-content { border-radius: var(--r-md); padding: 12px 14px; font-family: inherit; font-size: 13px; color: var(--ink-900); box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16); max-width: 280px; }
-.nmap-popup h3 { font-size: 15px; font-weight: 600; margin: 0 18px 2px 0; }
+/* MapLibre's default close button is a bare 8px-wide "×" in the corner. */
+.nmap .maplibregl-popup-close-button {
+  top: 6px; right: 6px;
+  width: 28px; height: 28px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: var(--r-sm); background: none;
+  font-size: 20px; line-height: 1; color: var(--ink-500);
+  cursor: pointer;
+}
+.nmap .maplibregl-popup-close-button:hover { background: var(--paper-2); color: var(--ink-900); }
+.nmap .maplibregl-popup-close-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .nmap .maplibregl-popup-close-button { width: 36px; height: 36px; top: 4px; right: 4px; }
+}
+/* Room on the right so a long title never runs under the button. */
+.nmap-popup h3 { font-size: 15px; line-height: 1.35; font-weight: 600; margin: 0 30px 2px 0; }
 .nmap-popup .ne { color: var(--ink-500); font-size: 13px; }
 .nmap-popup dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 8px 0 0; }
 .nmap-popup dt { color: var(--ink-500); }
@@ -61,7 +78,7 @@
   .nmap-layers { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 9; background: var(--paper); }
   /* Icon-only, so it doesn't collide with the search box. */
   .nmap-layers-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .nmap-search { width: calc(100% - 64px - 60px); }
+  .nmap-search { width: calc(100% - 76px - 62px); }
   /* 16px stops iOS Safari zooming the page when the box is focused (the map
      would then swallow the pinch needed to zoom back out). */
   .nmap-input { font-size: 16px; }
