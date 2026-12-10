@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fuelSummaryNe } from '@/lib/nepali-summary';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getFuelFresh, type FuelSnapshot } from '@/lib/db/queries/open-data';
@@ -33,6 +34,7 @@ export default async function FuelPage() {
     return null as FuelSnapshot | null;
   });
   const ktm = snap?.depots.find((d) => d.depot === 'Kathmandu')?.prices ?? null;
+  const summaryNe = fuelSummaryNe(ktm);
   // Latest date any Kathmandu price actually moved (re-posts don't count).
   const lastChange = snap?.revisions.find((r) => r.changed.length > 0)?.date ?? snap?.revisions[0]?.date ?? null;
   const depotKeys = presentKeys(snap?.depots.map((d) => d.prices) ?? []);
@@ -47,6 +49,7 @@ export default async function FuelPage() {
           Nepal Oil Corporation&rsquo;s retail prices — the state monopoly sets them, revises them
           (often twice a month), and prices differ slightly by depot.
         </p>
+        {summaryNe && <p className="page-hero-ne t-deva" lang="ne">{summaryNe}</p>}
       </div>
 
       <div className="page-shell pb-24 space-y-14">

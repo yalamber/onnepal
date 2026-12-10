@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { vegSummaryNe } from '@/lib/nepali-summary';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getKalimatiFresh, getHistory, historyKeyForStaple, type KalimatiSnapshot } from '@/lib/db/queries/open-data';
@@ -76,6 +77,7 @@ export default async function VegetablesPage() {
   const rows = snap?.rows ?? [];
   const staples = rows.filter((r) => r.nameEn);
   const rest = rows.filter((r) => !r.nameEn);
+  const summaryNe = vegSummaryNe(rows);
 
   return (
     <main>
@@ -86,6 +88,7 @@ export default async function VegetablesPage() {
           Wholesale prices at Kalimati — the market that sets the tone for vegetable prices
           across Kathmandu. Updated daily by the market development board.
         </p>
+        {summaryNe && <p className="page-hero-ne t-deva" lang="ne">{summaryNe}</p>}
         {snap && (
           <p className="t-meta mt-4">
             {rows.length} commodities · fetched {new Date(snap.fetchedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kathmandu' })} NPT

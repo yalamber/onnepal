@@ -691,6 +691,8 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
   color: var(--ink-900);
 }
 .page-hero-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+/* The same facts in one Nepali sentence, for readers who search in Nepali. */
+.page-hero-ne { margin-top: 14px; font-size: 16px; line-height: 1.75; color: var(--ink-700); max-width: 640px; }
 .page-hero-sub {
   font-size: 17px;
   color: var(--ink-700);

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { forexSummaryNe } from '@/lib/nepali-summary';
 import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
@@ -29,6 +30,7 @@ export default async function ForexPage() {
 
   const forex = snap?.numbers.forex ?? null;
   const bySym = forex ? new Map(forex.rates.map((r) => [r.iso3, r])) : null;
+  const summaryNe = forexSummaryNe(forex?.rates);
 
   return (
     <main>
@@ -40,6 +42,7 @@ export default async function ForexPage() {
           the month&rsquo;s trend. The benchmark — what any remitter&rsquo;s quote should be
           compared against.
         </p>
+        {summaryNe && <p className="page-hero-ne t-deva" lang="ne">{summaryNe}</p>}
       </div>
 
       <div className="page-shell pb-24 space-y-14">
