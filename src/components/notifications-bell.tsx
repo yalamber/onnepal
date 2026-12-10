@@ -25,12 +25,18 @@ const ICON_FOR_TYPE: Record<NotificationType, React.ComponentType<{ size?: numbe
   voice_approved: Feather,
   voice_rejected: Feather,
   voice_pending: Feather,
+  trek_approved: Feather,
+  trek_rejected: Feather,
+  trek_pending: Feather,
 };
 
 const TONE_FOR_TYPE: Record<NotificationType, string> = {
   voice_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
   voice_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
   voice_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
+  trek_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
+  trek_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
+  trek_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
 };
 
 function relativeTime(ms: number): string {

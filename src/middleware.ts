@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { retiredRedirect } from '@/lib/retired-routes';
 import { trekFileRequest } from '@/lib/treks/files';
+import { sharedTrekFileRequest } from '@/lib/treks/shared';
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
@@ -13,6 +14,13 @@ export function middleware(request: NextRequest) {
   const mdMatch = url.pathname.match(/^\/voices\/([a-z0-9-]+)\.md$/);
   if (mdMatch) {
     url.pathname = `/api/voices/${mdMatch[1]}/md`;
+    return NextResponse.rewrite(url);
+  }
+
+  // Member-shared trek downloads: /treks/shared/<slug>.gpx|kml → /api/treks/shared/<slug>/<format>.
+  const sharedFile = sharedTrekFileRequest(url.pathname);
+  if (sharedFile) {
+    url.pathname = `/api/treks/shared/${sharedFile.slug}/${sharedFile.format}`;
     return NextResponse.rewrite(url);
   }
 

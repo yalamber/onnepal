@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The earlier marketplace (classifieds, jobs, lost and found, pros, discussions, business directory, business pages on subdomains, business dashboard) was **retired in December 2026**. Its routes and code are gone; its database tables remain. Old addresses redirect to the homepage (`src/lib/retired-routes.ts`).
 
-The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices are submitted by members and go live only after admin approval.
+The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices and shared treks are submitted by members and go live only after admin approval.
 
 ## Tech Stack
 
@@ -53,6 +53,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Border: Nepal's official 2020 map (includes Kalapani, Lipulekh, Limpiyadhura). The basemap's own country line is hidden; ours is drawn from the overlay tiles.
 - Fonts, sprites and the search index are static files in `public/map-assets/`.
 - Treks: `/treks` and `/treks/<slug>` are built from OpenStreetMap hiking routes. `scripts/map/build-treks.ts` (run after `fetch-overlays.ts`; reads `map-build/treks.geojson`) writes committed files: `src/lib/treks/index.json` (facts and profile samples; imported by pages), `src/lib/treks/ids.json` (OSM id → page, for map popups) and `public/map-assets/treks/<slug>.json` (geometry; never import these into server code). `scripts/map/trek-curation.json` holds exclusions, name fixes and the hand-listed "routes of routes" (Everest Base Camp, Three Passes). `scripts/map/trek-traced.json` holds treks OpenStreetMap has no route for (Poon Hill, Upper Mustang, Gokyo), traced by OnNepal with a routing engine along OpenStreetMap paths and checked against each village and pass; they carry `traced` and a negative `osmId`, are not in the overlay tiles, and every page, list row and file says they were traced. After changing treks, also rerun `build-city-facts.ts` (its "treks near" lists come from the trek geometry). Slugs are kept stable between builds. Downloads `/treks/<slug>.gpx|kml` are written on request (`src/lib/treks/files.ts`, rewritten in `middleware.ts`). `NepalMap` has a view-only `embed` mode used on trek pages; `/map#trek=<slug>` shows a trek on the full map.
+- Treks shared by members: a signed-in member uploads a GPX/KML at `/treks/suggest`; it is stored in `trek_suggestions` as `pending` and is not public. An admin reviews it at `/admin/treks` (publishing works out heights and a profile in the admin's browser and stores them); approved treks get `/treks/shared/<slug>` and downloads, credited to the member's display name under CC BY 4.0, and say they are a member's unverified recording. Members can withdraw their own at any time. Rules and file writers: `src/lib/treks/shared.ts`; queries: `src/lib/db/queries/shared-treks.ts`.
 - City pages (`/city/<slug>`): Nepal cities show an embedded map (`embed` mode with overlays), district/province/elevation and nearby treks from `src/lib/city-facts.json` (written by `scripts/map/build-city-facts.ts`; every city is placed by hand in `CITY_COORDS`, and the script fails if one is missing), a five-day forecast and nearby treks (`src/lib/treks/near.ts`). Diaspora cities show a currency converter at NRB reference rates (`src/lib/convert.ts`). `/festivals.ics` is the festival calendar file (`src/lib/festivals-ics.ts`).
 - Saved routes: signed-in members keep routes in `saved_routes` (encoded polyline, private to the member) through `/api/routes`; rules in `src/lib/map/saved-routes.ts`, client hook `src/components/map/use-saved-routes.ts`. `/map#r=<id>` opens one for its owner. Route names are never shown to anyone else.
 
@@ -68,7 +69,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ## Database
 
-Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
+Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `trek_suggestions`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
 
 Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` → apply to production D1 (the owner may need to run remote writes) → build → push.
 

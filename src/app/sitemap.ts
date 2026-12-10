@@ -4,6 +4,7 @@ import { events, places } from '@/lib/db/schema';
 import { getPublishedVoices } from '@/lib/db/queries/voices';
 import { eq, desc } from 'drizzle-orm';
 import { staticSitemapPaths } from '@/lib/sitemap-paths';
+import { listApprovedTreks } from '@/lib/db/queries/shared-treks';
 
 export default async function sitemap() {
   const now = new Date();
@@ -33,6 +34,9 @@ export default async function sitemap() {
     }
     for (const p of activePlaces) {
       dynamicPages.push({ url: `https://onnepal.com/places/${p.id}`, lastModified: p.updatedAt, changeFrequency: 'daily', priority: 0.6 });
+    }
+    for (const t of await listApprovedTreks(db)) {
+      dynamicPages.push({ url: `https://onnepal.com/treks/shared/${t.slug}`, lastModified: new Date((t.reviewedAt ?? t.createdAt) * 1000), changeFrequency: 'weekly', priority: 0.6 });
     }
     for (const v of voices) {
       dynamicPages.push({ url: `https://onnepal.com/voices/${v.slug}`, lastModified: new Date(v.publishedAt ?? Date.now()), changeFrequency: 'weekly', priority: 0.7 });
