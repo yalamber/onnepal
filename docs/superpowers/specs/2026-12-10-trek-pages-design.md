@@ -21,6 +21,14 @@ trekkers ("annapurna circuit gpx", "manaslu trek map").
   one line, 44 as 2–5 sections, 22 as more. About nine are fragments in
   OpenStreetMap itself (under 3 km mapped, e.g. "Lower Dolpo Circuit").
   All treks together are about 228,000 points; the largest about 13,000.
+- **Coverage is what OpenStreetMap has as named route relations.** Checked
+  on 2026-12-10: there is no relation in Nepal named Everest Base Camp,
+  Poon Hill, Upper Mustang or Gokyo (any route type), so widening the fetch
+  would not add them. Annapurna Circuit exists but is in about 15 sections
+  with gaps of up to 13 km (road stretches the relation leaves out).
+  Present and reasonably mapped: Manaslu Circuit, Annapurna Base Camp,
+  Langtang, Helambu, Mardi Himal, Tilicho, Kanchenjunga, Dhaulagiri, Upper
+  Dolpo and about 80 more.
 - The map can already draw a route, show its elevation profile, and write
   GPX/KML/GeoJSON (`src/lib/map/tracks.ts`). Signed-in members can save
   routes (`saved_routes`, 10,000-point cap with simplification).
@@ -41,6 +49,11 @@ trekkers ("annapurna circuit gpx", "manaslu trek map").
 - Trek pages are in the sitemap.
 
 ## Non-goals
+
+- Adding treks OpenStreetMap does not have as named routes (Everest Base
+  Camp, Poon Hill, Upper Mustang, Gokyo). A follow-up could trace these by
+  hand along OpenStreetMap paths; the owner decides whether launch waits
+  for that.
 
 - Written descriptions, difficulty grades, day-by-day itineraries, permit
   and cost information, photos. (Possible later as curated content.)
@@ -95,8 +108,17 @@ Input: `map-build/treks.geojson`, `map-build/districts.geojson`,
   duplicate pieces, join where exactly two ends meet, then join ends that
   are within 30 m of each other. Sections are ordered longest first. Never
   join through a junction of three or more ends.
-- **Select**: named relations with at least 3 km mapped. Others get no page
+- **Select**: named relations with at least 3 km mapped and at least 90% of
+  their length inside Nepal's outline (`pointInNepal`). Others get no page
   (their lines stay on the map layer as today).
+- **Curate** (builder's call): a small committed file,
+  `scripts/map/trek-curation.json`, keyed by OpenStreetMap relation id, with
+  `exclude` (and a reason: climbing route, road, duplicate), `name` (display
+  name fix, e.g. "DHORPATAN TREK" → "Dhorpatan Trek") and `partial: true`
+  (an unbroken line that is plainly only part of the trek). The first pass
+  excludes the Everest South Col and North Col climbing routes, the one
+  relation that is a road, and the older of each duplicate pair. The build
+  prints every named relation it dropped and why.
 - **Slug** from the name (lowercase, ASCII, hyphens); a repeated slug gets
   the OpenStreetMap relation id appended. Slugs must stay stable between
   builds: the script reads the previous index and keeps the slug for a
@@ -108,10 +130,14 @@ Input: `map-build/treks.geojson`, `map-build/districts.geojson`,
 - **Facts**: length; highest and lowest point; total climb and descent
   (summed over sections in their stored direction, and labelled as
   direction-dependent only when the trek is one line); the districts and
-  protected areas any section passes through; the nearest named places to
-  the two ends of the longest section (`nearestPlace`); bounding box.
+  protected areas any section passes through; the municipality and district
+  containing each end of the longest section (from
+  `map-build/locallevels.geojson`; the site's city list is too coarse, with
+  the nearest city typically 50 km away); bounding box. Village names
+  (Syabrubesi, Besisahar) are not in the data and are left for later.
 - **Completeness**: `one-line` (a single section), `sections` (2–5, or the
   longest section is at least 60% of the length), `fragmentary` (otherwise).
+  A curated `partial: true` shows the fragmentary wording whatever the class.
 - **Profile samples**: about 160 evenly spaced (distance, elevation) pairs
   along the longest section, for the page's chart.
 
@@ -128,6 +154,9 @@ Both outputs are committed. `CREDITS.txt` gains a line for the trek files.
 
 ### Pages
 
+- **`/treks`** says near the top, in plain words, that the list is the
+  treks OpenStreetMap has as named routes, and that some well-known treks
+  (it names Everest Base Camp and Upper Mustang) are not in it yet.
 - **`/treks`**: the list, grouped by region (province of the longest
   section's midpoint), each row with name, length, highest point and a
   completeness mark. Sort by length or height through the query string (no
@@ -138,11 +167,15 @@ Both outputs are committed. `CREDITS.txt` gains a line for the trek files.
   - The download buttons: GPX, KML. A third button, "Save to my routes",
     for signed-in members (uses the saved-routes API with the longest
     section; says so when the trek has several sections).
-  - The map: the existing map component, lazy-loaded, showing the trek's
-    sections; "Open on the full map" link.
+  - The map: the existing map component in a new embedded, read-only mode
+    (no tools, no link or local-storage writes; `NepalMap` takes no props
+    today, so this mode is part of the work), lazy-loaded, showing the
+    trek's sections; "Open on the full map" link.
   - The elevation profile as server-rendered SVG from the profile samples.
   - Facts table: length, highest, lowest, climb, descent, districts,
     protected areas, start and end places, number of sections.
+  - On every page, beside the length: "Length of the line as mapped in
+    OpenStreetMap", since an unbroken line can still be only part of a trek.
   - A completeness note when not `one-line`, in plain words: "OpenStreetMap
     has this trek in 4 separate sections; the download keeps them as
     separate segments" or, for `fragmentary`, "Only parts of this trek are
