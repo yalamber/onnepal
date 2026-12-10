@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { goldSummaryNe } from '@/lib/nepali-summary';
+import { bsToday } from '@/lib/bs-date';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh, type NumbersSnapshot } from '@/lib/db/queries/daily';
@@ -32,6 +34,8 @@ export default async function GoldPage() {
   const gold = snap?.numbers.gold
     ?? (latest ? { fineGoldTola: latest.tola, silverTola: latest.silver } : null);
   const asOf = snap?.numbers.gold ? null : latest?.day ?? null;
+  // The Nepali sentence carries today's Nepali date only when the figure is today's.
+  const summaryNe = goldSummaryNe(gold, asOf ? null : bsToday(now)?.np ?? null);
 
   const goldPoints = history.map((h) => ({ label: dayLabel(h.day), value: h.tola }));
   const silverPoints = history
@@ -47,6 +51,7 @@ export default async function GoldPage() {
           The price every wedding season runs on — fine gold (छापावाल) and silver per tola,
           as published by Nepal&rsquo;s gold and silver dealers&rsquo; federation.
         </p>
+        {summaryNe && <p className="page-hero-ne t-deva" lang="ne">{summaryNe}</p>}
       </div>
 
       <div className="page-shell pb-24 space-y-14">
