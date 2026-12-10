@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TREKS } from '@/lib/treks';
 import type { NumbersSnapshot, NewsItem } from '@/lib/db/queries/daily';
 import type { VoiceListItem } from '@/lib/db/queries/voices';
 import type { BsToday } from '@/lib/bs-date';
@@ -180,6 +181,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
           <MapRow layers="districts,locallevels" label="Districts and local levels" />
           <MapRow layers="health" label="Hospitals and clinics" />
         </ul>
+        <p className="hp-more"><Link href="/treks">All {TREKS.length} treks, with maps and GPX downloads</Link></p>
       </section>
 
       {news.length > 0 && (

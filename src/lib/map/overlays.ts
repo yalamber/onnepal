@@ -199,7 +199,7 @@ export const OVERLAYS: OverlayDef[] = [
     popup: (p) => ({ title: str(p.name) ?? 'Protected area', rows: str(p.type) ? [['Type', String(p.type)]] : [] }),
   },
   {
-    key: 'treks', label: 'Trekking routes', group: 'Outdoors', color: '#c2410c',
+    key: 'treks', label: 'Trekking routes', group: 'Outdoors', color: '#c2410c', dataPage: '/treks',
     legend: '120+ hiking routes mapped in OpenStreetMap',
     layers: [
       { id: 'ov-treks-casing', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 5] } },

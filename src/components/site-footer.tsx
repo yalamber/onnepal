@@ -25,6 +25,7 @@ const COLS = [
     h: 'Browse',
     items: [
       { label: 'News', href: '/news' },
+      { label: 'Treks', href: '/treks' },
       { label: 'Festivals', href: '/festivals' },
       { label: 'Voices', href: '/voices' },
       { label: 'Diaspora', href: '/diaspora' },

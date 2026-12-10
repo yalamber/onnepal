@@ -244,3 +244,13 @@ One pull request. No database change. The owner approves the merge.
 Exact page layout within the site's design system, chart styling, the
 smoothing window, simplification tolerance, how the list is grouped when a
 trek spans provinces, wording of notes, and whether to add JSON-LD.
+
+## Update, 2026-12-10 (during the build)
+
+Research found that OpenStreetMap does hold Everest Base Camp (relation
+1189003) and Three Passes (3777292), as "superroutes" whose legs are unnamed
+route relations. Both are now built from their legs, which are hand-listed
+in `scripts/map/trek-curation.json`. Poon Hill, Upper Mustang and the Gokyo
+valley route have no relation; tracing them along OpenStreetMap paths with a
+routing engine (BRouter was tested and works) is a follow-up. Protected
+areas are shown only where the incomplete source data finds one.
