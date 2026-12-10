@@ -7,11 +7,10 @@ import NepalMapLoader from '@/components/map/nepal-map-loader';
 
 type Sheet = 'peek' | 'half' | 'full';
 const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
-const STORAGE_KEY = 'onnepal-home-panel';
 
 /**
  * Homepage layout: the "Today in Nepal" panel beside the map on wide
- * screens (collapsible), and as a bottom sheet over the map on phones
+ * screens (open on every visit; can be hidden), and as a bottom sheet over the map on phones
  * (peek / half / full; tap or drag the handle).
  */
 export function HomeShell({ children }: { children: React.ReactNode }) {
@@ -32,11 +31,6 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
     const ro = header && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(apply) : null;
     if (header) ro?.observe(header);
     window.addEventListener('resize', apply);
-    try {
-      if (window.localStorage.getItem(STORAGE_KEY) === 'collapsed') setCollapsed(true);
-    } catch {
-      // private mode: default is fine
-    }
     // A "Show" link in the panel switches a map layer: get out of the map's way on phones.
     const onHash = () => setSheet('peek');
     window.addEventListener('hashchange', onHash);
@@ -47,16 +41,8 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const toggleCollapsed = () => {
-    setCollapsed((c) => {
-      try {
-        window.localStorage.setItem(STORAGE_KEY, c ? 'open' : 'collapsed');
-      } catch {
-        // ignore
-      }
-      return !c;
-    });
-  };
+  // Hiding the panel lasts for this visit only: every visit starts with it open.
+  const toggleCollapsed = () => setCollapsed((c) => !c);
 
   // Back to the top when the sheet closes, so the peek always shows the date.
   useEffect(() => {
