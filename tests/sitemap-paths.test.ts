@@ -1,0 +1,22 @@
+import { describe, test, expect } from 'vitest';
+import { staticSitemapPaths } from '@/lib/sitemap-paths';
+import { FESTIVALS } from '@/lib/festivals';
+import { ALL_CITIES } from '@/lib/nepal-cities';
+
+describe('staticSitemapPaths', () => {
+  const paths = staticSitemapPaths().map((p) => p.path);
+
+  test('lists the homepage, the map and every dataset', () => {
+    for (const p of ['/', '/map', '/data', '/data/gold', '/data/forex', '/data/fuel', '/data/vegetables', '/data/air', '/data/weather', '/data/earthquakes', '/data/fires', '/data/economy']) {
+      expect(paths, p).toContain(p);
+    }
+  });
+  test('lists a page for every festival and every city', () => {
+    for (const f of FESTIVALS) expect(paths, f.slug).toContain(`/festival/${f.slug}`);
+    for (const c of ALL_CITIES) expect(paths, c.slug).toContain(`/city/${c.slug}`);
+  });
+  test('leaves out sign-in pages and private pages', () => {
+    for (const p of ['/login', '/signup', '/account', '/saved', '/admin', '/notifications']) expect(paths).not.toContain(p);
+  });
+  test('has no duplicates', () => expect(new Set(paths).size).toBe(paths.length));
+});

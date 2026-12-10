@@ -1,0 +1,35 @@
+import { FESTIVALS } from './festivals';
+import { ALL_CITIES } from './nepal-cities';
+
+export interface SitemapPath {
+  path: string;
+  changeFrequency: 'daily' | 'weekly' | 'monthly';
+  priority: number;
+}
+
+const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'economy'];
+
+/**
+ * Every public page whose address is known without the database: the
+ * sections, each dataset, each festival and each city. Sign-in and member
+ * pages are deliberately absent.
+ */
+export function staticSitemapPaths(): SitemapPath[] {
+  return [
+    { path: '/', changeFrequency: 'daily', priority: 1 },
+    { path: '/data', changeFrequency: 'daily', priority: 0.95 },
+    { path: '/map', changeFrequency: 'weekly', priority: 0.9 },
+    ...DATASETS.map((slug) => ({
+      path: `/data/${slug}`,
+      changeFrequency: (slug === 'economy' ? 'monthly' : 'daily') as 'monthly' | 'daily',
+      priority: 0.9,
+    })),
+    ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities'].map((section) => ({
+      path: `/${section}`, changeFrequency: 'daily' as const, priority: 0.85,
+    })),
+    { path: '/events', changeFrequency: 'daily', priority: 0.8 },
+    { path: '/places', changeFrequency: 'daily', priority: 0.8 },
+    ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
+    ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
+  ];
+}
