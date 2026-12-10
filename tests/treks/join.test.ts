@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import type { LngLat } from '@/lib/map/geo';
-import { completeness, joinPieces, shareInside } from '@/lib/treks/join';
+import { completeness, joinPieces, removeSpurs, shareInside } from '@/lib/treks/join';
 
 // About 111 m per 0.001° of latitude; lines below run north along lon 85.
 const at = (latOffsetM: number, lonOffsetM = 0): LngLat => [85 + lonOffsetM / 97_000, 27 + latOffsetM / 111_000];
@@ -52,5 +52,26 @@ describe('shareInside', () => {
     const inside = (_lon: number, lat: number) => lat < 27 + 1000 / 111_000;
     expect(shareInside([[at(0), at(500), at(1000), at(1500), at(2000)]], inside)).toBeCloseTo(0.5, 1);
     expect(shareInside([line(0, 900)], inside)).toBeCloseTo(1, 2);
+  });
+});
+
+describe('removeSpurs', () => {
+  // A line north along lon 85 with a short there-and-back to the east at 1000 m.
+  const spur = (lengthM: number): LngLat[] => [at(0), at(500), at(1000), at(1000, lengthM / 2), at(1000, lengthM), at(1000, lengthM / 2), at(1000), at(1500), at(2000)];
+  test('a short there-and-back side step is cut out, leaving the line through the junction', () => {
+    const out = removeSpurs(spur(80));
+    expect(out).toEqual([at(0), at(500), at(1000), at(1500), at(2000)]);
+  });
+  test('a long retrace is part of the trek and is kept', () => {
+    expect(removeSpurs(spur(800))).toHaveLength(9);
+  });
+  test('a line with no retrace, or too short to have one, is returned as it is', () => {
+    const plain = [at(0), at(500), at(1000)];
+    expect(removeSpurs(plain)).toEqual(plain);
+    expect(removeSpurs([at(0), at(10)])).toEqual([at(0), at(10)]);
+  });
+  test('two spurs in one line are both removed', () => {
+    const two = [...spur(60), at(2000, 30), at(2000, 60), at(2000, 30), at(2000), at(2500)];
+    expect(removeSpurs(two)).toEqual([at(0), at(500), at(1000), at(1500), at(2000), at(2500)]);
   });
 });

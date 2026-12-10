@@ -4,6 +4,10 @@
  *   public/map-assets/treks/<slug>.json    geometry (read by the map and the downloads)
  *   public/map-assets/places.json          trek entries gain `slug`
  *
+ * Inputs besides treks.geojson: trek-curation.json (exclusions, name fixes,
+ * routes of routes) and trek-traced.json (treks OpenStreetMap has no route
+ * for, traced by OnNepal along its paths).
+ *
  * Run after fetch-overlays.ts:  npx --yes tsx scripts/map/build-treks.ts
  * Both outputs are committed: deploying the code is all it takes.
  *
@@ -18,7 +22,7 @@ import { decodePolyline, encodePolyline } from '../../src/lib/map/hash';
 import { simplifyLine } from '../../src/lib/map/saved-routes';
 import { pointInNepal } from '../../src/lib/open-data-extra';
 import type { Place } from '../../src/lib/map/search';
-import { completeness, joinPieces, shareInside } from '../../src/lib/treks/join';
+import { completeness, joinPieces, removeSpurs, shareInside } from '../../src/lib/treks/join';
 import { assignSlugs, containing, passesThrough, sampleProfile, type NamedArea } from '../../src/lib/treks/facts';
 import { getTile } from './dem-tiles';
 import type { TrekEntry, TrekGeometry, TrekIndex } from '../../src/lib/treks/types';
@@ -90,7 +94,7 @@ async function main() {
   // Treks with no OpenStreetMap relation, traced by OnNepal along OpenStreetMap paths (see trek-traced.json).
   const tracedFile = readJson<{ traced: string; treks: Array<{ id: number; slug: string; name: string; via: string[]; roads: boolean; summary?: string; line: string }> }>(TRACED);
   for (const t of tracedFile.treks) {
-    candidates.push({ osmId: t.id, rawName: t.name, slug: t.slug, traced: { via: t.via, on: tracedFile.traced, roads: t.roads, ...(t.summary ? { summary: t.summary } : {}) }, parts: [decodePolyline(t.line)] });
+    candidates.push({ osmId: t.id, rawName: t.name, slug: t.slug, traced: { via: t.via, on: tracedFile.traced, roads: t.roads, ...(t.summary ? { summary: t.summary } : {}) }, parts: [removeSpurs(decodePolyline(t.line))] }); // without the router's short there-and-back steps to village markers
   }
   for (const { osmId, rawName, nameNe, memberIds, traced, slug, parts } of candidates) {
     const c = rule(osmId);
@@ -124,7 +128,8 @@ async function main() {
       // A single-line trek is stored from its lower end, the way most are
       // walked, so "climb" and the profile read the usual way round.
       const known = elev.filter((v) => !Number.isNaN(v));
-      if (k.sections.length === 1 && known.length > 1 && known[0] > known[known.length - 1] + 50) {
+      // (A traced line keeps the direction it was traced in: its places are listed in that order.)
+      if (k.sections.length === 1 && !k.traced && known.length > 1 && known[0] > known[known.length - 1] + 50) {
         section = [...original].reverse();
         k.sections[i] = section;
         samples = densify(section, SAMPLE_STEP_M, 100_000);

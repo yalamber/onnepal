@@ -100,6 +100,35 @@ describe('the committed trek index', () => {
       expect(trekPageForOsmId(t.osmId)).toBeNull(); // not an OpenStreetMap relation
     }
   });
+  test('the map id table holds only real OpenStreetMap ids', () => {
+    const ids = JSON.parse(readFileSync('src/lib/treks/ids.json', 'utf8')) as Record<string, unknown>;
+    for (const key of Object.keys(ids)) expect(Number(key), key).toBeGreaterThan(0);
+  });
+  test('the traced lines start and end where they say, and have no there-and-back stubs', () => {
+    const line = (slug: string) => decodePolyline((JSON.parse(readFileSync(geometryFile(slug), 'utf8')) as { sections: string[] }).sections[0]);
+    const near = (p: [number, number], lon: number, lat: number) => lineLengthMeters([p, [lon, lat]]) < 150;
+    const gokyo = line('gokyo-lakes-trek');
+    expect(near(gokyo[0], 86.714, 27.8069)).toBe(true); // Namche Bazaar
+    expect(near(gokyo[gokyo.length - 1], 86.68298, 27.96112)).toBe(true); // Gokyo Ri
+    const poon = line('ghorepani-poon-hill-trek');
+    expect(near(poon[0], 83.76791, 28.29814)).toBe(true); // Nayapul
+    expect(lineLengthMeters([poon[0], poon[poon.length - 1]])).toBeLessThan(60); // a closed loop
+    const mustang = line('upper-mustang-trek');
+    expect(near(mustang[0], 83.7305, 28.78381)).toBe(true); // Jomsom
+    expect(near(mustang[mustang.length - 1], 83.9563, 29.18284)).toBe(true); // Lo Manthang
+    for (const l of [gokyo, poon, mustang]) {
+      // No point where the line turns straight back on itself within 150 m and returns to the same spot.
+      let stubs = 0;
+      for (let i = 1; i < l.length - 1; i++) {
+        if (lineLengthMeters([l[i - 1], l[i + 1]]) < 1 && lineLengthMeters([l[i - 1], l[i]]) < 150) {
+          let k = 1;
+          while (i - k - 1 >= 0 && i + k + 1 < l.length && lineLengthMeters([l[i - k - 1], l[i + k + 1]]) < 1) k++;
+          if (lineLengthMeters(l.slice(i - k, i + 1)) <= 150) stubs++;
+        }
+      }
+      expect(stubs).toBe(0);
+    }
+  });
   test('an unknown slug finds nothing', () => {
     expect(trekBySlug('nope')).toBeNull();
     expect(trekBySlug('__proto__')).toBeNull();

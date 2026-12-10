@@ -31,6 +31,12 @@ export function mappedAs(trek: TrekEntry): string {
 
 /** Where the two ends of the (longest) line are, as lines of text; null when unknown. */
 export function endsOfLine(trek: TrekEntry): string[] | null {
+  if (trek.traced && trek.traced.via.length >= 2) {
+    // A traced line runs between named places: those say more than the municipality.
+    const first = trek.traced.via[0];
+    const last = trek.traced.via[trek.traced.via.length - 1];
+    return first === last ? [`Starts and ends at ${first}`] : [first, last];
+  }
   if (trek.start && trek.end) return trek.start === trek.end ? [`Both in ${trek.start}`] : [trek.start, trek.end];
   const known = trek.start ?? trek.end;
   return known ? [`One end in ${known}`] : null;

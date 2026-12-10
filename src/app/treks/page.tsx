@@ -6,7 +6,7 @@ import './treks.css';
 
 export const metadata: Metadata = {
   title: 'Treks of Nepal: maps, elevation profiles and GPX downloads',
-  description: `${TREKS.length} trekking routes in Nepal as mapped in OpenStreetMap, each with a map, an elevation profile, length and highest point, and free GPX and KML downloads.`,
+  description: `${TREKS.length} trekking routes in Nepal, drawn from OpenStreetMap, each with a map, an elevation profile, length and highest point, and free GPX and KML downloads.`,
   alternates: { canonical: 'https://onnepal.com/treks' },
 };
 
@@ -38,7 +38,7 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
         <h1 className="t-display trek-title">Treks of Nepal</h1>
         <p className="trek-lead">
           {TREKS.length} trekking routes, each with a map, an elevation profile and a file you can download
-          and take with you. The lines come from OpenStreetMap, drawn by volunteers.
+          and take with you. Nearly all the lines come from OpenStreetMap, drawn by volunteers.
         </p>
         <p className="trek-note">
           Most of these are what OpenStreetMap has mapped as named routes, so this is not every trek in Nepal.
@@ -84,7 +84,7 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
           Trek lines © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors,
           Open Database License. Heights from Mapzen/AWS terrain tiles. Data as of {builtOn(TREKS_BUILT)}.
           A trek spanning several provinces is listed under the first one its line reaches.
-          See them all on <Link href="/map#o=provinces,treks">the map</Link>.
+          See the OpenStreetMap routes together on <Link href="/map#o=provinces,treks">the map</Link>; a traced trek opens on the map from its own page.
         </p>
       </div>
     </main>

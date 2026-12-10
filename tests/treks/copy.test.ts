@@ -113,3 +113,14 @@ describe('treks traced by OnNepal', () => {
   });
   test('the list marks it', () => expect(mappedAs(traced)).toBe('Traced by OnNepal'));
 });
+
+describe('ends of a traced line are the places it was traced between', () => {
+  test('one way: first and last place; a loop: where it starts and ends', () => {
+    expect(endsOfLine(trek({ start: 'X Rural Municipality, Y', end: 'X Rural Municipality, Y', traced: { via: ['Namche Bazaar', 'Gokyo', 'Gokyo Ri'], on: '2026-12-10', roads: false } }))).toEqual(['Namche Bazaar', 'Gokyo Ri']);
+    expect(endsOfLine(trek({ traced: { via: ['Nayapul', 'Ghorepani', 'Nayapul'], on: '2026-12-10', roads: false } }))).toEqual(['Starts and ends at Nayapul']);
+  });
+  test('the note lists a place once even when the loop passes it twice', () => {
+    const note = tracedNote(trek({ traced: { via: ['Nayapul', 'Ghorepani', 'Poon Hill', 'Ghorepani', 'Nayapul'], on: '2026-12-10', roads: false } }))!;
+    expect(note).toContain('through Nayapul, Ghorepani and Poon Hill.');
+  });
+});

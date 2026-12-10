@@ -10,6 +10,8 @@ import '../treks.css';
 
 interface Props { params: Promise<{ slug: string }> }
 
+const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 const m = (n: number | null) => (n == null ? '—' : `${n.toLocaleString('en-US')} m`);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,7 +33,7 @@ export default async function TrekPage({ params }: Props) {
   const note = tracedNote(trek) ?? completenessNote(trek);
   const oneLine = trek.sections === 1;
   const ends = endsOfLine(trek);
-  const built = new Date(`${TREKS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const built = longDate(TREKS_BUILT);
 
   return (
     <main>
@@ -90,7 +92,7 @@ export default async function TrekPage({ params }: Props) {
             {ends && (
               <>
                 <dt>Ends of the line</dt>
-                <dd>{ends.map((line) => <span key={line} className="trek-end">{line}</span>)}{!oneLine && <small>Of the longest mapped section.</small>}</dd>
+                <dd>{ends.map((line) => <span key={line} className="trek-end">{line}</span>)}{!oneLine && <small>Of the longest mapped section.</small>}{trek.traced && trek.start && <small>In {trek.start === trek.end || !trek.end ? trek.start : `${trek.start} and ${trek.end}`}.</small>}</dd>
               </>
             )}
           </dl>
@@ -100,8 +102,9 @@ export default async function TrekPage({ params }: Props) {
           For planning. Do not rely on it for navigation: trails change, and {trek.traced ? 'this line was traced from a map, not walked' : 'this line was drawn by volunteers'}.
           Trek line © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, Open Database License
           {trek.traced
-            ? <> (paths and tracks from OpenStreetMap, routed between the places named above on {trek.traced.on}).</>
+            ? <> (paths and tracks from OpenStreetMap, routed between the places named above on {longDate(trek.traced.on)}).</>
             : <> (<a href={`https://www.openstreetmap.org/relation/${trek.osmId}`} rel="noopener">relation {trek.osmId}</a>; improve it there and it improves here).</>}
+          {' '}
           Heights from Mapzen/AWS terrain tiles. Data as of {built}.
         </p>
       </div>

@@ -86,6 +86,30 @@ export function joinPieces(parts: LngLat[][], gapMeters = 30): LngLat[][] {
   return lines.sort((a, b) => lineLengthMeters(b) - lineLengthMeters(a));
 }
 
+/**
+ * Cut out short there-and-back side steps: places where a line walks up to
+ * `maxMeters` away, turns round and comes back along exactly the same points
+ * (a router does this to touch a village's marker). Longer retraces are part
+ * of the trek (out to a viewpoint and back) and are kept.
+ */
+export function removeSpurs(points: LngLat[], maxMeters = 150): LngLat[] {
+  const same = (a: LngLat, b: LngLat) => haversineMeters(a, b) < 1;
+  let out = points;
+  for (let guard = 0; guard < 10_000; guard++) {
+    let cut: [number, number] | null = null;
+    for (let i = 1; i < out.length - 1 && !cut; i++) {
+      if (!same(out[i - 1], out[i + 1])) continue; // not a turnaround
+      let k = 1;
+      while (i - k - 1 >= 0 && i + k + 1 < out.length && same(out[i - k - 1], out[i + k + 1])) k++;
+      if (lineLengthMeters(out.slice(i - k, i + 1)) <= maxMeters) cut = [i - k, i + k];
+      else i += k; // a long retrace: leave it and look past it
+    }
+    if (!cut) return out;
+    out = [...out.slice(0, cut[0] + 1), ...out.slice(cut[1] + 1)];
+  }
+  return out;
+}
+
 export type Completeness = 'one-line' | 'sections' | 'fragmentary';
 
 /** How whole the mapped trek is, from its sections (longest first or not). */
