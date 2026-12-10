@@ -2,6 +2,8 @@ import { describe, test, expect } from 'vitest';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { decodePolyline } from '@/lib/map/hash';
 import { TREKS, TREKS_BUILT, trekByOsmId, trekBySlug } from '@/lib/treks';
+import { trekPageForOsmId } from '@/lib/treks/ids';
+import { lineLengthMeters } from '@/lib/map/geo';
 
 const geometryFile = (slug: string) => `public/map-assets/treks/${slug}.json`;
 
@@ -49,6 +51,28 @@ describe('the committed trek index', () => {
   test('a line on the map that is one leg of such a trek leads to the trek', () => {
     expect(trekByOsmId(20257596)?.slug).toBe('everest-base-camp-trek');
     expect(trekByOsmId(1189003)?.slug).toBe('everest-base-camp-trek');
+  });
+  test('the small id table the map carries agrees with the index', () => {
+    for (const t of TREKS) {
+      expect(trekPageForOsmId(t.osmId), t.slug).toEqual({ slug: t.slug, name: t.name });
+      for (const id of t.memberIds ?? []) expect(TREKS.some((x) => x.slug === trekPageForOsmId(id)?.slug && x.memberIds?.includes(id)), String(id)).toBe(true);
+    }
+  });
+  test('a leg shared by Everest Base Camp and Three Passes leads to Everest Base Camp, on the map and on the server', () => {
+    expect(trekPageForOsmId(20257603)?.slug).toBe('everest-base-camp-trek');
+    expect(trekByOsmId(20257603)?.slug).toBe('everest-base-camp-trek');
+  });
+  test('the length on the page is the length of the line in the download, to within 1%', () => {
+    for (const t of TREKS) {
+      const g = JSON.parse(readFileSync(geometryFile(t.slug), 'utf8')) as { sections: string[] };
+      const km = g.sections.reduce((sum, s) => sum + lineLengthMeters(decodePolyline(s)), 0) / 1000;
+      // 1%, or the 0.05 km the page's rounding to 0.1 km can account for on a short trek.
+      expect(Math.abs(km - t.lengthKm), `${t.slug}: page ${t.lengthKm} km, file ${km.toFixed(2)} km`).toBeLessThan(Math.max(0.06, t.lengthKm * 0.01));
+    }
+  });
+  test('the profile reaches the highest point of the section it draws', () => {
+    const t = trekBySlug('manaslu-circuit')!;
+    expect(Math.max(...t.profile.map((p) => p[1]))).toBe(t.highM);
   });
   test('an unknown slug finds nothing', () => {
     expect(trekBySlug('nope')).toBeNull();

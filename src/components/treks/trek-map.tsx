@@ -27,6 +27,13 @@ export function TrekMap({ slug, bbox }: { slug: string; bbox: [number, number, n
   }, [slug]);
 
   if (failed) return <p className="trek-note">The map couldn’t load. The downloads above still work.</p>;
-  if (!sections) return <div className="nmap-placeholder nmap-embed" role="status">Loading the map…</div>;
+  if (!sections) {
+    return (
+      <>
+        <div className="nmap-placeholder nmap-embed" role="status">Loading the map…</div>
+        <noscript><p className="trek-note">The map needs JavaScript. Everything else on this page, including the downloads, works without it.</p></noscript>
+      </>
+    );
+  }
   return <NepalMapLoader embed={{ sections, bbox }} />;
 }

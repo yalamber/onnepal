@@ -112,5 +112,17 @@ export function sampleProfile(dists: number[], elev: number[], count = 160): Arr
     const t = span > 0 ? Math.min(1, Math.max(0, (d - dists[j]) / span)) : 0;
     out.push(round(d, elev[j] + (elev[j + 1] - elev[j]) * t));
   }
+  // Even spacing can step over a pass or a gorge: put the true highest and
+  // lowest points back, each in place of the sample nearest to it.
+  let hi = 0;
+  let lo = 0;
+  for (let i = 1; i < n; i++) {
+    if (elev[i] > elev[hi]) hi = i;
+    if (elev[i] < elev[lo]) lo = i;
+  }
+  for (const k of [hi, lo]) {
+    const at = Math.min(count - 2, Math.max(1, Math.round((dists[k] / total) * (count - 1))));
+    out[at] = [out[at][0], Math.round(elev[k])];
+  }
   return out;
 }

@@ -5,7 +5,7 @@ import { ProfileChart } from '@/components/treks/profile-chart';
 import { SaveTrek } from '@/components/treks/save-trek';
 import { TrekMap } from '@/components/treks/trek-map';
 import { TREKS_BUILT, trekBySlug } from '@/lib/treks';
-import { completenessNote, factLine, listNames } from '@/lib/treks/copy';
+import { completenessNote, endsOfLine, factLine, listNames, trekTitle } from '@/lib/treks/copy';
 import '../treks.css';
 
 interface Props { params: Promise<{ slug: string }> }
@@ -15,9 +15,9 @@ const m = (n: number | null) => (n == null ? '—' : `${n.toLocaleString('en-US'
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const trek = trekBySlug(slug);
-  if (!trek) return { title: 'Trek not found — OnNepal', robots: { index: false } };
+  if (!trek) return { title: 'Trek not found', robots: { index: false } };
   return {
-    title: `${trek.name}: map, elevation profile and GPX — OnNepal`,
+    title: trekTitle(trek.name),
     description: `${trek.name} in Nepal: ${factLine(trek)}. Map, elevation profile and free GPX and KML downloads, from OpenStreetMap.`,
     alternates: { canonical: `https://onnepal.com/treks/${trek.slug}` },
   };
@@ -30,7 +30,7 @@ export default async function TrekPage({ params }: Props) {
 
   const note = completenessNote(trek);
   const oneLine = trek.sections === 1;
-  const sameEnds = trek.start && trek.start === trek.end;
+  const ends = endsOfLine(trek);
   const built = new Date(`${TREKS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   return (
@@ -87,10 +87,10 @@ export default async function TrekPage({ params }: Props) {
             )}
             {trek.districts.length > 0 && (<><dt>{trek.districts.length === 1 ? 'District' : 'Districts'}</dt><dd>{listNames(trek.districts)}</dd></>)}
             {trek.protectedAreas.length > 0 && (<><dt>Passes through</dt><dd>{listNames(trek.protectedAreas)}</dd></>)}
-            {trek.start && (
+            {ends && (
               <>
                 <dt>Ends of the line</dt>
-                <dd>{sameEnds ? <>Both in {trek.start}</> : <>{trek.start}<br />{trek.end}</>}{!oneLine && <small>Of the longest mapped section.</small>}</dd>
+                <dd>{ends.map((line) => <span key={line} className="trek-end">{line}</span>)}{!oneLine && <small>Of the longest mapped section.</small>}</dd>
               </>
             )}
           </dl>

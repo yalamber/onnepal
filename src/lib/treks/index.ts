@@ -13,8 +13,9 @@ export const TREKS_BUILT: string = index.built;
 
 const bySlug = new Map(TREKS.map((t) => [t.slug, t]));
 const byOsmId = new Map<number, TrekEntry>();
-// A leg shared by two treks leads to the first listed; a trek's own id always wins.
-for (const t of TREKS) for (const id of t.memberIds ?? []) if (!byOsmId.has(id)) byOsmId.set(id, t);
+// A leg shared by two treks leads to the one with the lower relation id (Everest
+// Base Camp before Three Passes), as in ids.json; a trek's own id always wins.
+for (const t of [...TREKS].sort((a, b) => a.osmId - b.osmId)) for (const id of t.memberIds ?? []) if (!byOsmId.has(id)) byOsmId.set(id, t);
 for (const t of TREKS) byOsmId.set(t.osmId, t);
 
 export function trekBySlug(slug: string): TrekEntry | null {

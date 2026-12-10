@@ -43,6 +43,8 @@
 .trek-list th.num { text-align: right; }
 .trek-list td:last-child, .trek-list th:last-child { padding-right: 0; color: var(--ink-500); font-size: 13px; }
 .trek-list a { font-weight: 500; }
+.trek-list .trek-mark { display: none; font-size: 13px; color: var(--ink-500); margin-top: 2px; }
+.trek-end { display: block; }
 
 @media (max-width: 640px) {
   .trek-hero { padding-top: 32px; }
@@ -50,4 +52,6 @@
   .trek-facts dt { border-bottom: 0; padding-bottom: 0; font-size: 13px; }
   .trek-facts dd { padding-top: 2px; }
   .trek-list .hide-narrow { display: none; }
+  /* The completeness mark moves under the name: it must never be hidden. */
+  .trek-list .trek-mark { display: block; }
 }

@@ -21,10 +21,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
 
   try {
     const file = new URL(`/map-assets/treks/${trek.slug}.json`, request.url);
+    // Production reads the file through the assets binding (wrangler.jsonc).
+    // Only the local dev server, which serves public/ itself, is asked over HTTP.
     const assets = getAssets();
     let res = assets ? await assets.fetch(new Request(file)) : null;
-    if (!res || !res.ok) res = await fetch(file); // local dev serves public/ itself
-    if (!res.ok) return notFound();
+    if ((!res || !res.ok) && ['localhost', '127.0.0.1', '[::1]'].includes(file.hostname)) res = await fetch(file);
+    if (!res || !res.ok) {
+      console.error('Trek file: geometry unavailable', trek.slug, assets ? `assets ${res?.status}` : 'no assets binding');
+      return new Response(JSON.stringify({ error: 'The file is not available right now. Try again.' }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+    }
     const geometry = (await res.json()) as TrekGeometry;
     const sections = geometry.sections.map((s) => decodePolyline(s)).filter((s) => s.length >= 2);
     if (sections.length === 0) return notFound();

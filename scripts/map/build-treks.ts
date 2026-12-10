@@ -37,7 +37,7 @@ const MIN_INSIDE = 0.9;
 const DEM_ZOOM = 12;
 const SAMPLE_STEP_M = 50;
 const PROFILE_POINTS = 120;
-const SIMPLIFY_DEG = 4.5e-5; // about 5 m
+const SIMPLIFY_DEG = 1.4e-5; // about 1.5 m: removes only redundant points, so lengths stay true to the mapped line
 
 type Rule = { exclude?: string; name?: string; partial?: boolean };
 type Curation = Record<string, Rule | string | Record<string, { name: string; members: number[] }>> & { superroutes?: Record<string, { name: string; members: number[] }> };
@@ -133,7 +133,8 @@ async function main() {
   for (const { osmId, rawName, nameNe, memberIds, parts } of candidates) {
     const c = rule(osmId);
     if (c.exclude) { dropped.push(`${rawName} (${osmId}): ${c.exclude}`); continue; }
-    const sections = joinPieces(parts);
+    // Simplified first: every figure on the page is then of the line that is shipped.
+    const sections = joinPieces(parts).map((sec) => simplifyLine(sec, SIMPLIFY_DEG)).sort((a, b) => lineLengthMeters(b) - lineLengthMeters(a));
     const lengthM = sections.reduce((s, l) => s + lineLengthMeters(l), 0);
     if (lengthM < MIN_KM * 1000) { dropped.push(`${rawName} (${osmId}): only ${km1(lengthM)} km mapped`); continue; }
     const inside = shareInside(sections, pointInNepal);
@@ -205,7 +206,7 @@ async function main() {
       profile,
     });
 
-    const geometry: TrekGeometry = { sections: k.sections.map((sec) => encodePolyline(simplifyLine(sec, SIMPLIFY_DEG))) };
+    const geometry: TrekGeometry = { sections: k.sections.map((sec) => encodePolyline(sec)) };
     writeFileSync(new URL(`${slug}.json`, GEOMETRY), JSON.stringify(geometry));
   }
 
@@ -219,7 +220,8 @@ async function main() {
 
   // OpenStreetMap id → page, for the map's popups (small: the map does not load the whole index).
   const ids: Record<string, [string, string]> = {};
-  for (const t of treks) for (const id of t.memberIds ?? []) ids[id] ??= [t.slug, t.name];
+  // A shared leg goes to the trek with the lower relation id (Everest Base Camp before Three Passes).
+  for (const t of [...treks].sort((a, b) => a.osmId - b.osmId)) for (const id of t.memberIds ?? []) ids[id] ??= [t.slug, t.name];
   for (const t of treks) ids[t.osmId] = [t.slug, t.name];
   writeFileSync(IDS, JSON.stringify(ids));
 

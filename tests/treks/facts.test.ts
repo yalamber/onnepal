@@ -72,4 +72,15 @@ describe('sampleProfile', () => {
     expect(sampleProfile([0, 40], [100, 110], 160)).toHaveLength(2);
     expect(sampleProfile([], [], 160)).toEqual([]);
   });
+  test('a sharp high point or low point between samples is not lost', () => {
+    const d = Array.from({ length: 1001 }, (_, i) => i * 50);
+    const e = d.map(() => 2000);
+    e[333] = 5154; // a pass
+    e[777] = 523;  // a gorge
+    const p = sampleProfile(d, e, 120);
+    expect(p).toHaveLength(120);
+    expect(Math.max(...p.map((x) => x[1]))).toBe(5154);
+    expect(Math.min(...p.map((x) => x[1]))).toBe(523);
+    for (let i = 1; i < p.length; i++) expect(p[i][0]).toBeGreaterThanOrEqual(p[i - 1][0]);
+  });
 });

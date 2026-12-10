@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { completenessNote, factLine, listNames, profilePath } from '@/lib/treks/copy';
+import { completenessNote, endsOfLine, factLine, listNames, mappedAs, profilePath, trekTitle } from '@/lib/treks/copy';
 import type { TrekEntry } from '@/lib/treks/types';
 
 const trek = (over: Partial<TrekEntry> = {}): TrekEntry => ({
@@ -68,5 +68,32 @@ describe('profilePath', () => {
       expect(flat.line).toContain('L300,');
     }
     expect(profilePath([], 300, 100).line).toBe('');
+  });
+});
+
+describe('trekTitle', () => {
+  test('says "trek" once', () => {
+    expect(trekTitle('Manaslu Circuit')).toBe('Manaslu Circuit trek: map, elevation profile and GPX');
+    expect(trekTitle('Everest Base Camp Trek')).toBe('Everest Base Camp Trek: map, elevation profile and GPX');
+    expect(trekTitle('Charikot Kuri Hiking Trail')).toBe('Charikot Kuri Hiking Trail: map, elevation profile and GPX');
+  });
+});
+
+describe('endsOfLine', () => {
+  test('two places, one place twice, one known place, or nothing', () => {
+    expect(endsOfLine(trek({ start: 'A, X', end: 'B, Y' }))).toEqual(['A, X', 'B, Y']);
+    expect(endsOfLine(trek({ start: 'A, X', end: 'A, X' }))).toEqual(['Both in A, X']);
+    expect(endsOfLine(trek({ start: 'A, X', end: null }))).toEqual(['One end in A, X']);
+    expect(endsOfLine(trek({ start: null, end: 'B, Y' }))).toEqual(['One end in B, Y']);
+    expect(endsOfLine(trek({ start: null, end: null }))).toBeNull();
+  });
+});
+
+describe('mappedAs', () => {
+  test('the short mark used in the list', () => {
+    expect(mappedAs(trek())).toBe('One line');
+    expect(mappedAs(trek({ completeness: 'sections', sections: 4 }))).toBe('4 sections');
+    expect(mappedAs(trek({ completeness: 'fragmentary', sections: 15 }))).toBe('Partly mapped');
+    expect(mappedAs(trek({ partial: true }))).toBe('Partly mapped');
   });
 });

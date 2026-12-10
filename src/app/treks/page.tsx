@@ -1,20 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TREKS, TREKS_BUILT, type TrekEntry } from '@/lib/treks';
+import { mappedAs } from '@/lib/treks/copy';
 import './treks.css';
 
 export const metadata: Metadata = {
-  title: 'Treks of Nepal: maps, elevation profiles and GPX downloads — OnNepal',
+  title: 'Treks of Nepal: maps, elevation profiles and GPX downloads',
   description: `${TREKS.length} trekking routes in Nepal as mapped in OpenStreetMap, each with a map, an elevation profile, length and highest point, and free GPX and KML downloads.`,
   alternates: { canonical: 'https://onnepal.com/treks' },
 };
 
 const PROVINCE_ORDER = ['Koshi', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim', 'Madhesh'];
-
-function mappedAs(t: TrekEntry): string {
-  if (t.completeness === 'fragmentary' || t.partial) return 'Partly mapped';
-  return t.sections === 1 ? 'One line' : `${t.sections} sections`;
-}
 
 function builtOn(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -72,7 +68,7 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {(groups.get(region) ?? []).map((t) => (
                   <tr key={t.slug}>
-                    <td><Link href={`/treks/${t.slug}`}>{t.name}</Link></td>
+                    <td><Link href={`/treks/${t.slug}`}>{t.name}</Link>{t.sections > 1 && <small className="trek-mark">{mappedAs(t)}</small>}</td>
                     <td className="num">{t.lengthKm} km</td>
                     <td className="num">{t.highM == null ? '—' : `${t.highM.toLocaleString('en-US')} m`}</td>
                     <td className="hide-narrow">{mappedAs(t)}</td>

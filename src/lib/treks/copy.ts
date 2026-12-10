@@ -17,6 +17,24 @@ export function factLine(trek: TrekEntry): string {
   return parts.join(', ');
 }
 
+/** The page title: says "trek" once, whatever the route is called. */
+export function trekTitle(name: string): string {
+  return `${name}${/trek|trail/i.test(name) ? '' : ' trek'}: map, elevation profile and GPX`;
+}
+
+/** The short completeness mark used in the list. */
+export function mappedAs(trek: TrekEntry): string {
+  if (trek.completeness === 'fragmentary' || trek.partial) return 'Partly mapped';
+  return trek.sections === 1 ? 'One line' : `${trek.sections} sections`;
+}
+
+/** Where the two ends of the (longest) line are, as lines of text; null when unknown. */
+export function endsOfLine(trek: TrekEntry): string[] | null {
+  if (trek.start && trek.end) return trek.start === trek.end ? [`Both in ${trek.start}`] : [trek.start, trek.end];
+  const known = trek.start ?? trek.end;
+  return known ? [`One end in ${known}`] : null;
+}
+
 /** What to tell the reader when the mapped line is not one whole trek; null when it is. */
 export function completenessNote(trek: TrekEntry): string | null {
   if (trek.completeness === 'fragmentary') {
