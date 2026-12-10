@@ -21,6 +21,7 @@
 /* Hotlines and labour lines: the part someone in trouble is looking for. */
 .mission-urgent { padding-left: 12px; border-left: 2px solid var(--accent); }
 .mission-urgent dt { color: var(--accent); }
+.mission-urgent .mission-line + .mission-line { margin-top: 4px; }
 .mission-line { display: block; }
 .mission-line-label { color: var(--ink-500); }
 .mission-src { margin-top: auto; padding-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--ink-500); }

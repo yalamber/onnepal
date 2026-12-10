@@ -284,7 +284,7 @@ export default async function CityPage({ params }: Props) {
               )}
             </div>
             {showsWorkerHelp(abroad.country) && (
-              <div className="mt-8"><WorkerHelp near="on its card above" /></div>
+              <div className="mt-8"><WorkerHelp /></div>
             )}
           </section>
         )}

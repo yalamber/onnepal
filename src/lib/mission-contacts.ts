@@ -5,15 +5,18 @@
  * Rules for this table:
  *  - only what the mission itself publishes, on its own site (`sources`);
  *    never a directory, never from memory;
- *  - numbers as the mission writes them. A number written the local way is
- *    marked `local` and is not turned into a link;
+ *  - numbers as the mission writes them, one per line, in plain digits. A
+ *    number written the local way is marked `local` and is not a link; a
+ *    number the mission takes only WhatsApp messages on is marked so and
+ *    never becomes a call link;
  *  - offices and roles, not people: no staff names, no personal mobiles
  *    (they change with every posting);
  *  - a detail the site does not state, or states two ways, is left out.
  *
  * `npx --yes tsx scripts/check-mission-contacts.ts` reads every source page
- * again and lists whatever is no longer on it. Run it, fix the table, then
- * move CONTACTS_CHECKED.
+ * again and lists the numbers and emails that are no longer on it. It does
+ * not compare hours or street addresses: reread those by eye on the source
+ * pages, fix the table, and only then move CONTACTS_CHECKED.
  */
 
 export const CONTACTS_CHECKED = '2026-12-10';
@@ -25,6 +28,12 @@ export interface ContactLine {
   ext?: string;
   /** Written without a country code: only dialled like this inside the country. */
   local?: boolean;
+  /** Cannot be reached from another country at all (a toll-free number). */
+  insideOnly?: boolean;
+  /** The mission takes only messages on this number, or it is only on these apps: never a call link. */
+  channel?: 'whatsapp' | 'viber-imo';
+  /** Full international form, when the mission writes the number with a country code but no "+". */
+  dial?: string;
   note?: string;
 }
 
@@ -60,10 +69,10 @@ export const MISSION_CONTACTS: Record<string, MissionContact> = {
   },
   'cg-dubai': {
     phones: [
-      { value: '+971 42699171', label: 'office hours' },
-      { value: '+971 503949304', label: 'passports and general questions', note: 'WhatsApp messages only' },
+      { value: '+971 42699171', note: 'office hours' },
+      { value: '+971 503949304', label: 'passports and general questions', channel: 'whatsapp' },
     ],
-    urgent: [{ value: '+971 503612305', label: 'Labour issues', note: 'WhatsApp messages only' }],
+    urgent: [{ value: '+971 503612305', label: 'Labour issues', channel: 'whatsapp' }],
     emails: [{ address: 'cgndubai@mofa.gov.np' }],
     sources: ['https://dxb.nepalconsulate.gov.np/pages/contact-1/'],
   },
@@ -99,8 +108,8 @@ export const MISSION_CONTACTS: Record<string, MissionContact> = {
   'muscat': {
     address: 'Villa No. 2294, Way No. 2830, Shatti Al-Qurum, Muscat. P.O. Box 517, PC 116',
     phones: [
-      { value: '+968 24696177', label: 'office hours only' },
-      { value: '80024000', label: 'free from a phone in Oman, office hours only', local: true },
+      { value: '+968 24696177', note: 'office hours only' },
+      { value: '80024000', label: 'free from a phone in Oman', insideOnly: true, note: 'office hours only' },
     ],
     urgent: [
       { value: '+968 71592490', label: 'Hotline, also on WhatsApp', note: 'office hours; at any time in a serious matter or emergency' },
@@ -212,7 +221,7 @@ export const MISSION_CONTACTS: Record<string, MissionContact> = {
   },
   'cg-hong-kong': {
     address: 'Unit 715, 7th Floor, North Tower, Concordia Plaza, No. 1 Science Museum Road, Tsim Sha Tsui (East), Kowloon',
-    phones: [{ value: '(852) 2369 7813' }],
+    phones: [{ value: '(852) 2369 7813', dial: '+852 2369 7813' }],
     emails: [{ address: 'cgnhongkong@mofa.gov.np' }],
     hours: 'Monday to Friday, 09:00 to 17:00 (lunch 13:00 to 14:00). Passport and consular services by appointment.',
     sources: ['https://hkg.nepalconsulate.gov.np/pages/contact-us/', 'https://hkg.nepalconsulate.gov.np/pages/office-hours-public-holidays/'],
@@ -341,26 +350,65 @@ export function checkedOn(iso: string = CONTACTS_CHECKED): string {
   return `${d} ${MONTHS[m - 1]} ${y}`;
 }
 
+/** Calling code of every country a mission is in (and Nepal), by the spelling used in `embassies.ts`. */
+export const CALLING_CODE: Record<string, string> = {
+  'Qatar': '974', 'UAE': '971', 'Saudi Arabia': '966', 'Kuwait': '965', 'Oman': '968', 'Bahrain': '973', 'Israel': '972',
+  'Malaysia': '60', 'Thailand': '66', 'Japan': '81', 'South Korea': '82', 'India': '91', 'Bangladesh': '880',
+  'Pakistan': '92', 'Sri Lanka': '94', 'Myanmar': '95', 'China': '86', 'Hong Kong': '852', 'Australia': '61',
+  'UK': '44', 'Germany': '49', 'France': '33', 'Belgium': '32', 'Austria': '43', 'Denmark': '45', 'Spain': '34',
+  'Portugal': '351', 'Russia': '7', 'USA': '1', 'Canada': '1', 'Brazil': '55', 'Egypt': '20', 'South Africa': '27',
+  'Nepal': '977',
+};
+
 /**
  * A tel: link for a number written with its country code (+, 00). A number
- * written the local way gets none: it would dial the wrong place from abroad.
+ * written the local way gets none: it would dial the wrong place from
+ * abroad. Anything but plain digits and the usual punctuation (two numbers
+ * in one value, digits in another script) gets none either.
  */
 export function telHref(value: string): string | null {
   let v = value.trim();
-  const intl = /^\(?\s*(\+|00)/.test(v);
-  if (!intl) return null;
-  // "+44 (0)207…", "+49 (030)…": the bracketed trunk zero is dropped after a country code.
-  if (!v.startsWith('(')) v = v.replace(/\(0(\d*)\)/g, '$1');
+  if (!/^[0-9 ()+.\-]+$/.test(v)) return null;
+  if (!/^\(?\s*(\+|00)/.test(v)) return null;
+  // "+44 (0)207…", "+49 (030)…": a bracketed trunk zero after the country code is not dialled.
+  v = v.replace(/(?<!^)\(0(\d*)\)/g, '$1');
   let digits = v.replace(/\D/g, '');
   if (digits.startsWith('00')) digits = digits.slice(2);
   return digits.length >= 8 ? `tel:+${digits}` : null;
 }
 
-export function lineText(line: ContactLine, country: string): string {
-  let s = line.value;
-  if (line.ext) s += `, extension ${line.ext}`;
-  if (line.local) s += ` (dialled inside ${country})`;
-  return s;
+/**
+ * Where tapping a number leads: a call, a WhatsApp chat for a number the
+ * mission takes only WhatsApp messages on, or nowhere (local-format
+ * numbers, and numbers that are only on Viber or Imo).
+ */
+export function lineHref(line: ContactLine): string | null {
+  if (line.channel === 'viber-imo') return null;
+  const tel = line.dial ? telHref(line.dial) : telHref(line.value);
+  if (line.channel === 'whatsapp') return tel ? `https://wa.me/${tel.slice('tel:+'.length)}` : null;
+  return tel;
+}
+
+/** The label in front of a number; a messages-only number says so before the number, not after. */
+export function lineLabel(line: ContactLine): string | null {
+  const base = line.label ? line.label.charAt(0).toUpperCase() + line.label.slice(1) : null;
+  if (line.channel === 'whatsapp') return base ? `${base}, WhatsApp messages only` : 'WhatsApp messages only';
+  return base;
+}
+
+const withThe = (country: string) => (['UAE', 'UK', 'USA'].includes(country) ? `the ${country}` : country);
+
+/** What follows a number: its extension, and for a local-format number how to dial it. */
+export function lineSuffix(line: ContactLine, country: string): string {
+  const notes: string[] = [];
+  if (line.insideOnly) notes.push(`inside ${withThe(country)} only`);
+  else if (line.local) {
+    const cc = CALLING_CODE[country];
+    const how = line.value.trim().replace(/^\(/, '').startsWith('0') ? `dial +${cc} and leave off the first 0` : `dial +${cc} first`;
+    notes.push(cc ? `inside ${withThe(country)}; from another country ${how}` : `inside ${withThe(country)}`);
+  }
+  if (line.note) notes.push(line.note);
+  return `${line.ext ? `, extension ${line.ext}` : ''}${notes.length ? ` (${notes.join('; ')})` : ''}`;
 }
 
 const DEVA_ZERO = 0x0966;
@@ -376,27 +424,51 @@ export function digitsOf(text: string): string {
   return out;
 }
 
+/** The words of a page: no scripts, styles or tags, so numbers in code and addresses in links are not read as text. */
+export function pageText(html: string): string {
+  return html
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '\n')
+    // a tag becomes a line break, so digits in neighbouring table cells never read as one number
+    .replace(/<[^>]+>/g, '\n')
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+}
+
+/** Runs of digits and phone punctuation in a text, each as its digits. A comma, a slash or a word ends a run. */
+function phoneRuns(text: string): string[] {
+  return (text.match(/[0-9०-९](?:[0-9०-९ ().+\-]*[0-9०-९])?/g) ?? []).map(digitsOf).filter((d) => d.length >= 4);
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * Which of a contact's numbers and addresses are no longer on its source
- * pages. `partial`: only the last seven digits were found (pages often
- * write "6226665, 6226683"); worth a look, not a failure.
+ * pages (their HTML). A number passes when a run of digits on the page
+ * contains it. `partial`: the page writes it abbreviated after another
+ * number ("6226665, 6226683"), so only its ending was found; worth a look,
+ * not a failure. A different country or area code is a failure. Hours and
+ * street addresses are not compared: reread those by eye.
  */
 export function checkContact(
   contact: Pick<MissionContact, 'phones' | 'urgent' | 'emails'>,
-  pagesText: string,
+  pagesHtml: string,
 ): { missing: string[]; partial: string[] } {
-  const pageDigits = digitsOf(pagesText);
-  const lower = pagesText.toLowerCase();
+  const text = pageText(pagesHtml);
+  const runs = phoneRuns(text);
   const missing: string[] = [];
   const partial: string[] = [];
+  const add = (list: string[], v: string) => { if (!list.includes(v)) list.push(v); };
   for (const l of [...(contact.phones ?? []), ...(contact.urgent ?? [])]) {
     const d = digitsOf(l.value);
-    if (pageDigits.includes(d)) continue;
-    if (d.length >= 7 && pageDigits.includes(d.slice(-7))) { if (!partial.includes(l.value)) partial.push(l.value); }
-    else if (!missing.includes(l.value)) missing.push(l.value);
+    if (d.length < 7) add(missing, `${l.value} (too short to check)`);
+    else if (runs.some((r) => r.includes(d))) {
+      if (l.ext && !new RegExp(`ext[a-z]*\\.?\\s*:?\\s*${escapeRe(l.ext)}(?![0-9])`, 'i').test(text)) add(missing, `${l.value} extension ${l.ext}`);
+    } else if (runs.some((r) => r.length >= 6 && r.length < d.length && d.endsWith(r))) add(partial, l.value);
+    else add(missing, l.value);
   }
   for (const e of contact.emails ?? []) {
-    if (!lower.includes(e.address.toLowerCase())) missing.push(e.address);
+    // In the HTML, so an address that is only in a mailto: link counts; not as part of a longer address.
+    if (!new RegExp(`(?<![a-z0-9._-])${escapeRe(e.address)}(?![a-z0-9_-])`, 'i').test(pagesHtml)) add(missing, e.address);
   }
   return { missing, partial };
 }

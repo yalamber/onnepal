@@ -30,7 +30,7 @@ export const WORKER_HELP: WorkerHelp[] = [
     lines: [
       { value: '1141', label: 'Labour call centre, from Nepal', note: 'free' },
       { value: '16600150005', label: 'Labour call centre, from Nepal' },
-      { value: '+977-9851347222', label: 'From abroad, on Viber or Imo' },
+      { value: '+977-9851347222', label: 'On Viber or Imo', channel: 'viber-imo' },
     ],
     email: 'shramadhan@feb.gov.np',
     links: [

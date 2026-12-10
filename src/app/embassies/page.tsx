@@ -9,7 +9,7 @@ import { WorkerHelp } from '@/components/missions/worker-help';
 export const metadata: Metadata = {
   title: 'Nepali Embassies & Consulates Abroad — OnNepal',
   description:
-    'Every Embassy of Nepal and Consulate General abroad: address, phone, email, office hours and official website, each read from the mission\'s own site. Plus where Nepali workers abroad can get help.',
+    'Every Embassy of Nepal and Consulate General abroad, with the address, phone, email and office hours most of them publish, read from each mission\'s own site. Plus where Nepali workers abroad can get help.',
 };
 
 export default function EmbassiesPage() {
@@ -23,11 +23,11 @@ export default function EmbassiesPage() {
         <h1 className="page-hero-title">Nepal&rsquo;s missions, <em>wherever you are.</em></h1>
         <p className="page-hero-sub">
           Passport renewals, citizenship copies, attestations, travel documents — they all go
-          through your embassy or consulate. Address, phone, email and hours for each, read from
-          its own website.
+          through your embassy or consulate. Address, phone, email and hours for most of them, read
+          from the mission&rsquo;s own website.
         </p>
         <p className="t-meta mt-4">
-          Read from each mission&rsquo;s own site on {checkedOn()}. Numbers and hours change, so check
+          Details were read on {checkedOn()}, where the mission publishes them. Numbers and hours change, so check
           the mission&rsquo;s site before you go. Working abroad and in trouble?{' '}
           <a href="#workers" className="underline underline-offset-4">Help for workers</a>. Full directory at{' '}
           <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">mofa.gov.np</a>.
@@ -48,7 +48,7 @@ export default function EmbassiesPage() {
           );
         })}
 
-        <WorkerHelp near="on its card above" />
+        <WorkerHelp />
 
         <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8">
           <div className="flex items-start gap-4">

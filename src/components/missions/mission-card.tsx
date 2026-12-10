@@ -1,17 +1,21 @@
 import { MOFA_URL, type NepalMission } from '@/lib/embassies';
-import { checkedOn, contactFor, lineText, telHref, type ContactLine } from '@/lib/mission-contacts';
+import { checkedOn, contactFor, lineHref, lineLabel, lineSuffix, type ContactLine } from '@/lib/mission-contacts';
 import './missions.css';
 
-/** One number: a link when it can be dialled from anywhere, plain text when it is written the local way. */
+/**
+ * One number: a call link when it can be dialled from anywhere, a WhatsApp
+ * link when the mission takes only messages on it, plain text when it is
+ * written the local way.
+ */
 export function ContactLineView({ line, country }: { line: ContactLine; country: string }) {
-  const tel = telHref(line.value);
-  const rest = lineText(line, country).slice(line.value.length);
+  const href = lineHref(line);
+  const label = lineLabel(line);
+  const chat = href?.startsWith('https://');
   return (
     <span className="mission-line">
-      {line.label && <span className="mission-line-label">{line.label.charAt(0).toUpperCase() + line.label.slice(1)}: </span>}
-      {tel ? <a href={tel}>{line.value}</a> : line.value}
-      {rest}
-      {line.note && <span className="mission-line-label"> ({line.note})</span>}
+      {label && <span className="mission-line-label">{label}: </span>}
+      {href ? <a href={href} {...(chat ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{line.value}</a> : line.value}
+      <span className="mission-line-label">{lineSuffix(line, country)}</span>
     </span>
   );
 }
@@ -37,14 +41,14 @@ export function MissionCard({ mission }: { mission: NepalMission }) {
           <dl className="mission-dl">
             {contact.urgent && contact.urgent.length > 0 && (
               <div className="mission-urgent">
-                <dt>Urgent and labour</dt>
-                <dd>{contact.urgent.map((l) => <ContactLineView key={`${l.label}${l.value}`} line={l} country={mission.country} />)}</dd>
+                <dt>Labour and emergencies</dt>
+                <dd>{contact.urgent.map((l, i) => <ContactLineView key={i} line={l} country={mission.country} />)}</dd>
               </div>
             )}
             {contact.phones && contact.phones.length > 0 && (
               <div>
                 <dt>Phone</dt>
-                <dd>{contact.phones.map((l) => <ContactLineView key={`${l.label}${l.value}`} line={l} country={mission.country} />)}</dd>
+                <dd>{contact.phones.map((l, i) => <ContactLineView key={i} line={l} country={mission.country} />)}</dd>
               </div>
             )}
             {contact.emails && contact.emails.length > 0 && (

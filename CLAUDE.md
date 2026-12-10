@@ -59,8 +59,8 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ### Embassies and worker help
 
-- `/embassies` and the diaspora city pages show each mission's address, phones, emails and hours from `src/lib/mission-contacts.ts`, with the date they were read (`CONTACTS_CHECKED`). Rules are in that file's header: only what the mission publishes on its own site, numbers as written (local-format numbers are marked `local` and not linked), offices and roles but no staff names or personal mobiles, and nothing the site states two ways.
-- `npx --yes tsx scripts/check-mission-contacts.ts` rereads every source page (Nepali and English views) and lists numbers and emails that are gone. Run it every few months, fix the table, then move `CONTACTS_CHECKED`.
+- `/embassies` and the diaspora city pages show each mission's address, phones, emails and hours from `src/lib/mission-contacts.ts`, with the date they were read (`CONTACTS_CHECKED`). Rules are in that file's header: only what the mission publishes on its own site, numbers as written (local-format numbers are marked `local` and not linked; WhatsApp-only numbers never become call links), offices and roles but no staff names or personal mobiles, and nothing the site states two ways.
+- `npx --yes tsx scripts/check-mission-contacts.ts` rereads every source page (Nepali and English views) and lists numbers and emails that are gone. It does not compare hours or street addresses. Every few months: run it, reread hours and addresses by eye on the source pages, fix the table, and only then move `CONTACTS_CHECKED`.
 - `src/lib/worker-help.ts` is the "Help for Nepali workers abroad" block (Foreign Employment Board, Department of Foreign Employment, Department of Consular Services), shown on `/embassies#workers` and on city pages in the Gulf, Malaysia, South Korea and Japan (`showsWorkerHelp`). Recheck it by hand against the three sites' contact pages.
 
 ### Homepage
