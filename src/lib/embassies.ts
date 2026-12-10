@@ -1,10 +1,10 @@
 /**
  * Nepal's diplomatic missions abroad — embassies and consulates-general.
  *
- * Deliberately minimal per mission: name, city, country, official website.
- * We do NOT store street addresses, phone numbers, or opening hours — those
- * drift constantly and a stale phone number is worse than none. The card UI
- * always points people at the mission's own site for current contact details.
+ * This file holds what rarely changes: name, city, country, official
+ * website. Addresses, phone numbers and hours are in `mission-contacts.ts`,
+ * each read from the mission's own site and shown with the date it was
+ * read; the card always links to the mission's site for the current word.
  *
  * Website domains follow MOFA's pattern ({cc}.nepalembassy.gov.np /
  * {code}.nepalconsulate.gov.np) and were each verified live in Sep 2026.
@@ -95,7 +95,8 @@ export const NEPAL_MISSIONS: NepalMission[] = [
   E('washington', 'Washington DC', 'USA', '🇺🇸', 'Americas', 'https://us.nepalembassy.gov.np'),
   CG('cg-new-york', 'New York', 'USA', '🇺🇸', 'Americas', 'https://nyc.nepalconsulate.gov.np', 'Serves the northeastern United States.'),
   CG('cg-dallas', 'Dallas', 'USA', '🇺🇸', 'Americas', 'https://dls.nepalconsulate.gov.np', 'Serves Texas and neighboring states.'),
-  CG('cg-san-francisco', 'San Francisco', 'USA', '🇺🇸', 'Americas', 'https://sf.nepalconsulate.gov.np', 'Serves the western United States.'),
+  // sf.nepalconsulate.gov.np did not resolve when checked on 2026-12-10.
+  CG('cg-san-francisco', 'San Francisco', 'USA', '🇺🇸', 'Americas', null, 'Serves the western United States.'),
   E('ottawa', 'Ottawa', 'Canada', '🇨🇦', 'Americas', 'https://ca.nepalembassy.gov.np'),
   E('brasilia', 'Brasília', 'Brazil', '🇧🇷', 'Americas', 'https://br.nepalembassy.gov.np'),
 

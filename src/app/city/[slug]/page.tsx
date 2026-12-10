@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MapPin, ExternalLink, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
@@ -8,7 +8,10 @@ import { getNumbers, type NumbersSnapshot } from '@/lib/db/queries/daily';
 import { getQuakes, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { cityFromSlug } from '@/lib/helpers/city';
 import { NEPAL_CITIES, diasporaCityBySlug, cityCoords, countryCurrency } from '@/lib/nepal-cities';
-import { missionsForDiasporaCity, MOFA_URL } from '@/lib/embassies';
+import { missionsForDiasporaCity } from '@/lib/embassies';
+import { showsWorkerHelp } from '@/lib/mission-contacts';
+import { MissionCard } from '@/components/missions/mission-card';
+import { WorkerHelp } from '@/components/missions/worker-help';
 import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
 import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
@@ -252,23 +255,7 @@ export default async function CityPage({ params }: Props) {
               <div>
                 <div className="t-eyebrow mb-3">Your mission{missions.length > 1 ? 's' : ''}</div>
                 <ul className="space-y-3">
-                  {missions.map((m) => (
-                    <li key={m.id}>
-                      <a
-                        href={m.website ?? MOFA_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-start justify-between gap-3 p-4 rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
-                      >
-                        <span>
-                          <span className="t-meta block">{m.flag} {m.country}{m.type === 'consulate-general' ? ' · Consulate General' : ''}</span>
-                          <span className="t-display block mt-1" style={{ fontSize: 18, lineHeight: 1.25 }}>{m.name}</span>
-                          {m.note && <span className="t-meta block mt-1.5">{m.note}</span>}
-                        </span>
-                        <ExternalLink className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1 transition-colors" />
-                      </a>
-                    </li>
-                  ))}
+                  {missions.map((m) => <MissionCard key={m.id} mission={m} />)}
                 </ul>
                 <p className="t-meta mt-3">
                   <Link href="/embassies" className="underline underline-offset-4">All Nepali embassies & consulates →</Link>
@@ -296,6 +283,9 @@ export default async function CityPage({ params }: Props) {
                 </div>
               )}
             </div>
+            {showsWorkerHelp(abroad.country) && (
+              <div className="mt-8"><WorkerHelp /></div>
+            )}
           </section>
         )}
 

@@ -1,0 +1,40 @@
+/* Mission cards (embassies page, diaspora city pages) and the worker-help block. */
+.mission {
+  display: flex; flex-direction: column;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--ink-200); border-radius: var(--r-md);
+  background: var(--paper);
+}
+.mission-name { font-size: 19px; line-height: 1.25; margin-top: 4px; }
+.mission-name a:hover { color: var(--accent); }
+.mission-note { margin-top: 6px; }
+
+.mission-dl { margin-top: 14px; display: grid; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--ink-700); }
+.mission-dl > div { min-width: 0; }
+.mission-dl dt {
+  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
+  font-size: 11px; letter-spacing: 0.04em; color: var(--ink-500);
+}
+.mission-dl dd { margin: 0; overflow-wrap: anywhere; }
+.mission-dl a, .mission-src a, .wh a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-300); }
+.mission-dl a:hover, .mission-src a:hover, .wh a:hover { color: var(--accent); text-decoration-color: currentColor; }
+/* Hotlines and labour lines: the part someone in trouble is looking for. */
+.mission-urgent { padding-left: 12px; border-left: 2px solid var(--accent); }
+.mission-urgent dt { color: var(--accent); }
+.mission-urgent .mission-line + .mission-line { margin-top: 4px; }
+.mission-line { display: block; }
+.mission-line-label { color: var(--ink-500); }
+.mission-src { margin-top: auto; padding-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--ink-500); }
+
+.wh { border: 1px solid var(--ink-200); border-radius: var(--r-lg); padding: 28px; }
+.wh-title { font-size: 24px; line-height: 1.2; }
+.wh-lead { margin-top: 8px; max-width: 680px; color: var(--ink-700); line-height: 1.55; }
+.wh-list { margin-top: 22px; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.wh-item { min-width: 0; font-size: 14px; line-height: 1.5; color: var(--ink-700); }
+.wh-name { font-size: 18px; line-height: 1.25; color: var(--ink-900); }
+.wh-name-ne { display: block; font-size: 14px; color: var(--ink-500); margin-top: 2px; }
+.wh-what { margin-top: 8px; }
+.wh-lines { margin-top: 10px; overflow-wrap: anywhere; }
+.wh-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.wh-foot { margin-top: 22px; font-size: 12.5px; line-height: 1.5; color: var(--ink-500); max-width: 680px; }
+@media (max-width: 560px) { .wh { padding: 20px 18px; } }
