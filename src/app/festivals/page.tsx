@@ -38,6 +38,10 @@ export default function FestivalsPage() {
           Every major festival with dates and countdowns — for planning the trip home, the time
           off, or the feast. Dates follow the lunar calendar and are verified each year.
         </p>
+        <p className="mt-4 text-[var(--ink-700)]">
+          <a className="underline underline-offset-4 text-[var(--accent)]" href="/festivals.ics">Add all of them to your calendar</a>
+          <span className="text-[var(--ink-500)]"> (a calendar file for your phone or computer)</span>
+        </p>
         {hint && (
           <p className="mt-4 text-[var(--ink-700)]">
             Next up: <Link className="underline underline-offset-4 text-[var(--accent)]" href={`/festival/${hint.festival.slug}`}>

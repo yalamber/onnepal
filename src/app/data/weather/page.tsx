@@ -7,7 +7,7 @@ import { weatherLabel } from '@/lib/open-data';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Nepal Weather Forecast — 7 Days, 17 Cities — OnNepal Data',
+  title: 'Nepal Weather Forecast: 7 Days, 17 Cities (आजको मौसम)',
   description: 'Current conditions and the 7-day forecast for 17 Nepal cities, from the Terai to Namche Bazaar. Nepal open data via Open-Meteo (CC BY 4.0).',
 };
 

@@ -6,7 +6,7 @@ import { getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data'
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Recent Earthquakes in Nepal — OnNepal Data',
+  title: 'Recent Earthquakes in Nepal (भूकम्प)',
   description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, from the USGS public-domain feed. Nepal open data.',
 };
 

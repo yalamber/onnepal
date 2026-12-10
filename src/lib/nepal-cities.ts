@@ -1,3 +1,7 @@
+import cityFactsData from './city-facts.json';
+
+const derived = cityFactsData as unknown as Record<string, { at?: [number, number] }>;
+
 export interface City {
   name: string;
   slug: string;
@@ -156,6 +160,25 @@ const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
   'mahendranagar': { lat: 28.9634, lon: 80.1823 },
   'jumla': { lat: 29.2742, lon: 82.1838 },
   'namche-bazaar': { lat: 27.8069, lon: 86.714 },
+  // Towns and trekking hubs that are not a municipality of the same name
+  'damauli': { lat: 27.9667, lon: 84.2833 },
+  'thamel': { lat: 27.7154, lon: 85.3123 },
+  'lukla': { lat: 27.6869, lon: 86.7298 },
+  'manang': { lat: 28.6667, lon: 84.0167 },
+  'mustang': { lat: 29.183, lon: 83.957 }, // Lo Manthang
+  'jomsom': { lat: 28.7806, lon: 83.7231 },
+  'nagarkot': { lat: 27.7155, lon: 85.5205 },
+  'daman': { lat: 27.6085, lon: 85.0936 },
+  'besisahar': { lat: 28.2333, lon: 84.3833 },
+  'dailekh': { lat: 28.844, lon: 81.71 },
+  'darchula': { lat: 29.8477, lon: 80.552 }, // Khalanga, on the Nepal bank of the Mahakali
+  'charikot': { lat: 27.6667, lon: 86.0333 },
+  'malangwa': { lat: 26.8566, lon: 85.5586 },
+  'lekhnath': { lat: 28.15, lon: 84.0667 },
+  'palpa': { lat: 27.8667, lon: 83.55 }, // Tansen
+  'kapilvastu': { lat: 27.55, lon: 83.05 }, // Taulihawa
+  'bardiya': { lat: 28.2333, lon: 81.3333 }, // Gulariya
+  'solukhumbu': { lat: 27.505, lon: 86.585 }, // Salleri
   // Diaspora
   'doha': { lat: 25.2854, lon: 51.531 },
   'dubai': { lat: 25.2048, lon: 55.2708 },
@@ -184,7 +207,11 @@ const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
 };
 
 export function cityCoords(slug: string): { lat: number; lon: number } | null {
-  return CITY_COORDS[slug] ?? null;
+  if (Object.prototype.hasOwnProperty.call(CITY_COORDS, slug)) return CITY_COORDS[slug];
+  // Other Nepal cities: the middle of the municipality of the same name
+  // (worked out by scripts/map/build-city-facts.ts).
+  const at = Object.prototype.hasOwnProperty.call(derived, slug) ? derived[slug].at : undefined;
+  return at ? { lat: at[1], lon: at[0] } : null;
 }
 
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */

@@ -106,6 +106,7 @@ const REFERENCE_PLACES: Place[] = (() => {
   for (const p of [...WEATHER_PLACES, ...withCoords(NEPAL_CITIES.map((c) => [c.slug, c.name]))]) {
     if (seen.has(p.slug)) continue;
     seen.add(p.slug);
+    if (p.slug === 'thamel') continue; // a neighbourhood of Kathmandu, not a town to measure from
     out.push(p);
   }
   return out;
@@ -285,6 +286,10 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
  * must line up with `places` or the whole parse is rejected.
  */
 export function parseNepalWeather(places: Place[], wx: unknown, aq: unknown): PlaceWeather[] {
+  // For a single location Open-Meteo answers with one object, not a list.
+  const single = places.length === 1;
+  if (single && wx && typeof wx === 'object' && !Array.isArray(wx)) wx = [wx];
+  if (single && aq && typeof aq === 'object' && !Array.isArray(aq)) aq = [aq];
   if (!Array.isArray(wx) || wx.length !== places.length) return [];
   const air = Array.isArray(aq) && aq.length === places.length ? aq : null;
   return places.map((p, i) => {

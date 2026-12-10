@@ -10,7 +10,7 @@ import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Nepal Air Quality Today — Kathmandu & 17 Cities — OnNepal Data',
+  title: 'Nepal Air Quality Today: Kathmandu & 17 Cities (वायुको गुणस्तर)',
   description: 'US AQI and PM2.5 right now for Kathmandu and 16 more Nepal cities, with three months of Kathmandu daily averages. Nepal open data via Open-Meteo (CC BY 4.0).',
 };
 

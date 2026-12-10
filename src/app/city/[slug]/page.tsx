@@ -11,6 +11,12 @@ import { NEPAL_CITIES, diasporaCityBySlug, cityCoords, countryCurrency } from '@
 import { missionsForDiasporaCity, MOFA_URL } from '@/lib/embassies';
 import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
 import { aqiLabel } from '@/lib/nepal-data';
+import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
+import { cityFacts } from '@/lib/city-facts';
+import { treksNear } from '@/lib/treks/near';
+import { CityMap } from '@/components/city/city-map';
+import { Converter } from '@/components/city/converter';
+import './../city.css';
 
 // Local conditions come from Open-Meteo at render time; one rate-limited
 // refresh per revalidation window, never per request.
@@ -21,10 +27,24 @@ interface Props { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const city = cityFromSlug(slug);
-  return {
-    title: `${city} — OnNepal`,
-    description: `${city} on OnNepal: local voices and guides, Nepal's live numbers, and community links.`,
-  };
+  const inNepal = NEPAL_CITIES.some((c) => c.slug === slug);
+  const abroad = inNepal ? null : diasporaCityBySlug(slug);
+  if (inNepal) {
+    const f = cityFacts(slug);
+    return {
+      title: `${city}: weather, map and nearby treks`,
+      description: `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`,
+      alternates: { canonical: `https://onnepal.com/city/${slug}` },
+    };
+  }
+  if (abroad) {
+    return {
+      title: `Nepalis in ${city}: rupee rate, converter, embassy and guides`,
+      description: `For Nepalis in ${city}, ${abroad.country}: today's rupee rate and a converter, the time difference with Nepal, the Nepali mission that serves you, festival dates and paperwork guides.`,
+      alternates: { canonical: `https://onnepal.com/city/${slug}` },
+    };
+  }
+  return { title: `${city}`, robots: { index: false } };
 }
 
 export default async function CityPage({ params }: Props) {
@@ -39,17 +59,26 @@ export default async function CityPage({ params }: Props) {
 
   const db = getDb(getD1Database());
   const coords = cityCoords(slug);
-  const [voices, guides, conditions, numbersSnap, quakesSnap] = await Promise.all([
+  const [voices, guides, wx, numbersSnap, quakesSnap] = await Promise.all([
     getPublishedVoices(db, { city, limit: 3 }).catch((e) => { console.error('[city] voices failed', e); return [] as VoiceListItem[]; }),
     abroad
       ? getPublishedVoices(db, { category: 'Guide', limit: 3 }).catch((e) => { console.error('[city] guides failed', e); return [] as VoiceListItem[]; })
       : Promise.resolve([] as VoiceListItem[]),
-    coords ? fetchCityConditions(coords.lat, coords.lon) : Promise.resolve(null),
+    // Nepal cities get the forecast as well (one request); cities abroad just the current conditions.
+    coords
+      ? known
+        ? fetchNepalWeather([{ slug, name: city, lat: coords.lat, lon: coords.lon }]).then((r) => r[0] ?? null)
+        : fetchCityConditions(coords.lat, coords.lon)
+      : Promise.resolve(null),
     // Cached snapshots only — the cron keeps them fresh.
     abroad ? getNumbers(db).catch(() => null as NumbersSnapshot | null) : Promise.resolve(null),
     !abroad && coords ? getQuakes(db).catch(() => null as QuakesSnapshot | null) : Promise.resolve(null),
   ]);
   const missions = abroad ? missionsForDiasporaCity(abroad.slug) : [];
+  const conditions = wx && wx.tempC != null ? { tempC: wx.tempC, weatherCode: wx.weatherCode ?? 0, aqi: wx.aqi } : null;
+  const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
+  const facts = known ? cityFacts(slug) : null;
+  const nearbyTreks = known && coords ? treksNear(coords.lat, coords.lon, 40, 6) : [];
 
   // Diaspora: the corridor currency's NRB rate ("what your earnings are worth today").
   const currency = abroad ? countryCurrency(abroad.country) : null;
@@ -77,7 +106,7 @@ export default async function CityPage({ params }: Props) {
         <p className="page-hero-sub">
           {abroad
             ? <>The thread back home from {city}: today&rsquo;s rupee rate, festival countdowns, your embassy, and the paperwork guides.</>
-            : <>Local voices from {city}, and Nepal&rsquo;s live numbers — rates, prices, air, festivals — one tab away.</>}
+            : <>{facts ? `${facts.district} district, ${facts.province} Province${facts.elevationM != null ? `, ${facts.elevationM.toLocaleString('en-US')} m above sea level` : ''}. ` : ''}Weather, air, a map and the treks nearby.</>}
         </p>
         {(conditions || rate || vsNepal || nearbyQuakes.length > 0) && (
           <div className="nn-strip mt-5" role="list" aria-label={`Live numbers for ${city}`}>
@@ -126,6 +155,89 @@ export default async function CityPage({ params }: Props) {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
+        {known && coords && (
+          <section className="city-section" aria-labelledby="city-map-h">
+            <h2 id="city-map-h">{city} on the map</h2>
+            <CityMap lat={coords.lat} lon={coords.lon} />
+            <p className="city-note">
+              Municipality boundaries, hospitals and clinics, trekking routes and peaks. Click one for details.{' '}
+              <Link href={`/map#map=12/${coords.lat.toFixed(4)}/${coords.lon.toFixed(4)}/0/0&o=provinces,locallevels,health,treks,peaks`}>Open the full map here</Link> for
+              satellite, terrain, measuring and route drawing.
+            </p>
+          </section>
+        )}
+
+        {known && (facts || forecast.length > 0) && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14">
+            {facts && (
+              <section className="city-section" aria-labelledby="city-facts-h">
+                <h2 id="city-facts-h">Where it is</h2>
+                <dl className="city-facts">
+                  {facts.municipality && <div><dt>Municipality</dt><dd>{facts.municipality}</dd></div>}
+                  <div><dt>District</dt><dd>{facts.district}</dd></div>
+                  <div><dt>Province</dt><dd>{facts.province}</dd></div>
+                  {facts.elevationM != null && <div><dt>Elevation</dt><dd>{facts.elevationM.toLocaleString('en-US')} m</dd></div>}
+                </dl>
+                <p className="city-note">
+                  Boundaries from Open Knowledge Nepal; elevation from a terrain model at the town&rsquo;s reference point, so the
+                  figure for a hill town can differ from the bazaar or the viewpoint.
+                </p>
+              </section>
+            )}
+            {forecast.length > 0 && (
+              <section className="city-section" aria-labelledby="city-forecast-h">
+                <h2 id="city-forecast-h">Weather, next {forecast.length} days</h2>
+                <table className="city-forecast">
+                  <thead>
+                    <tr><th scope="col">Day</th><th scope="col">Sky</th><th scope="col" className="num">High / low</th><th scope="col" className="num">Rain</th></tr>
+                  </thead>
+                  <tbody>
+                    {forecast.map((d) => (
+                      <tr key={d.day}>
+                        <td>{new Date(`${d.day}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</td>
+                        <td>{weatherLabel(d.code)}</td>
+                        <td className="num">{d.maxC}° / {d.minC}°</td>
+                        <td className="num">{d.rainPct == null ? '—' : `${d.rainPct}%`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="city-note">Open-Meteo forecast (CC BY 4.0). <Link href="/data/weather">Weather across Nepal</Link></p>
+              </section>
+            )}
+          </div>
+        )}
+
+        {known && nearbyTreks.length > 0 && (
+          <section className="city-section" aria-labelledby="city-treks-h">
+            <h2 id="city-treks-h">Treks near {city}</h2>
+            <ul className="city-treks">
+              {nearbyTreks.map(({ trek, km }) => (
+                <li key={trek.slug}>
+                  <Link href={`/treks/${trek.slug}`}>{trek.name}</Link>
+                  <span>{trek.lengthKm} km{trek.highM != null ? `, up to ${trek.highM.toLocaleString('en-US')} m` : ''}{km > 0 ? `, about ${km} km away` : ''}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="city-note">
+              Routes mapped in OpenStreetMap that come within about 40 km of {city}; distances are to the nearest part of the route, in a straight line.{' '}
+              <Link href="/treks">All treks</Link>
+            </p>
+          </section>
+        )}
+
+        {abroad && rate && currency && numbersSnap?.numbers.forex && (
+          <section className="city-section" aria-labelledby="city-money-h">
+            <h2 id="city-money-h">{currency} and Nepali rupees</h2>
+            <Converter currency={currency} quote={{ buy: rate.buy, sell: rate.sell, unit: rate.unit }} rateDate={numbersSnap.numbers.forex.date} />
+            <p className="city-links">
+              <Link href="/data/forex">All rates and 30-day trends</Link>
+              <a href="/festivals.ics">Add Nepal&rsquo;s festivals to your calendar</a>
+              <Link href="/festivals">Festival dates</Link>
+            </p>
+          </section>
+        )}
+
         {abroad && missions.length > 0 && (
           <section>
             <h2 className="t-eyebrow mb-2">Consular corner</h2>

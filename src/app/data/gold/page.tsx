@@ -8,7 +8,7 @@ import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Gold & Silver Price in Nepal Today — OnNepal Data',
+  title: 'Gold & Silver Price in Nepal Today (आजको सुनचाँदीको भाउ)',
   description: 'Today\'s fine gold (छापावाल) and silver price per tola in Nepal, published by FENEGOSIDA, with the 3-month daily trend. Nepal open data.',
 };
 
