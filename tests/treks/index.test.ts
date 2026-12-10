@@ -54,6 +54,7 @@ describe('the committed trek index', () => {
   });
   test('the small id table the map carries agrees with the index', () => {
     for (const t of TREKS) {
+      if (t.traced) continue; // traced treks have no OpenStreetMap relation
       expect(trekPageForOsmId(t.osmId), t.slug).toEqual({ slug: t.slug, name: t.name });
       for (const id of t.memberIds ?? []) expect(TREKS.some((x) => x.slug === trekPageForOsmId(id)?.slug && x.memberIds?.includes(id)), String(id)).toBe(true);
     }
@@ -73,6 +74,31 @@ describe('the committed trek index', () => {
   test('the profile reaches the highest point of the section it draws', () => {
     const t = trekBySlug('manaslu-circuit')!;
     expect(Math.max(...t.profile.map((p) => p[1]))).toBe(t.highM);
+  });
+  test('treks traced by OnNepal are included, labelled, and plausible', () => {
+    const gokyo = trekBySlug('gokyo-lakes-trek')!;
+    expect(gokyo.traced?.via[0]).toBe('Namche Bazaar');
+    expect(gokyo.traced?.via.at(-1)).toBe('Gokyo Ri');
+    expect(gokyo.lengthKm).toBeGreaterThan(24);
+    expect(gokyo.lengthKm).toBeLessThan(27);
+    expect(gokyo.highM).toBeGreaterThan(5250);
+    expect(gokyo.highM).toBeLessThan(5400);
+    const poon = trekBySlug('ghorepani-poon-hill-trek')!;
+    expect(poon.lengthKm).toBeGreaterThan(46);
+    expect(poon.lengthKm).toBeLessThan(51);
+    expect(poon.highM).toBeGreaterThan(3150);
+    expect(poon.highM).toBeLessThan(3260);
+    const mustang = trekBySlug('upper-mustang-trek')!;
+    expect(mustang.lengthKm).toBeGreaterThan(70);
+    expect(mustang.lengthKm).toBeLessThan(75);
+    expect(mustang.highM).toBeGreaterThan(3980);
+    expect(mustang.highM).toBeLessThan(4090);
+    expect(mustang.traced?.roads).toBe(true);
+    for (const t of [gokyo, poon, mustang]) {
+      expect(t.sections).toBe(1);
+      expect(t.osmId).toBeLessThan(0);
+      expect(trekPageForOsmId(t.osmId)).toBeNull(); // not an OpenStreetMap relation
+    }
   });
   test('an unknown slug finds nothing', () => {
     expect(trekBySlug('nope')).toBeNull();

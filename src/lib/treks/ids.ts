@@ -8,7 +8,7 @@ import data from './ids.json';
 const ids = data as unknown as Record<string, [slug: string, name: string]>;
 
 export function trekPageForOsmId(id: unknown): { slug: string; name: string } | null {
-  const hit = typeof id === 'number' || typeof id === 'string' ? ids[String(id)] : undefined;
+  const hit = (typeof id === 'number' && id > 0) || typeof id === 'string' ? ids[String(id)] : undefined;
   return hit && Object.prototype.hasOwnProperty.call(ids, String(id)) ? { slug: hit[0], name: hit[1] } : null;
 }
 

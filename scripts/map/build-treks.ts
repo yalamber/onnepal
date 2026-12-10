@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { haversineMeters, lineLengthMeters, type LngLat } from '../../src/lib/map/geo';
 import { densify, profileStats, sampleElevations } from '../../src/lib/map/elevation';
-import { encodePolyline } from '../../src/lib/map/hash';
+import { decodePolyline, encodePolyline } from '../../src/lib/map/hash';
 import { simplifyLine } from '../../src/lib/map/saved-routes';
 import { pointInNepal } from '../../src/lib/open-data-extra';
 import type { Place } from '../../src/lib/map/search';
@@ -29,6 +29,7 @@ const INDEX = new URL('../../src/lib/treks/index.json', import.meta.url);
 const IDS = new URL('../../src/lib/treks/ids.json', import.meta.url);
 const PLACES = new URL('../../public/map-assets/places.json', import.meta.url);
 const CURATION = new URL('./trek-curation.json', import.meta.url);
+const TRACED = new URL('./trek-traced.json', import.meta.url);
 
 const MIN_KM = 3;
 const MIN_INSIDE = 0.9;
@@ -71,10 +72,11 @@ async function main() {
 
   const source = readJson<FeatureCollection<MultiLineString>>(new URL('treks.geojson', BUILD));
   const dropped: string[] = [];
-  const kept: Array<{ osmId: number; name: string; nameNe?: string; memberIds?: number[]; sections: LngLat[][] }> = [];
+  type Traced = NonNullable<TrekEntry['traced']>;
+  const kept: Array<{ osmId: number; name: string; nameNe?: string; memberIds?: number[]; traced?: Traced; slug?: string; sections: LngLat[][] }> = [];
   const byId = new Map(source.features.map((f) => [Number(f.properties?.osm_id), f as Feature<MultiLineString>]));
   // Named relations, then the hand-listed routes of routes (whose legs are unnamed relations).
-  const candidates: Array<{ osmId: number; rawName: string; nameNe?: string; memberIds?: number[]; parts: LngLat[][] }> = [];
+  const candidates: Array<{ osmId: number; rawName: string; nameNe?: string; memberIds?: number[]; traced?: Traced; slug?: string; parts: LngLat[][] }> = [];
   for (const f of source.features) {
     const rawName = (f.properties?.name as string | null) ?? null;
     if (!rawName) continue; // an unnamed relation is at most a leg of a superroute
@@ -85,7 +87,12 @@ async function main() {
     if (missing.length) { dropped.push(`${sr.name} (${id}): legs missing from treks.geojson: ${missing.join(', ')}`); continue; }
     candidates.push({ osmId: Number(id), rawName: sr.name, memberIds: sr.members, parts: sr.members.flatMap((m) => byId.get(m)!.geometry.coordinates as LngLat[][]) });
   }
-  for (const { osmId, rawName, nameNe, memberIds, parts } of candidates) {
+  // Treks with no OpenStreetMap relation, traced by OnNepal along OpenStreetMap paths (see trek-traced.json).
+  const tracedFile = readJson<{ traced: string; treks: Array<{ id: number; slug: string; name: string; via: string[]; roads: boolean; summary?: string; line: string }> }>(TRACED);
+  for (const t of tracedFile.treks) {
+    candidates.push({ osmId: t.id, rawName: t.name, slug: t.slug, traced: { via: t.via, on: tracedFile.traced, roads: t.roads, ...(t.summary ? { summary: t.summary } : {}) }, parts: [decodePolyline(t.line)] });
+  }
+  for (const { osmId, rawName, nameNe, memberIds, traced, slug, parts } of candidates) {
     const c = rule(osmId);
     if (c.exclude) { dropped.push(`${rawName} (${osmId}): ${c.exclude}`); continue; }
     // Simplified first: every figure on the page is then of the line that is shipped.
@@ -94,9 +101,11 @@ async function main() {
     if (lengthM < MIN_KM * 1000) { dropped.push(`${rawName} (${osmId}): only ${km1(lengthM)} km mapped`); continue; }
     const inside = shareInside(sections, pointInNepal);
     if (inside < MIN_INSIDE) { dropped.push(`${rawName} (${osmId}): ${Math.round(inside * 100)}% inside Nepal`); continue; }
-    kept.push({ osmId, name: c.name ?? rawName, nameNe, memberIds, sections });
+    kept.push({ osmId, name: c.name ?? rawName, nameNe, memberIds, traced, slug, sections });
   }
 
+  // A traced trek's slug is fixed in its source file.
+  for (const k of kept) if (k.slug) previous[k.osmId] = k.slug;
   const slugs = assignSlugs(kept.map((k) => ({ osmId: k.osmId, name: k.name })), previous);
   const treks: TrekEntry[] = [];
   for (const k of kept) {
@@ -141,7 +150,7 @@ async function main() {
 
     const c = rule(k.osmId);
     treks.push({
-      slug, osmId: k.osmId, name: k.name, ...(k.nameNe ? { nameNe: k.nameNe } : {}), ...(k.memberIds ? { memberIds: k.memberIds } : {}),
+      slug, osmId: k.osmId, name: k.name, ...(k.nameNe ? { nameNe: k.nameNe } : {}), ...(k.memberIds ? { memberIds: k.memberIds } : {}), ...(k.traced ? { traced: k.traced } : {}),
       lengthKm: km1(lengths.reduce((a, b) => a + b, 0)),
       sections: k.sections.length,
       longestKm: km1(lengths[0]),
@@ -177,14 +186,14 @@ async function main() {
   const ids: Record<string, [string, string]> = {};
   // A shared leg goes to the trek with the lower relation id (Everest Base Camp before Three Passes).
   for (const t of [...treks].sort((a, b) => a.osmId - b.osmId)) for (const id of t.memberIds ?? []) ids[id] ??= [t.slug, t.name];
-  for (const t of treks) ids[t.osmId] = [t.slug, t.name];
+  for (const t of treks) if (t.osmId > 0) ids[t.osmId] = [t.slug, t.name];
   writeFileSync(IDS, JSON.stringify(ids));
 
   // The search index: each trek entry learns its page.
-  const superNames = new Set(treks.filter((t) => t.memberIds).map((t) => t.name));
+  const superNames = new Set(treks.filter((t) => t.memberIds || t.traced).map((t) => t.name));
   const places = readJson<Place[]>(PLACES).filter((p) => !(p.kind === 'trek' && superNames.has(p.name)));
-  // Routes of routes are not in fetch-overlays' search entries: add them.
-  for (const t of treks.filter((x) => x.memberIds)) {
+  // Routes of routes and traced treks are not in fetch-overlays' search entries: add them.
+  for (const t of treks.filter((x) => x.memberIds || x.traced)) {
     places.push({ name: t.name, kind: 'trek', lon: t.mid[0], lat: t.mid[1], bbox: t.bbox, detail: `Trek · ${t.lengthKm} km`, slug: t.slug });
   }
   for (const p of places) {

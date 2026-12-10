@@ -5,7 +5,7 @@ import { ProfileChart } from '@/components/treks/profile-chart';
 import { SaveTrek } from '@/components/treks/save-trek';
 import { TrekMap } from '@/components/treks/trek-map';
 import { TREKS_BUILT, trekBySlug } from '@/lib/treks';
-import { completenessNote, endsOfLine, factLine, listNames, trekTitle } from '@/lib/treks/copy';
+import { completenessNote, endsOfLine, factLine, listNames, tracedNote, trekTitle } from '@/lib/treks/copy';
 import '../treks.css';
 
 interface Props { params: Promise<{ slug: string }> }
@@ -28,7 +28,7 @@ export default async function TrekPage({ params }: Props) {
   const trek = trekBySlug(slug);
   if (!trek) return <NotFound />;
 
-  const note = completenessNote(trek);
+  const note = tracedNote(trek) ?? completenessNote(trek);
   const oneLine = trek.sections === 1;
   const ends = endsOfLine(trek);
   const built = new Date(`${TREKS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -39,7 +39,7 @@ export default async function TrekPage({ params }: Props) {
         <p className="trek-crumb"><Link href="/treks">Treks of Nepal</Link>{trek.provinces.length > 0 && ` / ${listNames(trek.provinces)}`}</p>
         <h1 className="t-display trek-title">{trek.name}</h1>
         {trek.nameNe && <p className="trek-deva t-deva" lang="ne">{trek.nameNe}</p>}
-        <p className="trek-lead">{factLine(trek)}.</p>
+        <p className="trek-lead">{trek.traced?.summary ? `${trek.traced.summary} ` : ''}{factLine(trek)}.</p>
 
         <div className="trek-actions">
           <a className="btn btn-primary" href={`/treks/${trek.slug}.gpx`} download>Download GPX</a>
@@ -68,7 +68,7 @@ export default async function TrekPage({ params }: Props) {
           <h2 id="facts-h">Facts</h2>
           <dl className="trek-facts">
             <dt>Length</dt>
-            <dd>{trek.lengthKm} km<small>Length of the line as mapped in OpenStreetMap{oneLine ? '' : `, in ${trek.sections} sections`}.</small></dd>
+            <dd>{trek.lengthKm} km<small>{trek.traced ? 'Length of the traced line.' : `Length of the line as mapped in OpenStreetMap${oneLine ? '' : `, in ${trek.sections} sections`}.`}</small></dd>
             <dt>Highest point</dt>
             <dd>{m(trek.highM)}</dd>
             <dt>Lowest point</dt>
@@ -97,9 +97,11 @@ export default async function TrekPage({ params }: Props) {
         </section>
 
         <p className="trek-source">
-          For planning. Do not rely on it for navigation: trails change, and this line was drawn by volunteers.
+          For planning. Do not rely on it for navigation: trails change, and {trek.traced ? 'this line was traced from a map, not walked' : 'this line was drawn by volunteers'}.
           Trek line © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors, Open Database License
-          (<a href={`https://www.openstreetmap.org/relation/${trek.osmId}`} rel="noopener">relation {trek.osmId}</a>; improve it there and it improves here).
+          {trek.traced
+            ? <> (paths and tracks from OpenStreetMap, routed between the places named above on {trek.traced.on}).</>
+            : <> (<a href={`https://www.openstreetmap.org/relation/${trek.osmId}`} rel="noopener">relation {trek.osmId}</a>; improve it there and it improves here).</>}
           Heights from Mapzen/AWS terrain tiles. Data as of {built}.
         </p>
       </div>

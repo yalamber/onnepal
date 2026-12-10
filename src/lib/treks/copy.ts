@@ -24,6 +24,7 @@ export function trekTitle(name: string): string {
 
 /** The short completeness mark used in the list. */
 export function mappedAs(trek: TrekEntry): string {
+  if (trek.traced) return 'Traced by OnNepal';
   if (trek.completeness === 'fragmentary' || trek.partial) return 'Partly mapped';
   return trek.sections === 1 ? 'One line' : `${trek.sections} sections`;
 }
@@ -33,6 +34,13 @@ export function endsOfLine(trek: TrekEntry): string[] | null {
   if (trek.start && trek.end) return trek.start === trek.end ? [`Both in ${trek.start}`] : [trek.start, trek.end];
   const known = trek.start ?? trek.end;
   return known ? [`One end in ${known}`] : null;
+}
+
+/** For a trek traced by OnNepal: who drew the line, through where, and what that means. Null otherwise. */
+export function tracedNote(trek: TrekEntry): string | null {
+  if (!trek.traced) return null;
+  const road = trek.traced.roads ? ' Parts of it follow a motor road, because that is where the trek goes today.' : '';
+  return `OpenStreetMap has no route for this trek, so this line was traced by OnNepal along paths mapped in OpenStreetMap, through ${listNames(trek.traced.via.filter((v, i, a) => a.indexOf(v) === i))}.${road} It is one reasonable line, not an official one: check it against a current trekking map.`;
 }
 
 /** What to tell the reader when the mapped line is not one whole trek; null when it is. */

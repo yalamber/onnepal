@@ -41,8 +41,9 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
           and take with you. The lines come from OpenStreetMap, drawn by volunteers.
         </p>
         <p className="trek-note">
-          This list is what OpenStreetMap has mapped as named routes, so it is not every trek in Nepal.
-          Poon Hill and Upper Mustang, among others, are not in it yet. Each page says how complete its line is.
+          Most of these are what OpenStreetMap has mapped as named routes, so this is not every trek in Nepal.
+          A few well-known treks it has no route for (Poon Hill, Upper Mustang, Gokyo) were traced by OnNepal along
+          its paths and are marked. Each page says how complete its line is.
           For planning. Do not rely on it for navigation.
         </p>
         <p className="trek-sort">
@@ -68,7 +69,7 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
               <tbody>
                 {(groups.get(region) ?? []).map((t) => (
                   <tr key={t.slug}>
-                    <td><Link href={`/treks/${t.slug}`}>{t.name}</Link>{t.sections > 1 && <small className="trek-mark">{mappedAs(t)}</small>}</td>
+                    <td><Link href={`/treks/${t.slug}`}>{t.name}</Link>{(t.sections > 1 || t.traced) && <small className="trek-mark">{mappedAs(t)}</small>}</td>
                     <td className="num">{t.lengthKm} km</td>
                     <td className="num">{t.highM == null ? '—' : `${t.highM.toLocaleString('en-US')} m`}</td>
                     <td className="hide-narrow">{mappedAs(t)}</td>
