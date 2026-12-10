@@ -89,6 +89,11 @@ function douglasPeucker(points: LngLat[], tolerance: number): LngLat[] {
   return points.filter((_, i) => keep[i] === 1);
 }
 
+/** Remove points that lie within `toleranceDeg` of the line through their neighbours (Douglas–Peucker). */
+export function simplifyLine(points: LngLat[], toleranceDeg: number): LngLat[] {
+  return points.length <= 2 ? points : douglasPeucker(points, toleranceDeg);
+}
+
 /**
  * Thin a route until it has at most `cap` points, keeping its shape and both
  * ends. Starts at about a metre of tolerance and doubles until it fits.

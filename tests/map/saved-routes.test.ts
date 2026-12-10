@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import { encodePolyline } from '@/lib/map/hash';
 import type { LngLat } from '@/lib/map/geo';
-import { cleanRouteName, matchSavedRoute, parseRouteGeometry, simplifyToCap, type SavedRouteSummary } from '@/lib/map/saved-routes';
+import { cleanRouteName, matchSavedRoute, parseRouteGeometry, simplifyLine, simplifyToCap, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { decodePolyline } from '@/lib/map/hash';
 import { lineLengthMeters } from '@/lib/map/geo';
 
@@ -71,5 +71,16 @@ describe('matchSavedRoute', () => {
     expect(matchSavedRoute(onMap, [saved({ pointCount: 4 })], new Set())).toBeNull();
     expect(matchSavedRoute(onMap, [saved({ lengthM: saved().lengthM + 3 })], new Set())).toBeNull();
     expect(matchSavedRoute(onMap, [saved()], new Set(['a']))).toBeNull();
+  });
+});
+
+describe('simplifyLine', () => {
+  test('drops points that lie within the tolerance of the line through their neighbours, and keeps corners and both ends', () => {
+    const wobble: LngLat[] = [[85, 27], [85.001, 27.00001], [85.002, 27], [85.003, 27.00001], [85.004, 27], [85.004, 27.01]];
+    const out = simplifyLine(wobble, 5e-5);
+    expect(out).toEqual([[85, 27], [85.004, 27], [85.004, 27.01]]);
+  });
+  test('a two-point line is returned as it is', () => {
+    expect(simplifyLine([[85, 27], [85.1, 27.1]], 1e-4)).toEqual([[85, 27], [85.1, 27.1]]);
   });
 });
