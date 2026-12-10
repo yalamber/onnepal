@@ -57,6 +57,12 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - City pages (`/city/<slug>`): Nepal cities show an embedded map (`embed` mode with overlays), district/province/elevation and nearby treks from `src/lib/city-facts.json` (written by `scripts/map/build-city-facts.ts`; every city is placed by hand in `CITY_COORDS`, and the script fails if one is missing), a five-day forecast and nearby treks (`src/lib/treks/near.ts`). Diaspora cities show a currency converter at NRB reference rates (`src/lib/convert.ts`). `/festivals.ics` is the festival calendar file (`src/lib/festivals-ics.ts`).
 - Saved routes: signed-in members keep routes in `saved_routes` (encoded polyline, private to the member) through `/api/routes`; rules in `src/lib/map/saved-routes.ts`, client hook `src/components/map/use-saved-routes.ts`. `/map#r=<id>` opens one for its owner. Route names are never shown to anyone else.
 
+### Embassies and worker help
+
+- `/embassies` and the diaspora city pages show each mission's address, phones, emails and hours from `src/lib/mission-contacts.ts`, with the date they were read (`CONTACTS_CHECKED`). Rules are in that file's header: only what the mission publishes on its own site, numbers as written (local-format numbers are marked `local` and not linked), offices and roles but no staff names or personal mobiles, and nothing the site states two ways.
+- `npx --yes tsx scripts/check-mission-contacts.ts` rereads every source page (Nepali and English views) and lists numbers and emails that are gone. Run it every few months, fix the table, then move `CONTACTS_CHECKED`.
+- `src/lib/worker-help.ts` is the "Help for Nepali workers abroad" block (Foreign Employment Board, Department of Foreign Employment, Department of Consular Services), shown on `/embassies#workers` and on city pages in the Gulf, Malaysia, South Korea and Japan (`showsWorkerHelp`). Recheck it by hand against the three sites' contact pages.
+
 ### Homepage
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.

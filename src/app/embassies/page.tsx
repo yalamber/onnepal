@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ExternalLink, Landmark } from 'lucide-react';
-import { NEPAL_MISSIONS, MISSION_REGIONS, MOFA_URL, type NepalMission } from '@/lib/embassies';
+import { Landmark } from 'lucide-react';
+import { NEPAL_MISSIONS, MISSION_REGIONS, MOFA_URL } from '@/lib/embassies';
+import { checkedOn } from '@/lib/mission-contacts';
+import { MissionCard } from '@/components/missions/mission-card';
+import { WorkerHelp } from '@/components/missions/worker-help';
 
 export const metadata: Metadata = {
   title: 'Nepali Embassies & Consulates Abroad — OnNepal',
   description:
-    'Every Embassy of Nepal and Consulate General abroad with official website links — Doha, Abu Dhabi, Dubai, Riyadh, Kuala Lumpur, Tokyo, London, Washington DC, New York, Sydney and more. For passports, police clearance, and consular services.',
+    'Every Embassy of Nepal and Consulate General abroad: address, phone, email, office hours and official website, each read from the mission\'s own site. Plus where Nepali workers abroad can get help.',
 };
 
 export default function EmbassiesPage() {
@@ -20,11 +23,13 @@ export default function EmbassiesPage() {
         <h1 className="page-hero-title">Nepal&rsquo;s missions, <em>wherever you are.</em></h1>
         <p className="page-hero-sub">
           Passport renewals, citizenship copies, attestations, travel documents — they all go
-          through your embassy or consulate. Every official website, in one list.
+          through your embassy or consulate. Address, phone, email and hours for each, read from
+          its own website.
         </p>
         <p className="t-meta mt-4">
-          Addresses, fees, and hours change — always check the mission&rsquo;s own site before
-          visiting. Full directory at{' '}
+          Read from each mission&rsquo;s own site on {checkedOn()}. Numbers and hours change, so check
+          the mission&rsquo;s site before you go. Working abroad and in trouble?{' '}
+          <a href="#workers" className="underline underline-offset-4">Help for workers</a>. Full directory at{' '}
           <a href={MOFA_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">mofa.gov.np</a>.
         </p>
       </div>
@@ -36,12 +41,14 @@ export default function EmbassiesPage() {
           return (
             <section key={region}>
               <h2 className="t-eyebrow mb-4">{region}</h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
                 {missions.map((m) => <MissionCard key={m.id} mission={m} />)}
               </ul>
             </section>
           );
         })}
+
+        <WorkerHelp near="on its card above" />
 
         <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8">
           <div className="flex items-start gap-4">
@@ -65,27 +72,5 @@ export default function EmbassiesPage() {
         </section>
       </div>
     </main>
-  );
-}
-
-function MissionCard({ mission }: { mission: NepalMission }) {
-  const href = mission.website ?? MOFA_URL;
-  return (
-    <li>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-start justify-between gap-3 p-4 h-full rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
-      >
-        <div>
-          <div className="t-meta">{mission.flag} {mission.country}{mission.type === 'consulate-general' ? ' · Consulate General' : ''}</div>
-          <div className="t-display mt-1" style={{ fontSize: 18, lineHeight: 1.25 }}>{mission.name}</div>
-          {mission.note && <p className="t-meta mt-1.5">{mission.note}</p>}
-          {!mission.website && <p className="t-meta mt-1.5">No official site — details via mofa.gov.np.</p>}
-        </div>
-        <ExternalLink className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1 transition-colors" />
-      </a>
-    </li>
   );
 }
