@@ -23,8 +23,18 @@ KEY=$(curl -fsS https://build-metadata.protomaps.dev/builds.json | python3 -c "i
 DATE="${KEY%.pmtiles}"
 BASEMAP="nepal-basemap-$DATE"
 if [ ! -f "$BUILD/$BASEMAP.pmtiles" ]; then
-  pmtiles extract "https://build.protomaps.com/$KEY" "$BUILD/$BASEMAP.pmtiles" \
-    --region="$BUILD/region.geojson" --maxzoom="$MAXZOOM" --download-threads=8
+  SRC="https://build.protomaps.com/$KEY"
+  # Two cuts, merged into one archive:
+  #   - a wide box at low zoom (0-7), so the surroundings are complete when the
+  #     whole country is in view (otherwise missing tiles show as blank squares);
+  #   - Nepal plus a ~25 km margin at zoom 8 and up, where the bulk of the data is.
+  # The zoom ranges don't overlap, so tile-join never has to merge two tiles.
+  pmtiles extract "$SRC" "$BUILD/wide-z0-7.pmtiles" --bbox=72,17,96,39 --maxzoom=7
+  pmtiles extract "$SRC" "$BUILD/region-z8-$MAXZOOM.pmtiles" \
+    --region="$BUILD/region.geojson" --minzoom=8 --maxzoom="$MAXZOOM" --download-threads=8
+  tile-join --force --quiet --no-tile-size-limit -o "$BUILD/$BASEMAP.pmtiles" \
+    "$BUILD/wide-z0-7.pmtiles" "$BUILD/region-z8-$MAXZOOM.pmtiles"
+  rm -f "$BUILD/wide-z0-7.pmtiles" "$BUILD/region-z8-$MAXZOOM.pmtiles"
 fi
 
 echo "== overlay tiles"
@@ -84,8 +94,9 @@ cat <<MSG
 Done. Next:
 
 1) Upload to R2 (production):
-   npx wrangler r2 object put onnepal-images/tiles/$BASEMAP.pmtiles --file=$BUILD/$BASEMAP.pmtiles --remote
-   npx wrangler r2 object put onnepal-images/tiles/$OVERLAYS.pmtiles --file=$BUILD/$OVERLAYS.pmtiles --remote
+   npx wrangler r2 object put onnepal-images/tiles/$BASEMAP.pmtiles --file=$BUILD/$BASEMAP.pmtiles --cache-control "public, max-age=31536000, immutable" --remote
+   npx wrangler r2 object put onnepal-images/tiles/$OVERLAYS.pmtiles --file=$BUILD/$OVERLAYS.pmtiles --cache-control "public, max-age=31536000, immutable" --remote
+   (the large upload sometimes fails with a 502: run it again)
 
    For local dev, the same two commands with --local instead of --remote.
 

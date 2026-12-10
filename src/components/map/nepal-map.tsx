@@ -115,6 +115,8 @@ export default function NepalMap() {
     const header = document.querySelector<HTMLElement>('.onnepal-header');
     const setTop = () => containerRef.current?.parentElement?.style.setProperty('--nmap-top', `${header?.offsetHeight ?? 65}px`);
     setTop();
+    const headerObserver = header && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(setTop) : null;
+    if (header) headerObserver?.observe(header);
     window.addEventListener('resize', setTop);
 
     (async () => {
@@ -124,7 +126,10 @@ export default function NepalMap() {
       setTerrain3d(start.terrain3d);
       tracksRef.current = start.tracks;
       setInitialTracks(start.tracks);
-      setPanelOpen(window.matchMedia('(min-width: 768px)').matches);
+      // The layers panel starts open only where the map is wide enough to
+      // show the whole country beside it.
+      const layersOpen = (containerRef.current?.clientWidth ?? 0) >= 1100;
+      setPanelOpen(layersOpen);
 
       const [{ default: maplibregl }, { default: mlcontour }] = await Promise.all([
         import('maplibre-gl'),
@@ -153,11 +158,21 @@ export default function NepalMap() {
         elevationKey: 'ele', levelKey: 'level', contourLayer: 'contours',
       });
 
+      // Keep the fitted country clear of the search bar and of any space the
+      // host layout reserves at the bottom (the homepage's sheet on phones).
+      const fitPadding = () => {
+        const el = containerRef.current;
+        const inset = el ? parseFloat(getComputedStyle(el).getPropertyValue('--nmap-inset-bottom')) || 0 : 0;
+        const narrow = window.matchMedia('(max-width: 767px)').matches;
+        // Left: the tool rail. Right: the layers panel when it starts open.
+        return { top: narrow ? 64 : 28, bottom: 28 + inset, left: narrow ? 16 : 72, right: narrow ? 16 : layersOpen ? 316 : 28 };
+      };
+
       map = new maplibregl.Map({
         container: containerRef.current,
         style: buildStyle({ base: start.base, origin: window.location.origin, now: new Date(), lang: 'en', contourTiles, tiles }),
         ...(start.fit
-          ? { bounds: NEPAL_BOUNDS, fitBoundsOptions: { padding: 24 } }
+          ? { bounds: NEPAL_BOUNDS, fitBoundsOptions: { padding: fitPadding() } }
           : { center: [start.lon, start.lat] as [number, number], zoom: start.zoom }),
         bearing: start.bearing, pitch: start.pitch,
         minZoom: 4.5, maxZoom: 18, maxPitch: 75, maxBounds: MAX_BOUNDS,
@@ -181,7 +196,7 @@ export default function NepalMap() {
         if (cancelled || !map) return;
         if (start.fit && !userMoved) {
           map.resize();
-          map.fitBounds(NEPAL_BOUNDS, { padding: 24, animate: false });
+          map.fitBounds(NEPAL_BOUNDS, { padding: fitPadding(), animate: false });
         }
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
@@ -200,6 +215,7 @@ export default function NepalMap() {
 
     return () => {
       cancelled = true;
+      headerObserver?.disconnect();
       window.removeEventListener('resize', setTop);
       if (hashTimer.current) clearTimeout(hashTimer.current);
       map?.remove();

@@ -1,0 +1,232 @@
+import Link from 'next/link';
+import type { NumbersSnapshot, NewsItem } from '@/lib/db/queries/daily';
+import type { VoiceListItem } from '@/lib/db/queries/voices';
+import type { BsToday } from '@/lib/bs-date';
+import { countdownLabel, type FestivalHint } from '@/lib/festivals';
+import { aqiLabel } from '@/lib/nepal-data';
+import { weatherLabel } from '@/lib/open-data';
+import { relativeTime } from '@/lib/db/queries/homepage';
+
+/**
+ * The homepage's "Today in Nepal" sheet, beside (or, on phones, over) the
+ * map. Server-rendered so the day's numbers and headlines are in the first
+ * response; the map loads after. Laid out as an almanac: one row per figure,
+ * label left, value right. Every row is optional and drops out when its
+ * source is down.
+ */
+
+export interface HomePanelData {
+  now: Date;
+  bs: BsToday | null;
+  festival: FestivalHint | null;
+  numbers: NumbersSnapshot['numbers'] | null;
+  fuel: { petrol?: number; diesel?: number; lpg?: number } | null;
+  veg: Array<{ label: string; avg: number }>;
+  quakes: { count: number; latest: { mag: number; place: string; timeMs: number } | null } | null;
+  fires24h: number | null;
+  news: NewsItem[];
+  guides: VoiceListItem[];
+}
+
+const CURRENCIES: Array<[string, string]> = [
+  ['USD', 'US dollar'], ['GBP', 'UK pound'], ['EUR', 'Euro'], ['AUD', 'Australian dollar'],
+  ['AED', 'UAE dirham'], ['QAR', 'Qatari riyal'], ['MYR', 'Malaysian ringgit'],
+];
+
+const AQI_INK = { good: 'var(--evergreen-600)', moderate: 'var(--saffron-600)', bad: 'var(--crimson-600)' } as const;
+
+const rs = (v: number, decimals = 0) =>
+  `रू ${v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+
+function Row({ href, label, note, value, valueStyle }: {
+  href: string; label: string; note?: string; value: string; valueStyle?: React.CSSProperties;
+}) {
+  return (
+    <li>
+      <Link href={href} className="hp-row">
+        <span className="hp-label">{label}{note && <span className="hp-note">{note}</span>}</span>
+        <span className="hp-value" style={valueStyle}>{value}</span>
+      </Link>
+    </li>
+  );
+}
+
+/** A row that switches a map layer on (a plain hash link the map listens for). */
+function MapRow({ layers, label, note }: { layers: string; label: string; note?: string }) {
+  return (
+    <li>
+      <a href={`#o=provinces,${layers}`} className="hp-row hp-row-map">
+        <span className="hp-label">{label}{note && <span className="hp-note">{note}</span>}</span>
+        <span className="hp-show">Show</span>
+      </a>
+    </li>
+  );
+}
+
+function daysAgo(ms: number, now: number): string {
+  const d = Math.floor((now - ms) / 86_400_000);
+  return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`;
+}
+
+export function HomePanel({ data }: { data: HomePanelData }) {
+  const { now, bs, festival, numbers, fuel, veg, quakes, fires24h, news, guides } = data;
+  const rates = new Map((numbers?.forex?.rates ?? []).map((r) => [r.iso3, r]));
+  const k = numbers?.kathmandu ?? null;
+  const air = k ? aqiLabel(k.aqi) : null;
+  const longDate = now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kathmandu' });
+  const hasMoney = rates.size > 0 || !!numbers?.gold;
+  const hasPrices = !!fuel || veg.length > 0;
+
+  // Four figures for the closed sheet on phones (the full rows repeat them below).
+  const usd = rates.get('USD');
+  const glance: Array<{ label: string; value: string; color?: string }> = [];
+  if (usd) glance.push({ label: 'US dollar', value: rs(usd.sell, 2) });
+  if (numbers?.gold) glance.push({ label: 'Gold', value: rs(numbers.gold.fineGoldTola) });
+  if (fuel?.petrol != null) glance.push({ label: 'Petrol', value: rs(fuel.petrol) });
+  if (k && air) glance.push({ label: 'KTM air', value: String(k.aqi), color: AQI_INK[air.tone] });
+
+  return (
+    <div className="hp">
+      <header className="hp-head">
+        <h1 className="hp-title">
+          <span className="sr-only">Nepal today: </span>
+          {bs ? <span className="t-deva" lang="ne">{bs.np}</span> : 'Nepal, in numbers'}
+        </h1>
+        <p className="hp-date">
+          {longDate}
+          {festival && (
+            <>
+              <br />
+              <Link href={`/festival/${festival.festival.slug}`} className="hp-festival">
+                {festival.festival.emoji} {festival.festival.name}
+              </Link>{' '}
+              {countdownLabel(festival).toLowerCase()}
+            </>
+          )}
+        </p>
+        {glance.length > 0 && (
+          <dl className="hp-glance" aria-hidden="true">
+            {glance.map((g) => (
+              <div key={g.label}>
+                <dt>{g.label}</dt>
+                <dd style={g.color ? { color: g.color } : undefined}>{g.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </header>
+
+      {hasMoney && (
+        <section className="hp-section" aria-labelledby="hp-money">
+          <div className="hp-section-head">
+            <h2 id="hp-money">Money</h2>
+            <Link href="/data/forex">All rates</Link>
+          </div>
+          <ul className="hp-rows">
+            {CURRENCIES.map(([iso, name]) => {
+              const r = rates.get(iso);
+              if (!r) return null;
+              return <Row key={iso} href="/data/forex" label={name} note={r.unit > 1 ? `per ${r.unit}` : undefined} value={rs(r.sell, 2)} />;
+            })}
+            {numbers?.gold && <Row href="/data/gold" label="Gold" note="per tola" value={rs(numbers.gold.fineGoldTola)} />}
+            {numbers?.gold?.silverTola ? <Row href="/data/gold" label="Silver" note="per tola" value={rs(numbers.gold.silverTola)} /> : null}
+          </ul>
+        </section>
+      )}
+
+      {hasPrices && (
+        <section className="hp-section" aria-labelledby="hp-prices">
+          <div className="hp-section-head">
+            <h2 id="hp-prices">Prices</h2>
+            <Link href="/data/vegetables">Kalimati market</Link>
+          </div>
+          <ul className="hp-rows">
+            {fuel?.petrol != null && <Row href="/data/fuel" label="Petrol" note="litre" value={rs(fuel.petrol)} />}
+            {fuel?.diesel != null && <Row href="/data/fuel" label="Diesel" note="litre" value={rs(fuel.diesel)} />}
+            {fuel?.lpg != null && <Row href="/data/fuel" label="Cooking gas" note="cylinder" value={rs(fuel.lpg)} />}
+            {veg.map((v) => <Row key={v.label} href="/data/vegetables" label={v.label} note="kg, wholesale" value={rs(v.avg)} />)}
+          </ul>
+        </section>
+      )}
+
+      {k && air && (
+        <section className="hp-section" aria-labelledby="hp-ktm">
+          <div className="hp-section-head">
+            <h2 id="hp-ktm">Kathmandu now</h2>
+            <Link href="/data/weather">7-day forecast</Link>
+          </div>
+          <ul className="hp-rows">
+            <Row href="/data/air" label="Air quality" note="US AQI" value={`${k.aqi} · ${air.label}`} valueStyle={{ color: AQI_INK[air.tone] }} />
+            <Row href="/data/weather" label="Weather" value={`${Math.round(k.tempC)}°C · ${weatherLabel(k.weatherCode)}`} />
+          </ul>
+        </section>
+      )}
+
+      <section className="hp-section" aria-labelledby="hp-map">
+        <div className="hp-section-head">
+          <h2 id="hp-map">On the map</h2>
+          <Link href="/data">All datasets</Link>
+        </div>
+        <ul className="hp-rows">
+          <MapRow
+            layers="quakes"
+            label="Earthquakes"
+            note={quakes?.latest ? `M${quakes.latest.mag.toFixed(1)} ${daysAgo(quakes.latest.timeMs, now.getTime())}` : quakes ? `${quakes.count} in 90 days` : undefined}
+          />
+          <MapRow layers="fires" label="Fire hotspots" note={fires24h != null ? `${fires24h} in 24 hours` : undefined} />
+          <MapRow layers="air" label="Air quality" note="17 cities" />
+          <MapRow layers="weather" label="Weather" note="17 cities" />
+          <MapRow layers="treks,peaks" label="Treks and peaks" />
+          <MapRow layers="districts,locallevels" label="Districts and local levels" />
+          <MapRow layers="health" label="Hospitals and clinics" />
+        </ul>
+      </section>
+
+      {news.length > 0 && (
+        <section className="hp-section" aria-labelledby="hp-news">
+          <div className="hp-section-head">
+            <h2 id="hp-news">Headlines</h2>
+            <Link href="/news">All news</Link>
+          </div>
+          <ul className="hp-news">
+            {news.map((n) => (
+              <li key={n.link}>
+                <a href={n.link} target="_blank" rel="noopener noreferrer" lang={n.lang === 'np' ? 'ne' : undefined}>
+                  <span className={n.lang === 'np' ? 'hp-news-title t-deva' : 'hp-news-title'}>{n.title}</span>
+                  <span className="hp-news-meta">{n.sourceName}, {relativeTime(n.publishedAt)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section className="hp-section" aria-labelledby="hp-guides">
+          <div className="hp-section-head">
+            <h2 id="hp-guides">Guides</h2>
+            <Link href="/diaspora">Diaspora hub</Link>
+          </div>
+          <ul className="hp-news">
+            {guides.map((g) => (
+              <li key={g.id}>
+                <Link href={`/voices/${g.slug}`}><span className="hp-news-title">{g.title}</span></Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <footer className="hp-foot">
+        <p>
+          Every figure links to its source. Free to reuse: <Link href="/data">datasets</Link>,{' '}
+          <a href="/llms.txt">API for developers</a>, <a href="/map-assets/CREDITS.txt">map credits</a>.
+        </p>
+        <p>
+          <Link href="/festivals">Festivals</Link> · <Link href="/embassies">Embassies</Link> ·{' '}
+          <Link href="/cities">Cities</Link> · <Link href="/about">About</Link> · <Link href="/privacy">Privacy</Link>
+        </p>
+      </footer>
+    </div>
+  );
+}
