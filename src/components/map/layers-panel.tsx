@@ -90,7 +90,7 @@ export function LayersPanel(props: {
                         : props.loading.includes(o.key)
                           ? 'Loading…'
                           : o.legend}
-                      {o.dataPage && <> · <a href={o.dataPage}>data</a></>}
+                      {o.dataPage && <> · <a href={o.dataPage}>{o.key === 'treks' ? 'trek pages' : 'data'}</a></>}
                     </small>
                   </span>
                 </label>

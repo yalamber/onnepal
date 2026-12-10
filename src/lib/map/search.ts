@@ -10,6 +10,7 @@ export interface Place {
   lat: number;
   bbox?: [number, number, number, number]; // west, south, east, north (areas)
   detail?: string; // what tells same-named places apart
+  slug?: string; // treks with a page: /treks/<slug>
 }
 
 const KIND_ORDER: PlaceKind[] = ['province', 'district', 'city', 'locallevel', 'trek', 'peak'];

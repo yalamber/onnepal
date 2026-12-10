@@ -26,3 +26,9 @@ export function getEmailBinding(): SendEmailBinding | null {
   const e = env as { EMAIL?: SendEmailBinding };
   return e.EMAIL ?? null;
 }
+
+/** The worker's static assets (everything under public/), or null where there is no binding. */
+export function getAssets(): { fetch(input: Request | string): Promise<Response> } | null {
+  const e = env as { ASSETS?: { fetch(input: Request | string): Promise<Response> } };
+  return e.ASSETS ?? null;
+}

@@ -163,3 +163,22 @@ describe('review fixes', () => {
     expect(weatherToGeoJSON(old).features.map((f) => f.geometry.coordinates)).toEqual([[85.324, 27.7172]]);
   });
 });
+
+describe('trek popups', () => {
+  const treks = OVERLAYS.find((o) => o.key === 'treks')!;
+  test('a trek with a page links to its details and its GPX file', () => {
+    const c = treks.popup!({ osm_id: 1328173, name: 'Manaslu Circuit', length_km: 146.8 });
+    expect(c.links).toEqual([
+      { href: '/treks/manaslu-circuit', label: 'Details' },
+      { href: '/treks/manaslu-circuit.gpx', label: 'Download GPX', download: true },
+    ]);
+  });
+  test('an unnamed leg of a longer trek is shown as that trek', () => {
+    const c = treks.popup!({ osm_id: 20257596, length_km: 8.5 });
+    expect(c.title).toBe('Everest Base Camp Trek');
+    expect(c.links?.[0].href).toBe('/treks/everest-base-camp-trek');
+  });
+  test('a route without a page has no links', () => {
+    expect(treks.popup!({ osm_id: 1, name: 'Somewhere' }).links).toBeUndefined();
+  });
+});

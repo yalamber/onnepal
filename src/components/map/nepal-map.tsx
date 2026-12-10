@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
-import { DEFAULT_STATE, NEPAL_BOUNDS, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
+import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
@@ -38,7 +38,15 @@ function initialState(): MapState & { fit: boolean } {
   return { ...DEFAULT_STATE, fit: true };
 }
 
-export default function NepalMap() {
+/** Show these lines on a small, view-only map (a trek page): no tools, no link or storage writes. */
+export interface MapEmbed {
+  sections: LngLat[][];
+  /** [west, south, east, north] */
+  bbox: [number, number, number, number];
+}
+
+export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
+  const embedRef = useRef(embed);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -58,7 +66,7 @@ export default function NepalMap() {
   const toolActiveRef = useRef(false);
   const [initialTracks, setInitialTracks] = useState<LngLat[][]>([]);
   /** `#r=<id>`: a saved route to open, read once before the link is rewritten. */
-  const [openSavedId] = useState(() => savedRouteIdFromHash(window.location.hash));
+  const [openSavedId] = useState(() => (embed ? null : savedRouteIdFromHash(window.location.hash)));
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -73,6 +81,7 @@ export default function NepalMap() {
   const droppedNotified = useRef(false);
 
   const writeHash = useCallback(() => {
+    if (embedRef.current) return; // an embedded map leaves the page's address and the saved view alone
     if (hashTimer.current) clearTimeout(hashTimer.current);
     hashTimer.current = setTimeout(() => {
       const map = mapRef.current;
@@ -122,7 +131,12 @@ export default function NepalMap() {
     window.addEventListener('resize', setTop);
 
     (async () => {
-      const start = initialState();
+      const em = embedRef.current;
+      // Read now: the first map movement rewrites the link, dropping `trek=`.
+      const trekSlug = em ? null : trekSlugFromHash(window.location.hash);
+      // Embedded: terrain base (it is a trek), nothing else switched on, fitted to the lines.
+      const start = em ? { ...DEFAULT_STATE, base: 'terrain' as BaseKey, overlays: [] as OverlayKey[], tracks: [] as LngLat[][], fit: true } : initialState();
+      const fitTo: [[number, number], [number, number]] = em ? [[em.bbox[0], em.bbox[1]], [em.bbox[2], em.bbox[3]]] : NEPAL_BOUNDS;
       setBase(start.base);
       setOverlays(start.overlays);
       setTerrain3d(start.terrain3d);
@@ -130,7 +144,7 @@ export default function NepalMap() {
       setInitialTracks(start.tracks);
       // The layers panel starts open only where the map is wide enough to
       // show the whole country beside it.
-      const layersOpen = (containerRef.current?.clientWidth ?? 0) >= 1100;
+      const layersOpen = !em && (containerRef.current?.clientWidth ?? 0) >= 1100;
       setPanelOpen(layersOpen);
 
       const [{ default: maplibregl }, { default: mlcontour }] = await Promise.all([
@@ -163,6 +177,7 @@ export default function NepalMap() {
       // Keep the fitted country clear of the search bar and of any space the
       // host layout reserves at the bottom (the homepage's sheet on phones).
       const fitPadding = () => {
+        if (em) return { top: 36, bottom: 76, left: 36, right: 36 }; // bottom: clear of the credits strip
         const el = containerRef.current;
         const inset = el ? parseFloat(getComputedStyle(el).getPropertyValue('--nmap-inset-bottom')) || 0 : 0;
         const narrow = window.matchMedia('(max-width: 767px)').matches;
@@ -174,11 +189,13 @@ export default function NepalMap() {
         container: containerRef.current,
         style: buildStyle({ base: start.base, origin: window.location.origin, now: new Date(), lang: 'en', contourTiles, tiles }),
         ...(start.fit
-          ? { bounds: NEPAL_BOUNDS, fitBoundsOptions: { padding: fitPadding() } }
+          ? { bounds: fitTo, fitBoundsOptions: { padding: fitPadding() } }
           : { center: [start.lon, start.lat] as [number, number], zoom: start.zoom }),
         bearing: start.bearing, pitch: start.pitch,
         minZoom: 4.5, maxZoom: 18, maxPitch: 75, maxBounds: MAX_BOUNDS,
         attributionControl: false,
+        // Embedded in a page: one finger scrolls the page, two move the map.
+        ...(em ? { cooperativeGestures: true } : {}),
       });
       mapRef.current = map;
       mlRef.current = maplibregl as unknown as typeof import('maplibre-gl');
@@ -198,13 +215,40 @@ export default function NepalMap() {
         if (cancelled || !map) return;
         if (start.fit && !userMoved) {
           map.resize();
-          map.fitBounds(NEPAL_BOUNDS, { padding: fitPadding(), animate: false });
+          map.fitBounds(fitTo, { padding: fitPadding(), animate: false });
         }
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         for (const o of OVERLAYS) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
+        }
+        // View-only lines: a trek on its own page, or one opened here by link.
+        const drawLines = (target: MlMap, sections: LngLat[][]) => {
+          target.addSource('embed-lines', {
+            type: 'geojson',
+            data: { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: sections } },
+            attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+          });
+          const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
+          target.addLayer({ id: 'embed-lines-casing', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#ffffff', 'line-width': 6, 'line-opacity': 0.9 } });
+          target.addLayer({ id: 'embed-lines', type: 'line', source: 'embed-lines', layout: round, paint: { 'line-color': '#c2410c', 'line-width': 3 } });
+        };
+        if (em) drawLines(map, em.sections);
+        // /map#trek=<slug>: show that trek's line and go to it.
+        if (trekSlug) {
+          fetch(`/map-assets/treks/${trekSlug}.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
+            .then((g) => {
+              const target = mapRef.current;
+              const sections = g.sections.map((sec) => decodePolyline(sec)).filter((sec) => sec.length >= 2);
+              if (cancelled || !target || sections.length === 0) return;
+              drawLines(target, sections);
+              let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+              for (const sec of sections) for (const [x, y] of sec) { if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y; }
+              target.fitBounds([[w, s], [e, n]], { padding: fitPadding(), maxZoom: 14, duration: 0 });
+            })
+            .catch(() => notifyRef.current('That trek isn’t available on the map.'));
         }
         setReady(true);
       });
@@ -228,6 +272,7 @@ export default function NepalMap() {
   // A link opened in this same tab (pasted URL, "View on the map" from history):
   // apply it. Links that carry a route reload, so the route is drawn fresh.
   useEffect(() => {
+    if (embedRef.current) return; // the page's address is not this map's to read
     const onHashChange = () => {
       const raw = window.location.hash.replace(/^#/, '');
       if (!raw || raw === lastHash.current) return;
@@ -370,7 +415,7 @@ export default function NepalMap() {
   }, [overlays, ready]);
 
   return (
-    <div className="nmap">
+    <div className={embed ? 'nmap nmap-embed' : 'nmap'}>
       <div ref={containerRef} className="nmap-canvas" />
       {(!ready || error) && (
         <div className="nmap-status" data-error={!!error} role="status">
@@ -378,7 +423,7 @@ export default function NepalMap() {
         </div>
       )}
       {toast && <div className="nmap-card nmap-toast" role="status" aria-live="polite">{toast}</div>}
-      {ready && mapRef.current && mlRef.current && (
+      {!embed && ready && mapRef.current && mlRef.current && (
         <MapTools
           map={mapRef.current}
           ml={mlRef.current}
@@ -389,7 +434,7 @@ export default function NepalMap() {
           openSavedId={openSavedId}
         />
       )}
-      {ready && (
+      {!embed && ready && (
         <LayersPanel
           open={panelOpen}
           onOpenChange={setPanelOpen}

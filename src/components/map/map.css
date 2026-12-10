@@ -1,6 +1,8 @@
 /* /map only. Uses the site tokens from globals.css. */
 
 .nmap { --nmap-tools-w: 78px; /* tool column */ --nmap-tools-edge: calc(12px + var(--nmap-tools-w) + 12px); /* where things beside it start */ position: relative; width: 100%; height: calc(100dvh - var(--nmap-top, 65px)); min-height: 320px; background: var(--paper-2); overflow: hidden; }
+/* A view-only map inside a page (trek pages): a fixed, modest height. */
+.nmap.nmap-embed, .nmap-placeholder.nmap-embed { height: clamp(320px, 58vh, 540px); min-height: 0; border: 1px solid var(--ink-200); border-radius: var(--r-lg); }
 .nmap-canvas { position: absolute; inset: 0; }
 .nmap-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--ink-500); font-size: 14px; pointer-events: none; }
 .nmap-status[data-error="true"] { pointer-events: auto; color: var(--ink-900); }

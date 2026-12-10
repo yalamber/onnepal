@@ -7,6 +7,9 @@
 #
 # Needs: brew install pmtiles tippecanoe. Then upload the two .pmtiles files
 # to R2 with the commands this prints, and update src/lib/map/manifest.ts.
+#
+# After fetch-overlays.ts changes the trek data, also rebuild the trek pages' data
+# (committed files, no upload):  npx --yes tsx scripts/map/build-treks.ts
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

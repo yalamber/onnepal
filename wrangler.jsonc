@@ -8,7 +8,10 @@
 	"account_id": "b686affd559b683612b319be824080a3",
 	"main": "worker/index.ts",
 	"assets": {
-		"directory": "dist/client"
+		"directory": "dist/client",
+		// Lets the worker read its own static files (trek geometry for the
+		// GPX/KML downloads; the image optimizer's sources).
+		"binding": "ASSETS"
 	},
 	"compatibility_date": "2025-05-05",
 	"compatibility_flags": [

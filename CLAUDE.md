@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 1. **Homepage = the map**, with a "Today in Nepal" panel beside it (Nepali date, exchange rates, gold, fuel and vegetable prices, Kathmandu air and weather, headlines). On phones the panel is a bottom sheet.
 2. **Datasets** at `/data/<slug>`: forex, gold, vegetables, fuel, air, weather, earthquakes, fires, economy. Each has a page, a JSON API (`/api/data/<slug>`) and a source/licence line.
-3. **Map** at `/map`: self-hosted vector basemap, terrain, daily satellite, Nepal overlays and tools (measure, route + elevation profile, GPX/KML, search, share link).
+3. **Map** at `/map`: self-hosted vector basemap, terrain, daily satellite, Nepal overlays and tools (measure, route + elevation profile, GPX/KML, search, share link). **Treks** at `/treks/<slug>`: a page per trekking route with facts, profile and GPX/KML downloads.
 4. **Content**: voices/guides, news (RSS aggregation), festivals, embassies, cities and diaspora pages, events and places.
 
 The earlier marketplace (classifieds, jobs, lost and found, pros, discussions, business directory, business pages on subdomains, business dashboard) was **retired in December 2026**. Its routes and code are gone; its database tables remain. Old addresses redirect to the homepage (`src/lib/retired-routes.ts`).
@@ -52,6 +52,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Pure, tested logic lives in `src/lib/map/` (geo, hash state, elevation, tracks, search, style, overlays). UI in `src/components/map/`. The map component is lazy-loaded and compiled out of the server bundle (`nepal-map-loader.tsx`).
 - Border: Nepal's official 2020 map (includes Kalapani, Lipulekh, Limpiyadhura). The basemap's own country line is hidden; ours is drawn from the overlay tiles.
 - Fonts, sprites and the search index are static files in `public/map-assets/`.
+- Treks: `/treks` and `/treks/<slug>` are built from OpenStreetMap hiking routes. `scripts/map/build-treks.ts` (run after `fetch-overlays.ts`; reads `map-build/treks.geojson`) writes committed files: `src/lib/treks/index.json` (facts and profile samples; imported by pages), `src/lib/treks/ids.json` (OSM id → page, for map popups) and `public/map-assets/treks/<slug>.json` (geometry; never import these into server code). `scripts/map/trek-curation.json` holds exclusions, name fixes and the hand-listed "routes of routes" (Everest Base Camp, Three Passes). Slugs are kept stable between builds. Downloads `/treks/<slug>.gpx|kml` are written on request (`src/lib/treks/files.ts`, rewritten in `middleware.ts`). `NepalMap` has a view-only `embed` mode used on trek pages; `/map#trek=<slug>` shows a trek on the full map.
 - Saved routes: signed-in members keep routes in `saved_routes` (encoded polyline, private to the member) through `/api/routes`; rules in `src/lib/map/saved-routes.ts`, client hook `src/components/map/use-saved-routes.ts`. `/map#r=<id>` opens one for its owner. Route names are never shown to anyone else.
 
 ### Homepage

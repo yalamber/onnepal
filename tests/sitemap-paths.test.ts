@@ -2,6 +2,7 @@ import { describe, test, expect } from 'vitest';
 import { staticSitemapPaths } from '@/lib/sitemap-paths';
 import { FESTIVALS } from '@/lib/festivals';
 import { ALL_CITIES } from '@/lib/nepal-cities';
+import { TREKS } from '@/lib/treks';
 
 describe('staticSitemapPaths', () => {
   const paths = staticSitemapPaths().map((p) => p.path);
@@ -14,6 +15,10 @@ describe('staticSitemapPaths', () => {
   test('lists a page for every festival and every city', () => {
     for (const f of FESTIVALS) expect(paths, f.slug).toContain(`/festival/${f.slug}`);
     for (const c of ALL_CITIES) expect(paths, c.slug).toContain(`/city/${c.slug}`);
+  });
+  test('lists the treks list and a page for every trek', () => {
+    expect(paths).toContain('/treks');
+    for (const t of TREKS) expect(paths, t.slug).toContain(`/treks/${t.slug}`);
   });
   test('leaves out sign-in pages and private pages', () => {
     for (const p of ['/login', '/signup', '/account', '/saved', '/admin', '/notifications']) expect(paths).not.toContain(p);

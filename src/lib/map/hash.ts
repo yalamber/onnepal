@@ -184,3 +184,14 @@ export function savedRouteIdFromHash(hash: string): string | null {
   }
   return null;
 }
+
+/** The trek to show on the full map (`#trek=<slug>`), or null. Read once on load, like `r=`. */
+export function trekSlugFromHash(hash: string): string | null {
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+  for (const part of raw.split('&')) {
+    if (!part.startsWith('trek=')) continue;
+    const slug = part.slice(5);
+    return /^[a-z0-9-]{1,80}$/.test(slug) ? slug : null;
+  }
+  return null;
+}

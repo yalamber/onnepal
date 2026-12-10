@@ -652,6 +652,8 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
   display: flex; align-items: center; justify-content: center;
   color: var(--ink-500); font-size: 14px; background: var(--paper-2);
 }
+/* The same placeholder for a map embedded in a page (trek pages). */
+.nmap-placeholder.nmap-embed { height: clamp(320px, 58vh, 540px); min-height: 0; border: 1px solid var(--ink-200); border-radius: var(--r-lg); }
 .footer-top {
   max-width: var(--container); margin: 0 auto;
   display: grid; grid-template-columns: 1.4fr 3fr; gap: 64px;

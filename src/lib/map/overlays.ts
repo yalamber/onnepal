@@ -9,6 +9,7 @@
  * where the browser renders them.
  */
 import type { FeatureCollection, Point } from 'geojson';
+import { trekLinks, trekPageForOsmId } from '@/lib/treks/ids';
 import type { LayerSpecification } from 'maplibre-gl';
 import type { OverlayKey } from './hash';
 import { aqiLabel } from '@/lib/nepal-data';
@@ -20,6 +21,8 @@ export interface PopupContent {
   subtitle?: string;
   rows: [string, string][];
   link?: { href: string; label: string };
+  /** Further links, shown as given (no arrow); `download` saves the target as a file. */
+  links?: Array<{ href: string; label: string; download?: boolean }>;
 }
 
 export interface OverlayDef {
@@ -196,7 +199,7 @@ export const OVERLAYS: OverlayDef[] = [
     popup: (p) => ({ title: str(p.name) ?? 'Protected area', rows: str(p.type) ? [['Type', String(p.type)]] : [] }),
   },
   {
-    key: 'treks', label: 'Trekking routes', group: 'Outdoors', color: '#c2410c',
+    key: 'treks', label: 'Trekking routes', group: 'Outdoors', color: '#c2410c', dataPage: '/treks',
     legend: '120+ hiking routes mapped in OpenStreetMap',
     layers: [
       { id: 'ov-treks-casing', type: 'line', ...tiles('treks'), layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-opacity': 0.8, 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 5] } },
@@ -210,10 +213,13 @@ export const OVERLAYS: OverlayDef[] = [
     clickLayers: ['ov-treks-casing'],
     popup: (p) => {
       const km = num(p.length_km);
+      // A route with a page of its own, or an unnamed leg of a longer trek that has one.
+      const page = trekPageForOsmId(p.osm_id);
       return {
-        title: str(p.name) ?? 'Hiking route',
+        title: str(p.name) ?? page?.name ?? 'Hiking route',
         ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
-        rows: km != null ? [['Length mapped', `${whole(km)} km`]] : [],
+        rows: km != null ? [[str(p.name) || !page ? 'Length mapped' : 'This leg', `${whole(km)} km`]] : [],
+        ...(page ? { links: trekLinks(page.slug) } : {}),
       };
     },
   },
