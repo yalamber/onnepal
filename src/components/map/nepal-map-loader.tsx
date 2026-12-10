@@ -11,12 +11,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 const NepalMap = import.meta.env.SSR ? null : lazy(() => import('./nepal-map'));
 
 const placeholder = (
-  <div
-    role="status"
-    style={{ height: 'calc(100dvh - 65px)', minHeight: 320, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink-500)', fontSize: 14, background: 'var(--paper-2)' }}
-  >
-    Loading the map…
-  </div>
+  <div className="nmap-placeholder" role="status">Loading the map…</div>
 );
 
 export default function NepalMapLoader() {

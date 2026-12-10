@@ -108,6 +108,11 @@ html, body {
 }
 
 html { scroll-behavior: smooth; }
+/* The closed mobile menu sits translated off to the right, and the header's
+   backdrop-filter makes it a scrollable overflow: without this every page can
+   be scrolled sideways into empty space. `clip` (unlike `hidden`) keeps the
+   sticky header working. */
+html { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
@@ -641,6 +646,12 @@ html { scroll-behavior: smooth; }
 /* /map fills the viewport, so no footer under it. Hidden with CSS (not by
    skipping the component) so server and client render the same tree. */
 body:has(.nmap-page) .onnepal-footer { display: none; }
+/* Shown while the map's code loads (its own stylesheet arrives with it). */
+.nmap-placeholder {
+  height: calc(100dvh - 65px); min-height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-500); font-size: 14px; background: var(--paper-2);
+}
 .footer-top {
   max-width: var(--container); margin: 0 auto;
   display: grid; grid-template-columns: 1.4fr 3fr; gap: 64px;
