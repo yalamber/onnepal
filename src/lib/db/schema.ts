@@ -509,6 +509,32 @@ export const savedRoutes = sqliteTable('saved_routes', {
   index('saved_routes_user_idx').on(table.userId),
 ]));
 
+// Treks shared by members. Nothing here is public until an admin sets
+// status to 'approved'. The geometry is the member's own recording.
+export const trekSuggestions = sqliteTable('trek_suggestions', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull(),
+  note: text('note'),
+  // The member's display name when they sent it: what the trek is credited to.
+  creditName: text('credit_name').notNull(),
+  // When they confirmed it is theirs to share under CC BY 4.0 (epoch seconds).
+  agreedAt: integer('agreed_at').notNull(),
+  geometry: text('geometry').notNull(), // encoded polyline, precision 5
+  pointCount: integer('point_count').notNull(),
+  lengthM: integer('length_m').notNull(),
+  // JSON { highM, lowM, climbM, descentM, profile } worked out at approval; null until then
+  stats: text('stats'),
+  status: text('status').notNull().default('pending'), // pending | approved | rejected
+  createdAt: integer('created_at').notNull(), // epoch seconds
+  reviewedAt: integer('reviewed_at'),
+  reviewedBy: text('reviewed_by'),
+}, (table) => ([
+  index('trek_suggestions_user_idx').on(table.userId),
+  index('trek_suggestions_status_idx').on(table.status),
+]));
+
 // Discussions
 export const discussions = sqliteTable('discussions', {
   id: text('id').primaryKey(),

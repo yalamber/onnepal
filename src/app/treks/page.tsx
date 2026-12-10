@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TREKS, TREKS_BUILT, type TrekEntry } from '@/lib/treks';
 import { mappedAs } from '@/lib/treks/copy';
+import { getDb } from '@/lib/db';
+import { getD1Database } from '@/lib/cloudflare';
+import { listApprovedTreks } from '@/lib/db/queries/shared-treks';
 import './treks.css';
 
 export const metadata: Metadata = {
@@ -18,6 +21,8 @@ function builtOn(iso: string): string {
 
 export default async function TreksPage({ searchParams }: { searchParams: Promise<{ sort?: string }> }) {
   const { sort } = await searchParams;
+  // Treks shared by members and approved by an admin (none if the table is not there yet).
+  const shared = await listApprovedTreks(getDb(getD1Database())).catch(() => []);
   const byHeight = sort === 'height';
   const sorted = [...TREKS].sort((a, b) => (byHeight ? (b.highM ?? 0) - (a.highM ?? 0) : b.lengthKm - a.lengthKm));
 
@@ -79,6 +84,36 @@ export default async function TreksPage({ searchParams }: { searchParams: Promis
             </table>
           </section>
         ))}
+
+        {shared.length > 0 && (
+          <section className="trek-section" aria-labelledby="shared-h">
+            <h2 id="shared-h">Shared by members</h2>
+            <table className="trek-list">
+              <thead>
+                <tr>
+                  <th scope="col">Trek</th>
+                  <th scope="col" className="num">Length</th>
+                  <th scope="col" className="num">Highest point</th>
+                  <th scope="col" className="hide-narrow">Shared by</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shared.map((t) => (
+                  <tr key={t.slug}>
+                    <td><Link href={`/treks/shared/${t.slug}`}>{t.name}</Link><small className="trek-mark">Shared by {t.by}</small></td>
+                    <td className="num">{Math.round(t.lengthM / 100) / 10} km</td>
+                    <td className="num">{t.stats ? `${t.stats.highM.toLocaleString('en-US')} m` : '—'}</td>
+                    <td className="hide-narrow">{t.by}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+
+        <p className="trek-source">
+          Walked a trek that is missing here? <Link href="/treks/suggest">Share your recording of it</Link>; it is looked over before it appears.
+        </p>
 
         <p className="trek-source">
           Trek lines © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors,
