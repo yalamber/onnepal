@@ -29,6 +29,7 @@ const NAV_LINKS = [
   { href: '/news', label: 'News' },
   { href: '/festivals', label: 'Festivals' },
   { href: '/voices', label: 'Voices' },
+  { href: '/photos', label: 'Photos' },
   { href: '/diaspora', label: 'Diaspora' },
   { href: '/embassies', label: 'Embassies' },
 ];
