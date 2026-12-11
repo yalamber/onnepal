@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { FESTIVALS, kathmanduDayIso, type Festival } from '@/lib/festivals';
@@ -34,7 +35,7 @@ export const revalidate = 3600;
 export default async function FestivalPage({ params }: Props) {
   const { slug } = await params;
   const festival = findFestival(slug);
-  if (!festival) return <FestivalNotFound />;
+  if (!festival) notFound();
 
   const now = new Date();
   const today = kathmanduDayIso(now);
@@ -155,20 +156,6 @@ export default async function FestivalPage({ params }: Props) {
           </div>
           <Link href="/events" className="btn btn-primary">See events</Link>
         </section>
-      </div>
-    </main>
-  );
-}
-
-function FestivalNotFound() {
-  return (
-    <main className="min-h-[70vh] flex items-center justify-center px-4 py-16">
-      <div className="text-center max-w-lg">
-        <p className="t-eyebrow justify-center mb-4"><span className="dot" /> Festival not found</p>
-        <h1 className="t-display" style={{ fontSize: 44 }}>That festival <em>isn&rsquo;t in our calendar.</em></h1>
-        <div className="flex gap-3 justify-center mt-8">
-          <Link href="/festivals" className="btn btn-primary">See the festival calendar</Link>
-        </div>
       </div>
     </main>
   );

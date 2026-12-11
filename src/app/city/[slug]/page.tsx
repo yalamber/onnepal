@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MapPin, ArrowRight } from 'lucide-react';
+import { notFound } from 'next/navigation';
+import { ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
@@ -73,12 +74,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CityPage({ params }: Props) {
   const { slug } = await params;
-  // Resolve slug → canonical city name. Unknown slugs render an inline
-  // "city not tracked" page (200, not notFound() — vinext turns the thrown
-  // NEXT_NOT_FOUND digest into a worker 500).
+  // Resolve slug → canonical city name; unknown slugs are a 404 (./not-found.tsx).
   const known = NEPAL_CITIES.find((c) => c.slug === slug);
   const abroad = known ? null : diasporaCityBySlug(slug);
-  if (!known && !abroad) return <UnknownCity slug={slug} />;
+  if (!known && !abroad) notFound();
   const city = (known ?? abroad)!.name;
 
   const db = getDb(getD1Database());
@@ -383,33 +382,4 @@ function tzDiffLabel(tz: string): string {
   } catch {
     return '';
   }
-}
-
-/**
- * Rendered for /city/<slug> with an unrecognised slug. Returns 200 (not 404)
- * deliberately — friendlier, and avoids the vinext notFound() bug.
- */
-function UnknownCity({ slug }: { slug: string }) {
-  const guess = cityFromSlug(slug);
-  return (
-    <main className="min-h-[70vh] flex items-center justify-center px-4 py-16">
-      <div className="text-center max-w-lg">
-        <div className="t-eyebrow justify-center mb-4">
-          <MapPin className="h-3.5 w-3.5" />
-          <span>Not in our list yet</span>
-        </div>
-        <h1 className="t-display" style={{ fontSize: 44, lineHeight: 1.05 }}>
-          We don&rsquo;t track <em>{guess || 'that city'}</em> yet.
-        </h1>
-        <p className="text-[var(--ink-500)] mt-4">
-          OnNepal covers 80+ cities in Nepal and 20+ Nepali community hubs abroad.
-          Pick one from the full list.
-        </p>
-        <div className="flex gap-3 justify-center mt-8">
-          <Link href="/cities" className="btn btn-primary">See all cities</Link>
-          <Link href="/data" className="btn btn-ghost">Today&rsquo;s numbers</Link>
-        </div>
-      </div>
-    </main>
-  );
 }

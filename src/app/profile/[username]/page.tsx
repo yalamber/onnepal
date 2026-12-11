@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getUserPublicProfileByUsername, getUserListings } from '@/lib/db/queries/user-profile';
@@ -27,10 +28,12 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
 export default async function ProfilePage({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
   let initialData = null;
+  let missing = false;
 
   try {
     const db = getDb(getD1Database());
     const user = await getUserPublicProfileByUsername(db, username);
+    missing = !user;
 
     if (user) {
       const listings = await getUserListings(db, user.id);
@@ -50,6 +53,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
   } catch (e) {
     console.error('User profile SSR error:', e);
   }
+  // Only a lookup that worked and found nobody is a 404.
+  if (missing) notFound();
 
   const jsonLd = initialData
     ? {

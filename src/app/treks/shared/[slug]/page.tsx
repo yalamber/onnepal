@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NotFound from '@/app/not-found';
+import { notFound } from 'next/navigation';
 import { ProfileChart } from '@/components/treks/profile-chart';
 import { SharedTrekMap } from '@/components/treks/shared-trek-map';
 import { getDb } from '@/lib/db';
@@ -18,18 +18,15 @@ export const dynamic = 'force-dynamic';
 const m = (n: number) => `${n.toLocaleString('en-US')} m`;
 const km = (lengthM: number) => Math.round(lengthM / 100) / 10;
 
+// A failed query throws (error page, 500) rather than claiming the trek is gone.
 async function load(slug: string) {
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
-  try {
-    return await getApprovedTrek(getDb(getD1Database()), slug);
-  } catch {
-    return null; // includes "table not created yet"
-  }
+  return getApprovedTrek(getDb(getD1Database()), slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const trek = await load(slug);
+  const trek = await load(slug).catch(() => null);
   if (!trek) return { title: 'Trek not found', robots: { index: false } };
   return {
     title: sharedTrekTitle(trek.name, !!trek.stats && trek.stats.profile.length >= 2),
@@ -41,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SharedTrekPage({ params }: Props) {
   const { slug } = await params;
   const trek = await load(slug);
-  if (!trek) return <NotFound />;
+  if (!trek) notFound();
 
   const points = decodePolyline(trek.geometry);
   let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;

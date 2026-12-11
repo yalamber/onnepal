@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getEvents, getEventsCount } from '@/lib/db/queries/events';
@@ -20,7 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function EventCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const cat = EVENT_CATEGORIES.find(c => c.slug === slug);
-  const categoryName = cat?.name || '';
+  if (!cat) notFound();
+  const categoryName = cat.name;
 
   let initialData = { items: [] as any[], total: 0 };
 

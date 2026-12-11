@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import NotFound from '@/app/not-found';
+import { notFound } from 'next/navigation';
 import { ProfileChart } from '@/components/treks/profile-chart';
 import { SaveTrek } from '@/components/treks/save-trek';
 import { TrekMap } from '@/components/treks/trek-map';
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TrekPage({ params }: Props) {
   const { slug } = await params;
   const trek = trekBySlug(slug);
-  if (!trek) return <NotFound />;
+  if (!trek) notFound();
 
   const note = tracedNote(trek) ?? completenessNote(trek);
   const oneLine = trek.sections === 1;

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPlaceById } from '@/lib/db/queries/places';
@@ -27,13 +28,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   let initialData = null;
+  let missing = false;
   try {
     const db = getDb(getD1Database());
     const item = await getPlaceById(db, id);
+    missing = !item;
     if (item) {
       initialData = { ...item, createdAt: item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt) };
     }
   } catch {}
+  // Only a lookup that worked and found nothing is a 404; on a failed one the page loads it in the browser.
+  if (missing) notFound();
 
   const jsonLd = initialData ? {
     '@context': 'https://schema.org',

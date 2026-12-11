@@ -9,8 +9,7 @@ import type { Database } from '@/lib/db';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
 // { dataset, updatedAt, source: {name,url,license}, data }.
-// Unknown slugs return a 404 JSON response (never throw — vinext turns
-// thrown notFound() into a 500).
+// Unknown slugs return a 404 JSON response.
 
 const CACHE_HEADERS = {
   'Cache-Control': 'public, max-age=300, s-maxage=300',
