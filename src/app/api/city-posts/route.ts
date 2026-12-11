@@ -28,7 +28,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const session = await getSession();
-    if (!session) return json({ error: 'Unauthorized' }, 401);
+    if (!session) return json({ error: 'Sign in again to post.' }, 401);
     const body = await readBody(request);
     if (body === 'too-large') return tooLarge();
     if (!body) return json({ error: 'Send the post as JSON.' }, 400);

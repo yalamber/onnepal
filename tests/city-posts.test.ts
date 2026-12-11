@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import {
   cleanCityPost, cleanLink, eventIsOver, groupCityPosts, postHeadline, postFormHref, canPostToCity,
+  cleanPlainText, dropOrphanAnswers, kathmanduToday, placeCategoryLabel, looksOfficial,
   MAX_TIP, type CityPost,
 } from '@/lib/city-posts';
 
@@ -29,6 +30,15 @@ describe('cleanLink', () => {
     expect(cleanLink('not a link')).toBeNull();
     expect(cleanLink(`https://example.com/${'a'.repeat(400)}`)).toBeNull();
     expect(cleanLink(42)).toBeNull();
+  });
+  test('an address that hides where it leads is refused', () => {
+    expect(cleanLink('https://onnepal.com@evil.example/')).toBeNull();
+    expect(cleanLink('user:pw@evil.example')).toBeNull();
+    expect(cleanLink('http://127.0.0.1/')).toBeNull();
+    expect(cleanLink('http://2130706433/')).toBeNull();
+    expect(cleanLink('https://localhost./')).toBeNull();
+    expect(cleanLink('https://.com/')).toBeNull();
+    expect(cleanLink('https://maps.app.goo.gl/abc')).toBe('https://maps.app.goo.gl/abc');
   });
 });
 
@@ -64,6 +74,28 @@ describe('cleanCityPost', () => {
     expect(err({ kind: 'answer', body: 'Try the studio near the embassy.' })).toMatch(/question/i);
     expect(ok({ kind: 'tip', parentId: 'q1', body: 'A tip does not hang off anything.' }).parentId).toBeNull();
   });
+  test('the kind of place has to be one of ours, not something every object has', () => {
+    for (const category of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
+      expect(err({ kind: 'place', title: 'Good Shop', category }), category).toMatch(/kind of place/i);
+    }
+    expect(placeCategoryLabel('grocery')).toBe('Grocery or shop');
+    expect(placeCategoryLabel('__proto__')).toBe('');
+    expect(placeCategoryLabel(undefined)).toBe('');
+  });
+  test('Nepali joiners are kept; direction marks and blank look-alikes are not', () => {
+    expect(cleanPlainText('गर्\u200Dयो र श्रीमान्\u200C', false)).toBe('गर्\u200Dयो र श्रीमान्\u200C');
+    expect(cleanPlainText('abc\u202Edef\u2066ghi\u200F', false)).toBe('abcdefghi');
+    expect(cleanPlainText('\u3164\u2800\u{E0041}', false)).toBe('');
+    expect(err({ kind: 'place', title: '\u3164\u3164\u3164', category: 'grocery' })).toMatch(/name/i);
+    expect(err({ kind: 'tip', body: '!!!!!!!!!!!!!!!!' })).toMatch(/words/i);
+    expect(err({ kind: 'place', title: '***', category: 'grocery' })).toMatch(/name/i);
+  });
+  test('a post cannot be stretched down the page', () => {
+    const tall = cleanPlainText(Array.from({ length: 40 }, (_, i) => `l${i}`).join('\n'), true);
+    expect(tall.split('\n').length).toBeLessThanOrEqual(9);
+    expect(tall).toContain('l39');
+    expect(cleanPlainText(`a${'\u0301'.repeat(50)}b`, false)).toBe(`a${'\u0301'.repeat(3)}b`);
+  });
   test('control characters and unknown kinds are refused or removed', () => {
     expect(ok({ kind: 'tip', body: 'Zero\u0000 width​ and\u0007 bells are dropped.' }).body).toBe('Zero width and bells are dropped.');
     expect(err({ kind: 'advert', body: 'Buy now, great prices here.' })).toMatch(/what you are posting/i);
@@ -97,6 +129,31 @@ describe('groupCityPosts', () => {
     expect(g.events.map((x) => x.id)).toEqual(['e1', 'e2']);
     expect(g.tips.map((x) => x.id)).toEqual(['t2', 't1']);
     expect(g.questions.map((q) => [q.id, q.answers.map((a) => a.id)])).toEqual([['q1', ['a1', 'a2']]]);
+  });
+});
+
+describe('dropOrphanAnswers', () => {
+  const p = (over: Partial<CityPost>): CityPost => ({ id: 'x', kind: 'tip', parentId: null, title: '', body: 'b', details: {}, by: 'Asha', createdAt: 1, ...over });
+  test('an answer is listed only with its question', () => {
+    const kept = dropOrphanAnswers([
+      p({ id: 'q1', kind: 'question' }), p({ id: 'a1', kind: 'answer', parentId: 'q1' }),
+      p({ id: 'a2', kind: 'answer', parentId: 'gone' }), p({ id: 'a3', kind: 'answer', parentId: 't1' }), p({ id: 't1' }),
+    ]);
+    expect(kept.map((x) => x.id)).toEqual(['q1', 'a1', 't1']);
+  });
+});
+
+describe('kathmanduToday', () => {
+  test('the day turns over at 18:15 UTC', () => {
+    expect(kathmanduToday(new Date('2026-12-11T18:14:59Z'))).toBe('2026-12-11');
+    expect(kathmanduToday(new Date('2026-12-11T18:15:00Z'))).toBe('2026-12-12');
+  });
+});
+
+describe('looksOfficial', () => {
+  test('names that could pass for the site or a mission are flagged for the reviewer', () => {
+    for (const n of ['OnNepal', 'on nepal team', 'Embassy of Nepal', 'Admin', 'Official Consulate']) expect(looksOfficial(n), n).toBe(true);
+    for (const n of ['Asha Rai', 'Routes Tester', 'Nepali in Doha']) expect(looksOfficial(n), n).toBe(false);
   });
 });
 

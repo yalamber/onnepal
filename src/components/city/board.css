@@ -7,7 +7,7 @@
 .cb-add { font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .cb-add:hover { color: var(--ink-900); }
 .cb-empty { padding: 14px 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-500); }
-.cb-list > li { padding: 14px 0; border-bottom: 1px solid var(--ink-200); font-size: 15px; line-height: 1.5; color: var(--ink-700); overflow-wrap: anywhere; }
+.cb-list > li { overflow: hidden; padding: 14px 0; border-bottom: 1px solid var(--ink-200); font-size: 15px; line-height: 1.5; color: var(--ink-700); overflow-wrap: anywhere; }
 .cb-name { font-weight: 600; color: var(--ink-900); }
 .cb-name a, .cb-more { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-500); }
 .cb-name a:hover, .cb-more:hover { color: var(--accent); }

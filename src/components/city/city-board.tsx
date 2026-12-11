@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { PLACE_CATEGORIES, groupCityPosts, kathmanduToday, postFormHref, type CityBoard as Board, type CityPost } from '@/lib/city-posts';
+import { groupCityPosts, kathmanduToday, placeCategoryLabel, postFormHref, postHeadline, type CityBoard as Board, type CityPost } from '@/lib/city-posts';
 import './board.css';
 
 const EXTERNAL = { target: '_blank', rel: 'nofollow ugc noopener noreferrer' } as const;
@@ -51,10 +51,7 @@ export function CityBoard({ slug, city }: { slug: string; city: string }) {
               {board.places.map((p) => (
                 <li key={p.id}>
                   <p className="cb-name">{p.details.link ? <a href={p.details.link} {...EXTERNAL}>{p.title}</a> : p.title}</p>
-                  <p className="cb-sub">
-                    {p.details.category ? PLACE_CATEGORIES[p.details.category] ?? '' : ''}
-                    {p.details.category && p.details.address ? ', ' : ''}{p.details.address}
-                  </p>
+                  <p className="cb-sub">{[placeCategoryLabel(p.details.category), p.details.address].filter(Boolean).join(', ')}</p>
                   {p.body && <p className="cb-text">{p.body}</p>}
                   <By post={p} />
                 </li>
@@ -122,7 +119,7 @@ export function CityBoard({ slug, city }: { slug: string; city: string }) {
                       ))}
                     </div>
                   )}
-                  <p className="cb-by"><Link className="cb-more" href={postFormHref(slug, 'answer', q.id)}>Answer this</Link></p>
+                  <p className="cb-by"><Link className="cb-more" href={postFormHref(slug, 'answer', q.id)} aria-label={`Answer the question: ${postHeadline(q)}`}>Answer this</Link></p>
                 </li>
               ))}
             </ul>

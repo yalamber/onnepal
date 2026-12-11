@@ -17,6 +17,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     const row = await reviewCityPost(auth.db, id, auth.session.userId, body.status);
     if (!row) return json({ error: 'Not found' }, 404);
+    if (row === 'no-question') return json({ error: 'The question this answers is not published, so the answer would not show. Publish the question first, or decline the answer.' }, 409);
     if (row.was === body.status) return json({ ok: true }); // nothing changed: no second notification
 
     const what = `Your ${KIND_LABEL[row.kind].toLowerCase()}`;

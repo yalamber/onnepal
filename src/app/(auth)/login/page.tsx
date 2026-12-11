@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { safeNextPath } from '@/lib/helpers/safe-next';
@@ -13,6 +13,12 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // The link to the other form keeps `?next=`, so a new member still lands where they were going.
+  const [other, setOther] = useState('/signup');
+  useEffect(() => {
+    const next = safeNextPath(new URLSearchParams(window.location.search).get('next'));
+    if (next !== '/') setOther(`/signup?next=${encodeURIComponent(next)}`);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,7 +115,7 @@ export default function LoginPage() {
 
         <p className="text-center text-sm text-gray-400 mt-6">
           Don&apos;t have an account?{' '}
-          <Link href="/signup" className="text-teal-700 font-medium hover:text-teal-700 transition-colors">
+          <Link href={other} className="text-teal-700 font-medium hover:text-teal-700 transition-colors">
             Create one
           </Link>
         </p>

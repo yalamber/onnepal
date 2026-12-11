@@ -48,10 +48,12 @@ export function CityPostForm({ slug, city, initialKind, to }: { slug: string; ci
   const [message, setMessage] = useState<{ kind: 'error' | 'done'; text: string } | null>(null);
   const [sending, setSending] = useState(false);
   const [mine, setMine] = useState<Mine[]>([]);
-  // The question being answered: undefined while loading, null when it is not on the page.
-  const [question, setQuestion] = useState<CityPost | null | undefined>(undefined);
+  // The question being answered: undefined while loading, null when it is not on the page, 'failed' when it could not be read.
+  const [question, setQuestion] = useState<CityPost | null | undefined | 'failed'>(undefined);
   // One request at a time: a double click must not send the post twice.
   const once = useMemo(() => singleFlight((ids) => setSending(ids.length > 0)), []);
+  // Withdrawing is its own lane, so it does not make the Send button read "Sending…".
+  const onceWithdraw = useMemo(() => singleFlight(), []);
 
   const loadMine = () => {
     fetch('/api/city-posts/mine').then((r) => (r.ok ? r.json() : { posts: [] })).then((d) => setMine((d as { posts: Mine[] }).posts ?? [])).catch(() => {});
@@ -61,9 +63,9 @@ export function CityPostForm({ slug, city, initialKind, to }: { slug: string; ci
   useEffect(() => {
     if (initialKind !== 'answer') return;
     fetch(`/api/city-posts?city=${encodeURIComponent(slug)}`)
-      .then((r) => (r.ok ? r.json() : { posts: [] }))
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => setQuestion(((d as { posts?: CityPost[] }).posts ?? []).find((p) => p.id === to && p.kind === 'question') ?? null))
-      .catch(() => setQuestion(null));
+      .catch(() => setQuestion('failed'));
   }, [initialKind, slug, to]);
 
   const pick = (k: CityPostKind) => { setKind(k); setMessage(null); };
@@ -92,13 +94,14 @@ export function CityPostForm({ slug, city, initialKind, to }: { slug: string; ci
     }
   });
 
-  const withdraw = (post: Mine) => once(`withdraw:${post.id}`, async () => {
+  const withdraw = (post: Mine) => onceWithdraw(`withdraw:${post.id}`, async () => {
     const what = post.kind === 'question' ? 'this question and any answers to it' : `this ${KIND_LABEL[post.kind].toLowerCase()}`;
     if (!window.confirm(`Withdraw ${what}? It is deleted and cannot be brought back.`)) return;
     try {
       const res = await fetch(`/api/city-posts/${encodeURIComponent(post.id)}`, { method: 'DELETE' });
       if (!res.ok && res.status !== 404) throw new Error(String(res.status));
       setMine((cur) => cur.filter((p) => p.id !== post.id));
+      if (post.kind === 'question') loadMine(); // its answers went with it
     } catch {
       setMessage({ kind: 'error', text: 'That could not be withdrawn just now. Try again in a moment.' });
     }
@@ -119,7 +122,8 @@ export function CityPostForm({ slug, city, initialKind, to }: { slug: string; ci
         </div>
       )}
 
-      {answering && question && <p className="cpf-quote">{question.body}</p>}
+      {answering && question && question !== 'failed' && <p className="cpf-quote">{question.body}</p>}
+      {answering && question === 'failed' && <p className="cpf-msg" role="alert">The question could not be loaded just now. You can still write your answer; it is checked when you send it.</p>}
       {answering && question === undefined && <p className="cb-empty">Loading the question…</p>}
       {gone && (
         <p className="cpf-msg" role="alert">

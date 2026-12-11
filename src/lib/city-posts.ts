@@ -5,6 +5,10 @@
  * are the rules; storage is in `db/queries/city-posts.ts`.
  */
 import { diasporaCityBySlug } from './nepal-cities';
+import { cleanPlainText, hasWords } from './plain-text';
+
+export { cleanPlainText };
+const cleanText = cleanPlainText;
 
 export type CityPostKind = 'place' | 'event' | 'tip' | 'question' | 'answer';
 export type CityPostStatus = 'pending' | 'approved' | 'rejected';
@@ -20,6 +24,13 @@ export const PLACE_CATEGORIES = {
   service: 'Other service',
 } as const;
 export type PlaceCategory = keyof typeof PLACE_CATEGORIES;
+
+const isPlaceCategory = (v: unknown): v is PlaceCategory => typeof v === 'string' && Object.hasOwn(PLACE_CATEGORIES, v);
+
+/** The label for a stored kind of place; '' for anything that is not one of ours. */
+export function placeCategoryLabel(v: unknown): string {
+  return isPlaceCategory(v) ? PLACE_CATEGORIES[v] : '';
+}
 
 export interface CityPostDetails {
   category?: PlaceCategory;
@@ -57,15 +68,6 @@ export function canPostToCity(slug: string): boolean {
   return diasporaCityBySlug(slug) != null;
 }
 
-/** Plain text: no control or invisible characters, tidy spacing, at most one blank line in a row. */
-function cleanText(v: unknown, multiline: boolean): string {
-  if (typeof v !== 'string') return '';
-  let s = v.replace(/\r\n?/g, '\n').replace(/[​-‍⁠﻿]/g, '');
-  s = s.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '');
-  if (!multiline) return s.replace(/\s+/g, ' ').trim();
-  return s.split('\n').map((line) => line.replace(/[ \t]+/g, ' ').trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-}
-
 /** '' for none, the tidied address for a web link, null for anything else. */
 export function cleanLink(v: unknown): string | null {
   if (v == null || v === '') return '';
@@ -77,7 +79,11 @@ export function cleanLink(v: unknown): string | null {
   try {
     const url = new URL(withScheme);
     if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
-    if (!url.hostname.includes('.')) return null;
+    // "https://onnepal.com@evil.example/" reads as one site and leads to another.
+    if (url.username || url.password) return null;
+    // A named site: no bare IP addresses, no single-label or malformed hosts.
+    const labels = url.hostname.split('.');
+    if (labels.length < 2 || labels.some((l) => !l) || !/^([a-z]{2,}|xn--[a-z0-9-]+)$/i.test(labels[labels.length - 1])) return null;
     return url.href.length > MAX_LINK ? null : url.href;
   } catch {
     return null;
@@ -128,19 +134,19 @@ export function cleanCityPost(raw: Record<string, unknown>, today: string): Resu
 
   if (kind === 'place') {
     const title = cleanText(raw.title, false);
-    if (title.length < 2 || title.length > 80) return no('Give the place its name, 2 to 80 characters.');
-    if (typeof raw.category !== 'string' || !(raw.category in PLACE_CATEGORIES)) return no('Choose the kind of place.');
+    if (title.length < 2 || title.length > 80 || !hasWords(title)) return no('Give the place its name, 2 to 80 characters.');
+    if (!isPlaceCategory(raw.category)) return no('Choose the kind of place.');
     const address = cleanText(raw.address, false);
     if (address.length > 160) return no('Keep the address to 160 characters.');
     const link = cleanLink(raw.link);
     if (link == null) return no('That link is not a web address. Leave it out or paste one that starts with https://');
     if (body.length > MAX_NOTE) return no(`Keep the note to at most ${MAX_NOTE} characters.`);
-    return { ok: true, value: { kind, parentId: null, title, body, details: { category: raw.category as PlaceCategory, ...(address ? { address } : {}), ...(link ? { link } : {}) } } };
+    return { ok: true, value: { kind, parentId: null, title, body, details: { category: raw.category, ...(address ? { address } : {}), ...(link ? { link } : {}) } } };
   }
 
   if (kind === 'event') {
     const title = cleanText(raw.title, false);
-    if (title.length < 3 || title.length > 100) return no('Give the event a title of 3 to 100 characters.');
+    if (title.length < 3 || title.length > 100 || !hasWords(title)) return no('Give the event a title of 3 to 100 characters.');
     const date = typeof raw.date === 'string' ? raw.date.trim() : '';
     const day = dayNumber(date);
     if (day == null) return no('Choose the date of the event.');
@@ -160,6 +166,7 @@ export function cleanCityPost(raw: Record<string, unknown>, today: string): Resu
   if (kind === 'answer' && !parentId) return no('Say which question you are answering.');
   const [min, max] = kind === 'tip' ? [10, MAX_TIP] : kind === 'question' ? [10, MAX_QUESTION] : [2, MAX_ANSWER];
   if (body.length < min) return no(`Write at least ${min} characters.`);
+  if (!hasWords(body)) return no('Write it in words.');
   if (body.length > max) return no(`Keep it to at most ${max} characters.`);
   return { ok: true, value: { kind, parentId, title: '', body, details: {} } };
 }
@@ -181,6 +188,20 @@ export function groupCityPosts(posts: CityPost[], today: string): CityBoard {
     tips: of('tip').sort((a, b) => b.createdAt - a.createdAt),
     questions: of('question').sort((a, b) => b.createdAt - a.createdAt).map((q) => ({ ...q, answers: answers.filter((a) => a.parentId === q.id) })),
   };
+}
+
+/**
+ * An answer is listed only with its question: when a question is withdrawn
+ * or taken down, the answers under it go from the public list as well.
+ */
+export function dropOrphanAnswers<T extends { id: string; kind: CityPostKind; parentId: string | null }>(posts: T[]): T[] {
+  const questions = new Set(posts.filter((p) => p.kind === 'question').map((p) => p.id));
+  return posts.filter((p) => p.kind !== 'answer' || (p.parentId != null && questions.has(p.parentId)));
+}
+
+/** A display name that could pass for the site, a mission or an authority: shown with a warning in the review queue. */
+export function looksOfficial(name: string): boolean {
+  return /on\s*nepal|embassy|consulate|official|admin|moderator|government|ministry/i.test(name);
 }
 
 /** What a post is called in a list or a notification. */
