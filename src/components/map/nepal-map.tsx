@@ -13,11 +13,14 @@ import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 import { MapSpotlight } from './map-spotlight';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
+import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
 const STORAGE_KEY = 'onnepal-map-state';
 const LIVE_TTL_MS = 10 * 60_000;
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
-const PANEL_OPTIONS = OVERLAYS.map(({ key, label, group, legend, color, dataPage }) => ({ key, label, group, legend, color, dataPage }));
+const PANEL_OPTIONS = OVERLAYS.map(({ key, label, group, legend, color, icon, dataPage }) => ({ key, label, group, legend, color, icon, dataPage }));
+/** Icons are drawn at three times their shown size, so they stay sharp on dense screens. */
+const ICON_SCALE = 3;
 // Keep people on the part of the world our basemap covers.
 // Tall on purpose: on a narrow phone, fitting Nepal's width shows about 14° of
 // latitude, and a tighter limit would force the zoom in and cut the country off.
@@ -224,6 +227,16 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           map.resize();
           map.fitBounds(fitTo, { padding: fitPadding(), animate: false });
         }
+        // Our marker icons (summit, hospital, clinic, fire) are handed to the map
+        // here; the listener covers any the style asks for before they arrive.
+        const addIcon = (id: string) => {
+          if (!isMapIcon(id) || !map || map.hasImage(id)) return;
+          const img = new Image();
+          img.onload = () => { if (!cancelled && map && !map.hasImage(id)) map.addImage(id, img, { pixelRatio: ICON_SCALE }); };
+          img.src = iconDataUrl(id, ICON_SCALE);
+        };
+        Object.keys(MAP_ICONS).forEach(addIcon);
+        map.on('styleimagemissing', (e) => addIcon(e.id));
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         for (const o of OVERLAYS) {

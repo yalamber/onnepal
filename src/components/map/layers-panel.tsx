@@ -2,6 +2,7 @@
 
 import { Layers, X } from 'lucide-react';
 import type { BaseKey, OverlayKey } from '@/lib/map/hash';
+import { iconDataUrl, type MapIconId } from '@/lib/map/icons';
 
 export interface OverlayOption {
   key: OverlayKey;
@@ -9,6 +10,7 @@ export interface OverlayOption {
   group: string;
   legend: string;
   color?: string;
+  icon?: MapIconId;
   dataPage?: string;
 }
 
@@ -82,7 +84,10 @@ export function LayersPanel(props: {
                     onChange={(e) => props.onToggle(o.key, e.target.checked)}
                   />
                   <span>
-                    {o.color && <i className="nmap-swatch" style={{ background: o.color }} aria-hidden="true" />}
+                    {o.icon
+                      // eslint-disable-next-line @next/next/no-img-element -- a 16 px inline SVG, nothing to optimise
+                      ? <img className="nmap-swatch-icon" src={iconDataUrl(o.icon, 2)} width={16} height={16} alt="" />
+                      : o.color && <i className="nmap-swatch" style={{ background: o.color }} aria-hidden="true" />}
                     {o.label}
                     <small>
                       {props.failed.includes(o.key)
