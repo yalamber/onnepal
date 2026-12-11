@@ -28,6 +28,8 @@ export default function Error({
 
   return (
     <main className="min-h-[60vh] flex items-center justify-center p-8">
+      {/* Served with status 200, so keep it out of search results. */}
+      <meta name="robots" content="noindex" />
       <div className="max-w-md text-center">
         <p className="t-eyebrow justify-center mb-4"><span className="dot" /> something broke</p>
         <h1 className="t-display" style={{ fontSize: 40 }}>

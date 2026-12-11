@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { CityPostForm } from '@/components/city/city-post-form';
 import { CITY_POST_KINDS, type CityPostKind } from '@/lib/city-posts';
-import { diasporaCityBySlug } from '@/lib/nepal-cities';
+import { NEPAL_CITIES, diasporaCityBySlug } from '@/lib/nepal-cities';
 
 export const metadata: Metadata = {
   title: 'Post to a city page',
@@ -17,7 +18,8 @@ export default async function CityPostPage({
   const { kind, to } = await searchParams;
   const city = diasporaCityBySlug(slug);
 
-  // Returned, not thrown: vinext turns a thrown notFound() into a 500.
+  // A city we have no page for is a 404; a Nepal city has a page but takes no posts.
+  if (!city && !NEPAL_CITIES.some((c) => c.slug === slug)) notFound();
   if (!city) {
     return (
       <main>
