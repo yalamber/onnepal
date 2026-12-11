@@ -640,6 +640,96 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Shivapuri_peak_viewpoint,_18_May_2019.jpg"
+  },
+  "lumthi-to-simikot": {
+   "key": "photos/treks/lumthi-to-simikot-4067c2",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Simikot, Humla",
+   "author": "Bajraniraj",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Simikot_N.jpg"
+  },
+  "dhorpatan-trek": {
+   "key": "photos/treks/dhorpatan-trek-65e97f",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Dhorpatan plateau",
+   "author": "Ratish Jung Subedi",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Plateau_of_Dhorpatan,Dhorpatan_Hunting_Reserve.jpg"
+  },
+  "nar-phu-valley-trek": {
+   "key": "photos/treks/nar-phu-valley-trek-8dc786",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Kang La pass, 5,320 m",
+   "author": "Thapaliyashreeram",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kang_La_Pass.jpg"
+  },
+  "jugal-himal": {
+   "key": "photos/treks/jugal-himal-2e7137",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Phurbi Chhyachu, Jugal Himal, from Panch Pokhari",
+   "author": "Suman greenheart",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jugal_Himal_Nepal.jpg"
+  },
+  "ganesh-himal-trail": {
+   "key": "photos/treks/ganesh-himal-trail-9ec9c7",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Ganesh Himal",
+   "author": "Sherparinji",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ganesh_himal.JPG"
+  },
+  "tiuche-lake": {
+   "key": "photos/treks/tiuche-lake-114f0d",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Sunrise from Sikles",
+   "author": "Mithunkunwar9",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sikles-sunrise.jpg"
+  },
+  "kapuche-glacier-lake": {
+   "key": "photos/treks/kapuche-glacier-lake-d28347",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Kapuche Glacier Lake",
+   "author": "Sarojpandey",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kapuche_Glacier_Lake,_Nepal.jpg"
+  },
+  "somdang-to-syabru-bensi": {
+   "key": "photos/treks/somdang-to-syabru-bensi-e2a6fe",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Syabrubesi",
+   "author": "Rameshjarvis",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Settlements_at_Syabrubesi,_Langtang.JPG"
+  },
+  "phematang-yangle-kharka": {
+   "key": "photos/treks/phematang-yangle-kharka-0dc88f",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Yangle Kharka",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Yangle_Kharka_in_October_2013._-_panoramio.jpg"
   }
  },
  "cities": {
@@ -1422,6 +1512,46 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Dallas_Skyline_with_Arts_District.jpg"
+  },
+  "dhangadhi": {
+   "key": "photos/cities/dhangadhi-adbcf3",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The market in Dhangadhi",
+   "author": "Jarinnp",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Market_of_Dhangadhi.jpg"
+  },
+  "tulsipur": {
+   "key": "photos/cities/tulsipur-cd863b",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Gaurigaun Lake, Tulsipur",
+   "author": "Jhaggu Bhandari",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaurigaun_Lake_Tulsipur.jpg"
+  },
+  "birtamod": {
+   "key": "photos/cities/birtamod-fe3123",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Muktinath Chowk, Birtamod",
+   "author": "गणेश कक्षे",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Muktinath_Chowk,_Birtamod.jpg"
+  },
+  "kapilvastu": {
+   "key": "photos/cities/kapilvastu-9f90a6",
+   "w": 1600,
+   "h": 900,
+   "caption": "The ruins of Tilaurakot, Kapilvastu",
+   "author": "Sabina Bajracharya",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tilaurakot,_Kapilvastu_Ancient_Shakya_Capital_01.jpg"
   }
  }
 }

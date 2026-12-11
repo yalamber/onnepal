@@ -32,7 +32,8 @@ const PICKS = 'scripts/photos/picks.json';
 const OUT = 'src/lib/photos/index.json';
 const BUCKET = 'onnepal-images';
 
-type Pick = string | { file: string; caption?: string; author?: string };
+// "named": the place name the file's own title or description gives, for photos found by find-by-name.ts (no camera position).
+type Pick = string | { file: string; caption?: string; author?: string; named?: string };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url: string): Promise<Response> {
