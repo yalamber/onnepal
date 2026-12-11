@@ -222,3 +222,109 @@ describe('cycleStep', () => {
     expect(cycleStep({ ...base, mode: 'paused', shownAt: 0 })).toBe('wait');
   });
 });
+
+describe('air and weather cards', () => {
+  type F = { day: string; code: number; maxC: number; minC: number; rainPct: number | null; rainMm?: number; snowCm?: number };
+  const place = (slug: string, name: string, over: Record<string, unknown> = {}) => ({
+    slug, name, lat: 27.7, lon: 85.3, tempC: 15, weatherCode: 1, aqi: 40, pm25: 10, forecast: [] as F[], ...over,
+  });
+  const day = (offset: number) => new Date(NOW + (5 * 60 + 45) * 60_000 + offset * 24 * H).toISOString().slice(0, 10);
+  const build = (places: ReturnType<typeof place>[], fetchedAt = NOW - H, now = NOW) =>
+    buildSpotlights({ quakes: [], hotspots: [], news: [], voices: [], weather: { places, fetchedAt } }, now);
+
+  test('the two towns with the worst air, if it is unhealthy for anyone', () => {
+    const spots = build([
+      place('kathmandu', 'Kathmandu', { aqi: 185, pm25: 92.4 }),
+      place('birgunj', 'Birgunj', { aqi: 230, pm25: 140 }),
+      place('janakpur', 'Janakpur', { aqi: 160 }),
+      place('pokhara', 'Pokhara', { aqi: 120 }),
+      place('jumla', 'Jumla', { aqi: 30 }),
+    ]).filter((s) => s.kind === 'air');
+    expect(spots.map((s) => s.title)).toEqual(['Very unhealthy air in Birgunj', 'Unhealthy air in Kathmandu']);
+    expect(spots[0]).toMatchObject({ label: 'Air quality', href: '/data/air', timeMs: NOW - H });
+    // The other unhealthy towns are named once, on the first card, the second card's town included.
+    expect(spots[0].detail).toBe('US AQI 230, a modelled estimate. Also unhealthy: Kathmandu, Janakpur.');
+    expect(spots[1].detail).toBe('US AQI 185, a modelled estimate.');
+  });
+  test('air that only troubles sensitive groups is named so; clean air makes no card', () => {
+    expect(build([place('pokhara', 'Pokhara', { aqi: 120, pm25: null })])[0]).toMatchObject({
+      title: 'Air unhealthy for sensitive groups in Pokhara', detail: 'US AQI 120, a modelled estimate.',
+    });
+    expect(build([place('pokhara', 'Pokhara', { aqi: 90 })])).toEqual([]);
+  });
+  test('the US AQI categories at their edges', () => {
+    const title = (aqi: number) => build([place('pokhara', 'Pokhara', { aqi })])[0]?.title ?? null;
+    expect([title(100), title(101), title(150), title(151), title(200), title(201), title(300), title(301)]).toEqual([
+      null, 'Air unhealthy for sensitive groups in Pokhara', 'Air unhealthy for sensitive groups in Pokhara',
+      'Unhealthy air in Pokhara', 'Unhealthy air in Pokhara', 'Very unhealthy air in Pokhara', 'Very unhealthy air in Pokhara', 'Hazardous air in Pokhara',
+    ]);
+  });
+  test('"and N more" when many towns are unhealthy', () => {
+    const towns = ['kathmandu', 'pokhara', 'birgunj', 'janakpur', 'nepalgunj', 'ilam', 'butwal'];
+    const [first] = build(towns.map((t, i) => place(t, t, { aqi: 200 - i })));
+    expect(first.detail).toBe('US AQI 200, a modelled estimate. Also unhealthy: pokhara, birgunj, janakpur and 3 more.');
+  });
+  test('old readings are not "now"', () => {
+    expect(build([place('kathmandu', 'Kathmandu', { aqi: 185 })], NOW - 7 * H)).toEqual([]);
+  });
+  test('the most severe weather of the next three days at each town, as a forecast', () => {
+    const spots = build([
+      place('pokhara', 'Pokhara', { forecast: [{ day: day(0), code: 3, maxC: 20, minC: 9, rainPct: 10 }, { day: day(1), code: 65, maxC: 18, minC: 10, rainPct: 80, rainMm: 70 }, { day: day(2), code: 95, maxC: 22, minC: 12, rainPct: 70 }] }),
+      place('namche-bazaar', 'Namche Bazaar', { forecast: [{ day: day(0), code: 75, maxC: -2, minC: -12, rainPct: 60, snowCm: 25 }] }),
+      place('janakpur', 'Janakpur', { forecast: [{ day: day(0), code: 45, maxC: 13, minC: 8, rainPct: 0 }] }),
+      place('kathmandu', 'Kathmandu', { forecast: [{ day: day(0), code: 45, maxC: 13, minC: 3, rainPct: 0 }] }), // not lowland: no cold card
+      place('nepalgunj', 'Nepalgunj', { forecast: [{ day: day(3), code: 99, maxC: 30, minC: 20, rainPct: 90 }] }), // too far ahead
+    ]).filter((s) => s.kind === 'weather');
+    // Most severe first; between equals, the sooner one.
+    expect(spots.map((s) => s.title)).toEqual([
+      'Heavy snow likely in Namche Bazaar today',
+      'Heavy rain likely in Pokhara tomorrow',
+      'Cold day in Janakpur today: a high of only 13°C',
+    ]);
+    expect(spots[1]).toMatchObject({ label: 'Weather forecast', href: '/data/weather', detail: 'About 70 mm of rain expected (80% chance). A forecast, not an official warning.' });
+    expect(spots[0].detail).toBe('About 25 cm of snow expected (60% chance). A forecast, not an official warning.');
+    expect(spots[2].detail).toBe('A forecast, not an official warning.');
+  });
+  test('heat, hail and the day named after tomorrow', () => {
+    const [hot] = build([place('nepalgunj', 'Nepalgunj', { forecast: [{ day: day(0), code: 0, maxC: 42, minC: 28, rainPct: 0 }] })]);
+    expect(hot.title).toBe('Very hot in Nepalgunj today: up to 42°C');
+    const [hail] = build([place('ilam', 'Ilam', { forecast: [{ day: day(0), code: 1, maxC: 20, minC: 10, rainPct: 0 }, { day: day(1), code: 1, maxC: 20, minC: 10, rainPct: 0 }, { day: day(2), code: 96, maxC: 20, minC: 10, rainPct: 70 }] })]);
+    const weekday = new Date(`${day(2)}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+    expect(hail.title).toBe(`Thunderstorms with hail likely in Ilam on ${weekday}`);
+  });
+  test('rain the forecast is unsure of makes no card; an old forecast makes none', () => {
+    expect(build([place('pokhara', 'Pokhara', { forecast: [{ day: day(0), code: 65, maxC: 18, minC: 10, rainPct: 30 }] })])).toEqual([]);
+    expect(build([place('pokhara', 'Pokhara', { forecast: [{ day: day(0), code: 65, maxC: 18, minC: 10, rainPct: 90, rainMm: 80 }] })], NOW - 31 * H)).toEqual([]);
+  });
+  test('"heavy" needs the amount, not just the weather code; "likely" needs a known chance', () => {
+    expect(build([place('dhangadhi', 'Dhangadhi', { forecast: [{ day: day(0), code: 82, maxC: 24, minC: 12, rainPct: 73, rainMm: 6 }] })])).toEqual([]);
+    expect(build([place('pokhara', 'Pokhara', { forecast: [{ day: day(0), code: 95, maxC: 24, minC: 12, rainPct: null, rainMm: 80 }] })])).toEqual([]);
+  });
+  test('plain snow where snow is routine makes no card', () => {
+    expect(build([place('namche-bazaar', 'Namche Bazaar', { forecast: [{ day: day(0), code: 73, maxC: -2, minC: -12, rainPct: 80, snowCm: 5 }] })])).toEqual([]);
+    expect(build([place('jumla', 'Jumla', { forecast: [{ day: day(0), code: 73, maxC: 2, minC: -6, rainPct: 80, snowCm: 5 }] })])[0].title).toBe('Snow likely in Jumla today');
+  });
+  test('from 6 pm in Nepal, "today" is left out', () => {
+    const wet = (d: number) => ({ day: day(d), code: 65, maxC: 18, minC: 10, rainPct: 90, rainMm: 80 });
+    const evening = Date.UTC(2026, 11, 11, 12, 30); // 18:15 in Kathmandu
+    const dayOf = (ms: number, off: number) => new Date(ms + (5 * 60 + 45) * 60_000 + off * 24 * H).toISOString().slice(0, 10);
+    const p = place('pokhara', 'Pokhara', { forecast: [{ ...wet(0), day: dayOf(evening, 0) }] });
+    expect(build([p], evening - H, evening)).toEqual([]);
+    const q = place('pokhara', 'Pokhara', { forecast: [{ ...wet(0), day: dayOf(evening, 0) }, { ...wet(1), day: dayOf(evening, 1) }] });
+    expect(build([q], evening - H, evening)[0].title).toBe('Heavy rain likely in Pokhara tomorrow');
+  });
+  test('broken weather data costs only the air and weather cards', () => {
+    const quake = { id: 'q', mag: 4.5, place: 'x', timeMs: NOW - H, lat: 28, lon: 84 };
+    const spots = buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], weather: { places: [{ slug: 'x', name: 'X', lat: 27, lon: 85, aqi: null, pm25: null } as never], fetchedAt: NOW } }, NOW);
+    expect(spots.map((s) => s.kind)).toEqual(['quake']);
+    expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], weather: { places: undefined as never, fetchedAt: NOW } }, NOW)).toHaveLength(1);
+  });
+  test('at most two air cards and three weather cards', () => {
+    const many = Array.from({ length: 6 }, (_, i) => place(['kathmandu', 'pokhara', 'birgunj', 'janakpur', 'nepalgunj', 'ilam'][i], `T${i}`, {
+      aqi: 200 - i, forecast: [{ day: day(0), code: 95, maxC: 25, minC: 15, rainPct: 80 }],
+    }));
+    const spots = build(many);
+    expect(spots.filter((s) => s.kind === 'air')).toHaveLength(2);
+    expect(spots.filter((s) => s.kind === 'weather')).toHaveLength(3);
+  });
+});

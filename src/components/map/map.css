@@ -99,11 +99,16 @@
 }
 
 /* "Happening now" on the homepage map: dots, and one card at a time (map-spotlight.tsx). */
-.nmap { --spot-quake: var(--crimson-700); --spot-fire: var(--saffron-600); --spot-news: var(--teal-700); --spot-voice: var(--evergreen-700); }
+.nmap {
+  --spot-quake: var(--crimson-700); --spot-fire: var(--saffron-600); --spot-news: var(--teal-700); --spot-voice: var(--evergreen-700);
+  --spot-air: #6b5b8c; /* haze */ --spot-weather: #2f6ea8; /* sky */
+}
 .spot-dot, .spot-card { --spot: var(--spot-news); }
 .spot-dot[data-kind='quake'], .spot-card[data-kind='quake'] { --spot: var(--spot-quake); }
 .spot-dot[data-kind='fire'], .spot-card[data-kind='fire'] { --spot: var(--spot-fire); }
 .spot-dot[data-kind='voice'], .spot-card[data-kind='voice'] { --spot: var(--spot-voice); }
+.spot-dot[data-kind='air'], .spot-card[data-kind='air'] { --spot: var(--spot-air); }
+.spot-dot[data-kind='weather'], .spot-card[data-kind='weather'] { --spot: var(--spot-weather); }
 
 .spot-dot {
   width: 16px; height: 16px; padding: 0; border-radius: 50%; cursor: pointer;

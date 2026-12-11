@@ -242,5 +242,6 @@ export function aqiLabel(aqi: number): { label: string; tone: 'good' | 'moderate
   if (aqi <= 100) return { label: 'Moderate', tone: 'moderate' };
   if (aqi <= 150) return { label: 'Unhealthy (sensitive)', tone: 'bad' };
   if (aqi <= 200) return { label: 'Unhealthy', tone: 'bad' };
+  if (aqi <= 300) return { label: 'Very unhealthy', tone: 'bad' };
   return { label: 'Hazardous', tone: 'bad' };
 }

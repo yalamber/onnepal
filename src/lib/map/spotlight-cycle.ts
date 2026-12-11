@@ -4,7 +4,7 @@
  * from `spotlight.ts` so the town tables stay on the server.
  */
 
-export type SpotKind = 'quake' | 'fire' | 'news' | 'voice';
+export type SpotKind = 'quake' | 'fire' | 'news' | 'voice' | 'air' | 'weather';
 
 export interface Spotlight {
   id: string;

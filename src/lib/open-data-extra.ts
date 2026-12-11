@@ -269,6 +269,10 @@ export interface ForecastDay {
   maxC: number;
   minC: number;
   rainPct: number | null;
+  /** Total rain (and melted snow) for the day, mm; absent in snapshots from before it was fetched. */
+  rainMm?: number;
+  /** New snow for the day, cm. */
+  snowCm?: number;
 }
 
 export interface PlaceWeather {
@@ -308,7 +312,12 @@ export function parseNepalWeather(places: Place[], wx: unknown, aq: unknown): Pl
       const minC = num(d.temperature_2m_min?.[j]);
       const code = num(d.weather_code?.[j]);
       if (typeof day !== 'string' || maxC == null || minC == null || code == null) return;
-      forecast.push({ day, code, maxC: Math.round(maxC), minC: Math.round(minC), rainPct: num(d.precipitation_probability_max?.[j]) });
+      const rainMm = num(d.precipitation_sum?.[j]);
+      const snowCm = num(d.snowfall_sum?.[j]);
+      forecast.push({
+        day, code, maxC: Math.round(maxC), minC: Math.round(minC), rainPct: num(d.precipitation_probability_max?.[j]),
+        ...(rainMm != null ? { rainMm: Math.round(rainMm) } : {}), ...(snowCm != null ? { snowCm: Math.round(snowCm) } : {}),
+      });
     });
     const t = num(w?.current?.temperature_2m);
     const aqi = num(a?.us_aqi);
@@ -332,7 +341,7 @@ export async function fetchNepalWeather(places: Place[] = WEATHER_PLACES): Promi
   const lon = places.map((p) => p.lon).join(',');
   try {
     const [wxRes, aqRes] = await Promise.all([
-      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=Asia%2FKathmandu`, withTimeout()),
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum&forecast_days=7&timezone=Asia%2FKathmandu`, withTimeout()),
       fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5&timezone=Asia%2FKathmandu`, withTimeout()).catch(() => null),
     ]);
     if (!wxRes.ok) throw new Error(`open-meteo forecast ${wxRes.status}`);
