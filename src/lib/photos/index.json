@@ -1,6 +1,657 @@
 {
  "built": "2026-12-11",
- "treks": {},
+ "treks": {
+  "annapurna-circuit": {
+   "key": "photos/treks/annapurna-circuit-4e077b",
+   "w": 1600,
+   "h": 1068,
+   "caption": "Mountain seen from the road to Dhumba",
+   "author": "Iceshra",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mountain_seen_from_the_road_to_Dhumba.jpg"
+  },
+  "upper-dolpo-circuit": {
+   "key": "photos/treks/upper-dolpo-circuit-72754f",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Phoksundo Lake",
+   "author": "Mala Deep Upadhaya",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Phoksundo_Lake_at_it's_Serenity.jpg"
+  },
+  "jomsom-to-dolpo": {
+   "key": "photos/treks/jomsom-to-dolpo-922c31",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The Kali Gandaki valley near Jomsom",
+   "author": "Arne Hückelheim",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gandaki.JPG"
+  },
+  "manaslu-circuit": {
+   "key": "photos/treks/manaslu-circuit-f78c64",
+   "w": 1600,
+   "h": 1068,
+   "caption": "Manaslu range",
+   "author": "Samdesherpa",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Manaslu_range.jpg"
+  },
+  "dhaulagiri-trek": {
+   "key": "photos/treks/dhaulagiri-trek-ee9201",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Darbang, on the Myagdi river",
+   "author": "monash",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Darbang_-_panoramio_-_monash.jpg"
+  },
+  "kanchendjunga-1-suketar-base-camp": {
+   "key": "photos/treks/kanchendjunga-1-suketar-base-camp-394c19",
+   "w": 1600,
+   "h": 1064,
+   "caption": "Suketar village",
+   "author": "Kogo",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Suketar_village.jpg"
+  },
+  "three-passes-trek": {
+   "key": "photos/treks/three-passes-trek-b03afe",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Ama Dablam, between Phortse and Pangboche",
+   "author": "Faj2323",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:120405-018_Ama_Dablam,_Phortse-Pangboche.jpg"
+  },
+  "piplang-to-siraanchaur": {
+   "key": "photos/treks/piplang-to-siraanchaur-2f5585",
+   "w": 1600,
+   "h": 1071,
+   "caption": "The one main street of a village on the trail",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Only_one_main_street_in_this_town._-_panoramio.jpg"
+  },
+  "kanchendjunga-2-taplejung-base-camp": {
+   "key": "photos/treks/kanchendjunga-2-taplejung-base-camp-47fb16",
+   "w": 1600,
+   "h": 1064,
+   "caption": "Gimmigela Chuli",
+   "author": "Kogo",
+   "licence": "CC BY-SA 3.0 de",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Gimmigela_Chuli.jpg"
+  },
+  "dhorpatan-trek": {
+   "key": "photos/treks/dhorpatan-trek-3fe2d0",
+   "w": 1600,
+   "h": 1067,
+   "caption": "On the Dhorpatan trek",
+   "author": "Nabarajraut",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Encourage_to_be_there.jpg"
+  },
+  "khanigaon-to-chharka-bhot": {
+   "key": "photos/treks/khanigaon-to-chharka-bhot-318c2a",
+   "w": 1600,
+   "h": 1071,
+   "caption": "The Chharka Khola valley, towards Dunai and Juphal",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Valley_Chharka_Khola,_which_leads_to_Dunai_and_Juphal._-_panoramio.jpg"
+  },
+  "saldang-to-chharka-bhot": {
+   "key": "photos/treks/saldang-to-chharka-bhot-e4f8d1",
+   "w": 1600,
+   "h": 1071,
+   "caption": "The path from Jhyarkoi La to the Lakkyan Khola valley",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_path_from_Jhyarkoi_La_to_valley_Lakkyan_Khola._-_panoramio.jpg"
+  },
+  "upper-mustang-trek": {
+   "key": "photos/treks/upper-mustang-trek-76caf3",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Gyakar, Upper Mustang",
+   "author": "Jmhullot",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:View_on_Gyakar.jpg"
+  },
+  "siraanchaur-to-bhijer": {
+   "key": "photos/treks/siraanchaur-to-bhijer-930897",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Descending from the Chyargo La",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Beginning_of_descent_from_the_pass_Chyargo_La._-_panoramio.jpg"
+  },
+  "sangda-la": {
+   "key": "photos/treks/sangda-la-c1c82b",
+   "w": 1600,
+   "h": 900,
+   "caption": "The view from Thiri",
+   "author": "Faj2323",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:160322-066_View_from_Thiri.jpg"
+  },
+  "ght-lower-trails": {
+   "key": "photos/treks/ght-lower-trails-e23bcf",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Morning at Yangle Kharka, 3,660 m",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Morning_in_Yangle_Kharka,_3660m,_BARUN_trekking_2013._-_panoramio.jpg"
+  },
+  "juphal-to-pelma": {
+   "key": "photos/treks/juphal-to-pelma-af1196",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Sight from Juphal",
+   "author": "::ErWin",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sight_from_Juphal.jpg"
+  },
+  "lumba-samba-pass": {
+   "key": "photos/treks/lumba-samba-pass-2b6f69",
+   "w": 1600,
+   "h": 900,
+   "caption": "Olangchung Gola, Nepal",
+   "author": "PankajTh",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Olangchung_Gola,_Nepal.jpg"
+  },
+  "tilicho-trek": {
+   "key": "photos/treks/tilicho-trek-32fb13",
+   "w": 1600,
+   "h": 1063,
+   "caption": "Tilicho Base Camp",
+   "author": "Solundir",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tilicho_Base_Camp.jpg"
+  },
+  "tashi-labsa-la": {
+   "key": "photos/treks/tashi-labsa-la-8079ed",
+   "w": 1600,
+   "h": 1063,
+   "caption": "Rolpa lake",
+   "author": "blackseav",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rolpa_lake_-_panoramio.jpg"
+  },
+  "naar-to-tange": {
+   "key": "photos/treks/naar-to-tange-b5882e",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Tangye, Upper Mustang",
+   "author": "Patricia Sauer",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:ACAP_Upper_Mustang_Tangye.jpg"
+  },
+  "tilman-s-pass": {
+   "key": "photos/treks/tilman-s-pass-5d6640",
+   "w": 1600,
+   "h": 1068,
+   "caption": "Panch Pokhari",
+   "author": "Shiwakotibags",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Panch_pokhari.jpg"
+  },
+  "everest-base-camp-trek": {
+   "key": "photos/treks/everest-base-camp-trek-a5656c",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Tengboche from Phortse",
+   "author": "Sumita Roy Dutta",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:View_of_Tengboche_from_Phortse_on_the_way_to_Pheriche_Nepal.jpg"
+  },
+  "makalu-base-camp-trek-with-arun-valley": {
+   "key": "photos/treks/makalu-base-camp-trek-with-arun-valley-f6f0f7",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Num village",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Num_in_October_2013._The_end_of_the_Barun_trekking._-_panoramio.jpg"
+  },
+  "mera-peak-trek-via-zatrw-la": {
+   "key": "photos/treks/mera-peak-trek-via-zatrw-la-0c5e52",
+   "w": 1600,
+   "h": 1063,
+   "caption": "The Hongu Khola, near Mera Peak",
+   "author": "Александр Пушкин",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hongu_Khola._Mera_peak._-_panoramio.jpg"
+  },
+  "simikot-to-piplang": {
+   "key": "photos/treks/simikot-to-piplang-c22661",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The Karnali river",
+   "author": "Sherparinji",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karnali_river.JPG"
+  },
+  "ghorepani-poon-hill-trek": {
+   "key": "photos/treks/ghorepani-poon-hill-trek-bc578d",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Ghandruk, with Annapurna South",
+   "author": "Bijaya2043",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ghandruk_(1).JPG"
+  },
+  "chitwan-chepang-hills-trail": {
+   "key": "photos/treks/chitwan-chepang-hills-trail-b087e3",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Trishuli river",
+   "author": "Neil Satyam",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:River_Trishuli_-_panoramio.jpg"
+  },
+  "helambu-trek": {
+   "key": "photos/treks/helambu-trek-acc3d1",
+   "w": 1600,
+   "h": 741,
+   "caption": "Hills on the Helambu trek",
+   "author": "Sergey Pesterev",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rhythm_of_the_mountains.jpg"
+  },
+  "tama-koshi-2-bhote-koshi": {
+   "key": "photos/treks/tama-koshi-2-bhote-koshi-13a389",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Bhote Koshi river",
+   "author": "Hiroki Ogawa",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bhote_Kosi_River_Nepal_-_panoramio.jpg"
+  },
+  "puwa-to-talphi": {
+   "key": "photos/treks/puwa-to-talphi-cabe46",
+   "w": 1600,
+   "h": 1071,
+   "caption": "A bridge on the trail",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_bridge_was_built_without_the_help_of_sponsors._-_panoramio.jpg"
+  },
+  "gosainkunda-trek": {
+   "key": "photos/treks/gosainkunda-trek-039506",
+   "w": 1600,
+   "h": 964,
+   "caption": "Morning in Langtang",
+   "author": "Q-lieb-in",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Morning_in_Langtang.jpg"
+  },
+  "tsum-valley-trek": {
+   "key": "photos/treks/tsum-valley-trek-fa9482",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Tsum Valley",
+   "author": "Tsephu",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tsum_Valley.jpg"
+  },
+  "dudh-pokhari-lake": {
+   "key": "photos/treks/dudh-pokhari-lake-983637",
+   "w": 1600,
+   "h": 1070,
+   "caption": "Timang village",
+   "author": "Solundir",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Timang_village.jpg"
+  },
+  "dudh-kund": {
+   "key": "photos/treks/dudh-kund-c2bdab",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Taksindu stupa",
+   "author": "Sumita Roy Dutta",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Taksindu_on_the_way_to_Everest_Base_camp_trek_2015_IMG_4760.jpg"
+  },
+  "langtang-trek": {
+   "key": "photos/treks/langtang-trek-fd83d5",
+   "w": 1600,
+   "h": 1068,
+   "caption": "A stream at Bamboo, Langtang",
+   "author": "Sheikh Izham from Malaysia",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Bamboo_Langtang_(26805436911).jpg"
+  },
+  "mardi-himal-trek": {
+   "key": "photos/treks/mardi-himal-trek-0cd331",
+   "w": 1600,
+   "h": 1063,
+   "caption": "Machhapuchhre at dawn",
+   "author": "Manuel Velazquez",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:AMANECIENDO_EN_EL_MACHHAPUCCHARE_DESDE_LANDRUK_-_panoramio.jpg"
+  },
+  "miristi-khola": {
+   "key": "photos/treks/miristi-khola-3cd5fd",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Annapurna above the Miristi Khola valley",
+   "author": "Александр Пушкин archived https://web.archive.org/web/20161103000101/http://www…",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mt.Annapurna,_Miristi_Khola_valley_-_panoramio.jpg"
+  },
+  "kaigoan-to-sarkiwada": {
+   "key": "photos/treks/kaigoan-to-sarkiwada-3833fd",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Shree Bala Tripura Sundari temple, from afar",
+   "author": "Maladeep",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Far_view_of_Shree_Bala_Tripura_Sundari_Devi_Bhagawoti_Temple.jpg"
+  },
+  "gokyo-lakes-trek": {
+   "key": "photos/treks/gokyo-lakes-trek-f42793",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Gokyo Ri and Cho Oyu",
+   "author": "ambo kangaroo",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gokyo_Ri_and_Mt_Cho_Oyu_-_panoramio.jpg"
+  },
+  "surki-la": {
+   "key": "photos/treks/surki-la-4b1d29",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Kothe village from the trail above",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:4th_Day_hike._View_of_the_village_Kothe_from_the_top_pathway._-_panoramio.jpg"
+  },
+  "panggom-la": {
+   "key": "photos/treks/panggom-la-674ad5",
+   "w": 1600,
+   "h": 1098,
+   "caption": "Kharikhola",
+   "author": "Goutam1962",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kharikhola_view.jpg"
+  },
+  "bhijer-to-saidang": {
+   "key": "photos/treks/bhijer-to-saidang-78a914",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Bhijer",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bhijer._Each_house_is_a_fortress_to_protect_against_nature._-_panoramio.jpg"
+  },
+  "bhijer-to-shey": {
+   "key": "photos/treks/bhijer-to-shey-21ffc3",
+   "w": 1600,
+   "h": 1071,
+   "caption": "A chorten above Saldang",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saldang,_Nepal_-_panoramio.jpg"
+  },
+  "khaptda-trekking-trail": {
+   "key": "photos/treks/khaptda-trekking-trail-25871b",
+   "w": 1600,
+   "h": 1194,
+   "caption": "Khaptad National Park",
+   "author": "Dwellers",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Khaptadnationalpark.jpg"
+  },
+  "jharykoi-bhanjyang": {
+   "key": "photos/treks/jharykoi-bhanjyang-249d59",
+   "w": 1600,
+   "h": 1071,
+   "caption": "Up the river towards the Jhyarkoi La",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:We_go_up_along_the_river_to_the_pass_Jhyarkoi_La._-_panoramio.jpg"
+  },
+  "ekle-bhatti-to-jomsom": {
+   "key": "photos/treks/ekle-bhatti-to-jomsom-f05671",
+   "w": 1600,
+   "h": 900,
+   "caption": "A gompa in Jomsom",
+   "author": "Faj2323",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:160322-011_Gompa,_Jomsom.jpg"
+  },
+  "shivapuri-peak-chisapani": {
+   "key": "photos/treks/shivapuri-peak-chisapani-e9dda6",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The trail to Shivapuri peak",
+   "author": "Alexey Komarov",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shivapuri_peak_track,_Nepal,_18_May_2019_2.jpg"
+  },
+  "island-peak-trek": {
+   "key": "photos/treks/island-peak-trek-a197de",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Makalu from Island Peak",
+   "author": "mckaysavage [3]",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Makalu_from_Island_Peak.jpg"
+  },
+  "sundarijal-chisapani": {
+   "key": "photos/treks/sundarijal-chisapani-fef493",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Bagmati river at Sundarijal",
+   "author": "Punya",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bagmati_river,_Sundarijal_01.jpg"
+  },
+  "charikot-kuri-hiking-trail": {
+   "key": "photos/treks/charikot-kuri-hiking-trail-69e191",
+   "w": 1600,
+   "h": 1200,
+   "caption": "A village beneath the clouds",
+   "author": "Avi.zoetic",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Village_beneath_the_clouds.jpg"
+  },
+  "molung-pokhari": {
+   "key": "photos/treks/molung-pokhari-25d970",
+   "w": 1600,
+   "h": 1071,
+   "caption": "A pass at 4,475 m on the trail",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:BARUN_trekking,_pass_4475m,_GPS_are_accurate._-_panoramio.jpg"
+  },
+  "tamakoshi-valley": {
+   "key": "photos/treks/tamakoshi-valley-05d2d5",
+   "w": 1600,
+   "h": 1067,
+   "caption": "A waterfall near Chhyotchhyot",
+   "author": "Nammy Hang Kirat",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Waterfall_at_night_near_Chhyotchhyot_on_the_way_to_Lamabagar.jpg"
+  },
+  "sherpani-amphu-laptsa": {
+   "key": "photos/treks/sherpani-amphu-laptsa-3fc284",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Peaks on the Sherpani Col and Amphu Laptsa route",
+   "author": "McKay Savage from London, UK",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nepal_-_Sagamartha_Trek_-_231_-_Ama_Dablam_from_Chukkhung_(499181482).jpg"
+  },
+  "ganja-la": {
+   "key": "photos/treks/ganja-la-b33808",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The monastery at Kyanjin Gompa, Langtang",
+   "author": "Bcd4e6",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Monastery_in_Kyanjin_Gompa,_Langtang.jpg"
+  },
+  "annapurna-base-camp-trek": {
+   "key": "photos/treks/annapurna-base-camp-trek-9be53a",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The Annapurna Sanctuary",
+   "author": "Fpoylo",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Annapurna_2018_3.jpg"
+  },
+  "bhote-koshi-to-balephi-khola": {
+   "key": "photos/treks/bhote-koshi-to-balephi-khola-36b7f9",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Bhote Koshi gorge",
+   "author": "Neil Satyam",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bungy_Jumping_site_-_panoramio.jpg"
+  },
+  "chisapani-nagarkot": {
+   "key": "photos/treks/chisapani-nagarkot-579eca",
+   "w": 1600,
+   "h": 1187,
+   "caption": "The Himalaya seen from the trail",
+   "author": "Carlosdfox",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Himalayas_seen_on_the_panoramic_hiking_trail.jpg"
+  },
+  "makalu-basecamp": {
+   "key": "photos/treks/makalu-basecamp-0512df",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Makalu",
+   "author": "Indra Rai",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Makalu_10039.JPG"
+  },
+  "mendokiin-la-to-shey": {
+   "key": "photos/treks/mendokiin-la-to-shey-7ca5dd",
+   "w": 1600,
+   "h": 1071,
+   "caption": "A chorten at Saldang",
+   "author": "Sergey Pashko",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saldang,_Nepal_-_panoramio_(1).jpg"
+  },
+  "lamidada-to-thorthali": {
+   "key": "photos/treks/lamidada-to-thorthali-184100",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Kalinchowk",
+   "author": "Wang Lama Humla",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kalinchowk1.jpg"
+  },
+  "lespar-mohare-danda": {
+   "key": "photos/treks/lespar-mohare-danda-d4bf22",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Mohare Danda, 3,300 m",
+   "author": "Nabarajg",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mohare_Dada.JPG"
+  },
+  "nangi-mohare-danda": {
+   "key": "photos/treks/nangi-mohare-danda-e08e5d",
+   "w": 1600,
+   "h": 1243,
+   "caption": "Dhaulagiri I from Nangi",
+   "author": "Ananda Raj Devkota",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dhaulagiri_I_Nagi.JPG"
+  },
+  "ice-lake-trek": {
+   "key": "photos/treks/ice-lake-trek-a7d868",
+   "w": 1600,
+   "h": 1067,
+   "caption": "Braga and Annapurna II",
+   "author": "Greg Willis from Denver, CO, usa",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bragha,_Annapurna2_(4520840799).jpg"
+  },
+  "nangi-gumba-shivapuri-peak": {
+   "key": "photos/treks/nangi-gumba-shivapuri-peak-513123",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The viewpoint on Shivapuri peak",
+   "author": "Alexey Komarov",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Shivapuri_peak_viewpoint,_18_May_2019.jpg"
+  }
+ },
  "cities": {
   "pokhara": {
    "key": "photos/cities/pokhara-00015b",

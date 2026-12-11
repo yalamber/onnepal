@@ -234,5 +234,232 @@
   "file": "File:Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg",
   "caption": "Melbourne's centre from the Shrine of Remembrance"
  },
- "city:dallas": "File:Dallas Skyline with Arts District.jpg"
+ "city:dallas": "File:Dallas Skyline with Arts District.jpg",
+ "trek:annapurna-circuit": "File:Mountain seen from the road to Dhumba.jpg",
+ "trek:upper-dolpo-circuit": {
+  "file": "File:Phoksundo Lake at it's Serenity.jpg",
+  "caption": "Phoksundo Lake"
+ },
+ "trek:jomsom-to-dolpo": {
+  "file": "File:Gandaki.JPG",
+  "caption": "The Kali Gandaki valley near Jomsom"
+ },
+ "trek:manaslu-circuit": "File:Manaslu range.jpg",
+ "trek:dhaulagiri-trek": {
+  "file": "File:Darbang - panoramio - monash.jpg",
+  "caption": "Darbang, on the Myagdi river"
+ },
+ "trek:kanchendjunga-1-suketar-base-camp": "File:Suketar village.jpg",
+ "trek:three-passes-trek": {
+  "file": "File:120405-018 Ama Dablam, Phortse-Pangboche.jpg",
+  "caption": "Ama Dablam, between Phortse and Pangboche"
+ },
+ "trek:piplang-to-siraanchaur": {
+  "file": "File:Only one main street in this town. - panoramio.jpg",
+  "caption": "The one main street of a village on the trail"
+ },
+ "trek:kanchendjunga-2-taplejung-base-camp": "File:Gimmigela Chuli.jpg",
+ "trek:dhorpatan-trek": {
+  "file": "File:Encourage to be there.jpg",
+  "caption": "On the Dhorpatan trek"
+ },
+ "trek:khanigaon-to-chharka-bhot": {
+  "file": "File:Valley Chharka Khola, which leads to Dunai and Juphal. - panoramio.jpg",
+  "caption": "The Chharka Khola valley, towards Dunai and Juphal"
+ },
+ "trek:saldang-to-chharka-bhot": {
+  "file": "File:The path from Jhyarkoi La to valley Lakkyan Khola. - panoramio.jpg",
+  "caption": "The path from Jhyarkoi La to the Lakkyan Khola valley"
+ },
+ "trek:upper-mustang-trek": {
+  "file": "File:View on Gyakar.jpg",
+  "caption": "Gyakar, Upper Mustang"
+ },
+ "trek:siraanchaur-to-bhijer": {
+  "file": "File:Beginning of descent from the pass Chyargo La. - panoramio.jpg",
+  "caption": "Descending from the Chyargo La"
+ },
+ "trek:sangda-la": {
+  "file": "File:160322-066 View from Thiri.jpg",
+  "caption": "The view from Thiri"
+ },
+ "trek:ght-lower-trails": {
+  "file": "File:Morning in Yangle Kharka, 3660m, BARUN trekking 2013. - panoramio.jpg",
+  "caption": "Morning at Yangle Kharka, 3,660 m"
+ },
+ "trek:juphal-to-pelma": "File:Sight from Juphal.jpg",
+ "trek:lumba-samba-pass": "File:Olangchung Gola, Nepal.jpg",
+ "trek:tilicho-trek": "File:Tilicho Base Camp.jpg",
+ "trek:tashi-labsa-la": "File:Rolpa lake - panoramio.jpg",
+ "trek:naar-to-tange": {
+  "file": "File:ACAP Upper Mustang Tangye.jpg",
+  "caption": "Tangye, Upper Mustang"
+ },
+ "trek:tilman-s-pass": {
+  "file": "File:Panch pokhari.jpg",
+  "caption": "Panch Pokhari"
+ },
+ "trek:everest-base-camp-trek": {
+  "file": "File:View of Tengboche from Phortse on the way to Pheriche Nepal.jpg",
+  "caption": "Tengboche from Phortse"
+ },
+ "trek:makalu-base-camp-trek-with-arun-valley": {
+  "file": "File:Num in October 2013. The end of the Barun trekking. - panoramio.jpg",
+  "caption": "Num village"
+ },
+ "trek:mera-peak-trek-via-zatrw-la": {
+  "file": "File:Hongu Khola. Mera peak. - panoramio.jpg",
+  "caption": "The Hongu Khola, near Mera Peak"
+ },
+ "trek:simikot-to-piplang": {
+  "file": "File:Karnali river.JPG",
+  "caption": "The Karnali river"
+ },
+ "trek:ghorepani-poon-hill-trek": {
+  "file": "File:Ghandruk (1).JPG",
+  "caption": "Ghandruk, with Annapurna South"
+ },
+ "trek:chitwan-chepang-hills-trail": {
+  "file": "File:River Trishuli - panoramio.jpg",
+  "caption": "The Trishuli river"
+ },
+ "trek:helambu-trek": {
+  "file": "File:Rhythm of the mountains.jpg",
+  "caption": "Hills on the Helambu trek"
+ },
+ "trek:tama-koshi-2-bhote-koshi": {
+  "file": "File:Bhote Kosi River Nepal - panoramio.jpg",
+  "caption": "The Bhote Koshi river"
+ },
+ "trek:puwa-to-talphi": {
+  "file": "File:The bridge was built without the help of sponsors. - panoramio.jpg",
+  "caption": "A bridge on the trail"
+ },
+ "trek:gosainkunda-trek": "File:Morning in Langtang.jpg",
+ "trek:tsum-valley-trek": "File:Tsum Valley.jpg",
+ "trek:dudh-pokhari-lake": {
+  "file": "File:Timang village.jpg",
+  "caption": "Timang village"
+ },
+ "trek:dudh-kund": {
+  "file": "File:Taksindu on the way to Everest Base camp trek 2015 IMG 4760.jpg",
+  "caption": "Taksindu stupa"
+ },
+ "trek:langtang-trek": {
+  "file": "File:Sunset at Bamboo Langtang (26805436911).jpg",
+  "caption": "A stream at Bamboo, Langtang"
+ },
+ "trek:mardi-himal-trek": {
+  "file": "File:AMANECIENDO EN EL MACHHAPUCCHARE DESDE LANDRUK - panoramio.jpg",
+  "caption": "Machhapuchhre at dawn"
+ },
+ "trek:miristi-khola": {
+  "file": "File:Mt.Annapurna, Miristi Khola valley - panoramio.jpg",
+  "caption": "Annapurna above the Miristi Khola valley"
+ },
+ "trek:kaigoan-to-sarkiwada": {
+  "file": "File:Far view of Shree Bala Tripura Sundari Devi Bhagawoti Temple.jpg",
+  "caption": "Shree Bala Tripura Sundari temple, from afar"
+ },
+ "trek:gokyo-lakes-trek": {
+  "file": "File:Gokyo Ri and Mt Cho Oyu - panoramio.jpg",
+  "caption": "Gokyo Ri and Cho Oyu"
+ },
+ "trek:surki-la": {
+  "file": "File:4th Day hike. View of the village Kothe from the top pathway. - panoramio.jpg",
+  "caption": "Kothe village from the trail above"
+ },
+ "trek:panggom-la": {
+  "file": "File:Kharikhola view.jpg",
+  "caption": "Kharikhola"
+ },
+ "trek:bhijer-to-saidang": {
+  "file": "File:Bhijer. Each house is a fortress to protect against nature. - panoramio.jpg",
+  "caption": "Bhijer"
+ },
+ "trek:bhijer-to-shey": {
+  "file": "File:Saldang, Nepal - panoramio.jpg",
+  "caption": "A chorten above Saldang"
+ },
+ "trek:khaptda-trekking-trail": {
+  "file": "File:Khaptadnationalpark.jpg",
+  "caption": "Khaptad National Park"
+ },
+ "trek:jharykoi-bhanjyang": {
+  "file": "File:We go up along the river to the pass Jhyarkoi La. - panoramio.jpg",
+  "caption": "Up the river towards the Jhyarkoi La"
+ },
+ "trek:ekle-bhatti-to-jomsom": {
+  "file": "File:160322-011 Gompa, Jomsom.jpg",
+  "caption": "A gompa in Jomsom"
+ },
+ "trek:shivapuri-peak-chisapani": {
+  "file": "File:Shivapuri peak track, Nepal, 18 May 2019 2.jpg",
+  "caption": "The trail to Shivapuri peak"
+ },
+ "trek:island-peak-trek": "File:Makalu from Island Peak.jpg",
+ "trek:sundarijal-chisapani": {
+  "file": "File:Bagmati river, Sundarijal 01.jpg",
+  "caption": "The Bagmati river at Sundarijal"
+ },
+ "trek:charikot-kuri-hiking-trail": {
+  "file": "File:Village beneath the clouds.jpg",
+  "caption": "A village beneath the clouds"
+ },
+ "trek:molung-pokhari": {
+  "file": "File:BARUN trekking, pass 4475m, GPS are accurate. - panoramio.jpg",
+  "caption": "A pass at 4,475 m on the trail"
+ },
+ "trek:tamakoshi-valley": {
+  "file": "File:Waterfall at night near Chhyotchhyot on the way to Lamabagar.jpg",
+  "caption": "A waterfall near Chhyotchhyot"
+ },
+ "trek:sherpani-amphu-laptsa": {
+  "file": "File:Nepal - Sagamartha Trek - 231 - Ama Dablam from Chukkhung (499181482).jpg",
+  "caption": "Peaks on the Sherpani Col and Amphu Laptsa route"
+ },
+ "trek:ganja-la": {
+  "file": "File:Monastery in Kyanjin Gompa, Langtang.jpg",
+  "caption": "The monastery at Kyanjin Gompa, Langtang"
+ },
+ "trek:annapurna-base-camp-trek": {
+  "file": "File:Annapurna 2018 3.jpg",
+  "caption": "The Annapurna Sanctuary"
+ },
+ "trek:bhote-koshi-to-balephi-khola": {
+  "file": "File:Bungy Jumping site - panoramio.jpg",
+  "caption": "The Bhote Koshi gorge"
+ },
+ "trek:chisapani-nagarkot": {
+  "file": "File:Himalayas seen on the panoramic hiking trail.jpg",
+  "caption": "The Himalaya seen from the trail"
+ },
+ "trek:makalu-basecamp": {
+  "file": "File:Makalu 10039.JPG",
+  "caption": "Makalu"
+ },
+ "trek:mendokiin-la-to-shey": {
+  "file": "File:Saldang, Nepal - panoramio (1).jpg",
+  "caption": "A chorten at Saldang"
+ },
+ "trek:lamidada-to-thorthali": {
+  "file": "File:Kalinchowk1.jpg",
+  "caption": "Kalinchowk"
+ },
+ "trek:lespar-mohare-danda": {
+  "file": "File:Mohare Dada.JPG",
+  "caption": "Mohare Danda, 3,300 m"
+ },
+ "trek:nangi-mohare-danda": {
+  "file": "File:Dhaulagiri I Nagi.JPG",
+  "caption": "Dhaulagiri I from Nangi"
+ },
+ "trek:ice-lake-trek": {
+  "file": "File:Bragha, Annapurna2 (4520840799).jpg",
+  "caption": "Braga and Annapurna II"
+ },
+ "trek:nangi-gumba-shivapuri-peak": {
+  "file": "File:Shivapuri peak viewpoint, 18 May 2019.jpg",
+  "caption": "The viewpoint on Shivapuri peak"
+ }
 }
