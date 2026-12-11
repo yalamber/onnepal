@@ -22,6 +22,12 @@ export default function NewVoicePage() {
   const [city, setCity] = useState('');
   const [content, setContent] = useState('');
 
+  // A city page's "write about …" link arrives with the city filled in.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('city');
+    if (wanted) setCity((cur) => cur || wanted.slice(0, 60));
+  }, []);
+
   useEffect(() => {
     fetch('/api/auth/me')
       .then((r) => r.ok ? r.json() : null)

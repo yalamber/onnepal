@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The earlier marketplace (classifieds, jobs, lost and found, pros, discussions, business directory, business pages on subdomains, business dashboard) was **retired in December 2026**. Its routes and code are gone; its database tables remain. Old addresses redirect to the homepage (`src/lib/retired-routes.ts`).
 
-The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices and shared treks are submitted by members and go live only after admin approval.
+The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices, shared treks and posts on city pages are submitted by members and go live only after admin approval.
 
 ## Tech Stack
 
@@ -63,6 +63,13 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - `npx --yes tsx scripts/check-mission-contacts.ts` rereads every source page (Nepali and English views) and lists numbers and emails that are gone. It does not compare hours or street addresses. Every few months: run it, reread hours and addresses by eye on the source pages, fix the table, and only then move `CONTACTS_CHECKED`.
 - `src/lib/worker-help.ts` is the "Help for Nepali workers abroad" block (Foreign Employment Board, Department of Foreign Employment, Department of Consular Services), shown on `/embassies#workers` and on city pages in the Gulf, Malaysia, South Korea and Japan (`showsWorkerHelp`). Recheck it by hand against the three sites' contact pages.
 
+### Posts by members on city pages
+
+- On the pages for cities abroad, a signed-in member can post a place, an event, a tip, a question, or an answer to a question, from `/city/<slug>/post`. Posts go into `city_posts` as `pending` and are not public; an admin publishes or declines them at `/admin/city-posts`, and the member is notified. Members can withdraw their own at any time (a question takes its answers with it).
+- Rules (kinds, lengths, plain text only, one optional web link for places and events, events dropped after their day) are pure and tested in `src/lib/city-posts.ts`; queries in `src/lib/db/queries/city-posts.ts`. Posts are credited to the display name stored when they were sent.
+- The board (`src/components/city/city-board.tsx`) fetches `/api/city-posts?city=<slug>` in the browser, uncached, so a withdrawn or taken-down post is gone at once even though the city page itself is cached. Do not move the posts into the cached page.
+- Nepal city pages do not take posts (`canPostToCity`).
+
 ### Homepage
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.
@@ -75,7 +82,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ## Database
 
-Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `trek_suggestions`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
+Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `trek_suggestions`, `city_posts`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
 
 Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` → apply to production D1 (the owner may need to run remote writes) → build → push.
 
