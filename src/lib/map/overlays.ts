@@ -12,6 +12,7 @@ import type { FeatureCollection, Point } from 'geojson';
 import { trekLinks, trekPageForOsmId } from '@/lib/treks/ids';
 import type { LayerSpecification } from 'maplibre-gl';
 import type { OverlayKey } from './hash';
+import type { MapIconId } from './icons';
 import { aqiLabel } from '@/lib/nepal-data';
 import { weatherLabel } from '@/lib/open-data';
 import { WEATHER_PLACES } from '@/lib/open-data-extra';
@@ -31,6 +32,8 @@ export interface OverlayDef {
   group: 'Boundaries' | 'Outdoors' | 'Live data';
   legend: string;
   color?: string;
+  /** The marker this overlay draws, shown beside its name in the layers panel. */
+  icon?: MapIconId;
   dataPage?: string;
   layers: LayerSpecification[];
   /** Layers that answer clicks with a popup. */
@@ -224,20 +227,24 @@ export const OVERLAYS: OverlayDef[] = [
     },
   },
   {
-    key: 'peaks', label: 'Peaks', group: 'Outdoors', color: '#44403c',
+    key: 'peaks', label: 'Peaks', group: 'Outdoors', color: '#44403c', icon: 'onn-peak',
     legend: '3,200+ summits; the highest show first',
     layers: [
       {
-        id: 'ov-peaks-dot', type: 'circle', ...tiles('peaks'),
+        // A summit mark; the higher peak is drawn on top where two meet.
+        id: 'ov-peaks-dot', type: 'symbol', ...tiles('peaks'),
         filter: ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]],
-        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 4.5], 'circle-color': '#44403c', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.2 },
+        layout: {
+          'icon-image': 'onn-peak', 'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 12, 0.95],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['coalesce', ['get', 'ele'], 0],
+        },
       },
       {
         id: 'ov-peaks-label', type: 'symbol', ...tiles('peaks'),
         filter: ['all', ['has', 'label'], ['>=', ['coalesce', ['get', 'ele'], 0], ['step', ['zoom'], 7500, 7.5, 6500, 9, 5000, 10.5, 3000, 12, 0]]],
         layout: {
           'text-field': ['case', ['has', 'ele'], ['concat', ['get', 'label'], '\n', ['number-format', ['get', 'ele'], { 'max-fraction-digits': 0 }], ' m'], ['get', 'label']],
-          'text-font': FONT, 'text-size': 11, 'text-offset': [0, 0.7], 'text-anchor': 'top', 'text-max-width': 8,
+          'text-font': FONT, 'text-size': 11, 'text-offset': [0, 0.95], 'text-anchor': 'top', 'text-max-width': 8,
           'symbol-sort-key': ['-', 0, ['coalesce', ['get', 'ele'], 0]],
         },
         paint: { 'text-color': '#292524', ...HALO },
@@ -254,11 +261,12 @@ export const OVERLAYS: OverlayDef[] = [
     },
   },
   {
-    key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c',
+    key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c', icon: 'onn-hospital',
     legend: '4,500+ facilities from OpenStreetMap. Not a complete register',
     layers: [
       {
-        id: 'ov-health-dot', type: 'circle', ...tiles('health'),
+        // From afar there are too many for icons: dots, then icons from zoom 10.
+        id: 'ov-health-dot', type: 'circle', ...tiles('health'), maxzoom: 10,
         paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, ['match', ['get', 'type'], 'hospital', 2.5, 1.5], 13, ['match', ['get', 'type'], 'hospital', 6, 4]],
           'circle-color': ['match', ['get', 'type'], 'hospital', '#be123c', '#e879a0'],
@@ -266,12 +274,20 @@ export const OVERLAYS: OverlayDef[] = [
         },
       },
       {
+        id: 'ov-health-icon', type: 'symbol', ...tiles('health'), minzoom: 10,
+        layout: {
+          'icon-image': ['match', ['get', 'type'], 'hospital', 'onn-hospital', 'onn-clinic'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 14, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'type'], 'hospital', 1, 0],
+        },
+      },
+      {
         id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'label'],
-        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 0.8], 'text-anchor': 'top', 'text-max-width': 9 },
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9 },
         paint: { 'text-color': '#9f1239', ...HALO },
       },
     ],
-    clickLayers: ['ov-health-dot'],
+    clickLayers: ['ov-health-dot', 'ov-health-icon'],
     popup: (p) => ({
       title: str(p.name) ?? 'Health facility',
       ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
@@ -314,12 +330,12 @@ export const OVERLAYS: OverlayDef[] = [
     },
   },
   {
-    key: 'fires', label: 'Fire hotspots', group: 'Live data', color: '#c47a1d', dataPage: '/data/fires',
+    key: 'fires', label: 'Fire hotspots', group: 'Live data', color: '#c47a1d', icon: 'onn-fire-recent', dataPage: '/data/fires',
     legend: 'Satellite heat detections, last 7 days (NASA FIRMS). Red = last 24 hours',
     live: { slug: 'fires', credit: '<a href="https://firms.modaps.eosdis.nasa.gov" target="_blank" rel="noopener">NASA FIRMS</a>', toGeoJSON: firesToGeoJSON },
     layers: [
       {
-        id: 'ov-fires-dot', type: 'circle', source: 'live-fires',
+        id: 'ov-fires-dot', type: 'circle', source: 'live-fires', maxzoom: 8,
         layout: { 'circle-sort-key': ['case', ['get', 'recent'], 1, 0] },
         paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 2.5, 11, 6],
@@ -328,8 +344,17 @@ export const OVERLAYS: OverlayDef[] = [
           'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.6,
         },
       },
+      {
+        id: 'ov-fires-icon', type: 'symbol', source: 'live-fires', minzoom: 8,
+        layout: {
+          'icon-image': ['case', ['get', 'recent'], 'onn-fire-recent', 'onn-fire'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.7, 12, 1.1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['case', ['get', 'recent'], 1, 0],
+        },
+        paint: { 'icon-opacity': ['case', ['get', 'recent'], 1, 0.75] },
+      },
     ],
-    clickLayers: ['ov-fires-dot'],
+    clickLayers: ['ov-fires-dot', 'ov-fires-icon'],
     popup: (p) => {
       const rows: [string, string][] = [];
       if (num(p.timeMs)) rows.push(['Detected', nepalTime(Number(p.timeMs))]);
