@@ -11,6 +11,8 @@ import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
+import { MapSpotlight } from './map-spotlight';
+import type { Spotlight } from '@/lib/map/spotlight-cycle';
 
 const STORAGE_KEY = 'onnepal-map-state';
 const LIVE_TTL_MS = 10 * 60_000;
@@ -39,9 +41,6 @@ function initialState(): MapState & { fit: boolean } {
 }
 
 /** Show these lines on a small, view-only map (a trek page): no tools, no link or storage writes. */
-import { MapSpotlight } from './map-spotlight';
-import type { Spotlight } from '@/lib/map/spotlight';
-
 export interface MapEmbed {
   /** Lines to draw (a trek's sections); may be empty. */
   sections: LngLat[][];

@@ -1,10 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
-import type { Map as MlMap, Marker, Popup, PositionAnchor } from 'maplibre-gl';
-import { nextSpot, timeAgo, type Spotlight } from '@/lib/map/spotlight';
+import type { Map as MlMap, Marker } from 'maplibre-gl';
+import { cycleStep, nextSpot, timeAgo, type Spotlight } from '@/lib/map/spotlight-cycle';
 
 /** How long a card stays before the next one. */
 const DWELL_MS = 7000;
@@ -12,40 +11,30 @@ const DWELL_MS = 7000;
 const QUIET_MS = 12_000;
 const OFF_KEY = 'onnepal:spotlight-off';
 const NEPAL: [[number, number], [number, number]] = [[80.0, 26.3], [88.3, 30.5]];
+const CARD_W = 268;
+const GAP = 14;
 
 type Mode = 'playing' | 'paused' | 'off';
-type Anchor = 'bottom' | 'top' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
+type Anchor = 'above' | 'below';
+type Side = 'center' | 'right' | 'left';
 
-const CARD_W = 268;
+/** The parts of the map that sit over it and hide what is under them. */
+const COVERS = '.nmap-tools, .nmap-search, .nmap-layers-toggle, .nmap-layers';
 
 /**
- * Where the card hangs off its dot: above it unless that would run under
- * the search box, centred unless that would run under the tool column or
- * off the right edge.
+ * Where the card goes for a dot at `p` (map pixels): above it unless that
+ * would run under the search box, centred unless that would run under the
+ * tool column or off the right edge.
  */
-function cardAnchor(map: MlMap, at: [number, number], cardH: number): Anchor {
+function placeCard(map: MlMap, p: { x: number; y: number }, cardH: number): { anchor: Anchor; side: Side } {
   const box = map.getContainer();
   const frame = box.getBoundingClientRect();
   const shell = box.parentElement;
   const toolsRight = (shell?.querySelector('.nmap-tools')?.getBoundingClientRect().right ?? frame.left) - frame.left + 12;
   const searchBottom = (shell?.querySelector('.nmap-search')?.getBoundingClientRect().bottom ?? frame.top) - frame.top + 12;
-  const p = map.project(at);
-  const vert = p.y - cardH - 24 < searchBottom ? 'top' : 'bottom';
-  if (p.x - CARD_W / 2 < toolsRight) return `${vert}-left`;
-  if (p.x + CARD_W / 2 > box.clientWidth - 12) return `${vert}-right`;
-  return vert;
-}
-
-/** The card's gap from its dot, for every anchor; the dot itself is nudged when two share a town. */
-function cardOffset(stack: number): Record<PositionAnchor, [number, number]> {
-  const dx = stack * 13;
-  const dy = -stack * 7;
-  return {
-    center: [dx, dy], left: [dx + 14, dy], right: [dx - 14, dy],
-    bottom: [dx, dy - 14], top: [dx, dy + 14],
-    'bottom-left': [dx + 6, dy - 12], 'bottom-right': [dx - 6, dy - 12],
-    'top-left': [dx + 6, dy + 12], 'top-right': [dx - 6, dy + 12],
-  };
+  const anchor: Anchor = p.y - cardH - GAP < searchBottom ? 'below' : 'above';
+  const side: Side = p.x - CARD_W / 2 < toolsRight ? 'right' : p.x + CARD_W / 2 > box.clientWidth - 12 ? 'left' : 'center';
+  return { anchor, side };
 }
 
 /**
@@ -53,6 +42,10 @@ function cardOffset(stack: number): Record<PositionAnchor, [number, number]> {
  * and one card at a time popping up at its dot. The cards take turns while
  * the reader is not using the map, and can be paused, stepped through or
  * closed. The map itself is never moved.
+ *
+ * The card is our own element over the map (not a MapLibre popup), moved
+ * with its dot as the map moves, so its buttons keep focus from one card to
+ * the next.
  */
 export function MapSpotlight({
   map, ml, items, toolActiveRef,
@@ -65,14 +58,15 @@ export function MapSpotlight({
   const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
   const [mode, setMode] = useState<Mode>(() => {
     try { if (window.sessionStorage.getItem(OFF_KEY)) return 'off'; } catch { /* private mode */ }
-    // With reduced motion asked for, nothing changes on its own: the reader steps through.
+    // With reduced motion asked for, one card is shown and nothing changes on its own.
     return reducedMotion ? 'paused' : 'playing';
   });
   const [currentId, setCurrentId] = useState<string | null>(null);
-  /** A tool is drawing, or another popup is open: stay out of the way. */
+  /** A tool is drawing, another popup is open, or the reader is typing in the map's search: stay out of the way. */
   const [blocked, setBlocked] = useState(false);
   const [anyInView, setAnyInView] = useState(true);
-  const [node] = useState(() => document.createElement('div'));
+  /** The routes panel is open at the bottom left: the pill would sit on it. */
+  const [dockOpen, setDockOpen] = useState(false);
   // On a phone the card docks at the top of the map, beside the tools, instead of hanging off its dot:
   // a card at the dot would cover the tools or run off the screen.
   const [docked, setDocked] = useState(() => window.matchMedia('(max-width: 767px)').matches);
@@ -83,57 +77,72 @@ export function MapSpotlight({
     return () => mq.removeEventListener('change', on);
   }, []);
 
-  const popupRef = useRef<Popup | null>(null);
-  const anchorRef = useRef<Anchor | null>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const floatRef = useRef<HTMLDivElement>(null);
   const shownAt = useRef(0);
   const quietUntil = useRef(0);
-  const hold = useRef(false);
+  const shownBefore = useRef(false);
+  const wasHolding = useRef(false);
+  /** The last card shown, so the turn order carries on after a quiet spell instead of starting over. */
+  const lastShown = useRef<string | null>(null);
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const currentRef = useRef(currentId);
   currentRef.current = currentId;
 
   const current = items.find((s) => s.id === currentId) ?? null;
+  const visible = !!current && !blocked && mode !== 'off';
 
-  /** On screen, and not hidden under the tool column, the search box or the phone's sheet. */
+  /** On screen, and not hidden under the map's controls or the phone's sheet. */
   const inView = useCallback((s: Spotlight) => {
     const box = map.getContainer();
     const shell = box.parentElement ?? box;
-    const inset = parseFloat(getComputedStyle(shell).getPropertyValue('--nmap-inset-bottom')) || 0;
     const p = map.project([s.lon, s.lat]);
-    if (!(p.x > 24 && p.x < box.clientWidth - 24 && p.y > 24 && p.y < box.clientHeight - inset - 24)) return false;
+    if (!(p.x > 24 && p.x < box.clientWidth - 24 && p.y > 24 && p.y < box.clientHeight - 24)) return false;
     const frame = box.getBoundingClientRect();
     const x = frame.left + p.x;
     const y = frame.top + p.y;
-    for (const el of shell.querySelectorAll('.nmap-tools, .nmap-search, .nmap-layers-toggle')) {
+    const covers = [...shell.querySelectorAll(COVERS)];
+    // The homepage panel sits over the map as a bottom sheet on narrower screens.
+    const sheet = document.getElementById('today');
+    if (sheet) covers.push(sheet);
+    for (const el of covers) {
       const r = el.getBoundingClientRect();
-      if (x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 8) return false;
+      if (r.width && x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 8) return false;
     }
     return true;
   }, [map]);
 
   const show = useCallback((s: Spotlight | null) => {
     shownAt.current = Date.now();
+    if (s) { shownBefore.current = true; lastShown.current = s.id; }
     setCurrentId(s?.id ?? null);
   }, []);
 
   const step = useCallback((dir: 1 | -1) => {
-    show(nextSpot(items, currentRef.current, inView, dir));
+    quietUntil.current = 0;
+    show(nextSpot(items, currentRef.current ?? lastShown.current, inView, dir));
   }, [items, inView, show]);
 
-  // The dots: one per item, clickable.
+  // The dots: one per item, for the pointer. Keyboard and screen-reader users step through the
+  // same items with the card's own buttons, so the dots stay out of the tab order.
   useEffect(() => {
     const markers: Marker[] = items.map((s) => {
       const el = document.createElement('button');
       el.type = 'button';
       el.className = 'spot-dot';
+      el.tabIndex = -1;
+      el.setAttribute('aria-hidden', 'true');
       el.dataset.kind = s.kind;
       el.dataset.id = s.id;
-      el.setAttribute('aria-label', `${s.label}: ${s.title}`);
+      el.title = `${s.label}: ${s.title}`;
       el.addEventListener('click', (e) => {
         e.stopPropagation();
         quietUntil.current = 0;
-        if (modeRef.current === 'off') setMode('paused');
+        if (modeRef.current === 'off') {
+          try { window.sessionStorage.removeItem(OFF_KEY); } catch { /* private mode */ }
+          setMode('paused');
+        }
         show(s);
       });
       // Two things at one town: the second dot sits beside the first, not on it.
@@ -149,27 +158,26 @@ export function MapSpotlight({
     }
   }, [currentId, map, items]);
 
-  // The card: one popup, moved to whichever item is current.
+  // Keep the card at its dot while the map moves, and place it whenever it appears or changes.
   useEffect(() => {
-    if (!current || blocked || mode === 'off' || docked) {
-      popupRef.current?.remove();
-      popupRef.current = null;
-      return;
-    }
-    // Open the card to the side that has room: MapLibre keeps it inside the map, but not
-    // clear of the tool column or the search box, which sit over the map.
-    const anchor = cardAnchor(map, [current.lon, current.lat], node.offsetHeight || 170);
-    if (!popupRef.current || anchorRef.current !== anchor) {
-      popupRef.current?.remove();
-      anchorRef.current = anchor;
-      popupRef.current = new ml.Popup({
-        closeButton: false, closeOnClick: false, closeOnMove: false, focusAfterOpen: false,
-        maxWidth: 'none', anchor, className: 'spot-popup',
-      }).setDOMContent(node);
-    }
-    popupRef.current.setLngLat([current.lon, current.lat]).setOffset(cardOffset(current.stack)).addTo(map);
-  }, [current, blocked, mode, docked, map, ml, node]);
-  useEffect(() => () => { popupRef.current?.remove(); }, []);
+    if (!current || docked || !visible) return;
+    const place = () => {
+      const el = floatRef.current;
+      if (!el) return;
+      const p = map.project([current.lon, current.lat]);
+      const x = p.x + current.stack * 13;
+      const y = p.y - current.stack * 7;
+      const { anchor, side } = placeCard(map, { x, y }, el.offsetHeight || 170);
+      const tx = side === 'center' ? '-50%' : side === 'right' ? '-14px' : 'calc(-100% + 14px)';
+      const ty = anchor === 'above' ? `calc(-100% - ${GAP}px)` : `${GAP}px`;
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(${tx}, ${ty})`;
+      el.dataset.anchor = anchor;
+    };
+    place();
+    map.on('move', place);
+    map.on('resize', place);
+    return () => { map.off('move', place); map.off('resize', place); };
+  }, [current, docked, visible, map]);
 
   // The reader using the map comes first: go quiet, and let go of the card.
   useEffect(() => {
@@ -180,32 +188,49 @@ export function MapSpotlight({
     const onClick = () => quiet();
     const onUserMove = (e: { originalEvent?: unknown }) => { if (e.originalEvent) quiet(); };
     map.on('click', onClick);
-    map.on('dragstart', onUserMove);
-    map.on('zoomstart', onUserMove);
+    for (const ev of ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'] as const) map.on(ev, onUserMove);
     return () => {
       map.off('click', onClick);
-      map.off('dragstart', onUserMove);
-      map.off('zoomstart', onUserMove);
+      for (const ev of ['dragstart', 'zoomstart', 'rotatestart', 'pitchstart'] as const) map.off(ev, onUserMove);
     };
   }, [map]);
 
   // The clock: twice a second, decide whether it is time for the next card.
   useEffect(() => {
     const tick = () => {
-      const otherPopup = !!map.getContainer().querySelector('.maplibregl-popup:not(.spot-popup)');
-      const nowBlocked = !!toolActiveRef.current || otherPopup;
+      const box = map.getContainer();
+      const shell = box.parentElement ?? box;
+      const card = cardRef.current;
+      const focus = document.activeElement;
+      // Typing in the map's search (or any field over the map) is using the map.
+      const typing = !!focus && shell.contains(focus) && !card?.contains(focus) && /^(INPUT|TEXTAREA|SELECT)$/.test(focus.tagName);
+      const otherPopup = !!box.querySelector('.maplibregl-popup');
+      const nowBlocked = !!toolActiveRef.current || otherPopup || typing;
       setBlocked(nowBlocked);
+      box.classList.toggle('spot-blocked', nowBlocked);
+      setDockOpen(!!shell.querySelector('.nmap-dock'));
       setAnyInView(items.some(inView));
-      if (modeRef.current !== 'playing' || nowBlocked || document.hidden || hold.current) return;
-      const now = Date.now();
-      if (now < quietUntil.current) return;
+
+      // Read hover and focus as they are now, so a card that went away under the pointer cannot hold things up.
+      const holding = !!card && (card.matches(':hover') || card.contains(focus));
+      if (wasHolding.current && !holding) shownAt.current = Math.max(shownAt.current, Date.now() - DWELL_MS / 2);
+      wasHolding.current = holding;
+
       const cur = items.find((s) => s.id === currentRef.current);
-      if (cur && inView(cur) && now - shownAt.current < DWELL_MS) return;
-      show(nextSpot(items, currentRef.current, inView));
+      const decision = cycleStep({
+        mode: modeRef.current, blocked: nowBlocked, hidden: document.hidden, holding, now: Date.now(),
+        quietUntil: quietUntil.current, hasCurrent: !!cur, currentInView: !!cur && inView(cur),
+        shownAt: shownAt.current, dwellMs: DWELL_MS, shownBefore: shownBefore.current,
+      });
+      if (decision === 'advance') show(nextSpot(items, currentRef.current ?? lastShown.current, inView));
     };
     const first = window.setTimeout(tick, 900); // let the map settle before the first card
     const id = window.setInterval(tick, 500);
-    return () => { window.clearTimeout(first); window.clearInterval(id); };
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+      map.getContainer().classList.remove('spot-blocked');
+    };
   }, [items, inView, map, show, toolActiveRef]);
 
   const turnOff = () => {
@@ -217,7 +242,7 @@ export function MapSpotlight({
     try { window.sessionStorage.removeItem(OFF_KEY); } catch { /* private mode */ }
     quietUntil.current = 0;
     setMode(reducedMotion ? 'paused' : 'playing');
-    show(nextSpot(items, null, inView));
+    show(nextSpot(items, lastShown.current, inView));
   };
   const showNepal = () => {
     quietUntil.current = 0;
@@ -228,30 +253,20 @@ export function MapSpotlight({
   const now = Date.now();
 
   const card = current && (
-    <article
-      key={current.id}
-      className="spot-card"
-      data-kind={current.kind}
-      aria-label="Happening now"
-      onMouseEnter={() => { hold.current = true; }}
-      onMouseLeave={() => { hold.current = false; shownAt.current = Date.now() - DWELL_MS / 2; }}
-      onFocus={() => { hold.current = true; }}
-      onBlur={() => { hold.current = false; }}
-    >
-      <p className="spot-label">
-        <span className="spot-swatch" aria-hidden="true" />
-        <span>{current.label}</span>
-        {current.timeMs != null && <time dateTime={new Date(current.timeMs).toISOString()}>{timeAgo(current.timeMs, now)}</time>}
-      </p>
-      <h3 className={current.lang === 'ne' ? 'spot-title t-deva' : 'spot-title'} lang={current.lang}>{current.title}</h3>
-      {current.detail && <p className="spot-detail">{current.detail}</p>}
-      <a
-        className="spot-link"
-        href={current.href}
-        {...(current.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >
-        {current.linkLabel}<span aria-hidden="true">{current.external ? ' ↗' : ' →'}</span>
-      </a>
+    <article ref={cardRef} className="spot-card" data-kind={current.kind} aria-label="Happening now">
+      {/* Only this part changes from card to card; the buttons below stay put, and keep focus. */}
+      <div key={`body:${current.id}`} className="spot-body">
+        <p className="spot-label">
+          <span className="spot-swatch" aria-hidden="true" />
+          <span>{current.label}</span>
+          {current.timeMs != null && <time dateTime={new Date(current.timeMs).toISOString()}>{timeAgo(current.timeMs, now)}</time>}
+        </p>
+        <h3 className={current.lang === 'ne' ? 'spot-title t-deva' : 'spot-title'} lang={current.lang}>{current.title}</h3>
+        {current.detail && <p className="spot-detail">{current.detail}</p>}
+        <a className="spot-link" href={current.href} {...(current.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+          {current.linkLabel}<span aria-hidden="true">{current.external ? ' ↗' : ' →'}</span>
+        </a>
+      </div>
       <div className="spot-foot">
         <button type="button" className="spot-btn" onClick={() => step(-1)} aria-label="Previous"><ChevronLeft aria-hidden="true" /></button>
         <span className="spot-count">{index} of {items.length}</span>
@@ -262,20 +277,22 @@ export function MapSpotlight({
           : <button type="button" className="spot-btn" onClick={() => { shownAt.current = Date.now(); setMode('playing'); }} aria-label="Play"><Play aria-hidden="true" /></button>}
         <button type="button" className="spot-btn" onClick={turnOff} aria-label="Close and stop showing these"><X aria-hidden="true" /></button>
       </div>
-      {mode === 'playing' && <span className="spot-progress" style={{ animationDuration: `${DWELL_MS}ms` }} aria-hidden="true" />}
+      {mode === 'playing' && <span key={`progress:${current.id}`} className="spot-progress" style={{ animationDuration: `${DWELL_MS}ms` }} aria-hidden="true" />}
     </article>
   );
 
   return (
     <>
-      {card && !blocked && (docked ? <div className="spot-dock">{card}</div> : createPortal(card, node))}
+      {visible && card && (docked
+        ? <div className="spot-dock">{card}</div>
+        : <div ref={floatRef} className="spot-float">{card}</div>)}
 
-      {!blocked && mode === 'off' && (
+      {!blocked && !dockOpen && mode === 'off' && (
         <button type="button" className="nmap-card spot-pill" onClick={turnOn}>
           <span className="spot-pulse" aria-hidden="true" /> Happening now <span className="spot-pill-n">{items.length}</span>
         </button>
       )}
-      {!blocked && mode !== 'off' && !anyInView && (
+      {!blocked && !dockOpen && mode !== 'off' && !anyInView && (
         <button type="button" className="nmap-card spot-pill" onClick={showNepal}>
           <span className="spot-pulse" aria-hidden="true" /> {items.length} happening now across Nepal: show
         </button>

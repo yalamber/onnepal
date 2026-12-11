@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { buildSpotlights, clusterFires, nearestTown, nextSpot, placeInHeadline, timeAgo, type Spotlight } from '@/lib/map/spotlight';
+import { buildSpotlights, clusterFires, nearestTown, nextSpot, placeInHeadline, timeAgo, cycleStep, type Spotlight, type CycleState } from '@/lib/map/spotlight';
 
 const NOW = Date.UTC(2026, 11, 11, 6, 0, 0);
 const H = 3_600_000;
@@ -30,12 +30,29 @@ describe('placeInHeadline', () => {
     expect(placeInHeadline('Rupee slips against the dollar')).toBeNull();
     expect(placeInHeadline('')).toBeNull();
   });
+  test('the province, a team, a person or a bus from a town is not news at the town', () => {
+    for (const t of [
+      'Lumbini province budget passed', 'Lumbini provincial assembly meets', 'Lumbini Pradesh government falls',
+      "Lumbini's chief minister resigns", 'Gandaki Province to build ring road in Pokhara Province', // second: still a province
+      'Kathmandu-bound bus falls into Trishuli in Dhading, 5 dead', 'Ilam-born climber summits K2', 'Pokhara man dies in Malaysia',
+      'Gorkha Janmukti Morcha protests in Darjeeling', 'British Gorkha veterans march', 'Janakpur Bolts beat Lumbini Lions',
+      'Biratnagar Kings lose final',
+    ]) expect(placeInHeadline(t), t).toBeNull();
+    expect(placeInHeadline('Kathmandu-bound bus falls into Trishuli near Butwal')?.slug).toBe('butwal');
+  });
   test('a town named in a Nepali headline, with its ending attached', () => {
     expect(placeInHeadline('पोखरामा पर्यटक आगमन बढ्यो')?.slug).toBe('pokhara');
     expect(placeInHeadline('काठमाडौँको वायु प्रदूषण बढ्दो')?.slug).toBe('kathmandu');
     expect(placeInHeadline('चिसोले जनकपुरका विद्यालय बन्द')?.slug).toBe('janakpur');
     expect(placeInHeadline('गोरखापत्रको नयाँ संस्करण')).toBeNull(); // the newspaper
     expect(placeInHeadline('दमकलले आगो नियन्त्रणमा लियो')).toBeNull(); // a fire engine
+    expect(placeInHeadline('धरानमा खानेपानी अभाव')?.slug).toBe('dharan');
+    expect(placeInHeadline('बुटवलबाट काठमाडौं जाने बस')?.slug).toBe('butwal');
+  });
+  test('Nepali adjectives and the province are not the town', () => {
+    for (const t of ['धराने कालो बंगुरमा संतृप्त बोसो घटाउन अनुसन्धान', 'इलामे चियाको निर्यात बढ्यो', 'पाल्पाली ढाका टोपी', 'मनाङे व्यापारी', 'लुम्बिनीका मुख्यमन्त्री', 'लुम्बिनी प्रदेश सरकार']) {
+      expect(placeInHeadline(t), t).toBeNull();
+    }
   });
 });
 
@@ -63,6 +80,14 @@ describe('clusterFires', () => {
   });
   test('none, no groups', () => {
     expect(clusterFires([], NOW)).toEqual([]);
+  });
+  test('named the way the fires page names them: the most common nearby place on the hotspots', () => {
+    const near = (name: string, km: number) => ({ name, km });
+    const [g] = clusterFires([
+      { ...spot(27.70, 85.30, 2), near: near('Lalitpur', 3) }, { ...spot(27.67, 85.32, 2), near: near('Lalitpur', 2) },
+      { ...spot(27.71, 85.31, 2), near: near('Kathmandu', 4) },
+    ], NOW);
+    expect(g.near).toEqual({ name: 'Lalitpur', km: 3 });
   });
 });
 
@@ -98,6 +123,7 @@ describe('buildSpotlights', () => {
     ],
     voices: [
       { id: 'v1', slug: 'first-winter-in-pokhara', title: 'My first winter in Pokhara', excerpt: null, coverImageUrl: null, city: 'Pokhara', category: 'Story', publishedAt: NOW - 3 * 24 * H, isFeatured: false, authorName: 'Asha Rai', authorUsername: 'asha' },
+      { id: 'v0', slug: 'old', title: 'An old one from Butwal', excerpt: null, coverImageUrl: null, city: 'Butwal', category: 'Story', publishedAt: NOW - 400 * 24 * H, isFeatured: false, authorName: null, authorUsername: null },
       { id: 'v2', slug: 'doha-notes', title: 'Notes from Doha', excerpt: null, coverImageUrl: null, city: 'Doha', category: 'Story', publishedAt: NOW - 24 * H, isFeatured: false, authorName: null, authorUsername: null },
       { id: 'v3', slug: 'no-city', title: 'On remittances', excerpt: null, coverImageUrl: null, city: null, category: 'Opinion', publishedAt: NOW - 24 * H, isFeatured: false, authorName: null, authorUsername: null },
     ],
@@ -121,13 +147,32 @@ describe('buildSpotlights', () => {
   });
   test('voices from towns in Nepal', () => {
     expect(of('voice')).toHaveLength(1);
-    expect(of('voice')[0]).toMatchObject({ label: 'Voice from Pokhara', title: 'My first winter in Pokhara', detail: 'By Asha Rai', href: '/voices/first-winter-in-pokhara', external: false });
+    expect(of('voice')[0]).toMatchObject({ label: 'Voice from Pokhara', title: 'My first winter in Pokhara', detail: 'By Asha Rai', href: '/voices/first-winter-in-pokhara', external: false, timeMs: NOW - 3 * 24 * H });
   });
   test('kinds take turns, and two cards at one town do not sit on top of each other', () => {
     expect(spots.map((s) => s.kind).slice(0, 4)).toEqual(['quake', 'news', 'fire', 'voice']);
     const pokhara = spots.filter((s) => s.label.endsWith('Pokhara'));
     expect(pokhara.map((s) => s.stack).sort()).toEqual([0, 1]);
     expect(new Set(spots.map((s) => s.id)).size).toBe(spots.length);
+  });
+  test('fire wording: one hotspot, and a cluster far from any town', () => {
+    const one = buildSpotlights({ quakes: [], news: [], voices: [], hotspots: [{ lat: 29.5, lon: 82.5, timeMs: NOW - H, frp: 3, near: { name: 'Jumla', km: 47 } }] }, NOW);
+    expect(one[0].title).toBe('A fire hotspot 45 km from Jumla');
+  });
+  test('at most two earthquakes, five headlines, three fire areas and three voices', () => {
+    const many = buildSpotlights({
+      quakes: Array.from({ length: 5 }, (_, i) => ({ id: `q${i}`, mag: 4, place: 'x', timeMs: NOW - i * H, lat: 28, lon: 84 + i })),
+      hotspots: Array.from({ length: 6 }, (_, i) => ({ lat: 27 + i, lon: 81 + i * 0.5, timeMs: NOW - H, frp: 3 })),
+      news: ['Pokhara', 'Butwal', 'Dharan', 'Hetauda', 'Janakpur', 'Ilam', 'Jumla'].map((t, i) => ({ link: `https://e.com/${i}`, sourceName: 's', lang: 'en' as const, title: `Story from ${t} today`, publishedAt: NOW - H })),
+      voices: ['Pokhara', 'Butwal', 'Dharan', 'Hetauda'].map((c, i) => ({ id: `v${i}`, slug: `v${i}`, title: 't', city: c, authorName: null, publishedAt: NOW - 24 * H })),
+    }, NOW);
+    const n = (k: string) => many.filter((s) => s.kind === k).length;
+    expect([n('quake'), n('news'), n('fire'), n('voice')]).toEqual([2, 5, 3, 3]);
+  });
+  test('only recent voices, and they say how old they are', () => {
+    const v = (days: number) => ({ id: `v${days}`, slug: `v${days}`, title: 't', city: 'Pokhara', authorName: null, publishedAt: NOW - days * 24 * H });
+    expect(buildSpotlights({ quakes: [], hotspots: [], news: [], voices: [v(200)] }, NOW)).toEqual([]);
+    expect(buildSpotlights({ quakes: [], hotspots: [], news: [], voices: [v(5)] }, NOW)[0].timeMs).toBe(NOW - 5 * 24 * H);
   });
   test('nothing to show, nothing shown', () => {
     expect(buildSpotlights({ quakes: [], hotspots: [], news: [], voices: [] }, NOW)).toEqual([]);
@@ -152,5 +197,28 @@ describe('nextSpot', () => {
     expect(nextSpot(list, 'b', (x) => x.id === 'b')?.id).toBe('b');
     expect(nextSpot(list, 'b', () => false)).toBeNull();
     expect(nextSpot([], null, () => true)).toBeNull();
+  });
+});
+
+describe('cycleStep', () => {
+  const base: CycleState = {
+    mode: 'playing', blocked: false, hidden: false, holding: false, now: 100_000, quietUntil: 0,
+    hasCurrent: true, currentInView: true, shownAt: 95_000, dwellMs: 7000, shownBefore: true,
+  };
+  test('a card stays its time, then the next comes', () => {
+    expect(cycleStep(base)).toBe('wait');
+    expect(cycleStep({ ...base, shownAt: 92_000 })).toBe('advance');
+    expect(cycleStep({ ...base, currentInView: false })).toBe('advance');
+    expect(cycleStep({ ...base, hasCurrent: false })).toBe('advance');
+  });
+  test('nothing changes while the reader is busy, away or reading the card', () => {
+    for (const k of ['blocked', 'hidden', 'holding'] as const) expect(cycleStep({ ...base, shownAt: 0, [k]: true }), k).toBe('wait');
+    expect(cycleStep({ ...base, shownAt: 0, quietUntil: 101_000 })).toBe('wait');
+    expect(cycleStep({ ...base, shownAt: 0, mode: 'off' })).toBe('wait');
+  });
+  test('paused: one card is shown to start with, then nothing moves on its own', () => {
+    expect(cycleStep({ ...base, mode: 'paused', hasCurrent: false, shownBefore: false })).toBe('advance');
+    expect(cycleStep({ ...base, mode: 'paused', hasCurrent: false, shownBefore: true })).toBe('wait');
+    expect(cycleStep({ ...base, mode: 'paused', shownAt: 0 })).toBe('wait');
   });
 });

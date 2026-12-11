@@ -10,39 +10,24 @@
  * "happened here".
  */
 import { NEPAL_CITIES, cityCoords } from '../nepal-cities';
+import type { Spotlight } from './spotlight-cycle';
 
-export type SpotKind = 'quake' | 'fire' | 'news' | 'voice';
-
-export interface Spotlight {
-  id: string;
-  kind: SpotKind;
-  lon: number;
-  lat: number;
-  /** The small line above the title: "Earthquake", "In the news · Pokhara". */
-  label: string;
-  title: string;
-  /** Set for a Nepali headline, so it is read and set in the right script. */
-  lang?: 'ne';
-  detail: string | null;
-  timeMs: number | null;
-  href: string;
-  /** Leads off the site (a news article). */
-  external: boolean;
-  linkLabel: string;
-  /** 0 for the first card at a spot, 1 for the next…: their dots are nudged apart. */
-  stack: number;
-}
+export { cycleStep, nextSpot, timeAgo } from './spotlight-cycle';
+export type { CycleState, SpotKind, Spotlight } from './spotlight-cycle';
 
 interface QuakeIn { id: string; mag: number; place: string; timeMs: number; lat: number; lon: number }
-interface HotspotIn { lat: number; lon: number; timeMs: number; frp: number }
+interface HotspotIn { lat: number; lon: number; timeMs: number; frp: number; near?: { name: string; km: number } | null }
 interface NewsIn { link: string; sourceName: string; lang: 'en' | 'np'; title: string; publishedAt: number }
-interface VoiceIn { id: string; slug: string; title: string; city: string | null; authorName: string | null }
+interface VoiceIn { id: string; slug: string; title: string; city: string | null; authorName: string | null; publishedAt: number | null }
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
-/** English names that are usually something else in a headline: a person, another country's town, the wrong Tatopani. */
-const SKIP = new Set(['gaur', 'daman', 'tatopani', 'lekhnath', 'bidur']);
+/**
+ * English names that are usually something else in a headline: a person, another country's town, the wrong
+ * Tatopani, the Gurkhas, and Lumbini, which in the news is nearly always the province.
+ */
+const SKIP = new Set(['gaur', 'daman', 'tatopani', 'lekhnath', 'bidur', 'gorkha', 'lumbini']);
 
 /** Other spellings the papers use. */
 const ALIASES: Record<string, string> = {
@@ -62,8 +47,16 @@ const NEPALI: Record<string, string[]> = {
   dailekh: ['दैलेख'], mahendranagar: ['महेन्द्रनगर'], birtamod: ['बिर्तामोड'], bhadrapur: ['भद्रपुर'], damauli: ['दमौली'],
   besisahar: ['बेसीशहर'], nagarkot: ['नगरकोट'], bandipur: ['बन्दीपुर'], tikapur: ['टीकापुर'], ghorahi: ['घोराही'],
   tulsipur: ['तुलसीपुर'], inaruwa: ['इनरुवा'], charikot: ['चरिकोट'], waling: ['वालिङ'], kalaiya: ['कलैया'],
-  lumbini: ['लुम्बिनी'],
 };
+
+/** Words after a town's name that make it something else: the province, an institution, a team, a person from there. */
+const NOT_THE_TOWN = [
+  'provinc\\w*', 'pradesh', 'university', 'post', 'man', 'woman', 'youth', 'boy', 'girl', 'native', 'resident',
+  'bolts', 'lions', 'rhinos', 'avengers', 'kings', 'gurkhas', 'royals', 'yaks',
+].flatMap((w) => [w, w.charAt(0).toUpperCase() + w.slice(1)]).join('|');
+
+/** Case endings a Nepali town name takes in a headline (पोखरामा, पोखराको, पोखराबाट). Anything else is another word. */
+const NE_ENDINGS = 'मा|को|का|की|ले|लाई|बाट|देखि|सम्म|तर्फ|स्थित|भित्र|मै|कै';
 
 const BY_SLUG = new Map(NEPAL_CITIES.map((c) => [c.slug, c]));
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -74,14 +67,15 @@ const PATTERNS: Array<{ slug: string; re: RegExp }> = [
   ...Object.entries(ALIASES).map(([name, slug]) => ({ slug, name })),
 ].map(({ slug, name }) => ({
   slug,
-  // Case matters ("Dang", not "dang"); not inside a longer word ("Gorkhas"); not the province of the same
-  // name, nor a university or paper named after the town.
-  re: new RegExp(`(?<![A-Za-z])${escapeRe(name)}(?![A-Za-z])(?!\\s+(Province|University|Post)\\b)`),
+  // Case matters ("Dang", not "dang"); not inside a longer word ("Gorkhas"); not "Kathmandu-bound" or
+  // "Ilam-born"; not the province, a university, a team or a person named after the town.
+  re: new RegExp(`(?<![A-Za-z])${escapeRe(name)}(?![A-Za-z])(?![-\\s](?:bound|born)\\b)(?!\\s+(?:${NOT_THE_TOWN})\\b)`, ''),
 })).concat(
   Object.entries(NEPALI).flatMap(([slug, names]) => names.map((name) => ({
     slug,
-    // Nepali attaches endings (पोखरामा, पोखराको), so only the start of the word is checked.
-    re: new RegExp(`(?<![\\u0900-\\u097F])${escapeRe(name)}(?!\\s+प्रदेश)`),
+    // Nepali attaches case endings (पोखरामा, पोखराको); any other letter after the name makes another word
+    // (धराने, इलामे: "of the Dharan kind").
+    re: new RegExp(`(?<![\\u0900-\\u097F])${escapeRe(name)}(?:${NE_ENDINGS})?(?![\\u0900-\\u097F])(?!\\s+प्रदेश)`),
   }))),
 );
 
@@ -124,34 +118,33 @@ export function nearestTown(lat: number, lon: number): { name: string; km: numbe
   return best;
 }
 
-export interface FireGroup { lat: number; lon: number; count: number; latestMs: number; maxFrp: number }
+export interface FireGroup {
+  lat: number; lon: number; count: number; latestMs: number; maxFrp: number;
+  /** The place the fires page names, most common among the group's hotspots; null when they carry none. */
+  near: { name: string; km: number } | null;
+}
 
 /** Hotspots of the last 24 hours grouped into areas about 20 km across, the biggest group first. */
 export function clusterFires(hotspots: HotspotIn[], now: number): FireGroup[] {
   const CELL = 0.2;
-  const cells = new Map<string, { lat: number; lon: number; count: number; latestMs: number; maxFrp: number }>();
+  const cells = new Map<string, { lat: number; lon: number; count: number; latestMs: number; maxFrp: number; nears: Map<string, number[]> }>();
   for (const h of hotspots) {
     if (!(now - h.timeMs < DAY) || !Number.isFinite(h.lat) || !Number.isFinite(h.lon)) continue;
     const key = `${Math.floor(h.lat / CELL)}:${Math.floor(h.lon / CELL)}`;
-    const c = cells.get(key) ?? { lat: 0, lon: 0, count: 0, latestMs: 0, maxFrp: 0 };
+    const c = cells.get(key) ?? { lat: 0, lon: 0, count: 0, latestMs: 0, maxFrp: 0, nears: new Map<string, number[]>() };
+    if (h.near?.name) c.nears.set(h.near.name, [...(c.nears.get(h.near.name) ?? []), h.near.km]);
     c.lat += h.lat; c.lon += h.lon; c.count += 1;
     c.latestMs = Math.max(c.latestMs, h.timeMs);
     c.maxFrp = Math.max(c.maxFrp, h.frp || 0);
     cells.set(key, c);
   }
   return [...cells.values()]
-    .map((c) => ({ ...c, lat: c.lat / c.count, lon: c.lon / c.count }))
+    .map(({ nears, ...c }) => {
+      const top = [...nears.entries()].sort((a, b) => b[1].length - a[1].length)[0];
+      const near = top ? { name: top[0], km: Math.round(top[1].reduce((x, y) => x + y, 0) / top[1].length) } : null;
+      return { ...c, lat: c.lat / c.count, lon: c.lon / c.count, near };
+    })
     .sort((a, b) => b.count - a.count || b.maxFrp - a.maxFrp);
-}
-
-/** "5 min ago", "yesterday": how long since something happened. */
-export function timeAgo(ms: number, now: number): string {
-  const d = now - ms;
-  if (d < 90_000) return 'just now';
-  if (d < HOUR) return `${Math.round(d / 60_000)} min ago`;
-  if (d < DAY) { const h = Math.round(d / HOUR); return `${h} hour${h === 1 ? '' : 's'} ago`; }
-  if (d < 2 * DAY) return 'yesterday';
-  return `${Math.floor(d / DAY)} days ago`;
 }
 
 const isWebLink = (href: string) => /^https:\/\/[^\s]+$/i.test(href);
@@ -173,7 +166,8 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
     }));
 
   const fires: Draft[] = clusterFires(input.hotspots, now).slice(0, 3).map((g, i) => {
-    const town = nearestTown(g.lat, g.lon);
+    // Named as the fires page names the same hotspots; the town list is only a fallback for old data.
+    const town = g.near ?? nearestTown(g.lat, g.lon);
     const where = !town ? 'in Nepal' : town.km <= 30 ? `near ${town.name}` : `${Math.round(town.km / 5) * 5} km from ${town.name}`;
     return {
       id: `fire:${i}:${g.lat.toFixed(2)},${g.lon.toFixed(2)}`, kind: 'fire', lon: g.lon, lat: g.lat, label: 'Fire hotspots',
@@ -203,13 +197,15 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
   const voices: Draft[] = [];
   for (const v of input.voices) {
     if (voices.length >= 3) break;
+    // "Happening now": a voice from the last three months, not the archive.
+    if (v.publishedAt == null || now - v.publishedAt > 90 * DAY) continue;
     const city = v.city ? NEPAL_CITIES.find((c) => c.name.toLowerCase() === v.city!.trim().toLowerCase()) : null;
     const at = city ? cityCoords(city.slug) : null;
     if (!city || !at || voiceTowns.has(city.slug)) continue;
     voiceTowns.add(city.slug);
     voices.push({
       id: `voice:${v.id}`, kind: 'voice', lon: at.lon, lat: at.lat, label: `Voice from ${city.name}`,
-      title: v.title, detail: v.authorName ? `By ${v.authorName}` : null, timeMs: null,
+      title: v.title, detail: v.authorName ? `By ${v.authorName}` : null, timeMs: v.publishedAt,
       href: `/voices/${v.slug}`, external: false, linkLabel: 'Read it',
     });
   }
@@ -229,21 +225,4 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
     }
   }
   return out;
-}
-
-/**
- * The card to show after the current one: the next (or previous) in the
- * list that is on screen, going round; the current one again if it is the
- * only one on screen; null if none are.
- */
-export function nextSpot(list: Spotlight[], currentId: string | null, inView: (s: Spotlight) => boolean, dir: 1 | -1 = 1): Spotlight | null {
-  const n = list.length;
-  if (n === 0) return null;
-  const idx = list.findIndex((s) => s.id === currentId);
-  const from = idx === -1 ? (dir === 1 ? -1 : 0) : idx;
-  for (let i = 1; i <= n; i++) {
-    const cand = list[(((from + dir * i) % n) + n) % n];
-    if (inView(cand)) return cand;
-  }
-  return null;
 }

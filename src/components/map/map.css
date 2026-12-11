@@ -115,14 +115,21 @@
   content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--spot);
   opacity: 0; pointer-events: none;
 }
-.spot-dot.is-active { z-index: 2; }
 .spot-dot.is-active::after { animation: spot-ring 1.8s ease-out infinite; }
 .spot-dot:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 3px; }
 @keyframes spot-ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.8); opacity: 0; } }
 
-.nmap .spot-popup { z-index: 4; }
-.nmap .spot-popup .maplibregl-popup-content { padding: 0; width: 268px; max-width: calc(100vw - 48px); overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); }
-.spot-card { position: relative; padding: 12px 14px 8px; border-top: 3px solid var(--spot); animation: spot-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.spot-dot.is-active { z-index: 2; }
+/* While a drawing tool or another popup has the map, the dots let clicks through to it. */
+.spot-blocked .spot-dot { pointer-events: none; opacity: 0.45; }
+/* The card over the map: placed at its dot by map-spotlight.tsx (transform), under the tools (5) and search (6). */
+.spot-float {
+  position: absolute; left: 0; top: 0; z-index: 4; width: 268px; max-width: calc(100% - 24px);
+  overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); border-radius: var(--r-md);
+  box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16); will-change: transform;
+}
+.spot-card { position: relative; padding: 12px 14px 8px; border-top: 3px solid var(--spot); font-size: 13px; color: var(--ink-900); }
+.spot-body { animation: spot-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes spot-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
 .spot-label {
   display: flex; align-items: center; gap: 6px; margin: 0;
@@ -158,9 +165,10 @@
 .spot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--spot-quake); box-shadow: 0 0 0 0 var(--spot-quake); animation: spot-pulse 2s ease-out infinite; }
 @keyframes spot-pulse { 0% { box-shadow: 0 0 0 0 rgba(138, 26, 44, 0.5); } 100% { box-shadow: 0 0 0 9px rgba(138, 26, 44, 0); } }
 
-/* On a phone: beside the tool column, under the search box, over the north of the map rather than over Nepal. */
+/* On a phone: beside the tool column, under the search box, over the north of the map rather than over Nepal.
+   Below the search box in stacking order, so its results open over the card. */
 .spot-dock {
-  position: absolute; left: var(--nmap-tools-edge); right: 12px; top: 60px; z-index: 6;
+  position: absolute; left: var(--nmap-tools-edge); right: 12px; top: 60px; z-index: 5;
   overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); border-radius: var(--r-md); box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16);
 }
 @media (max-width: 767px) {
@@ -170,7 +178,11 @@
   .spot-dock .spot-link { margin-top: 6px; }
   .spot-btn { width: 36px; height: 36px; }
 }
+@media (max-width: 360px) {
+  .spot-dock .spot-btn { width: 30px; }
+  .spot-dock .spot-count { padding: 0 2px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .spot-card, .spot-dot.is-active::after, .spot-pulse, .spot-progress { animation: none; }
+  .spot-body, .spot-dot.is-active::after, .spot-pulse, .spot-progress { animation: none; }
   .spot-dot.is-active::after { opacity: 0.6; transform: scale(1.6); }
 }

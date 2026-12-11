@@ -8,7 +8,7 @@ import { getFestivalHint } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
 import { HomeShell } from '@/components/home/home-shell';
 import { HomePanel, type HomePanelData } from '@/components/home/home-panel';
-import { buildSpotlights } from '@/lib/map/spotlight';
+import { buildSpotlights, type Spotlight } from '@/lib/map/spotlight';
 
 export const revalidate = 60;
 
@@ -70,10 +70,16 @@ export default async function HomePage() {
   };
 
   // What the map shows popping up: recent things that have a place.
-  const spotlights = buildSpotlights(
-    { quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices },
-    now.getTime(),
-  );
+  // Never let it take the homepage down: no cards is better than no page.
+  let spotlights: Spotlight[] = [];
+  try {
+    spotlights = buildSpotlights(
+      { quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices },
+      now.getTime(),
+    );
+  } catch (e) {
+    console.error('[home] spotlights failed', e);
+  }
 
   return (
     <main>

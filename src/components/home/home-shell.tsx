@@ -4,7 +4,7 @@ import './home.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NepalMapLoader from '@/components/map/nepal-map-loader';
-import type { Spotlight } from '@/lib/map/spotlight';
+import type { Spotlight } from '@/lib/map/spotlight-cycle';
 
 type Sheet = 'peek' | 'half' | 'full';
 const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
