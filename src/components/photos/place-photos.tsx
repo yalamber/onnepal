@@ -9,7 +9,7 @@ import './photos.css';
 
 interface PlaceData { featured: MemberPhoto | null; photos: MemberPhoto[] }
 
-// One request per place per page view, shared by the page photo and the strip. Fetched in the
+// One request per place at a time, shared by the page photo and the strip. Fetched in the
 // browser and never cached, so a photo that is withdrawn or taken down is gone at once although
 // the page itself is cached.
 const requests = new Map<string, Promise<PlaceData>>();
@@ -19,7 +19,8 @@ function load(place: string): Promise<PlaceData> {
     p = fetch(`/api/photos?place=${encodeURIComponent(place)}`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : { featured: null, photos: [] }))
       .then((d) => d as PlaceData)
-      .catch(() => ({ featured: null, photos: [] }));
+      .catch(() => ({ featured: null, photos: [] }))
+      .finally(() => requests.delete(place)); // shared by the requests made together, not kept
     requests.set(place, p);
   }
   return p;

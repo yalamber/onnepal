@@ -21,7 +21,8 @@ export async function GET(
 
     const headers = new Headers();
     headers.set('Content-Type', object.httpMetadata?.contentType || 'image/jpeg');
-    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // An object's own setting wins (members' photos are cached briefly, so take-downs take effect).
+    headers.set('Cache-Control', object.httpMetadata?.cacheControl || 'public, max-age=31536000, immutable');
 
     return new NextResponse(object.body as ReadableStream, { headers });
   } catch {

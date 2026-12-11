@@ -75,7 +75,7 @@ export async function publishedPlaces(db: Database): Promise<Array<{ place: stri
 export async function placePhotos(db: Database, place: string): Promise<{ featured: MemberPhoto | null; photos: MemberPhoto[] }> {
   try {
     const rows = await db.select({ ...publicColumns, featured: memberPhotos.featured }).from(memberPhotos)
-      .where(and(published, eq(memberPhotos.place, place))).orderBy(desc(memberPhotos.reviewedAt)).limit(24);
+      .where(and(published, eq(memberPhotos.place, place))).orderBy(desc(memberPhotos.featured), desc(memberPhotos.reviewedAt)).limit(25);
     const featuredRow = rows.find((r) => r.featured);
     return {
       featured: featuredRow ? shape(featuredRow) : null,

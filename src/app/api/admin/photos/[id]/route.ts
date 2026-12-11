@@ -38,10 +38,21 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     if (body.status === 'approved') {
       const base = await publish(id, photo.privateKey);
-      await setPhotoReview(auth.db, id, auth.session.userId, 'approved', base);
+      try {
+        await setPhotoReview(auth.db, id, auth.session.userId, 'approved', base);
+      } catch (e) {
+        await deleteCopies(base).catch(() => {}); // not recorded: do not leave it at a public address
+        throw e;
+      }
     } else {
+      // The public copy goes first: if that fails, the photo stays published and listed, so it can be taken down again.
+      try {
+        await deleteCopies(photo.publicKey);
+      } catch (e) {
+        console.error('[api/admin/photos] delete public copy failed', id, e);
+        return json({ error: 'The public copy could not be deleted just now. Try again.' }, 503);
+      }
       await setPhotoReview(auth.db, id, auth.session.userId, 'rejected', null);
-      await deleteCopies(photo.publicKey).catch((e) => console.error('[api/admin/photos] delete public copy failed', id, e));
     }
 
     const notice = await photoForNotice(auth.db, id);

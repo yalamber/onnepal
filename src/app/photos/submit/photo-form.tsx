@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRequireAuth } from '@/hooks/use-require-auth';
 import { MAX_CAPTION, MIN_LONG_EDGE, cleanPhotoCaption, cleanTakenOn, resizePlan } from '@/lib/member-photos';
 import { singleFlight } from '@/lib/single-flight';
@@ -45,6 +45,8 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
   const [mine, setMine] = useState<Mine[]>([]);
   // One request at a time: a double click must not send the photo twice.
   const once = useMemo(() => singleFlight((ids) => setSending(ids.includes('send'))), []);
+  // Only the latest chosen file counts, if two are chosen in quick succession.
+  const pickRef = useRef(0);
 
   const loadMine = () => {
     fetch('/api/photos/mine').then((r) => (r.ok ? r.json() : { photos: [] })).then((d) => setMine((d as { photos: Mine[] }).photos ?? [])).catch(() => {});
@@ -53,6 +55,7 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
   useEffect(() => () => { if (copies) URL.revokeObjectURL(copies.preview); }, [copies]);
 
   const onFile = async (file: File | undefined) => {
+    const pick = ++pickRef.current;
     setMessage(null);
     setCopies(null);
     if (!file) return;
@@ -61,19 +64,22 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
     try {
       let bitmap: ImageBitmap;
       try {
-        bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        // Turned the right way up from the camera's orientation; older browsers do that anyway.
+        bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file));
       } catch {
-        return setMessage({ kind: 'error', text: 'This browser cannot read that file. Choose a JPEG or PNG (iPhone HEIC photos: export as JPEG first).' });
+        return setMessage({ kind: 'error', text: 'This browser cannot read that file. Choose a JPEG or PNG (iPhone HEIC photos: export as JPEG first). A very large photo may need making smaller first.' });
       }
-      const plan = resizePlan(bitmap.width, bitmap.height);
-      if (!plan) {
+      try {
+        const plan = resizePlan(bitmap.width, bitmap.height);
+        if (!plan) {
+          return setMessage({ kind: 'error', text: `That photo is too small or too narrow. Choose one at least ${MIN_LONG_EDGE} pixels on its long side, and not a panorama strip.` });
+        }
+        const large = await copyAt(bitmap, plan.large.w, plan.large.h, 2_400_000);
+        const small = await copyAt(bitmap, plan.small.w, plan.small.h, 650_000);
+        if (pick === pickRef.current) setCopies({ large, small, preview: URL.createObjectURL(small) });
+      } finally {
         bitmap.close();
-        return setMessage({ kind: 'error', text: `That photo is too small or too narrow. Choose one at least ${MIN_LONG_EDGE} pixels on its long side, and not a panorama strip.` });
       }
-      const large = await copyAt(bitmap, plan.large.w, plan.large.h, 2_400_000);
-      const small = await copyAt(bitmap, plan.small.w, plan.small.h, 650_000);
-      bitmap.close();
-      setCopies({ large, small, preview: URL.createObjectURL(small) });
     } catch {
       setMessage({ kind: 'error', text: 'That photo could not be prepared. Try another one.' });
     } finally {
@@ -127,10 +133,10 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
       <form className="mpf" onSubmit={(e) => { e.preventDefault(); void send(); }} noValidate>
         <label>
           <span>Your photo: JPEG or PNG, at least {MIN_LONG_EDGE} pixels on its long side</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={(e) => void onFile(e.target.files?.[0])} />
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ''; }} />
           <span className="mpf-hint">It is made smaller in your browser before it is sent, and its camera data (including any GPS position) is left out.</span>
         </label>
-        {reading && <p className="mp-empty" role="status">Preparing the photo…</p>}
+        <p className="mp-empty" role="status" aria-live="polite">{reading ? 'Preparing the photo…' : ''}</p>
         {copies && (
           <div className="mpf-preview">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -185,7 +191,7 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
                   {p.caption}{p.placeName ? ` (${p.placeName})` : ''}
                   <span className="mpf-status">{STATUS_TEXT[p.status]}{p.featured ? ', heading its page' : ''}</span>
                 </span>
-                <button type="button" className="mpf-withdraw" onClick={() => void withdraw(p)}>Withdraw</button>
+                <button type="button" className="mpf-withdraw" onClick={() => void withdraw(p)} aria-label={`Withdraw “${p.caption}”`}>Withdraw</button>
               </li>
             ))}
           </ul>

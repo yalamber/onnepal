@@ -58,7 +58,7 @@ export default function AdminPhotosPage() {
         setRows((cur) => (cur ?? []).filter((r) => r.id !== row.id));
         return setError('That photo was withdrawn by its member and is gone.');
       }
-      if (res.status === 409) return setError(((await res.json().catch(() => ({}))) as { error?: string }).error ?? failText);
+      if (res.status === 409 || res.status === 503) return setError(((await res.json().catch(() => ({}))) as { error?: string }).error ?? failText);
       if (!res.ok) throw new Error(String(res.status));
       setRows((cur) => after(cur ?? []));
     } catch {

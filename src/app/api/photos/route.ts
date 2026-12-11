@@ -25,6 +25,31 @@ export async function GET(request: Request) {
   return json(await placePhotos(getDb(getD1Database()), `${place.kind}:${place.slug}`));
 }
 
+/**
+ * The request body, read with a running count and abandoned past `max`
+ * bytes, whatever the request says its length is; null when too large.
+ */
+async function readCapped(request: Request, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  if (!request.body) return new Uint8Array();
+  const reader = request.body.getReader();
+  const parts: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.byteLength; }
+  return out;
+}
+
 async function readJpeg(v: FormDataEntryValue | null): Promise<Uint8Array | null> {
   if (!v || typeof v === 'string') return null;
   return new Uint8Array(await v.arrayBuffer());
@@ -40,12 +65,17 @@ export async function POST(request: Request) {
   try {
     const session = await getSession();
     if (!session) return json({ error: 'Sign in again to share a photo.' }, 401);
-    const length = Number(request.headers.get('content-length') ?? '0');
-    if (length > MAX_REQUEST_BYTES) return json({ error: 'The photo is too large to send. Choose it again.' }, 413);
+    // Browsers always say how long a form is; a request that does not is refused, and the body
+    // is counted as it is read in any case, so nothing larger than the limit is held in memory.
+    const declared = request.headers.get('content-length');
+    if (!declared) return json({ error: 'Send the photo from the form.' }, 411);
+    if (Number(declared) > MAX_REQUEST_BYTES) return json({ error: 'The photo is too large to send. Choose it again.' }, 413);
+    const raw = await readCapped(request, MAX_REQUEST_BYTES);
+    if (!raw) return json({ error: 'The photo is too large to send. Choose it again.' }, 413);
 
     let form: FormData;
     try {
-      form = await request.formData();
+      form = await new Response(raw, { headers: { 'Content-Type': request.headers.get('content-type') ?? '' } }).formData();
     } catch {
       return json({ error: 'Send the photo as a form.' }, 400);
     }

@@ -33,6 +33,39 @@ describe('stripJpegMetadata', () => {
     expect(out.length).toBeLessThan(src.length);
     expect([out[0], out[1], out[out.length - 2], out[out.length - 1]]).toEqual([0xff, 0xd8, 0xff, 0xd9]);
   });
+  // Build JPEGs segment by segment from the progressive fixture.
+  const seg = (marker: number, payload: string | Uint8Array) => {
+    const body = typeof payload === 'string' ? new TextEncoder().encode(payload) : payload;
+    const len = body.length + 2;
+    return new Uint8Array([0xff, marker, len >> 8, len & 0xff, ...body]);
+  };
+  const cat = (...parts: Uint8Array[]) => {
+    const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let at = 0;
+    for (const p of parts) { out.set(p, at); at += p.length; }
+    return out;
+  };
+  const gps = 'Exif\u0000\u0000GPSLatitude 27.7';
+  test('camera data between scans, after the end of the image, or in other APP segments goes too', () => {
+    const p = fixture('progressive.jpg');
+    const firstScan = Buffer.from(p).indexOf(Buffer.from([0xff, 0xda]));
+    const between = cat(p.subarray(0, firstScan), seg(0xe1, gps), p.subarray(firstScan));
+    const after = cat(p, seg(0xe1, gps), new TextEncoder().encode('second image with GPS'));
+    const app4 = cat(p.subarray(0, 2), seg(0xe4, 'GPS 27.7,85.3'), seg(0xe2, 'MPF\u0000GPS'), p.subarray(2));
+    for (const [name, f] of [['between', between], ['after', after], ['app4', app4]] as const) {
+      const out = stripJpegMetadata(f)!;
+      expect(out, name).not.toBeNull();
+      expect(Buffer.from(out).includes(Buffer.from('GPS')), name).toBe(false);
+      expect(jpegSize(out), name).toEqual({ width: 40, height: 30 });
+      expect([out[out.length - 2], out[out.length - 1]], name).toEqual([0xff, 0xd9]);
+    }
+  });
+  test('a colour profile is kept; a file that never ends is refused', () => {
+    const p = fixture('progressive.jpg');
+    const icc = cat(p.subarray(0, 2), seg(0xe2, 'ICC_PROFILE\u0000\u0001\u0001xyz'), p.subarray(2));
+    expect(Buffer.from(stripJpegMetadata(icc)!).includes(Buffer.from('ICC_PROFILE'))).toBe(true);
+    expect(stripJpegMetadata(p.subarray(0, p.length - 2))).toBeNull();
+  });
   test('a file with nothing to strip comes back the same; garbage is refused', () => {
     const p = fixture('progressive.jpg');
     expect(stripJpegMetadata(p)).toEqual(p);

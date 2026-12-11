@@ -28,7 +28,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     if (session.userId !== photo.userId && !(await getUserById(db, session.userId))?.isAdmin) return notFound();
     const obj = await getCopy(photo.privateKey, size);
     if (!obj) return notFound();
-    return new Response(obj.body as ReadableStream, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, no-store' } });
+    return new Response(obj.body as ReadableStream, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
   } catch (error) {
     if (memberPhotosMissing(error)) return notFound();
     console.error('[api/photos/image] GET failed', error);
