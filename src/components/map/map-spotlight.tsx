@@ -19,7 +19,7 @@ type Anchor = 'above' | 'below';
 type Side = 'center' | 'right' | 'left';
 
 /** The parts of the map that sit over it and hide what is under them. */
-const COVERS = '.nmap-tools, .nmap-search, .nmap-layers-toggle, .nmap-layers';
+const COVERS = '.nmap-tools, .nmap-search, .nmap-chips, .nmap-layers-toggle, .nmap-layers';
 
 /**
  * Where the card goes for a dot at `p` (map pixels): above it unless that
@@ -31,7 +31,9 @@ function placeCard(map: MlMap, p: { x: number; y: number }, cardH: number): { an
   const frame = box.getBoundingClientRect();
   const shell = box.parentElement;
   const toolsRight = (shell?.querySelector('.nmap-tools')?.getBoundingClientRect().right ?? frame.left) - frame.left + 12;
-  const searchBottom = (shell?.querySelector('.nmap-search')?.getBoundingClientRect().bottom ?? frame.top) - frame.top + 12;
+  // The row of layer buttons sits under the search box: the card stays below both.
+  const topRow = shell?.querySelector('.nmap-chips') ?? shell?.querySelector('.nmap-search');
+  const searchBottom = (topRow?.getBoundingClientRect().bottom ?? frame.top) - frame.top + 12;
   const anchor: Anchor = p.y - cardH - GAP < searchBottom ? 'below' : 'above';
   const side: Side = p.x - CARD_W / 2 < toolsRight ? 'right' : p.x + CARD_W / 2 > box.clientWidth - 12 ? 'left' : 'center';
   return { anchor, side };

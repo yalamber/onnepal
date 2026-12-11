@@ -12,6 +12,8 @@ import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 import { MapSpotlight } from './map-spotlight';
+import { LayerChips } from './layer-chips';
+import { showPlaceCard } from './place-card';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -410,7 +412,13 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       if (toolActiveRef.current) return;
       const f = hit(e)[0];
       const def = f ? overlayByLayerId(f.layer.id) : undefined;
-      // Nothing under the pointer: with provinces or districts on, say which one this is.
+      // Nothing under the pointer: say what this spot is. On the full map that is a card with
+      // the local level, nearest town, height and the forecast for the spot; a view-only map in
+      // a page only names the province or district when those are shown.
+      if (!(f && def) && !embedRef.current) {
+        popupRef.current = showPlaceCard({ map, ml, lngLat: e.lngLat, point: e.point, previous: popupRef.current, notify: (m) => notifyRef.current(m) });
+        return;
+      }
       const content = f && def
         ? def.popup((f.properties ?? {}) as Record<string, unknown>)
         : adminPopup(
@@ -456,6 +464,13 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       )}
       {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (
         <MapSpotlight map={mapRef.current} ml={mlRef.current} items={spotlights} toolActiveRef={toolActiveRef} />
+      )}
+      {!embed && ready && (
+        <LayerChips
+          active={overlays}
+          onToggle={(key, on) => setOverlays((cur) => (on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key)))}
+          loading={loadingKeys}
+        />
       )}
       {!embed && ready && (
         <LayersPanel

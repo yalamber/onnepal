@@ -43,6 +43,32 @@
 .nmap-results button:hover, .nmap-results button[data-active="true"] { background: var(--paper-2); }
 .nmap-results small { display: block; color: var(--ink-500); font-size: 12px; }
 
+/* One-tap layer buttons: a row under the search box that scrolls sideways when it does not fit. */
+.nmap-chips {
+  position: absolute; top: 58px; left: var(--nmap-tools-edge); right: 12px; z-index: 4;
+  display: flex; gap: 6px; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  /* The row is wider than its buttons: clicks between and beside them reach the map. */
+  pointer-events: none;
+}
+.nmap-chips::-webkit-scrollbar { display: none; }
+.nmap-chip {
+  flex: none; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 9px;
+  border: 1px solid var(--ink-200); border-radius: 999px; background: rgba(251, 250, 247, 0.96);
+  box-shadow: 0 2px 8px rgba(15, 20, 25, 0.10);
+  font-size: 13px; color: var(--ink-900); cursor: pointer; white-space: nowrap;
+}
+.nmap-chip:hover { border-color: var(--ink-900); }
+.nmap-chip[aria-pressed="true"] { background: var(--ink-900); border-color: var(--ink-900); color: #fff; }
+.nmap-chip[aria-busy="true"] { opacity: 0.65; }
+.nmap-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nmap-chip img { display: block; width: 16px; height: 16px; }
+.nmap-chip-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+/* The card for a clicked spot. */
+.nmap-place dl { grid-template-columns: auto 1fr; }
+.nmap-place dd { font-variant-numeric: normal; }
+.nmap-place-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-500); }
+
 /* Bottom dock: tool hints, track list, elevation profile */
 /* A host layout can reserve space at the bottom (the homepage's sheet on phones). */
 .nmap .maplibregl-ctrl-bottom-left, .nmap .maplibregl-ctrl-bottom-right { bottom: var(--nmap-inset-bottom, 0px); }
@@ -172,10 +198,11 @@
 .spot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--spot-quake); box-shadow: 0 0 0 0 var(--spot-quake); animation: spot-pulse 2s ease-out infinite; }
 @keyframes spot-pulse { 0% { box-shadow: 0 0 0 0 rgba(138, 26, 44, 0.5); } 100% { box-shadow: 0 0 0 9px rgba(138, 26, 44, 0); } }
 
-/* On a phone: beside the tool column, under the search box, over the north of the map rather than over Nepal.
+/* On a phone: beside the tool column, under the search box and the layer buttons, over the north of the map rather than over Nepal.
    Below the search box in stacking order, so its results open over the card. */
 .spot-dock {
-  position: absolute; left: var(--nmap-tools-edge); right: 12px; top: 60px; z-index: 5;
+  /* 102px: under the search box and the row of layer buttons. */
+  position: absolute; left: var(--nmap-tools-edge); right: 12px; top: 102px; z-index: 5;
   overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); border-radius: var(--r-md); box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16);
 }
 @media (max-width: 767px) {
