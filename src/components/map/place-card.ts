@@ -2,7 +2,7 @@ import type { Map as MlMap, Popup } from 'maplibre-gl';
 import { nearestPlace } from '@/lib/open-data-extra';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
-import { placeCardContent } from '@/lib/map/place-card';
+import { nearestEssentials, placeCardContent, type NearbyFeature } from '@/lib/map/place-card';
 import { dayName, daySummary, forecastCell, forecastNote, nepalToday, nowSummary, type PointForecast } from '@/lib/map/point-forecast';
 import { popupNode } from './feature-popup';
 
@@ -27,6 +27,31 @@ function loadForecast(lat: number, lng: number, elevation: number | null): Promi
     void p.then((f) => { if (!f && forecasts.get(cell.key)?.p === p) forecasts.delete(cell.key); });
   }
   return entry.p;
+}
+
+/**
+ * The hospitals and everyday essentials in the tiles the map has loaded
+ * around the view. Those layers start at zoom 7; further out there are none
+ * to find, and the card says nothing about them.
+ */
+function loadedNearby(map: MlMap): NearbyFeature[] {
+  const out: NearbyFeature[] = [];
+  const seen = new Set<string>();
+  for (const sourceLayer of ['health', 'essentials']) {
+    let features: ReturnType<MlMap['querySourceFeatures']> = [];
+    try { features = map.querySourceFeatures('overlays', { sourceLayer }); } catch { /* source not ready */ }
+    for (const f of features) {
+      if (f.geometry.type !== 'Point') continue;
+      const [lng, lat] = f.geometry.coordinates as [number, number];
+      const kind = typeof f.properties?.type === 'string' ? f.properties.type : '';
+      // A feature near a tile's edge is in both tiles.
+      const id = `${kind}:${lng.toFixed(5)},${lat.toFixed(5)}`;
+      if (!kind || seen.has(id)) continue;
+      seen.add(id);
+      out.push({ kind, name: typeof f.properties?.name === 'string' ? f.properties.name : null, lat, lng });
+    }
+  }
+  return out;
 }
 
 function addRow(dl: HTMLElement, label: string, value: string, before?: Element | null): HTMLElement {
@@ -86,6 +111,15 @@ export function showPlaceCard({ map, ml, lngLat, point, notify }: {
   }
   const dropRow = (dd: HTMLElement) => { dd.previousElementSibling?.remove(); dd.remove(); };
 
+  // The nearest hospital, pump, cash machine, pharmacy and police, from what the map has loaded.
+  const nearRows: HTMLElement[] = [];
+  const fillNearest = () => {
+    if (!dl) return;
+    nearRows.splice(0).forEach(dropRow);
+    for (const [label, text] of nearestEssentials({ lat, lng }, loadedNearby(map))) nearRows.push(addRow(dl, label, text, coordinates));
+  };
+  fillNearest();
+
   const box = map.getContainer();
   const narrow = box.clientWidth < 640;
   const inset = parseFloat(getComputedStyle(box).getPropertyValue('--nmap-inset-bottom')) || 0;
@@ -137,6 +171,11 @@ export function showPlaceCard({ map, ml, lngLat, point, notify }: {
     // The text has changed size: let the popup choose its side again.
     popup.setOffset(8);
   })();
+
+  // Opened while the map was still fetching this area (after "Locate"): look again once it has.
+  if (!map.areTilesLoaded()) {
+    map.once('idle', () => { if (node.isConnected) { fillNearest(); popup.setOffset(8); } });
+  }
 
   return popup;
 }

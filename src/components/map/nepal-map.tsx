@@ -127,6 +127,18 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
     droppedNotified.current = false;
     writeHash();
   }, [writeHash]);
+  /** The card for a spot: where it is, what is nearest, and its forecast. One at a time. */
+  const openPlaceCard = useCallback((lngLat: { lng: number; lat: number }) => {
+    const map = mapRef.current;
+    const ml = mlRef.current;
+    if (!map || !ml) return;
+    popupRef.current?.remove();
+    placeRef.current?.remove();
+    const card = showPlaceCard({ map, ml, lngLat, point: map.project([lngLat.lng, lngLat.lat]), notify: (m) => notifyRef.current(m) });
+    placeRef.current = card;
+    card.on('close', () => { if (placeRef.current === card) placeRef.current = null; });
+  }, []);
+
   const notify = useCallback((message: string) => {
     setToast(message);
     if (toastTimer.current) clearTimeout(toastTimer.current);
@@ -424,14 +436,8 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         if (placeRef.current) { placeRef.current.remove(); return; }
         // A second click close behind the first is a double-click zoom, not a question about the spot.
         if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; return; }
-        const at = { lngLat: e.lngLat, point: e.point };
-        placeTimer.current = window.setTimeout(() => {
-          placeTimer.current = null;
-          popupRef.current?.remove();
-          const card = showPlaceCard({ map, ml, ...at, notify: (m) => notifyRef.current(m) });
-          placeRef.current = card;
-          card.on('close', () => { if (placeRef.current === card) placeRef.current = null; });
-        }, 260);
+        const at = e.lngLat;
+        placeTimer.current = window.setTimeout(() => { placeTimer.current = null; openPlaceCard(at); }, 260);
         return;
       }
       placeRef.current?.remove();
@@ -457,7 +463,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       map.off('mousemove', onMove);
       if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; }
     };
-  }, [overlays, ready]);
+  }, [overlays, ready, openPlaceCard]);
 
   return (
     <div className={embed ? 'nmap nmap-embed' : 'nmap'}>
@@ -485,6 +491,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onTracksChange={onTracksChange}
           notify={notify}
           openSavedId={openSavedId}
+          onLocated={openPlaceCard}
         />
       )}
       {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (

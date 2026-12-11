@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { forecastCell, openMeteoUrls, parsePointForecast, daySummary, nowSummary, dayName, nepalToday, forecastNote } from '@/lib/map/point-forecast';
-import { placeCardContent, QUICK_LAYERS } from '@/lib/map/place-card';
+import { placeCardContent, nearestEssentials, QUICK_LAYERS } from '@/lib/map/place-card';
 import { OVERLAYS } from '@/lib/map/overlays';
 
 describe('forecastCell', () => {
@@ -165,6 +165,35 @@ describe('quick layer buttons', () => {
     const keys = new Set(OVERLAYS.map((o) => o.key));
     for (const q of QUICK_LAYERS) expect(keys.has(q.key), q.key).toBe(true);
     expect(new Set(QUICK_LAYERS.map((q) => q.key)).size).toBe(QUICK_LAYERS.length);
-    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(['Treks', 'Peaks', 'Hospitals', 'Earthquakes', 'Fires', 'Air', 'Weather']);
+    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(['Treks', 'Peaks', 'Hospitals', 'Petrol', 'ATMs', 'Pharmacies', 'Earthquakes', 'Fires', 'Air', 'Weather']);
+  });
+});
+
+describe('nearestEssentials', () => {
+  const here = { lat: 28.2096, lng: 83.9856 };
+  const f = (kind: string, name: string | null, lat: number, lng: number) => ({ kind, name, lat, lng });
+  const rows = nearestEssentials(here, [
+    f('hospital', 'Manipal Teaching Hospital', 28.2400, 83.9980),
+    f('hospital', 'Gandaki Hospital', 28.2140, 83.9920), // nearer
+    f('clinic', 'A clinic right here', 28.2097, 83.9857), // clinics are not what "nearest hospital" means
+    f('fuel', null, 28.2000, 83.9856),
+    f('atm', 'Nabil ATM', 28.2096, 83.9900),
+    f('bank', 'Far Bank', 28.5, 84.4),
+    f('pharmacy', 'Janata Pharmacy', 28.2196, 83.9856),
+    f('police', 'Too far to list', 29.4, 83.9856),
+  ]);
+  test('the nearest of each kind, with how far and which way', () => {
+    expect(rows).toEqual([
+      ['Hospital', 'Gandaki Hospital, 800 m NE'],
+      ['Petrol pump', '1.1 km S'],
+      ['Cash machine', 'Nabil ATM, 430 m E'],
+      ['Pharmacy', 'Janata Pharmacy, 1.1 km N'],
+    ]);
+  });
+  test('a bank stands in when there is no cash machine nearer', () => {
+    expect(nearestEssentials(here, [f('bank', 'Nabil Bank', 28.2096, 83.9900)])).toEqual([['Bank', 'Nabil Bank, 430 m E']]);
+  });
+  test('nothing loaded, nothing claimed', () => {
+    expect(nearestEssentials(here, [])).toEqual([]);
   });
 });

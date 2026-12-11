@@ -208,18 +208,18 @@ function essential(o: {
   };
 }
 
-const NOT_COMPLETE = 'From OpenStreetMap. Not a complete list, and opening hours are not shown';
+const NOT_COMPLETE = 'From OpenStreetMap; not a complete list';
 const ESSENTIALS: OverlayDef[] = [
-  essential({ key: 'fuel', label: 'Petrol pumps', color: '#b45309', icon: 'onn-fuel', types: ['fuel'], iconImage: 'onn-fuel', iconsFrom: 9, labelsFrom: 13, legend: `600+ petrol pumps. ${NOT_COMPLETE}` }),
+  essential({ key: 'fuel', label: 'Petrol pumps', color: '#b45309', icon: 'onn-fuel', types: ['fuel'], iconImage: 'onn-fuel', iconsFrom: 9, labelsFrom: 13, legend: `600+. ${NOT_COMPLETE}` }),
   essential({
     key: 'money', label: 'Banks & ATMs', color: '#1d4ed8', icon: 'onn-bank', types: ['bank', 'atm'],
-    iconImage: ['match', ['get', 'type'], 'atm', 'onn-atm', 'onn-bank'], iconsFrom: 12, labelsFrom: 14.5, legend: `6,600+ bank branches and 1,100+ cash machines. ${NOT_COMPLETE}`,
+    iconImage: ['match', ['get', 'type'], 'atm', 'onn-atm', 'onn-bank'], iconsFrom: 12, labelsFrom: 14.5, legend: `6,600+ branches and 1,100+ cash machines. ${NOT_COMPLETE}`,
   }),
-  essential({ key: 'pharmacy', label: 'Pharmacies', color: '#15803d', icon: 'onn-pharmacy', types: ['pharmacy'], iconImage: 'onn-pharmacy', iconsFrom: 11, labelsFrom: 14, legend: `1,700+ pharmacies. ${NOT_COMPLETE}` }),
-  essential({ key: 'police', label: 'Police', color: '#1e3a5f', icon: 'onn-police', types: ['police'], iconImage: 'onn-police', iconsFrom: 10, labelsFrom: 13, legend: `900 police offices and posts. ${NOT_COMPLETE}. In an emergency call 100` }),
+  essential({ key: 'pharmacy', label: 'Pharmacies', color: '#15803d', icon: 'onn-pharmacy', types: ['pharmacy'], iconImage: 'onn-pharmacy', iconsFrom: 11, labelsFrom: 14, legend: `1,700+. ${NOT_COMPLETE}` }),
+  essential({ key: 'police', label: 'Police', color: '#1e3a5f', icon: 'onn-police', types: ['police'], iconImage: 'onn-police', iconsFrom: 10, labelsFrom: 13, legend: `900 offices and posts. ${NOT_COMPLETE}. Emergency: 100` }),
   essential({
     key: 'transport', label: 'Bus parks & airports', color: '#6d28d9', icon: 'onn-bus', types: ['bus', 'airport'],
-    iconImage: ['match', ['get', 'type'], 'airport', 'onn-airport', 'onn-bus'], iconsFrom: 8, labelsFrom: 11, legend: `650+ bus parks and stops, and the airports. ${NOT_COMPLETE}`,
+    iconImage: ['match', ['get', 'type'], 'airport', 'onn-airport', 'onn-bus'], iconsFrom: 8, labelsFrom: 11, legend: `650+ bus parks and stops, and 51 airports. ${NOT_COMPLETE}`,
   }),
 ];
 

@@ -2,7 +2,7 @@
 # Builds everything the /map page needs. Re-run about once a quarter.
 #
 #   1. map-build/nepal-basemap-YYYYMMDD.pmtiles   Protomaps daily build, cut to Nepal (OSM, ODbL)
-#   2. map-build/nepal-overlays-YYYYMMDD.pmtiles  boundaries, treks, peaks, health facilities
+#   2. map-build/nepal-overlays-YYYYMMDD.pmtiles  boundaries, treks, peaks, health facilities, essentials
 #   3. public/map-assets/{fonts,sprites,places.json}  committed; served as static assets
 #
 # Needs: brew install pmtiles tippecanoe. Then upload the two .pmtiles files
@@ -63,8 +63,10 @@ tippecanoe "${COMMON[@]}" -o "$T/peaks.mbtiles" -Z6 -z12 -r1 --no-feature-limit 
   -L peaks:"$BUILD/peaks.geojson"
 tippecanoe "${COMMON[@]}" -o "$T/health.mbtiles" -Z7 -z12 -r1 --no-feature-limit --no-tile-size-limit \
   -L health:"$BUILD/health.geojson"
+tippecanoe "${COMMON[@]}" -o "$T/essentials.mbtiles" -Z7 -z12 -r1 --no-feature-limit --no-tile-size-limit \
+  -L essentials:"$BUILD/essentials.geojson"
 tile-join --force --quiet --no-tile-size-limit -o "$BUILD/$OVERLAYS.pmtiles" \
-  "$T/admin.mbtiles" "$T/local.mbtiles" "$T/labels.mbtiles" "$T/treks.mbtiles" "$T/peaks.mbtiles" "$T/health.mbtiles"
+  "$T/admin.mbtiles" "$T/local.mbtiles" "$T/labels.mbtiles" "$T/treks.mbtiles" "$T/peaks.mbtiles" "$T/health.mbtiles" "$T/essentials.mbtiles"
 rm -rf "$T"
 
 echo "== fonts and sprites (protomaps/basemaps-assets: OFL fonts, CC0 sprites)"

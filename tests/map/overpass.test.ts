@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, parseEle, latinLabel } from '@/lib/map/overpass';
+import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, overpassEssentialsToGeoJSON, parseEle, latinLabel } from '@/lib/map/overpass';
 
 describe('overpassRoutesToGeoJSON', () => {
   const json = {
@@ -106,5 +106,42 @@ describe('latinLabel (what the map may draw as a label)', () => {
   test('a Devanagari-only OSM name stays out of labels but keeps its popup name', () => {
     const fc = overpassPointsToGeoJSON({ elements: [{ type: 'node', id: 1, lat: 27.7, lon: 85.3, tags: { name: 'वीर अस्पताल', amenity: 'hospital' } }] }, 'health');
     expect(fc.features[0].properties).toEqual({ name: 'वीर अस्पताल', name_ne: 'वीर अस्पताल', label: null, type: 'hospital' });
+  });
+});
+
+describe('overpassEssentialsToGeoJSON', () => {
+  const fc = overpassEssentialsToGeoJSON({
+    elements: [
+      { type: 'node', id: 1, lat: 27.7, lon: 85.3, tags: { amenity: 'fuel', name: 'Sajha Petrol Pump', operator: 'Nepal Oil Corporation' } },
+      { type: 'node', id: 2, lat: 27.71, lon: 85.31, tags: { amenity: 'bank', name: 'Nabil Bank', 'name:ne': 'नबिल बैंक', atm: 'yes', brand: 'Nabil Bank' } },
+      { type: 'node', id: 3, lat: 27.72, lon: 85.32, tags: { amenity: 'atm' } },
+      { type: 'way', id: 4, center: { lat: 27.73, lon: 85.33 }, tags: { amenity: 'pharmacy', name: 'जनता फार्मेसी' } },
+      { type: 'node', id: 5, lat: 27.74, lon: 85.34, tags: { amenity: 'police', name: 'Metropolitan Police Circle' } },
+      { type: 'node', id: 6, lat: 27.75, lon: 85.35, tags: { amenity: 'bus_station', name: 'Gongabu Bus Park' } },
+      { type: 'way', id: 7, center: { lat: 27.697, lon: 85.359 }, tags: { aeroway: 'aerodrome', name: 'Tribhuvan International Airport', iata: 'ktm' } },
+      { type: 'node', id: 8, lat: 28.05, lon: 81.6, tags: { aeroway: 'aerodrome', name: 'Nepalgunj Travels Pvt.Ltd.' } }, // not an airport
+      { type: 'node', id: 9, lat: 27.76, lon: 85.36, tags: { amenity: 'fuel', disused: 'yes' } },
+      { type: 'node', id: 10, tags: { amenity: 'bank', name: 'No coordinates' } },
+      { type: 'node', id: 11, lat: 27.77, lon: 85.37, tags: { amenity: 'cafe', name: 'Not an essential' } },
+      { type: 'node', id: 12, lat: 28.2, lon: 83.98, tags: { aeroway: 'aerodrome', name: 'Suntharali Airstrip' } },
+    ],
+  });
+  const by = (type: string) => fc.features.filter((f) => f.properties?.type === type).map((f) => f.properties);
+  test('each kind is recognised, and what is not one is left out', () => {
+    expect(fc.features.map((f) => f.properties?.type)).toEqual(['fuel', 'bank', 'atm', 'pharmacy', 'police', 'bus', 'airport', 'airport']);
+  });
+  test('who runs a pump, whether a bank has a cash machine, an airport\'s code', () => {
+    expect(by('fuel')[0]).toMatchObject({ name: 'Sajha Petrol Pump', label: 'Sajha Petrol Pump', operator: 'Nepal Oil Corporation' });
+    expect(by('bank')[0]).toMatchObject({ name: 'Nabil Bank', name_ne: 'नबिल बैंक', atm: true });
+    expect(by('bank')[0]).not.toHaveProperty('operator'); // the same as its name: not said twice
+    expect(by('atm')[0]).toMatchObject({ name: null, label: null });
+    expect(by('airport')[0]).toMatchObject({ name: 'Tribhuvan International Airport', code: 'KTM' });
+    expect(by('airport')[1]).toMatchObject({ name: 'Suntharali Airstrip' });
+  });
+  test('a Nepali-only name is kept for the popup; the map draws no label for it', () => {
+    expect(by('pharmacy')[0]).toMatchObject({ name: 'जनता फार्मेसी', name_ne: 'जनता फार्मेसी', label: null });
+  });
+  test('a place given by its outline is put at its centre', () => {
+    expect(fc.features[3].geometry.coordinates).toEqual([85.33, 27.73]);
   });
 });

@@ -42,11 +42,61 @@ export function placeCardContent({ lat, lng, admin, district: districtUnder, nea
   };
 }
 
+export interface NearbyFeature { kind: string; name: string | null; lat: number; lng: number }
+
+/** Listed only within this distance: further than that, "nearest" is no help and the map may not have loaded what is nearer. */
+const NEAREST_KM = 60;
+const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+function away(from: { lat: number; lng: number }, to: { lat: number; lng: number }): { km: number; way: string } {
+  const rad = Math.PI / 180;
+  const dLat = (to.lat - from.lat) * rad;
+  const dLng = (to.lng - from.lng) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(from.lat * rad) * Math.cos(to.lat * rad) * Math.sin(dLng / 2) ** 2;
+  const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const bearing = (Math.atan2(Math.sin(dLng) * Math.cos(to.lat * rad), Math.cos(from.lat * rad) * Math.sin(to.lat * rad) - Math.sin(from.lat * rad) * Math.cos(to.lat * rad) * Math.cos(dLng)) / rad + 360) % 360;
+  return { km, way: COMPASS[Math.round(bearing / 45) % 8] };
+}
+
+const far = (km: number) => (km < 1 ? `${Math.max(10, Math.round((km * 1000) / 10) * 10)} m` : km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`);
+
+/**
+ * The nearest hospital, petrol pump, cash machine (or bank), pharmacy and
+ * police post to a spot, from the features the map has loaded around it:
+ * rows of [what, "name, how far and which way"]. Straight-line distance.
+ */
+export function nearestEssentials(from: { lat: number; lng: number }, features: NearbyFeature[]): [string, string][] {
+  const nearest = (kinds: string[]) => {
+    let best: { f: NearbyFeature; km: number; way: string } | null = null;
+    for (const f of features) {
+      if (!kinds.includes(f.kind)) continue;
+      const d = away(from, f);
+      if (d.km <= NEAREST_KM && (!best || d.km < best.km)) best = { f, ...d };
+    }
+    return best;
+  };
+  const rows: [string, string][] = [];
+  const add = (label: string, hit: ReturnType<typeof nearest>) => {
+    if (hit) rows.push([label, `${hit.f.name ? `${hit.f.name}, ` : ''}${far(hit.km)} ${hit.way}`]);
+  };
+  add('Hospital', nearest(['hospital']));
+  add('Petrol pump', nearest(['fuel']));
+  const atm = nearest(['atm']);
+  const bank = nearest(['bank']);
+  if (atm && (!bank || atm.km <= bank.km)) add('Cash machine', atm); else add('Bank', bank);
+  add('Pharmacy', nearest(['pharmacy']));
+  add('Police', nearest(['police']));
+  return rows;
+}
+
 /** The layers that get a one-tap button on the map, in the order shown. */
 export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
   { key: 'treks', label: 'Treks' },
   { key: 'peaks', label: 'Peaks' },
   { key: 'health', label: 'Hospitals' },
+  { key: 'fuel', label: 'Petrol' },
+  { key: 'money', label: 'ATMs' },
+  { key: 'pharmacy', label: 'Pharmacies' },
   { key: 'quakes', label: 'Earthquakes' },
   { key: 'fires', label: 'Fires' },
   { key: 'air', label: 'Air' },

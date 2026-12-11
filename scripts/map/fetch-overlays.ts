@@ -1,18 +1,20 @@
 /**
  * Downloads and prepares everything the map needs besides the basemap:
  *   map-build/{provinces,districts,locallevels,protected,labels,outline,
- *              treks,peaks,health}.geojson   → tippecanoe (build-tiles.sh)
+ *              treks,peaks,health,essentials}.geojson   → tippecanoe (build-tiles.sh)
  *   map-build/region.geojson                 → `pmtiles extract --region`
  *   public/map-assets/places.json            → the search index
  *
  * Sources: Open Knowledge Nepal local boundaries (MIT) and OpenStreetMap via
  * Overpass (ODbL). Run: npx --yes tsx scripts/map/fetch-overlays.ts
+ * With `--only=essentials` it fetches just the essentials layer and leaves
+ * the other files (and the search index) as they are.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { feature, merge } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson';
-import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON } from '../../src/lib/map/overpass';
+import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, overpassEssentialsToGeoJSON } from '../../src/lib/map/overpass';
 import { NEPAL_OUTLINE } from '../../src/lib/map/nepal-outline';
 import { NEPAL_CITIES, cityCoords } from '../../src/lib/nepal-cities';
 import type { Place } from '../../src/lib/map/search';
@@ -266,6 +268,9 @@ async function main() {
   );
   write('health.geojson', health);
 
+  const essentials = await fetchEssentials();
+  write('essentials.geojson', essentials);
+
   // ---- Cities (our own list) -------------------------------------------------
   for (const c of NEPAL_CITIES) {
     const at = cityCoords(c.slug);
@@ -273,8 +278,23 @@ async function main() {
   }
 
   write('places.json', places, PUBLIC);
-  console.log(`  ${treks.features.length} treks, ${peaks.features.length} peaks, ${health.features.length} health facilities`);
+  console.log(`  ${treks.features.length} treks, ${peaks.features.length} peaks, ${health.features.length} health facilities, ${essentials.features.length} essentials`);
   console.log(`places index: ${places.length} entries`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+/** Petrol pumps, banks and cash machines, pharmacies, police, bus parks and airports. */
+async function fetchEssentials() {
+  console.log('essentials (fuel, banks, ATMs, pharmacies, police, bus parks, airports)…');
+  return overpassEssentialsToGeoJSON(await overpass(
+    `[out:json][timeout:300];${AREA}(nwr["amenity"~"^(fuel|atm|bank|pharmacy|police|bus_station)$"](area.np);nwr["aeroway"="aerodrome"](area.np););out center tags;`,
+  ));
+}
+
+async function onlyEssentials() {
+  mkdirSync(OUT, { recursive: true });
+  const essentials = await fetchEssentials();
+  writeFileSync(new URL('essentials.geojson', OUT), JSON.stringify(essentials));
+  console.log(`  ${essentials.features.length} essentials`);
+}
+
+(process.argv.includes('--only=essentials') ? onlyEssentials() : main()).catch((e) => { console.error(e); process.exit(1); });
