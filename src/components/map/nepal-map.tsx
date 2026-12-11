@@ -11,6 +11,8 @@ import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
+import { MapStories } from '@/components/home/map-stories';
+import type { MapStory } from '@/lib/home/map-stories';
 
 const STORAGE_KEY = 'onnepal-map-state';
 const LIVE_TTL_MS = 10 * 60_000;
@@ -50,7 +52,7 @@ export interface MapEmbed {
   overlays?: OverlayKey[];
 }
 
-export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
+export default function NepalMap({ embed, stories }: { embed?: MapEmbed; stories?: MapStory[] } = {}) {
   const embedRef = useRef(embed);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -438,6 +440,9 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
           notify={notify}
           openSavedId={openSavedId}
         />
+      )}
+      {!embed && ready && stories && stories.length > 0 && mapRef.current && mlRef.current && (
+        <MapStories map={mapRef.current} ml={mlRef.current} stories={stories} toolActiveRef={toolActiveRef} />
       )}
       {!embed && ready && (
         <LayersPanel

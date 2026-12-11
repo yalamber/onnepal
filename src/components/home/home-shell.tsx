@@ -4,6 +4,7 @@ import './home.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NepalMapLoader from '@/components/map/nepal-map-loader';
+import type { MapStory } from '@/lib/home/map-stories';
 
 type Sheet = 'peek' | 'half' | 'full';
 const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
@@ -11,9 +12,10 @@ const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
 /**
  * Homepage layout: the "Today in Nepal" panel beside the map on wide
  * screens (open on every visit; can be hidden), and as a bottom sheet over the map on phones
- * (peek / half / full; tap or drag the handle).
+ * (peek / half / full; tap or drag the handle). `stories` are the latest
+ * events the map points at.
  */
-export function HomeShell({ children }: { children: React.ReactNode }) {
+export function HomeShell({ children, stories }: { children: React.ReactNode; stories?: MapStory[] }) {
   const [collapsed, setCollapsed] = useState(false);
   const [sheet, setSheet] = useState<Sheet>('peek');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,7 +116,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
       </button>
 
       <div className="home-map">
-        <NepalMapLoader />
+        <NepalMapLoader stories={stories} />
       </div>
     </div>
   );
