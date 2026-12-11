@@ -93,6 +93,17 @@ export function memberPhotoUrl(key: string, size: 800 | 1600): string {
   return `https://images.onnepal.com/${key}-${size}.jpg`;
 }
 
+/**
+ * The month a photo was taken, from the form's two menus: "2025-10" when
+ * both are chosen, '' when neither is, null when only one is (the form
+ * then asks for the other).
+ */
+export function takenOnFromParts(month: string, year: string): string | null {
+  if (!month && !year) return '';
+  if (!/^(0[1-9]|1[0-2])$/.test(month) || !/^\d{4}$/.test(year)) return null;
+  return `${year}-${month}`;
+}
+
 /** "2025-10" → "October 2025" */
 export function takenOnLabel(v: string | null): string | null {
   if (!v) return null;
