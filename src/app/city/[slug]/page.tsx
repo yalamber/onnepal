@@ -14,6 +14,7 @@ import { MissionCard } from '@/components/missions/mission-card';
 import { WorkerHelp } from '@/components/missions/worker-help';
 import { CityBoard } from '@/components/city/city-board';
 import { PhotoFigure } from '@/components/photo-figure';
+import { MemberPhotoStrip, PageHeroPhoto } from '@/components/photos/place-photos';
 import { cityPhoto } from '@/lib/photos';
 import { photoUrl } from '@/lib/photos/credit';
 import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
@@ -179,7 +180,7 @@ export default async function CityPage({ params }: Props) {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
-        {photo && <PhotoFigure photo={photo} priority />}
+        <PageHeroPhoto place={`city:${slug}`}>{photo && <PhotoFigure photo={photo} priority />}</PageHeroPhoto>
 
         {known && coords && (
           <section className="city-section" aria-labelledby="city-map-h">
@@ -312,6 +313,8 @@ export default async function CityPage({ params }: Props) {
         )}
 
         {abroad && <CityBoard slug={abroad.slug} city={city} />}
+
+        <MemberPhotoStrip place={`city:${slug}`} placeName={city} headingClass="t-eyebrow" />
 
         {abroad && voices.length === 0 && (
           <section>

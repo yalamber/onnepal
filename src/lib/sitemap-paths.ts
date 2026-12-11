@@ -31,6 +31,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/events', changeFrequency: 'daily', priority: 0.8 },
     { path: '/places', changeFrequency: 'daily', priority: 0.8 },
     { path: '/treks', changeFrequency: 'weekly', priority: 0.85 },
+    { path: '/photos', changeFrequency: 'daily', priority: 0.6 },
     ...TREKS.map((t) => ({ path: `/treks/${t.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),

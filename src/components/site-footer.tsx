@@ -26,6 +26,7 @@ const COLS = [
     items: [
       { label: 'News', href: '/news' },
       { label: 'Treks', href: '/treks' },
+      { label: 'Photos', href: '/photos' },
       { label: 'Festivals', href: '/festivals' },
       { label: 'Voices', href: '/voices' },
       { label: 'Diaspora', href: '/diaspora' },

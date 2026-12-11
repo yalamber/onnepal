@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Users, LayoutDashboard, Loader2, Shield, Feather, Mountain, MessageSquare } from 'lucide-react';
+import { Users, LayoutDashboard, Loader2, Shield, Feather, Mountain, MessageSquare, Camera } from 'lucide-react';
 
 const NAV = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
   { href: '/admin/voices', label: 'Voices', icon: Feather, exact: false },
   { href: '/admin/treks', label: 'Shared treks', icon: Mountain, exact: false },
   { href: '/admin/city-posts', label: 'City page posts', icon: MessageSquare, exact: false },
+  { href: '/admin/photos', label: 'Member photos', icon: Camera, exact: false },
   { href: '/admin/users', label: 'Users', icon: Users, exact: false },
 ];
 
