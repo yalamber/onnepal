@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic';
 const m = (n: number) => `${n.toLocaleString('en-US')} m`;
 const km = (lengthM: number) => Math.round(lengthM / 100) / 10;
 
-// A failed query throws (error page, 500) rather than claiming the trek is gone.
+// A failed query throws (error page) rather than claiming the trek is gone.
 async function load(slug: string) {
   if (!/^[a-z0-9-]{1,80}$/.test(slug)) return null;
   return getApprovedTrek(getDb(getD1Database()), slug);

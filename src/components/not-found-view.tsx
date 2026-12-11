@@ -7,8 +7,8 @@ import { DocumentTitle } from './document-title';
  * Next shows when a page calls `notFound()`; the response is then a real 404.
  *
  * vinext ignores `metadata` exported from `not-found.tsx` and keeps the
- * layout's title, so the tab title is set in the browser and the robots
- * tag is written here (search engines drop 404s anyway).
+ * layout's title, so the tab title is set in the browser. vinext adds the
+ * robots noindex tag to every not-found render itself.
  */
 export function NotFoundView({
   label, title, heading, text, links,
@@ -22,7 +22,6 @@ export function NotFoundView({
 }) {
   return (
     <main className="min-h-[70vh] flex items-center justify-center px-4 py-16">
-      <meta name="robots" content="noindex" />
       <DocumentTitle title={`${title} | OnNepal`} />
       <div className="text-center max-w-lg">
         <p className="t-eyebrow justify-center mb-4"><span className="dot" /> {label}</p>

@@ -119,7 +119,7 @@ Older pages (events, places, account, admin) still use plain Tailwind greys; mov
 
 ## Common Gotchas
 
-- **Missing pages are real 404s**: call `notFound()` from `next/navigation` in a page; it renders the nearest `not-found.tsx` (root, or per section: treks, shared treks, voices, festivals, cities) built on `NotFoundView`. vinext ignores `metadata` on `not-found.tsx`, so `NotFoundView` writes the robots tag and sets the tab title in the browser. Only call `notFound()` when a lookup worked and found nothing; a failed query should throw (error page), not claim the page is gone. `redirect()` works too. In API routes, still return a `Response`.
+- **Missing pages are real 404s**: call `notFound()` from `next/navigation` in a page; it renders the nearest `not-found.tsx` (root, or per section: treks, shared treks, voices, festivals, cities) built on `NotFoundView`. vinext ignores `metadata` on `not-found.tsx` (it adds `noindex` itself), so `NotFoundView` sets the tab title in the browser. Only call `notFound()` when a lookup worked and found nothing; a failed query should throw, not claim the page is gone (the error page is served with status 200 and is marked `noindex`). `redirect()` works too. In API routes, still return a `Response`.
 - **D1**: at most 100 bound parameters per statement (chunk batch inserts); bind epoch integers, not `Date`s, in raw `sql`.
 - **Tailwind v4**: unlayered CSS beats utilities regardless of specificity (a `padding` shorthand in a plain class will zero a `pb-24`).
 - **Zod for nullable DB fields**: use `.nullish()`. Image fields store the R2 key, not a URL (`z.string().max(500)`); render with `imageUrl(key)`.

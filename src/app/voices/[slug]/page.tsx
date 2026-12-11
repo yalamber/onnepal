@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function VoicePage({ params }: Props) {
   const { slug } = await params;
-  // A failed query throws (error page, 500) rather than claiming the voice is gone.
+  // A failed query throws (error page) rather than claiming the voice is gone.
   const voice = await getVoiceBySlug(getDb(getD1Database()), slug);
   if (!voice || voice.status !== 'published') notFound();
 
