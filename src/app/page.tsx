@@ -65,7 +65,8 @@ export default async function HomePage() {
       ? { count: quakes.quakes.length, latest: latestQuake ? { mag: latestQuake.mag, place: latestQuake.place, timeMs: latestQuake.timeMs } : null }
       : null,
     fires24h: fires ? fires.hotspots.filter((h) => now.getTime() - h.timeMs < 86_400_000).length : null,
-    news: interleaveByLang(newsItems, 6),
+    // The panel's headlines come from the newest twelve, as before; the map looks further back for ones that name a place.
+    news: interleaveByLang(newsItems.slice(0, 12), 6),
     guides,
   };
 

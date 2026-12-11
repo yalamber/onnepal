@@ -4,7 +4,7 @@ import './home.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NepalMapLoader from '@/components/map/nepal-map-loader';
-import type { MapStory } from '@/lib/home/map-stories';
+import type { MapStory } from '@/lib/home/story-view';
 
 type Sheet = 'peek' | 'half' | 'full';
 const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };

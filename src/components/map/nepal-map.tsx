@@ -12,7 +12,7 @@ import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 import { MapStories } from '@/components/home/map-stories';
-import type { MapStory } from '@/lib/home/map-stories';
+import type { MapStory } from '@/lib/home/story-view';
 
 const STORAGE_KEY = 'onnepal-map-state';
 const LIVE_TTL_MS = 10 * 60_000;

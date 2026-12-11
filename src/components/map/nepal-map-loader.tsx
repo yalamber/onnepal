@@ -3,7 +3,7 @@
 
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { MapEmbed } from './nepal-map';
-import type { MapStory } from '@/lib/home/map-stories';
+import type { MapStory } from '@/lib/home/story-view';
 
 // The map (MapLibre, styles, tools) is a large chunk that only this page
 // needs: load it on demand so it never ships with the rest of the site.

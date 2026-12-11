@@ -4,7 +4,7 @@ import { buildMapStories, placeInText, timeAgo, storyTime, slotOffset, fanOut, n
 const NOW = Date.UTC(2026, 11, 11, 6, 0, 0);
 const H = 3_600_000;
 const quake = (over = {}) => ({ id: 'us1', mag: 4.6, place: '12 km NE of Jumla, Nepal', timeMs: NOW - 3 * H, depthKm: 10.4, url: 'https://earthquake.usgs.gov/x', lat: 29.35, lon: 82.25, ...over });
-const spot = (slug: string, name: string, lat: number, lon: number, over = {}) => ({ lat, lon, timeMs: NOW - 5 * H, frp: 4, confidence: 'nominal', night: false, near: { slug, name, km: 6 }, ...over });
+const spot = (slug: string, name: string, lat: number, lon: number, over: Record<string, unknown> = {}) => ({ lat, lon, timeMs: NOW - 5 * H, frp: 4, confidence: 'nominal', night: false, near: { slug, name, km: 6 }, ...over });
 const news = (title: string, over = {}) => ({ link: `https://news.example/${encodeURIComponent(title)}`, source: 'kp', sourceName: 'The Kathmandu Post', lang: 'en' as const, title, excerpt: null, category: null, publishedAt: NOW - 2 * H, ...over });
 const voice = (slug: string, title: string, city: string | null, over = {}) => ({ id: slug, slug, title, excerpt: null, coverImageUrl: null, city, category: 'Guide', publishedAt: NOW - 30 * H, isFeatured: false, authorName: 'Asha Rai', authorUsername: 'asha', ...over });
 const build = (over: Partial<Parameters<typeof buildMapStories>[0]> = {}) => buildMapStories({ now: NOW, quakes: [], hotspots: [], news: [], voices: [], ...over });
@@ -20,6 +20,29 @@ describe('placeInText', () => {
     expect(placeInText('Dharan to Biratnagar road reopens', 'en')?.slug).toBe('dharan');
     expect(placeInText('Kathmandus and Pokharas of the world', 'en')).toBeNull();
     expect(placeInText('Mustangs gallop', 'en')).toBeNull();
+  });
+  test('a team, an institution or a province that carries a town\'s name is not the town', () => {
+    for (const t of [
+      'Janakpur Bolts beat Biratnagar Kings by six wickets', 'Kathmandu Gurkhas sign new captain', 'Lumbini Lions name squad', 'Manang Marshyangdi Club wins the league',
+      'The man who built Kathmandu University', 'Lumbini Province budget passed', 'The Kathmandu Post wins award', 'Gorkha Brewery expands', 'Ford Mustang launched',
+    ]) expect(placeInText(t, 'en'), t).toBeNull();
+    for (const t of ['पोखरा एभेन्जर्स फाइनलमा', 'लुम्बिनी प्रदेश सभाको बैठक', 'ब्रिटिस गोरखा भर्ती खुला', 'गोरखा भर्तीको नतिजा']) expect(placeInText(t, 'np'), t).toBeNull();
+  });
+  test('a Nepali word that only contains or begins with a town\'s name is not the town', () => {
+    for (const t of ['दमकल ढिलो आइपुग्यो', 'चमकदमक बढ्यो', 'गोरखापत्र संस्थानको निर्णय', 'गोरखाली सेनाको इतिहास', 'सलहानको विरोध']) expect(placeInText(t, 'np'), t).toBeNull();
+    expect(placeInText('दमकमा आगलागी', 'np')?.slug).toBe('damak');
+    expect(placeInText('गोरखामा भूकम्पको धक्का', 'np')?.slug).toBe('gorkha');
+    expect(placeInText('इस्लाम धर्मावलम्बीको पर्व', 'np')).toBeNull();
+    expect(placeInText('पोखरा लेकसाइडमा भीड', 'np')?.slug).toBe('pokhara');
+  });
+  test('names that are more often a person or an animal are not looked for', () => {
+    expect(placeInText('Bidur Khadka appointed secretary', 'en')).toBeNull();
+    expect(placeInText('Gaur population rises in Chitwan', 'en')?.slug).toBe('chitwan');
+    expect(placeInText('Daman and Diu tourism', 'en')).toBeNull();
+  });
+  test('a town named after one that is skipped still counts', () => {
+    expect(placeInText('Janakpur Bolts fans gather in Janakpur', 'en')?.slug).toBe('janakpur');
+    expect(placeInText('Pokhara airport sees record arrivals', 'en')?.slug).toBe('pokhara');
   });
   test('no place, no pin', () => {
     expect(placeInText('Parliament passes the budget', 'en')).toBeNull();
@@ -44,6 +67,8 @@ describe('buildMapStories', () => {
       spot('ilam', 'Ilam', 26.9, 87.9), // one alone is not a story
       spot('butwal', 'Butwal', 27.7, 83.45, { timeMs: NOW - 30 * H }), spot('butwal', 'Butwal', 27.7, 83.46, { timeMs: NOW - 31 * H }), // yesterday's
       spot('surkhet', 'Surkhet', 28.6, 81.6, { confidence: 'low' }), spot('surkhet', 'Surkhet', 28.6, 81.61, { confidence: 'low' }), // doubtful
+      spot('jumla', 'Jumla', 29.9, 82.9, { near: { slug: 'jumla', name: 'Jumla', km: 95 } }), spot('jumla', 'Jumla', 29.91, 82.9, { near: { slug: 'jumla', name: 'Jumla', km: 96 } }), // too far to call "near"
+
     ] });
     expect(s.map((x) => x.title)).toEqual(['3 fire hotspots near Bharatpur', '2 fire hotspots near Dhangadhi']);
     expect(s[0].lat).toBeCloseTo(27.62, 2);
@@ -56,6 +81,9 @@ describe('buildMapStories', () => {
     expect(s[0]).toMatchObject({ kind: 'news', detail: 'The Kathmandu Post', place: 'Pokhara', external: true, lang: 'en' });
     expect(s[1]).toMatchObject({ place: 'Dharan', lang: 'np' });
     expect(s[0].href).toMatch(/^https:\/\/news\.example\//);
+  });
+  test('only the last two days\' headlines', () => {
+    expect(build({ news: [news('Pokhara story from last week', { publishedAt: NOW - 60 * H }), news('Dharan story today')] }).map((x) => x.place)).toEqual(['Dharan']);
   });
   test('a headline with an unsafe address is not linked from the map', () => {
     expect(build({ news: [news('Pokhara story', { link: 'javascript:alert(1)' })] })).toEqual([]);
@@ -76,7 +104,11 @@ describe('buildMapStories', () => {
   });
   test('never more than ten, and nothing outside the map of Nepal', () => {
     const many = Array.from({ length: 30 }, (_, i) => quake({ id: `q${i}`, timeMs: NOW - i * H }));
-    expect(build({ quakes: many, news: ['Pokhara', 'Dharan', 'Butwal', 'Ilam', 'Jumla', 'Gorkha'].map((p) => news(`${p} news`)), voices: ['Pokhara', 'Dharan', 'Butwal', 'Ilam'].map((c, i) => voice(`v${i}`, `From ${c}`, c)) }).length).toBeLessThanOrEqual(10);
+    const fires = ['bharatpur', 'butwal', 'dharan', 'ilam'].flatMap((t, i) => [spot(t, t, 27 + i * 0.3, 84 + i * 0.5), spot(t, t, 27.01 + i * 0.3, 84 + i * 0.5)]);
+    const full = build({ quakes: many, hotspots: fires, news: ['Pokhara', 'Dharan', 'Butwal', 'Ilam', 'Jumla', 'Gorkha'].map((p) => news(`${p} news`)), voices: ['Pokhara', 'Dharan', 'Butwal', 'Ilam'].map((c, i) => voice(`v${i}`, `From ${c}`, c)) });
+    // 3 earthquakes + 4 headlines + 3 fire groups + 3 voices would be 13
+    expect(full).toHaveLength(10);
+    expect(full.slice(0, 4).map((x) => x.kind)).toEqual(['quake', 'news', 'fire', 'voice']);
     expect(build({ quakes: [quake({ lat: 35.7, lon: 139.7 }), quake({ id: 'nan', lat: Number.NaN })] })).toEqual([]);
   });
 });
@@ -85,6 +117,7 @@ describe('timeAgo', () => {
   test('in the words people use', () => {
     expect(timeAgo(NOW - 20_000, NOW)).toBe('just now');
     expect(timeAgo(NOW - 5 * 60_000, NOW)).toBe('5 minutes ago');
+    expect(timeAgo(NOW - 59.6 * 60_000, NOW)).toBe('59 minutes ago');
     expect(timeAgo(NOW - 60 * 60_000, NOW)).toBe('1 hour ago');
     expect(timeAgo(NOW - 5 * H, NOW)).toBe('5 hours ago');
     expect(timeAgo(NOW - 26 * H, NOW)).toBe('yesterday');
