@@ -6,6 +6,7 @@ import { SaveTrek } from '@/components/treks/save-trek';
 import { TrekMap } from '@/components/treks/trek-map';
 import { TREKS_BUILT, trekBySlug } from '@/lib/treks';
 import { PhotoFigure } from '@/components/photo-figure';
+import { MemberPhotoStrip, PageHeroPhoto } from '@/components/photos/place-photos';
 import { trekPhoto } from '@/lib/photos';
 import { photoUrl } from '@/lib/photos/credit';
 import { completenessNote, endsOfLine, factLine, listNames, tracedNote, trekTitle } from '@/lib/treks/copy';
@@ -66,7 +67,9 @@ export default async function TrekPage({ params }: Props) {
       </div>
 
       <div className="trek-shell">
-        {photo && <div className="trek-photo"><PhotoFigure photo={photo} priority /></div>}
+        <PageHeroPhoto place={`trek:${trek.slug}`} className="trek-photo">
+          {photo && <div className="trek-photo"><PhotoFigure photo={photo} priority /></div>}
+        </PageHeroPhoto>
         <TrekMap slug={trek.slug} bbox={trek.bbox} />
 
         {trek.profile.length >= 2 && (
@@ -110,6 +113,10 @@ export default async function TrekPage({ params }: Props) {
             )}
           </dl>
         </section>
+
+        <div className="trek-section">
+          <MemberPhotoStrip place={`trek:${trek.slug}`} placeName={trek.name} headingClass="mp-trek-h" />
+        </div>
 
         <p className="trek-source">
           For planning. Do not rely on it for navigation: trails change, and {trek.traced ? 'this line was traced from a map, not walked' : 'this line was drawn by volunteers'}.

@@ -28,6 +28,9 @@ const ICON_FOR_TYPE: Record<NotificationType, React.ComponentType<{ size?: numbe
   city_post_approved: Feather,
   city_post_rejected: Feather,
   city_post_pending: Feather,
+  photo_approved: Feather,
+  photo_rejected: Feather,
+  photo_pending: Feather,
 };
 
 const TONE_FOR_TYPE: Record<NotificationType, string> = {
@@ -40,6 +43,9 @@ const TONE_FOR_TYPE: Record<NotificationType, string> = {
   city_post_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
   city_post_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
   city_post_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
+  photo_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
+  photo_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
+  photo_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
 };
 
 function relativeTime(ms: number): string {

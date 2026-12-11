@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The earlier marketplace (classifieds, jobs, lost and found, pros, discussions, business directory, business pages on subdomains, business dashboard) was **retired in December 2026**. Its routes and code are gone; its database tables remain. Old addresses redirect to the homepage (`src/lib/retired-routes.ts`).
 
-The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices, shared treks and posts on city pages are submitted by members and go live only after admin approval.
+The owner does not want to moderate user content. Events and places are **admin-only to post**; comments, reports and private messages were removed. Voices, shared treks, posts on city pages and photos are submitted by members and go live only after admin approval.
 
 ## Tech Stack
 
@@ -67,6 +67,12 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - `build-photos.ts --check` rereads every credit and reports any that changed on Commons; run it now and then.
 - To replace a photo, change its pick and rebuild (the new copy gets a new address). To remove one, delete its pick and rebuild. The build writes nothing if any pick fails. Old copies stay in R2: ask the owner before deleting objects there.
 
+### Photos shared by members
+
+- A signed-in member shares a photo at `/photos/submit`, optionally tagged to a trek, a Nepal town or a city abroad (`"trek:<slug>"`/`"city:<slug>"`, `src/lib/member-photo-places.ts`). The browser makes two JPEG copies (1600 and 800 px on the long side; the photo must be at least 1200 px) on a canvas, which drops the camera data and GPS position; the server checks their sizes and strips any camera data left (`src/lib/jpeg.ts`). Rules: `src/lib/member-photos.ts`; queries: `src/lib/db/queries/member-photos.ts`; storage: `src/lib/helpers/member-photo-storage.ts`.
+- Nothing is public until an admin publishes it at `/admin/photos`. Copies are kept privately in R2 under `member-photos-private/<id>-<random>` (never served by `/api/images`; `/api/photos/<id>/image` serves them only to the owner and admins). Publishing copies them to `photos/members/<id>-<random>` (a new address each time, cached for 5 minutes only, so a take-down is gone from the image host within 5 minutes; do not lengthen it). Taking down deletes the public copy first and keeps the private one; a member's withdrawal deletes the public copy first, then the record and the private copy. If the public copy cannot be deleted, nothing changes and the action can be retried. The server keeps only the picture: every APP segment except JFIF, ICC and Adobe, every comment, and anything after the end of the image is dropped.
+- Published photos are CC BY 4.0, credited to the display name stored when they were shared. They appear at `/photos` (gallery, `force-dynamic`), in "Photos from members" on their place's page, and an admin can make a landscape one the page photo (one per place; it replaces the Commons photo). Trek and city pages read them in the browser from `/api/photos?place=` (uncached), so take-downs are immediate; the page's sharing image stays the Commons one.
+
 ### Embassies and worker help
 
 - `/embassies` and the diaspora city pages show each mission's address, phones, emails and hours from `src/lib/mission-contacts.ts`, with the date they were read (`CONTACTS_CHECKED`). Rules are in that file's header: only what the mission publishes on its own site, numbers as written (local-format numbers are marked `local` and not linked; WhatsApp-only numbers never become call links), offices and roles but no staff names or personal mobiles, and nothing the site states two ways.
@@ -94,7 +100,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ## Database
 
-Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `trek_suggestions`, `city_posts`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
+Tables in `src/lib/db/schema.ts`. In use: `users`, `voices`, `events`, `places`, `bookmarks`, `saved_routes`, `trek_suggestions`, `city_posts`, `member_photos`, `notifications`, `news_items` and related, `data_snapshots`, `data_history`, password-reset tables. The retired marketplace and business tables are still defined and populated but nothing reads them; do not drop them without the owner's say-so.
 
 Workflow: edit `schema.ts` → generate or hand-write a migration in `drizzle/` → apply to production D1 (the owner may need to run remote writes) → build → push.
 

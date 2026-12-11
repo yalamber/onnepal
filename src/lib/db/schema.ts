@@ -535,6 +535,32 @@ export const trekSuggestions = sqliteTable('trek_suggestions', {
   index('trek_suggestions_status_idx').on(table.status),
 ]));
 
+// Photos shared by members, CC BY 4.0. Private until an admin publishes them.
+export const memberPhotos = sqliteTable('member_photos', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  place: text('place'), // "trek:<slug>" | "city:<slug>"
+  caption: text('caption').notNull(),
+  takenOn: text('taken_on'), // "YYYY-MM"
+  width: integer('width').notNull(), // of the large copy
+  height: integer('height').notNull(),
+  privateKey: text('private_key').notNull(), // R2, never served publicly
+  publicKey: text('public_key'), // R2, set only while published
+  // The member's display name when they shared it: what the photo is credited to.
+  creditName: text('credit_name').notNull(),
+  // When they confirmed it is theirs to share under CC BY 4.0 (epoch seconds).
+  agreedAt: integer('agreed_at').notNull(),
+  status: text('status').notNull().default('pending'), // pending | approved | rejected
+  featured: integer('featured', { mode: 'boolean' }).notNull().default(false), // heads its place's page
+  createdAt: integer('created_at').notNull(),
+  reviewedAt: integer('reviewed_at'),
+  reviewedBy: text('reviewed_by'),
+}, (table) => ([
+  index('member_photos_user_idx').on(table.userId),
+  index('member_photos_status_idx').on(table.status, table.reviewedAt),
+  index('member_photos_place_idx').on(table.place, table.status),
+]));
+
 // Posts by members on the pages for cities abroad. Nothing is public until an admin approves it.
 export const cityPosts = sqliteTable('city_posts', {
   id: text('id').primaryKey(),
