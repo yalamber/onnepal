@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
-import type { Map as MlMap, Marker, Popup } from 'maplibre-gl';
+import type { Map as MlMap, Marker, Popup, PositionAnchor } from 'maplibre-gl';
 import { nextSpot, timeAgo, type Spotlight } from '@/lib/map/spotlight';
 
 /** How long a card stays before the next one. */
@@ -14,6 +14,39 @@ const OFF_KEY = 'onnepal:spotlight-off';
 const NEPAL: [[number, number], [number, number]] = [[80.0, 26.3], [88.3, 30.5]];
 
 type Mode = 'playing' | 'paused' | 'off';
+type Anchor = 'bottom' | 'top' | 'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
+
+const CARD_W = 268;
+
+/**
+ * Where the card hangs off its dot: above it unless that would run under
+ * the search box, centred unless that would run under the tool column or
+ * off the right edge.
+ */
+function cardAnchor(map: MlMap, at: [number, number], cardH: number): Anchor {
+  const box = map.getContainer();
+  const frame = box.getBoundingClientRect();
+  const shell = box.parentElement;
+  const toolsRight = (shell?.querySelector('.nmap-tools')?.getBoundingClientRect().right ?? frame.left) - frame.left + 12;
+  const searchBottom = (shell?.querySelector('.nmap-search')?.getBoundingClientRect().bottom ?? frame.top) - frame.top + 12;
+  const p = map.project(at);
+  const vert = p.y - cardH - 24 < searchBottom ? 'top' : 'bottom';
+  if (p.x - CARD_W / 2 < toolsRight) return `${vert}-left`;
+  if (p.x + CARD_W / 2 > box.clientWidth - 12) return `${vert}-right`;
+  return vert;
+}
+
+/** The card's gap from its dot, for every anchor; the dot itself is nudged when two share a town. */
+function cardOffset(stack: number): Record<PositionAnchor, [number, number]> {
+  const dx = stack * 13;
+  const dy = -stack * 7;
+  return {
+    center: [dx, dy], left: [dx + 14, dy], right: [dx - 14, dy],
+    bottom: [dx, dy - 14], top: [dx, dy + 14],
+    'bottom-left': [dx + 6, dy - 12], 'bottom-right': [dx - 6, dy - 12],
+    'top-left': [dx + 6, dy + 12], 'top-right': [dx - 6, dy + 12],
+  };
+}
 
 /**
  * "Happening now": a dot on the map for each recent thing that has a place,
@@ -51,6 +84,7 @@ export function MapSpotlight({
   }, []);
 
   const popupRef = useRef<Popup | null>(null);
+  const anchorRef = useRef<Anchor | null>(null);
   const shownAt = useRef(0);
   const quietUntil = useRef(0);
   const hold = useRef(false);
@@ -61,12 +95,21 @@ export function MapSpotlight({
 
   const current = items.find((s) => s.id === currentId) ?? null;
 
-  /** On screen with room for a card around it. */
+  /** On screen, and not hidden under the tool column, the search box or the phone's sheet. */
   const inView = useCallback((s: Spotlight) => {
     const box = map.getContainer();
-    const inset = parseFloat(getComputedStyle(box.parentElement ?? box).getPropertyValue('--nmap-inset-bottom')) || 0;
+    const shell = box.parentElement ?? box;
+    const inset = parseFloat(getComputedStyle(shell).getPropertyValue('--nmap-inset-bottom')) || 0;
     const p = map.project([s.lon, s.lat]);
-    return p.x > 24 && p.x < box.clientWidth - 24 && p.y > 24 && p.y < box.clientHeight - inset - 24;
+    if (!(p.x > 24 && p.x < box.clientWidth - 24 && p.y > 24 && p.y < box.clientHeight - inset - 24)) return false;
+    const frame = box.getBoundingClientRect();
+    const x = frame.left + p.x;
+    const y = frame.top + p.y;
+    for (const el of shell.querySelectorAll('.nmap-tools, .nmap-search, .nmap-layers-toggle')) {
+      const r = el.getBoundingClientRect();
+      if (x > r.left - 8 && x < r.right + 8 && y > r.top - 8 && y < r.bottom + 8) return false;
+    }
+    return true;
   }, [map]);
 
   const show = useCallback((s: Spotlight | null) => {
@@ -113,13 +156,18 @@ export function MapSpotlight({
       popupRef.current = null;
       return;
     }
-    if (!popupRef.current) {
+    // Open the card to the side that has room: MapLibre keeps it inside the map, but not
+    // clear of the tool column or the search box, which sit over the map.
+    const anchor = cardAnchor(map, [current.lon, current.lat], node.offsetHeight || 170);
+    if (!popupRef.current || anchorRef.current !== anchor) {
+      popupRef.current?.remove();
+      anchorRef.current = anchor;
       popupRef.current = new ml.Popup({
         closeButton: false, closeOnClick: false, closeOnMove: false, focusAfterOpen: false,
-        maxWidth: 'none', offset: 14, className: 'spot-popup',
+        maxWidth: 'none', anchor, className: 'spot-popup',
       }).setDOMContent(node);
     }
-    popupRef.current.setLngLat([current.lon, current.lat]).setOffset([current.stack * 13, -14 - current.stack * 7]).addTo(map);
+    popupRef.current.setLngLat([current.lon, current.lat]).setOffset(cardOffset(current.stack)).addTo(map);
   }, [current, blocked, mode, docked, map, ml, node]);
   useEffect(() => () => { popupRef.current?.remove(); }, []);
 
