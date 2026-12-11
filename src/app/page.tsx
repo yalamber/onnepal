@@ -2,12 +2,13 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, getFuelCached, getFiresCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { bsToday } from '@/lib/bs-date';
 import { getFestivalHint } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
 import { HomeShell } from '@/components/home/home-shell';
 import { HomePanel, type HomePanelData } from '@/components/home/home-panel';
+import { buildSpotlights, type Spotlight } from '@/lib/map/spotlight';
 
 export const revalidate = 60;
 
@@ -34,14 +35,16 @@ export default async function HomePage() {
   const db = getDb(getD1Database());
   const now = new Date();
 
-  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires] = await Promise.all([
+  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather] = await Promise.all([
     getNumbers(db).catch((e) => { console.error('[home] numbers failed', e); return null as NumbersSnapshot | null; }),
     getKalimati(db).catch((e) => { console.error('[home] kalimati failed', e); return null as KalimatiSnapshot | null; }),
     getQuakes(db).catch((e) => { console.error('[home] quakes failed', e); return null as QuakesSnapshot | null; }),
-    getNews(db, { limit: 12 }).catch((e) => { console.error('[home] news failed', e); return [] as NewsItem[]; }),
+    getNews(db, { limit: 80 }).catch((e) => { console.error('[home] news failed', e); return [] as NewsItem[]; }),
     getPublishedVoices(db, { category: 'Guide', limit: 3 }).catch((e) => { console.error('[home] guides failed', e); return [] as VoiceListItem[]; }),
     getFuelCached(db).catch((e) => { console.error('[home] fuel failed', e); return null; }),
     getFiresCached(db).catch((e) => { console.error('[home] fires failed', e); return null; }),
+    getPublishedVoices(db, { limit: 20 }).catch((e) => { console.error('[home] voices failed', e); return [] as VoiceListItem[]; }),
+    getNepalWeatherCached(db).catch((e) => { console.error('[home] weather failed', e); return null; }),
   ]);
 
   const ktmFuel = fuel?.depots.find((d) => d.depot === 'Kathmandu')?.prices;
@@ -67,6 +70,21 @@ export default async function HomePage() {
     guides,
   };
 
+  // What the map shows popping up: recent things that have a place.
+  // Never let it take the homepage down: no cards is better than no page.
+  let spotlights: Spotlight[] = [];
+  try {
+    spotlights = buildSpotlights(
+      {
+        quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices,
+        weather: nepalWeather ? { places: nepalWeather.places, fetchedAt: nepalWeather.fetchedAt } : null,
+      },
+      now.getTime(),
+    );
+  } catch (e) {
+    console.error('[home] spotlights failed', e);
+  }
+
   return (
     <main>
       <a
@@ -75,7 +93,7 @@ export default async function HomePage() {
       >
         Skip to today&rsquo;s numbers
       </a>
-      <HomeShell>
+      <HomeShell spotlights={spotlights}>
         <HomePanel data={data} />
       </HomeShell>
     </main>
