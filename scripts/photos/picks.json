@@ -1,0 +1,472 @@
+{
+ "city:pokhara": "File:The Annapurna range from Pokhara.jpg",
+ "city:doha": {
+  "file": "File:Crosswalk in Nepali guest worker neighborhood (12541778514).jpg",
+  "caption": "A street in a neighbourhood of Nepali workers, Doha"
+ },
+ "city:lalitpur": {
+  "file": "File:Patan-Palastplatz-14-Tauben-2013-gje.jpg",
+  "caption": "Patan Durbar Square"
+ },
+ "city:biratnagar": {
+  "file": "File:Aerial View of Biratnagar-IMG 8813.jpg",
+  "author": "Bijay Chaurasia Photography"
+ },
+ "city:butwal": {
+  "file": "File:Butwal city.jpg",
+  "caption": "Butwal"
+ },
+ "city:hetauda": {
+  "file": "File:Hetauda 002.JPG",
+  "caption": "Hetauda and its valley"
+ },
+ "city:janakpur": "File:Janaki Temple, Janakpur-September 22, 2016-IMG 7493.jpg",
+ "city:damak": {
+  "file": "File:Damak.jpg",
+  "caption": "A roundabout in Damak"
+ },
+ "city:siddharthanagar": "File:Siddharthanagar, Nepal, 9 April 2019 1.jpg",
+ "city:tansen": "File:Tansen at sunset, Palpa, Nepal.jpg",
+ "city:gorkha": {
+  "file": "File:Kings Palace Gorkha Nepal.jpg",
+  "caption": "The King's Palace, Gorkha"
+ },
+ "city:baglung": "File:Baglung Kalika Temple 2018 14.jpg",
+ "city:ilam": {
+  "file": "File:Ilam,Nepal.jpg",
+  "caption": "Ilam town centre"
+ },
+ "city:lahan": {
+  "file": "File:Mahendra Highway in Lahan, Nepal.jpg",
+  "caption": "The Mahendra Highway in Lahan"
+ },
+ "city:banepa": "File:Banepa skyline.jpg",
+ "city:thamel": {
+  "file": "File:Thamel streets - Kathmandu, Nepal - panoramio (1).jpg",
+  "caption": "A street in Thamel, Kathmandu"
+ },
+ "city:patan": {
+  "file": "File:Patan-Palastplatz-14-Tauben-2013-gje.jpg",
+  "caption": "Patan Durbar Square"
+ },
+ "city:lukla": "File:Lukla and Lukla Airport, Nepal.jpg",
+ "city:chitwan": {
+  "file": "File:Chitwan swamp.jpg",
+  "caption": "A swamp in Chitwan"
+ },
+ "city:manang": {
+  "file": "File:Manang village.jpg",
+  "caption": "Manang village"
+ },
+ "city:mustang": {
+  "file": "File:Over Lo manthang.jpg",
+  "caption": "Hills around Lo Manthang"
+ },
+ "city:jomsom": {
+  "file": "File:Mustang jomsom.jpg",
+  "caption": "Jomsom, Mustang"
+ },
+ "city:bandipur": {
+  "file": "File:Bandipur, Nepal-WLV-1911.jpg",
+  "author": "Bijay Chaurasia Photography"
+ },
+ "city:besisahar": {
+  "file": "File:Besi Sahar.JPG",
+  "caption": "Besisahar"
+ },
+ "city:tatopani": "File:160316-031 Bridge near Tatopani.jpg",
+ "city:jumla": {
+  "file": "File:Tila Valley Jumla.JPG",
+  "caption": "The Tila valley, Jumla"
+ },
+ "city:darchula": {
+  "file": "File:A very beautiful view on a sunny morning.jpg",
+  "caption": "A mountain in Nepal seen from Dharchula, across the border in India"
+ },
+ "city:surkhet": {
+  "file": "File:Itram Khola.jpg",
+  "caption": "The Itram Khola, Surkhet"
+ },
+ "city:bhadrapur": {
+  "file": "File:Maheshpur, Bhadrapur, Nepal - panoramio.jpg",
+  "caption": "Rice fields at Maheshpur, Bhadrapur"
+ },
+ "city:mahendranagar": {
+  "file": "File:Dodhara Chadani Bridge, Kanchanpur.jpg",
+  "caption": "The Dodhara Chandani bridge, Kanchanpur"
+ },
+ "city:tikapur": {
+  "file": "File:Tikapur Park.jpg",
+  "caption": "Tikapur Park"
+ },
+ "city:inaruwa": {
+  "file": "File:Pond of Kuruwapari Chaudharitol- Inaruwa, Kosi Municipality-WLV-2252.jpg",
+  "caption": "A pond in Kuruwapari Chaudharitol, Inaruwa",
+  "author": "Bijay Chaurasia Photography"
+ },
+ "city:charikot": {
+  "file": "File:Charikot Middle Town.jpg",
+  "caption": "Charikot"
+ },
+ "city:malangwa": {
+  "file": "File:Durga Devi Mandir.jpg",
+  "caption": "Durga Devi Mandir, Malangwa"
+ },
+ "city:palpa": {
+  "file": "File:Tansen, Landscape, Palpa, Nepal.jpg",
+  "caption": "Hills near Tansen, Palpa"
+ },
+ "city:dang": "File:Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 B.jpg",
+ "city:solukhumbu": {
+  "file": "File:Luza, Machhermo, Mountains, Nepal.jpg",
+  "caption": "Luza and Machhermo, Solukhumbu"
+ },
+ "city:riyadh": "File:Riyadh Skyline.jpg",
+ "city:muscat": "File:Central Business District, Muscat, Oman.jpg",
+ "city:kuala-lumpur": {
+  "file": "File:Kuala Lumpur, Malaysia, View of KLCC.jpg",
+  "caption": "Kuala Lumpur and the KLCC towers"
+ },
+ "city:singapore": {
+  "file": "File:Sunrise-MarinaBay-Singapore-20090419.jpg",
+  "caption": "Marina Bay, Singapore, at sunrise"
+ },
+ "city:hong-kong": "File:Hong Kong from Victoria Peak1.jpg",
+ "city:tokyo": "File:Night in Shinjuku 3.JPG",
+ "city:seoul": "File:Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg",
+ "city:new-delhi": {
+  "file": "File:India Gate Legendary Saga Of Supreme Sacrifice.jpg",
+  "caption": "India Gate, New Delhi"
+ },
+ "city:lisbon": {
+  "file": "File:Lisboa May 2013-6.jpg",
+  "caption": "Lisbon City Hall"
+ },
+ "city:new-york": "File:Lower Manhattan from Jersey City July 2014 002.jpg",
+ "city:toronto": {
+  "file": "File:Sunset Toronto Skyline Panorama Crop from Snake Island.jpg",
+  "caption": "The Toronto skyline at sunset, from Snake Island"
+ },
+ "city:brisbane": "File:Brisbane skyline at dusk.jpg",
+ "city:kathmandu": {
+  "file": "File:Boudhanath moonlight 2015-09-29.jpg",
+  "caption": "Boudhanath stupa by moonlight"
+ },
+ "city:bhaktapur": "File:View of Bhaktapur Durbar Square.jpg",
+ "city:birgunj": {
+  "file": "File:GhadiarwaPokhari,Birganj.jpg",
+  "caption": "Ghadiarwa Pokhari, Birgunj"
+ },
+ "city:bharatpur": {
+  "file": "File:Narayani river 10.jpg",
+  "caption": "The Narayani river at Bharatpur"
+ },
+ "city:dharan": {
+  "file": "File:View Of Pindeswari Temple Area Of Dharan.jpg",
+  "caption": "Pindeshwori Temple, Dharan"
+ },
+ "city:nepalgunj": {
+  "file": "File:Bageshwori Temple 1.jpg",
+  "caption": "Bageshwori Temple, Nepalgunj"
+ },
+ "city:itahari": {
+  "file": "File:Itahari.07.jpg",
+  "caption": "Itahari from above"
+ },
+ "city:ghorahi": "File:Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 A.jpg",
+ "city:kirtipur": {
+  "file": "File:Chilancho (South Face).jpg",
+  "caption": "Chilancho stupa, Kirtipur"
+ },
+ "city:lumbini": {
+  "file": "File:Mayadevi Temple Premises.JPG",
+  "caption": "The Maya Devi Temple, Lumbini"
+ },
+ "city:damauli": {
+  "file": "File:Vyas (Damauli)0169.JPG",
+  "caption": "Damauli (Vyas), Tanahun"
+ },
+ "city:rajbiraj": {
+  "file": "File:Tribhuvan Chowk.jpg",
+  "caption": "Tribhuvan Chowk, Rajbiraj"
+ },
+ "city:mechinagar": {
+  "file": "File:Nepal Gateway at Kakarbhitta.jpg",
+  "caption": "The Nepal gateway at Kakarbhitta"
+ },
+ "city:dhulikhel": {
+  "file": "File:Mountains-Seen-From-Dhulikhel - Flickr - anantal.jpg",
+  "caption": "Mountains seen from Dhulikhel"
+ },
+ "city:namche-bazaar": {
+  "file": "File:Mountains Behind Namche Bazaar at Night.jpg",
+  "caption": "Namche Bazaar and the mountains at night"
+ },
+ "city:nagarkot": {
+  "file": "File:Langtang and jugal range of himalayas seen from Nagarkot.jpg",
+  "caption": "The Langtang and Jugal ranges from Nagarkot"
+ },
+ "city:bidur": {
+  "file": "File:Trisuli Rajmarg0710 Trisuli.JPG",
+  "caption": "The Trisuli river at Bidur"
+ },
+ "city:lekhnath": {
+  "file": "File:Begnas Lake12.jpg",
+  "caption": "Begnas Lake, Lekhnath"
+ },
+ "city:bardiya": {
+  "file": "File:Bardia National Park.JPG",
+  "caption": "The gate of Bardiya National Park"
+ },
+ "city:dubai": {
+  "file": "File:Al Bada'a - panoramio.jpg",
+  "caption": "Dubai from above"
+ },
+ "city:abu-dhabi": "File:Hazza Bin Zayed street (8714993500).jpg",
+ "city:jeddah": {
+  "file": "File:Market street in old Jedddah, Saudi Arabia, on Friday morning (2) (50703555462).jpg",
+  "caption": "A market street in old Jeddah"
+ },
+ "city:kuwait-city": {
+  "file": "File:Near The Sharq Market (245936917).jpeg",
+  "caption": "A street near the Sharq market, Kuwait City"
+ },
+ "city:london": {
+  "file": "File:London Skyline (125508655).jpeg",
+  "caption": "The London skyline and Tower Bridge at dusk"
+ },
+ "city:aldershot": "File:Aldershot railway station.JPG",
+ "city:boston": "File:Boston from the Harbour, Massachusetts (493360) (10772382303).jpg",
+ "city:sydney": {
+  "file": "File:Sydney Opera House - Dec 2008.jpg",
+  "author": "David Iliff"
+ },
+ "city:melbourne": {
+  "file": "File:Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg",
+  "caption": "Melbourne's centre from the Shrine of Remembrance"
+ },
+ "city:dallas": "File:Dallas Skyline with Arts District.jpg",
+ "trek:annapurna-circuit": "File:Mountain seen from the road to Dhumba.jpg",
+ "trek:upper-dolpo-circuit": {
+  "file": "File:Phoksundo Lake at it's Serenity.jpg",
+  "caption": "Phoksundo Lake"
+ },
+ "trek:jomsom-to-dolpo": {
+  "file": "File:Gandaki.JPG",
+  "caption": "The Kali Gandaki at Kagbeni"
+ },
+ "trek:manaslu-circuit": "File:Manaslu range.jpg",
+ "trek:dhaulagiri-trek": {
+  "file": "File:Darbang - panoramio - monash.jpg",
+  "caption": "Darbang, on the Myagdi river"
+ },
+ "trek:kanchendjunga-1-suketar-base-camp": "File:Suketar village.jpg",
+ "trek:three-passes-trek": {
+  "file": "File:120405-018 Ama Dablam, Phortse-Pangboche.jpg",
+  "caption": "Ama Dablam, between Phortse and Pangboche"
+ },
+ "trek:piplang-to-siraanchaur": {
+  "file": "File:Only one main street in this town. - panoramio.jpg",
+  "caption": "The one main street of a village on the trail"
+ },
+ "trek:kanchendjunga-2-taplejung-base-camp": "File:Gimmigela Chuli.jpg",
+ "trek:khanigaon-to-chharka-bhot": {
+  "file": "File:Valley Chharka Khola, which leads to Dunai and Juphal. - panoramio.jpg",
+  "caption": "The Chharka Khola valley, towards Dunai and Juphal"
+ },
+ "trek:saldang-to-chharka-bhot": {
+  "file": "File:The path from Jhyarkoi La to valley Lakkyan Khola. - panoramio.jpg",
+  "caption": "The path from Jhyarkoi La to the Lakkyan Khola valley"
+ },
+ "trek:upper-mustang-trek": {
+  "file": "File:View on Gyakar.jpg",
+  "caption": "Gyakar, Upper Mustang"
+ },
+ "trek:siraanchaur-to-bhijer": {
+  "file": "File:Beginning of descent from the pass Chyargo La. - panoramio.jpg",
+  "caption": "Descending from the Chyargo La"
+ },
+ "trek:sangda-la": {
+  "file": "File:160322-066 View from Thiri.jpg",
+  "caption": "The view from Thiri"
+ },
+ "trek:ght-lower-trails": {
+  "file": "File:Morning in Yangle Kharka, 3660m, BARUN trekking 2013. - panoramio.jpg",
+  "caption": "Morning at Yangle Kharka, 3,660 m"
+ },
+ "trek:juphal-to-pelma": "File:Sight from Juphal.jpg",
+ "trek:lumba-samba-pass": "File:Olangchung Gola, Nepal.jpg",
+ "trek:tilicho-trek": "File:Tilicho Base Camp.jpg",
+ "trek:tashi-labsa-la": "File:Rolpa lake - panoramio.jpg",
+ "trek:naar-to-tange": {
+  "file": "File:ACAP Upper Mustang Tangye.jpg",
+  "caption": "Tangye, Upper Mustang"
+ },
+ "trek:tilman-s-pass": {
+  "file": "File:Panch pokhari.jpg",
+  "caption": "The temple at Panch Pokhari"
+ },
+ "trek:everest-base-camp-trek": {
+  "file": "File:View of Tengboche from Phortse on the way to Pheriche Nepal.jpg",
+  "caption": "Tengboche from Phortse"
+ },
+ "trek:makalu-base-camp-trek-with-arun-valley": {
+  "file": "File:Num in October 2013. The end of the Barun trekking. - panoramio.jpg",
+  "caption": "Num village"
+ },
+ "trek:mera-peak-trek-via-zatrw-la": {
+  "file": "File:Hongu Khola. Mera peak. - panoramio.jpg",
+  "caption": "The Hongu Khola, near Mera Peak"
+ },
+ "trek:simikot-to-piplang": {
+  "file": "File:Karnali river.JPG",
+  "caption": "The Karnali river"
+ },
+ "trek:ghorepani-poon-hill-trek": {
+  "file": "File:Ghandruk (1).JPG",
+  "caption": "Ghandruk, with Annapurna South"
+ },
+ "trek:chitwan-chepang-hills-trail": {
+  "file": "File:River Trishuli - panoramio.jpg",
+  "caption": "The Trishuli river"
+ },
+ "trek:helambu-trek": {
+  "file": "File:Rhythm of the mountains.jpg",
+  "caption": "Hills on the Helambu trek"
+ },
+ "trek:tama-koshi-2-bhote-koshi": {
+  "file": "File:Bhote Kosi River Nepal - panoramio.jpg",
+  "caption": "The Bhote Koshi river"
+ },
+ "trek:puwa-to-talphi": {
+  "file": "File:The bridge was built without the help of sponsors. - panoramio.jpg",
+  "caption": "A bridge on the trail"
+ },
+ "trek:gosainkunda-trek": "File:Morning in Langtang.jpg",
+ "trek:tsum-valley-trek": "File:Tsum Valley.jpg",
+ "trek:dudh-pokhari-lake": {
+  "file": "File:Timang village.jpg",
+  "caption": "Timang village"
+ },
+ "trek:dudh-kund": {
+  "file": "File:Taksindu on the way to Everest Base camp trek 2015 IMG 4760.jpg",
+  "caption": "Taksindu stupa"
+ },
+ "trek:langtang-trek": {
+  "file": "File:Sunset at Bamboo Langtang (26805436911).jpg",
+  "caption": "A stream at Bamboo, Langtang"
+ },
+ "trek:mardi-himal-trek": {
+  "file": "File:AMANECIENDO EN EL MACHHAPUCCHARE DESDE LANDRUK - panoramio.jpg",
+  "caption": "Machhapuchhre at dawn"
+ },
+ "trek:miristi-khola": {
+  "file": "File:Mt.Annapurna, Miristi Khola valley - panoramio.jpg",
+  "caption": "Annapurna above the Miristi Khola valley"
+ },
+ "trek:kaigoan-to-sarkiwada": {
+  "file": "File:Far view of Shree Bala Tripura Sundari Devi Bhagawoti Temple.jpg",
+  "caption": "Shree Bala Tripura Sundari temple, from afar"
+ },
+ "trek:gokyo-lakes-trek": {
+  "file": "File:Gokyo Ri and Mt Cho Oyu - panoramio.jpg",
+  "caption": "Gokyo Ri and Cho Oyu"
+ },
+ "trek:surki-la": {
+  "file": "File:4th Day hike. View of the village Kothe from the top pathway. - panoramio.jpg",
+  "caption": "Kothe village from the trail above"
+ },
+ "trek:panggom-la": {
+  "file": "File:Kharikhola view.jpg",
+  "caption": "Kharikhola"
+ },
+ "trek:bhijer-to-saidang": {
+  "file": "File:Bhijer. Each house is a fortress to protect against nature. - panoramio.jpg",
+  "caption": "Bhijer"
+ },
+ "trek:bhijer-to-shey": {
+  "file": "File:Saldang, Nepal - panoramio.jpg",
+  "caption": "A chorten above Saldang"
+ },
+ "trek:khaptda-trekking-trail": {
+  "file": "File:Khaptadnationalpark.jpg",
+  "caption": "Khaptad National Park"
+ },
+ "trek:jharykoi-bhanjyang": {
+  "file": "File:We go up along the river to the pass Jhyarkoi La. - panoramio.jpg",
+  "caption": "Up the river towards the Jhyarkoi La"
+ },
+ "trek:ekle-bhatti-to-jomsom": {
+  "file": "File:160322-011 Gompa, Jomsom.jpg",
+  "caption": "A gompa in Jomsom"
+ },
+ "trek:shivapuri-peak-chisapani": {
+  "file": "File:Shivapuri peak track, Nepal, 18 May 2019 2.jpg",
+  "caption": "The trail to Shivapuri peak"
+ },
+ "trek:island-peak-trek": "File:Makalu from Island Peak.jpg",
+ "trek:sundarijal-chisapani": {
+  "file": "File:Bagmati river, Sundarijal 01.jpg",
+  "caption": "The Bagmati river at Sundarijal"
+ },
+ "trek:charikot-kuri-hiking-trail": {
+  "file": "File:Village beneath the clouds.jpg",
+  "caption": "A village beneath the clouds"
+ },
+ "trek:molung-pokhari": {
+  "file": "File:BARUN trekking, pass 4475m, GPS are accurate. - panoramio.jpg",
+  "caption": "A pass at 4,475 m on the trail"
+ },
+ "trek:tamakoshi-valley": {
+  "file": "File:Waterfall at night near Chhyotchhyot on the way to Lamabagar.jpg",
+  "caption": "A waterfall near Chhyotchhyot"
+ },
+ "trek:sherpani-amphu-laptsa": {
+  "file": "File:Nepal - Sagamartha Trek - 231 - Ama Dablam from Chukkhung (499181482).jpg",
+  "caption": "Peaks on the Sherpani Col and Amphu Laptsa route"
+ },
+ "trek:ganja-la": {
+  "file": "File:Monastery in Kyanjin Gompa, Langtang.jpg",
+  "caption": "The monastery at Kyanjin Gompa, Langtang"
+ },
+ "trek:annapurna-base-camp-trek": {
+  "file": "File:Annapurna 2018 3.jpg",
+  "caption": "The Annapurna Sanctuary"
+ },
+ "trek:bhote-koshi-to-balephi-khola": {
+  "file": "File:Bungy Jumping site - panoramio.jpg",
+  "caption": "The Bhote Koshi gorge"
+ },
+ "trek:chisapani-nagarkot": {
+  "file": "File:Himalayas seen on the panoramic hiking trail.jpg",
+  "caption": "The Himalaya seen from the trail"
+ },
+ "trek:makalu-basecamp": {
+  "file": "File:Makalu 10039.JPG",
+  "caption": "Peaks on the way to Makalu Base Camp"
+ },
+ "trek:mendokiin-la-to-shey": {
+  "file": "File:Saldang, Nepal - panoramio (1).jpg",
+  "caption": "A chorten at Saldang"
+ },
+ "trek:lamidada-to-thorthali": {
+  "file": "File:Kalinchowk1.jpg",
+  "caption": "Kalinchowk"
+ },
+ "trek:lespar-mohare-danda": {
+  "file": "File:Mohare Dada.JPG",
+  "caption": "Mohare Danda, 3,300 m"
+ },
+ "trek:nangi-mohare-danda": {
+  "file": "File:Dhaulagiri I Nagi.JPG",
+  "caption": "Dhaulagiri I from Nangi"
+ },
+ "trek:ice-lake-trek": {
+  "file": "File:Bragha, Annapurna2 (4520840799).jpg",
+  "caption": "Braga and Annapurna II"
+ },
+ "trek:nangi-gumba-shivapuri-peak": {
+  "file": "File:Shivapuri peak viewpoint, 18 May 2019.jpg",
+  "caption": "The viewpoint on Shivapuri peak"
+ }
+}

@@ -5,6 +5,9 @@ import { ProfileChart } from '@/components/treks/profile-chart';
 import { SaveTrek } from '@/components/treks/save-trek';
 import { TrekMap } from '@/components/treks/trek-map';
 import { TREKS_BUILT, trekBySlug } from '@/lib/treks';
+import { PhotoFigure } from '@/components/photo-figure';
+import { trekPhoto } from '@/lib/photos';
+import { photoUrl } from '@/lib/photos/credit';
 import { completenessNote, endsOfLine, factLine, listNames, tracedNote, trekTitle } from '@/lib/treks/copy';
 import '../treks.css';
 
@@ -18,10 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const trek = trekBySlug(slug);
   if (!trek) return { title: 'Trek not found', robots: { index: false } };
+  const title = trekTitle(trek.name);
+  const description = `${trek.name} in Nepal: ${factLine(trek)}. Map, elevation profile and free GPX and KML downloads, from OpenStreetMap.`;
+  const url = `https://onnepal.com/treks/${trek.slug}`;
+  const photo = trekPhoto(trek.slug);
   return {
-    title: trekTitle(trek.name),
-    description: `${trek.name} in Nepal: ${factLine(trek)}. Map, elevation profile and free GPX and KML downloads, from OpenStreetMap.`,
-    alternates: { canonical: `https://onnepal.com/treks/${trek.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    ...(photo ? {
+      openGraph: { title, description, url, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [photoUrl(photo.key, 1600)] },
+    } : {}),
   };
 }
 
@@ -34,6 +45,7 @@ export default async function TrekPage({ params }: Props) {
   const oneLine = trek.sections === 1;
   const ends = endsOfLine(trek);
   const built = longDate(TREKS_BUILT);
+  const photo = trekPhoto(trek.slug);
 
   return (
     <main>
@@ -54,6 +66,7 @@ export default async function TrekPage({ params }: Props) {
       </div>
 
       <div className="trek-shell">
+        {photo && <div className="trek-photo"><PhotoFigure photo={photo} priority /></div>}
         <TrekMap slug={trek.slug} bbox={trek.bbox} />
 
         {trek.profile.length >= 2 && (
