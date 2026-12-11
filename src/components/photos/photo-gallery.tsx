@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Combobox } from '@/components/ui/combobox';
 import type { OptionGroup } from '@/lib/ui/combobox';
-import { SHOWS, SHOW_LABEL, creditText, filterGallery, galleryCounts, type GalleryItem, type GalleryShow } from '@/lib/photos/gallery';
+import { SHOWS, SHOW_LABEL, creditText, filterGallery, galleryCounts, tileCredit, type GalleryItem, type GalleryShow } from '@/lib/photos/gallery';
 import { PhotoViewer } from './photo-viewer';
 import './photos.css';
 
@@ -22,11 +22,13 @@ export function PhotoGallery({ items, places, initial }: {
   initial: { show: GalleryShow; place: string };
 }) {
   const [show, setShow] = useState<GalleryShow>(initial.show);
-  const [place, setPlace] = useState(initial.place);
+  // A place from the address that has no photo is not a filter anyone can see or clear: start without it.
+  const [place, setPlace] = useState(() => (places.some((g) => g.options.some((o) => o.value === initial.place)) ? initial.place : ''));
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<number | null>(null);
 
-  const counts = useMemo(() => galleryCounts(items), [items]);
+  // Counted within the chosen place, so a button never promises photos its filter does not have.
+  const counts = useMemo(() => galleryCounts(filterGallery(items, { show: 'all', place })), [items, place]);
   const found = useMemo(() => filterGallery(items, { show, place }), [items, show, place]);
   const placeName = useMemo(() => places.flatMap((g) => g.options).find((o) => o.value === place)?.label ?? '', [places, place]);
 
@@ -36,7 +38,9 @@ export function PhotoGallery({ items, places, initial }: {
     if (show !== 'all') q.set('show', show);
     if (place) q.set('place', place);
     const s = q.toString();
-    window.history.replaceState(null, '', `${window.location.pathname}${s ? `?${s}` : ''}`);
+    const next = `${window.location.pathname}${s ? `?${s}` : ''}${window.location.hash}`;
+    // Only when it differs, and with the page's own history state kept (the router stores the scroll position there).
+    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, '', next);
   }, [show, place]);
 
   const change = (next: { show?: GalleryShow; place?: string }) => {
@@ -62,10 +66,12 @@ export function PhotoGallery({ items, places, initial }: {
         <Combobox className="pg-place" label="One place" groups={places} value={place} onChange={(v) => change({ place: v })} placeholder="Any trek, town or city" />
       </div>
 
-      <p className="pg-count" role="status">
-        {show !== 'all' ? `${SHOW_LABEL[show]}: ` : ''}
-        {found.length === 0 ? 'no photos here yet.' : `${found.length} photo${found.length === 1 ? '' : 's'}${placeName ? ` of ${placeName}` : ''}`}
-        {(show !== 'all' || place) && <> <button type="button" className="pg-reset" onClick={() => change({ show: 'all', place: '' })}>Show all photos</button></>}
+      <p className="pg-count">
+        <span role="status">
+          {show !== 'all' ? `${SHOW_LABEL[show]}: ` : ''}
+          {found.length === 0 ? 'no photos here yet.' : `${found.length} photo${found.length === 1 ? '' : 's'}${placeName ? ` of ${placeName}` : ''}`}
+        </span>
+        {(show !== 'all' || place) && <button type="button" className="pg-reset" onClick={() => change({ show: 'all', place: '' })}>Show all photos</button>}
       </p>
 
       {found.length === 0 && (
@@ -83,11 +89,11 @@ export function PhotoGallery({ items, places, initial }: {
             <button type="button" className="pg-open" onClick={() => setOpen(i)} aria-label={`${p.caption}${p.placeName ? `, ${p.placeName}` : ''}. ${creditText(p)}. Open the photo.`}>
               {/* Our own copies at fixed sizes on R2: nothing for an image optimiser to add. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.small} width={p.w} height={p.h} alt="" loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+              <img src={p.small} width={p.w} height={p.h} alt={p.caption} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
               {p.from === 'member' && <span className="pg-badge">Member photo</span>}
               <span className="pg-over">
                 <span className="pg-where">{p.placeName ?? p.caption}</span>
-                <span className="pg-by">{creditText(p)}</span>
+                <span className="pg-by">{tileCredit(p)}</span>
               </span>
             </button>
           </li>

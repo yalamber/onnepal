@@ -1,5 +1,6 @@
 import { describe, test, expect } from 'vitest';
-import { seededShuffle, filterGallery, galleryCounts, type GalleryItem } from '@/lib/photos/gallery';
+import { seededShuffle, filterGallery, galleryCounts, creditText, tileCredit, commonsFileName, parseShow, type GalleryItem } from '@/lib/photos/gallery';
+import { takenOnFromParts } from '@/lib/member-photos';
 import { bestMatch, filterOptions, moveActive, type OptionGroup } from '@/lib/ui/combobox';
 import { buildGallery, galleryPlaceGroups } from '@/lib/photos/gallery-items';
 import { allPhotos } from '@/lib/photos';
@@ -39,6 +40,46 @@ describe('filterGallery', () => {
   });
   test('how many there are of each, for the filter buttons', () => {
     expect(galleryCounts(items)).toEqual({ all: 5, trek: 1, nepal: 2, abroad: 1, members: 2 });
+  });
+});
+
+describe('credits', () => {
+  test('in full for the label and the viewer, short for the tile', () => {
+    const commons = item({ by: 'Asha Rai', licence: 'CC BY-SA 4.0', from: 'commons' });
+    expect(creditText(commons)).toBe('Photo: Asha Rai, CC BY-SA 4.0, via Wikimedia Commons');
+    expect(tileCredit(commons)).toBe('Asha Rai, CC BY-SA 4.0');
+    expect(creditText(item({ by: 'Asha Rai', licence: 'CC BY 4.0', from: 'member' }))).toBe('Photo: Asha Rai, CC BY 4.0');
+    // nobody to name on a public-domain photo
+    expect(creditText(item({ by: '', licence: 'Public domain', from: 'commons' }))).toBe('Photo: Public domain, via Wikimedia Commons');
+    expect(tileCredit(item({ by: '', licence: 'Public domain' }))).toBe('Public domain');
+  });
+  test('the title of the original, which older licences ask for', () => {
+    expect(commonsFileName('https://commons.wikimedia.org/wiki/File:View_of_Bhaktapur_Durbar_Square.jpg')).toBe('View of Bhaktapur Durbar Square.jpg');
+    expect(commonsFileName('https://commons.wikimedia.org/wiki/File:Caf%C3%A9_in_Thamel.jpg')).toBe('Café in Thamel.jpg');
+    expect(commonsFileName(null)).toBe('');
+    expect(commonsFileName('https://commons.wikimedia.org/wiki/File:%E0%A4%A')).toBe('');
+  });
+});
+
+describe('small rules', () => {
+  test('an unknown filter in the address means all photos', () => {
+    expect(parseShow('trek')).toBe('trek');
+    expect(parseShow('members')).toBe('members');
+    expect(parseShow('everything')).toBe('all');
+    expect(parseShow(undefined)).toBe('all');
+    expect(parseShow(['trek'])).toBe('all');
+  });
+  test('when a photo was taken: both menus, or neither', () => {
+    expect(takenOnFromParts('10', '2025')).toBe('2025-10');
+    expect(takenOnFromParts('', '')).toBe('');
+    expect(takenOnFromParts('10', '')).toBeNull();
+    expect(takenOnFromParts('', '2025')).toBeNull();
+    expect(takenOnFromParts('13', '2025')).toBeNull();
+    expect(takenOnFromParts('1', '2025')).toBeNull();
+  });
+  test('a member photo tagged to a place that no longer exists is still shown, without a place', () => {
+    const g = buildGallery({ members: [{ id: 'm2', key: 'photos/members/m2-x', w: 1600, h: 1200, caption: 'Somewhere', takenOn: null, place: 'city:atlantis', placeName: null, by: 'Asha', publishedAt: 1 }], day: '2026-12-12' });
+    expect(g[0]).toMatchObject({ id: 'm:m2', place: null, placeName: null, placeHref: null, group: null });
   });
 });
 
@@ -101,7 +142,8 @@ describe('combobox', () => {
     const shown = [{ value: 't', label: 'Dudh Pokhari Lake' }, { value: 'm', label: 'Molung Pokhari' }, { value: 'c', label: 'Pokhara' }];
     expect(bestMatch(shown, 'pok')).toBe(2);
     expect(bestMatch(shown, 'lake')).toBe(0);
-    expect(bestMatch(shown, '')).toBe(0);
+    expect(bestMatch(shown, '')).toBe(-1); // nothing typed: nothing for Enter to pick
+    expect(bestMatch(shown, '   ')).toBe(-1);
     expect(bestMatch([], 'pok')).toBe(-1);
   });
   test('groups left with nothing are dropped', () => {

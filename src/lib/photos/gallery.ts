@@ -60,6 +60,21 @@ export function creditText(i: Pick<GalleryItem, 'by' | 'licence' | 'from'>): str
   return i.from === 'commons' ? `Photo: ${who}, via Wikimedia Commons` : `Photo: ${who}`;
 }
 
+/** The credit as it fits on a tile: who and under what licence. The viewer and the tile's label carry the rest. */
+export function tileCredit(i: Pick<GalleryItem, 'by' | 'licence'>): string {
+  return [i.by, i.licence].filter(Boolean).join(', ');
+}
+
+/** "https://commons.wikimedia.org/wiki/File:A_b.jpg" → "A b.jpg": the work's title, which older CC licences ask to be given. */
+export function commonsFileName(source: string | null): string {
+  if (!source) return '';
+  try {
+    return decodeURIComponent(source.split('/wiki/File:')[1] ?? '').replace(/_/g, ' ');
+  } catch {
+    return '';
+  }
+}
+
 /** A shuffle that gives the same order for the same seed: the gallery is reshuffled once a day, not on every visit. */
 export function seededShuffle<T>(list: T[], seed: string): T[] {
   let h = 2166136261;

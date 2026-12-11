@@ -34,7 +34,9 @@
 }
 .cbx-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; border-radius: var(--r-sm); font-size: 15px; line-height: 1.3; color: var(--ink-900); cursor: pointer; }
 .cbx-option[data-active='true'] { background: var(--accent-soft); }
-.cbx-option[aria-selected='true'] { font-weight: 600; }
+.cbx-option[data-chosen='true'] { font-weight: 600; }
+/* Arrowing up, the highlighted option stops below the group heading that stays at the top. */
+.cbx-option { scroll-margin-top: 32px; }
 .cbx-option svg { flex: none; width: 16px; height: 16px; color: var(--accent); }
 .cbx-none { padding: 12px 10px; font-size: 14px; color: var(--ink-500); }
 

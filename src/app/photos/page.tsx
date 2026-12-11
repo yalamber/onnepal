@@ -51,7 +51,16 @@ export default async function PhotosPage({ searchParams }: { searchParams: Promi
           <figure className="pg-today">
             <Link href={today.placeHref ?? '/photos'} className="pg-today-img" aria-label={`${today.caption}: open the ${today.placeName} page`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={today.large} width={today.w} height={today.h} alt={today.caption} fetchPriority="high" decoding="async" />
+              <img
+                src={today.large}
+                srcSet={`${today.small} 800w, ${today.large} 1600w`}
+                sizes="(max-width: 1008px) 100vw, 960px"
+                width={today.w}
+                height={today.h}
+                alt={today.caption}
+                fetchPriority="high"
+                decoding="async"
+              />
             </Link>
             <figcaption>
               <span className="pg-today-tag">

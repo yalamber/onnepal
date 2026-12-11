@@ -29,9 +29,10 @@ export function filterOptions(groups: OptionGroup[], query: string): OptionGroup
  * the first trek with "pokhari" in it); otherwise the first shown.
  */
 export function bestMatch(options: Option[], query: string): number {
-  if (options.length === 0) return -1;
   const q = plain(query.trim());
-  const at = q ? options.findIndex((o) => plain(o.label).startsWith(q)) : -1;
+  // Nothing typed, nothing highlighted: Enter must not pick an option nobody chose.
+  if (options.length === 0 || !q) return -1;
+  const at = options.findIndex((o) => plain(o.label).startsWith(q));
   return at >= 0 ? at : 0;
 }
 

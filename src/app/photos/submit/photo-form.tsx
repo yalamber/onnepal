@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 import { Combobox } from '@/components/ui/combobox';
 import { useRequireAuth } from '@/hooks/use-require-auth';
-import { MAX_CAPTION, MIN_LONG_EDGE, cleanPhotoCaption, cleanTakenOn, resizePlan } from '@/lib/member-photos';
+import { MAX_CAPTION, MIN_LONG_EDGE, cleanPhotoCaption, cleanTakenOn, resizePlan, takenOnFromParts } from '@/lib/member-photos';
 import { singleFlight } from '@/lib/single-flight';
 
 type Group = { label: string; options: Array<{ value: string; label: string }> };
@@ -44,8 +44,10 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
   const [place, setPlace] = useState(initialPlace);
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
-  // "2026-10" when both are chosen; '' when neither is; 'half' when only one is.
-  const takenOn = month && year ? `${year}-${month}` : month || year ? 'half' : '';
+  // "2026-10" when both are chosen; '' when neither is; null when only one is.
+  const takenOn = takenOnFromParts(month, year);
+  /** About the chosen file: shown beside the photo box, where the reader is looking. */
+  const [fileMessage, setFileMessage] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const [own, setOwn] = useState(false);
   const [people, setPeople] = useState(false);
@@ -67,9 +69,11 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
   const onFile = async (file: File | undefined) => {
     const pick = ++pickRef.current;
     setMessage(null);
-    setCopies(null);
+    setFileMessage(null);
+    // The photo already chosen stays until its replacement is ready (or is refused).
     if (!file) return;
-    if (file.size > MAX_FILE_BYTES) return setMessage({ kind: 'error', text: 'That file is over 40 MB. Choose a smaller one.' });
+    if (file.size > MAX_FILE_BYTES) return setFileMessage('That file is over 40 MB. Choose a smaller one.');
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)) return setFileMessage('That is not a photo. Choose a JPEG or PNG.');
     setReading(true);
     try {
       let bitmap: ImageBitmap;
@@ -77,12 +81,12 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
         // Turned the right way up from the camera's orientation; older browsers do that anyway.
         bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file));
       } catch {
-        return setMessage({ kind: 'error', text: 'This browser cannot read that file. Choose a JPEG or PNG (iPhone HEIC photos: export as JPEG first). A very large photo may need making smaller first.' });
+        return setFileMessage('This browser cannot read that file. Choose a JPEG or PNG (iPhone HEIC photos: export as JPEG first). A very large photo may need making smaller first.');
       }
       try {
         const plan = resizePlan(bitmap.width, bitmap.height);
         if (!plan) {
-          return setMessage({ kind: 'error', text: `That photo is too small or too narrow. Choose one at least ${MIN_LONG_EDGE} pixels on its long side, and not a panorama strip.` });
+          return setFileMessage(`That photo is too small or too narrow. Choose one at least ${MIN_LONG_EDGE} pixels on its long side, and not a panorama strip.`);
         }
         const large = await copyAt(bitmap, plan.large.w, plan.large.h, 2_400_000);
         const small = await copyAt(bitmap, plan.small.w, plan.small.h, 650_000);
@@ -91,7 +95,7 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
         bitmap.close();
       }
     } catch {
-      setMessage({ kind: 'error', text: 'That photo could not be prepared. Try another one.' });
+      setFileMessage('That photo could not be prepared. Try another one.');
     } finally {
       setReading(false);
     }
@@ -102,7 +106,7 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
     if (!copies) return setMessage({ kind: 'error', text: 'Choose a photo first.' });
     const clean = cleanPhotoCaption(caption);
     if (!clean) return setMessage({ kind: 'error', text: `Give the photo a caption of 3 to ${MAX_CAPTION} characters.` });
-    if (takenOn === 'half') return setMessage({ kind: 'error', text: 'Choose both the month and the year it was taken, or leave both out.' });
+    if (takenOn == null) return setMessage({ kind: 'error', text: 'Choose both the month and the year it was taken, or leave both out.' });
     if (cleanTakenOn(takenOn, new Date()) == null) return setMessage({ kind: 'error', text: 'That month has not happened yet. Choose an earlier one, or leave it out.' });
     if (!own || !people) return setMessage({ kind: 'error', text: 'Tick both boxes to confirm the photo can be shared.' });
     const form = new FormData();
@@ -110,7 +114,7 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
     form.set('small', copies.small, 'small.jpg');
     form.set('caption', clean);
     form.set('place', place);
-    form.set('takenOn', takenOn);
+    form.set('takenOn', takenOn ?? '');
     form.set('agreed', 'yes');
     try {
       const res = await fetch('/api/photos', { method: 'POST', body: form });
@@ -151,10 +155,15 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
                 data-over={over}
                 onDragOver={(e) => { e.preventDefault(); setOver(true); }}
                 onDragLeave={() => setOver(false)}
-                onDrop={() => setOver(false)}
+                onDrop={(e) => {
+                  // Handled here, not left to the input under the pointer: that works in Chrome but is not promised everywhere.
+                  e.preventDefault();
+                  setOver(false);
+                  void onFile(e.dataTransfer.files?.[0]);
+                }}
               >
                 <ImagePlus aria-hidden="true" />
-                <span className="mpf-drop-title">{reading ? 'Preparing the photo…' : 'Choose a photo, or drop one here'}</span>
+                <span className="mpf-drop-title">Choose a photo, or drop one here</span>
                 <span className="mpf-drop-sub">JPEG or PNG, at least {MIN_LONG_EDGE} pixels on its long side</span>
                 <input type="file" accept={ACCEPT} aria-label="Choose a photo" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ''; }} />
               </label>
@@ -174,8 +183,9 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
                 </div>
               </div>
             )}
-            <p className="mpf-hint" role="status" aria-live="polite">
-              {reading && copies ? 'Preparing the photo… ' : ''}
+            <p className="mpf-msg" role="status" aria-live="polite">{reading ? 'Preparing the photo…' : ''}</p>
+            {fileMessage && <p className="mpf-msg" role="alert">{fileMessage}</p>}
+            <p className="mpf-hint">
               It is made smaller in your browser before it is sent, and its camera data (including any GPS position) is left out.
             </p>
           </div>
@@ -184,11 +194,11 @@ export function PhotoForm({ groups, initialPlace }: { groups: Group[]; initialPl
         <section className="mpf-step" aria-labelledby="mpf-s2">
           <h2 id="mpf-s2" className="t-display"><span className="mpf-step-n">2 of 3</span> About it</h2>
           <div className="mpf-step-body">
-            <label>
-              <span>Caption: what and where it is</span>
-              <input type="text" value={caption} maxLength={MAX_CAPTION} onChange={(e) => setCaption(e.target.value)} placeholder="Machhapuchhre from Sarangkot at dawn" autoComplete="off" />
-              <span className="mpf-hint">{caption.trim().length} of {MAX_CAPTION} characters</span>
-            </label>
+            <div className="mpf-field">
+              <label htmlFor="mpf-caption">Caption: what and where it is</label>
+              <input id="mpf-caption" type="text" value={caption} maxLength={MAX_CAPTION} onChange={(e) => setCaption(e.target.value)} placeholder="Machhapuchhre from Sarangkot at dawn" autoComplete="off" aria-describedby="mpf-caption-n" />
+              <span id="mpf-caption-n" className="mpf-hint">{caption.trim().length} of {MAX_CAPTION} characters</span>
+            </div>
             <Combobox
               label="Place"
               hint="A trek, a town in Nepal or a city abroad. Leave it empty if it is none of these."

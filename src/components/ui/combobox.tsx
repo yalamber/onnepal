@@ -21,7 +21,6 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
   className?: string;
 }) {
   const id = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const selectedLabel = useMemo(() => groups.flatMap((g) => g.options).find((o) => o.value === value)?.label ?? '', [groups, value]);
@@ -40,7 +39,8 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
   const openList = () => {
     setOpen(true);
     setTyped(false);
-    setActive(flat.length ? Math.max(0, groups.flatMap((g) => g.options).findIndex((o) => o.value === value)) : -1);
+    // The current choice is highlighted; with none, nothing is, so Enter cannot pick a place nobody chose.
+    setActive(groups.flatMap((g) => g.options).findIndex((o) => o.value === value));
   };
   const close = (restore = true) => {
     setOpen(false);
@@ -73,6 +73,8 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
     } else if (e.key === 'Enter') {
       if (!open) return;
       e.preventDefault(); // choosing an option must not send the form it sits in
+      // The box was emptied: that clears the choice.
+      if (typed && text.trim() === '') { onChange(''); setText(''); close(false); return; }
       const o = flat[active] ?? (typed && flat.length === 1 ? flat[0] : undefined);
       if (o) choose(o.value, o.label);
     } else if (e.key === 'Escape' && open) {
@@ -84,17 +86,7 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
 
   let n = -1;
   return (
-    <div
-      ref={rootRef}
-      className={`cbx${className ? ` ${className}` : ''}`}
-      data-open={open}
-      onBlur={(e) => {
-        if (rootRef.current?.contains(e.relatedTarget as Node | null)) return;
-        // Left with the box emptied: that clears the choice. Left with other text: back to what was chosen.
-        if (open && typed && text.trim() === '' && value) onChange('');
-        close();
-      }}
-    >
+    <div className={`cbx${className ? ` ${className}` : ''}`} data-open={open}>
       <label className="cbx-label" htmlFor={`${id}-in`}>{label}</label>
       <div className="cbx-anchor">
       <div className="cbx-field">
@@ -114,6 +106,12 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
           placeholder={placeholder}
           value={text}
           onFocus={(e) => { e.currentTarget.select(); }}
+          onBlur={() => {
+            // Focus left the box (Tab, a click elsewhere): the list closes. Left emptied, that
+            // clears the choice; left with other text, it goes back to what was chosen.
+            if (open && typed && text.trim() === '' && value) { onChange(''); close(false); return; }
+            close();
+          }}
           onClick={() => { if (!open) openList(); }}
           onChange={(e) => {
             const next = e.target.value;
@@ -133,12 +131,14 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
           <ChevronDown aria-hidden="true" />
         </button>
       </div>
-      <ul ref={listRef} id={`${id}-list`} className="cbx-list" role="listbox" aria-label={label} hidden={!open}>
+      {/* A press anywhere in the list (a heading, the padding) must not take focus from the box and close it. */}
+      <ul ref={listRef} id={`${id}-list`} className="cbx-list" role="listbox" aria-label={label} hidden={!open} onMouseDown={(e) => e.preventDefault()}>
         {open && flat.length === 0 && <li className="cbx-none" role="presentation">Nothing matches “{text.trim()}”. Try fewer letters.</li>}
-        {open && shown.map((g) => (
+        {open && shown.map((g, gi) => (
           <li key={g.label} role="presentation">
-            <div className="cbx-group" id={`${id}-g-${g.label}`}>{g.label}</div>
-            <ul role="group" aria-labelledby={`${id}-g-${g.label}`}>
+            {/* Numbered, not named: an id cannot hold the spaces in "Towns in Nepal". */}
+            <div className="cbx-group" id={`${id}-g${gi}`}>{g.label}</div>
+            <ul role="group" aria-labelledby={`${id}-g${gi}`}>
               {g.options.map((o) => {
                 n += 1;
                 const i = n;
@@ -148,14 +148,15 @@ export function Combobox({ label, hint, groups, value, onChange, placeholder = '
                     id={`${id}-o${i}`}
                     data-i={i}
                     role="option"
-                    aria-selected={o.value === value}
+                    aria-selected={i === active}
                     className="cbx-option"
                     data-active={i === active}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onMouseEnter={() => setActive(i)}
+                    data-chosen={o.value === value}
+                    // Movement, not entry: a list scrolling under a resting pointer must not steal the highlight from the arrow keys.
+                    onMouseMove={() => { if (active !== i) setActive(i); }}
                     onClick={() => choose(o.value, o.label)}
                   >
-                    <span>{o.label}</span>
+                    <span>{o.label}{o.value === value && <span className="sr-only"> (current choice)</span>}</span>
                     {o.value === value && <Check aria-hidden="true" />}
                   </li>
                 );

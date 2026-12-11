@@ -1,4 +1,4 @@
-import type { GalleryItem } from '@/lib/photos/gallery';
+import { commonsFileName, type GalleryItem } from '@/lib/photos/gallery';
 
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -15,7 +15,7 @@ export function PhotoCredit({ item }: { item: Pick<GalleryItem, 'from' | 'by' | 
     return (
       <>
         Photo: {item.by ? `${item.by}, ` : ''}{licence}, via{' '}
-        {item.source ? <a href={item.source} {...NEW_TAB}>Wikimedia Commons</a> : 'Wikimedia Commons'}. Resized and cropped.
+        {item.source ? <a href={item.source} {...NEW_TAB} title={`Original: ${commonsFileName(item.source)}`}>Wikimedia Commons</a> : 'Wikimedia Commons'}. Resized and cropped.
       </>
     );
   }
