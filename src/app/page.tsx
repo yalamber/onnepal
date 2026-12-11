@@ -2,7 +2,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, getFuelCached, getFiresCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { bsToday } from '@/lib/bs-date';
 import { getFestivalHint } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
@@ -35,7 +35,7 @@ export default async function HomePage() {
   const db = getDb(getD1Database());
   const now = new Date();
 
-  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices] = await Promise.all([
+  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather] = await Promise.all([
     getNumbers(db).catch((e) => { console.error('[home] numbers failed', e); return null as NumbersSnapshot | null; }),
     getKalimati(db).catch((e) => { console.error('[home] kalimati failed', e); return null as KalimatiSnapshot | null; }),
     getQuakes(db).catch((e) => { console.error('[home] quakes failed', e); return null as QuakesSnapshot | null; }),
@@ -44,6 +44,7 @@ export default async function HomePage() {
     getFuelCached(db).catch((e) => { console.error('[home] fuel failed', e); return null; }),
     getFiresCached(db).catch((e) => { console.error('[home] fires failed', e); return null; }),
     getPublishedVoices(db, { limit: 20 }).catch((e) => { console.error('[home] voices failed', e); return [] as VoiceListItem[]; }),
+    getNepalWeatherCached(db).catch((e) => { console.error('[home] weather failed', e); return null; }),
   ]);
 
   const ktmFuel = fuel?.depots.find((d) => d.depot === 'Kathmandu')?.prices;
@@ -74,7 +75,10 @@ export default async function HomePage() {
   let spotlights: Spotlight[] = [];
   try {
     spotlights = buildSpotlights(
-      { quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices },
+      {
+        quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices,
+        weather: nepalWeather ? { places: nepalWeather.places, fetchedAt: nepalWeather.fetchedAt } : null,
+      },
       now.getTime(),
     );
   } catch (e) {

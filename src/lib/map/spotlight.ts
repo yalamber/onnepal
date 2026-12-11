@@ -10,6 +10,7 @@
  * "happened here".
  */
 import { NEPAL_CITIES, cityCoords } from '../nepal-cities';
+import { cityFacts } from '../city-facts';
 import type { Spotlight } from './spotlight-cycle';
 
 export { cycleStep, nextSpot, timeAgo } from './spotlight-cycle';
@@ -18,6 +19,8 @@ export type { CycleState, SpotKind, Spotlight } from './spotlight-cycle';
 interface QuakeIn { id: string; mag: number; place: string; timeMs: number; lat: number; lon: number }
 interface HotspotIn { lat: number; lon: number; timeMs: number; frp: number; near?: { name: string; km: number } | null }
 interface NewsIn { link: string; sourceName: string; lang: 'en' | 'np'; title: string; publishedAt: number }
+interface ForecastIn { day: string; code: number; maxC: number; minC: number; rainPct: number | null }
+interface PlaceWeatherIn { slug: string; name: string; lat: number; lon: number; aqi: number | null; pm25: number | null; forecast: ForecastIn[] }
 interface VoiceIn { id: string; slug: string; title: string; city: string | null; authorName: string | null; publishedAt: number | null }
 
 const HOUR = 3_600_000;
@@ -149,7 +152,91 @@ export function clusterFires(hotspots: HotspotIn[], now: number): FireGroup[] {
 
 const isWebLink = (href: string) => /^https:\/\/[^\s]+$/i.test(href);
 
-export interface SpotlightInput { quakes: QuakeIn[]; hotspots: HotspotIn[]; news: NewsIn[]; voices: VoiceIn[] }
+export interface SpotlightInput {
+  quakes: QuakeIn[];
+  hotspots: HotspotIn[];
+  news: NewsIn[];
+  voices: VoiceIn[];
+  /** The Nepal-wide weather and air board (17 towns), with when it was read. */
+  weather?: { places: PlaceWeatherIn[]; fetchedAt: number } | null;
+}
+
+/** US AQI categories, from "unhealthy for sensitive groups" up. */
+function airWords(aqi: number): string {
+  if (aqi > 300) return 'Hazardous air';
+  if (aqi > 200) return 'Very unhealthy air';
+  if (aqi > 150) return 'Unhealthy air';
+  return 'Air unhealthy for sensitive groups';
+}
+
+/** Towns whose air is unhealthy for sensitive groups or worse, worst first: at most two cards. */
+function airSpots(w: SpotlightInput['weather'], now: number): Array<Omit<Spotlight, 'stack'>> {
+  // Readings are "now" for a few hours; the cron refreshes them every 20 minutes.
+  if (!w || now - w.fetchedAt > 6 * HOUR) return [];
+  const bad = w.places
+    .filter((p): p is PlaceWeatherIn & { aqi: number } => p.aqi != null && p.aqi > 100 && Number.isFinite(p.lat) && Number.isFinite(p.lon))
+    .sort((a, b) => b.aqi - a.aqi);
+  const shown = bad.slice(0, 2);
+  const others = bad.slice(2).filter((p) => p.aqi > 150).map((p) => p.name);
+  const also = others.length === 0 ? '' : ` Also unhealthy: ${others.slice(0, 3).join(', ')}${others.length > 3 ? ` and ${others.length - 3} more` : ''}.`;
+  return shown.map((p) => ({
+    id: `air:${p.slug}`, kind: 'air', lon: p.lon, lat: p.lat, label: 'Air quality',
+    title: `${airWords(p.aqi)} in ${p.name}`,
+    detail: `US AQI ${p.aqi}${p.pm25 != null ? ` (PM2.5 ${Math.round(p.pm25)} µg/m³)` : ''}.${also}`,
+    timeMs: w.fetchedAt, href: '/data/air', external: false, linkLabel: 'Air quality across Nepal',
+  }));
+}
+
+interface WeatherAlert { severity: number; dayOffset: number; title: (town: string, when: string) => string; rainPct: number | null; snow: boolean }
+
+/** The notable weather in one day's forecast at a town, if any. WMO weather codes. */
+function weatherAlert(f: ForecastIn, dayOffset: number, lowland: boolean): WeatherAlert | null {
+  const wet = f.rainPct == null || f.rainPct >= 60; // rain and snow only when the forecast is fairly sure
+  const snow = (f.code >= 71 && f.code <= 77) || f.code === 85 || f.code === 86;
+  const a = (severity: number, title: WeatherAlert['title']) => ({ severity, dayOffset, title, rainPct: f.rainPct, snow });
+  if (f.code === 96 || f.code === 99) return a(5, (t, w) => `Thunderstorms with hail likely in ${t} ${w}`);
+  if ((f.code === 75 || f.code === 86) && wet) return a(4, (t, w) => `Heavy snow likely in ${t} ${w}`);
+  if ((f.code === 65 || f.code === 67 || f.code === 82) && wet) return a(4, (t, w) => `Heavy rain likely in ${t} ${w}`);
+  if (f.code === 95 && wet) return a(3, (t, w) => `Thunderstorms likely in ${t} ${w}`);
+  if (f.maxC >= 40) return a(3, (t, w) => `Very hot in ${t} ${w}: up to ${f.maxC}°C`);
+  if (((f.code >= 71 && f.code <= 77) || f.code === 85) && wet) return a(2, (t, w) => `Snow likely in ${t} ${w}`);
+  // A cold wave in the plains: a winter day that barely warms up.
+  if (lowland && f.maxC <= 15) return a(2, (t, w) => `Cold day in ${t} ${w}: a high of only ${f.maxC}°C`);
+  return null;
+}
+
+const dayNumber = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / DAY);
+
+/** Notable weather in the next three days, the most severe first: at most three towns. */
+function weatherSpots(w: SpotlightInput['weather'], now: number): Array<Omit<Spotlight, 'stack'>> {
+  if (!w || now - w.fetchedAt > 30 * HOUR) return [];
+  const today = dayNumber(new Date(now + (5 * 60 + 45) * 60_000).toISOString().slice(0, 10));
+  const found: Array<{ p: PlaceWeatherIn; alert: WeatherAlert; day: string }> = [];
+  for (const p of w.places) {
+    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
+    const elev = cityFacts(p.slug)?.elevationM;
+    const lowland = elev != null && elev < 500;
+    let best: { alert: WeatherAlert; day: string } | null = null;
+    for (const f of p.forecast) {
+      const offset = dayNumber(f.day) - today;
+      if (!(offset >= 0 && offset <= 2)) continue;
+      const alert = weatherAlert(f, offset, lowland);
+      if (alert && (!best || alert.severity > best.alert.severity)) best = { alert, day: f.day };
+    }
+    if (best) found.push({ p, ...best });
+  }
+  found.sort((a, b) => b.alert.severity - a.alert.severity || a.alert.dayOffset - b.alert.dayOffset);
+  return found.slice(0, 3).map(({ p, alert, day }) => {
+    const when = alert.dayOffset === 0 ? 'today' : alert.dayOffset === 1 ? 'tomorrow'
+      : `on ${new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })}`;
+    return {
+      id: `weather:${p.slug}`, kind: 'weather', lon: p.lon, lat: p.lat, label: 'Weather forecast',
+      title: alert.title(p.name, when),
+      detail: `${alert.rainPct != null && alert.rainPct >= 60 ? `${alert.rainPct}% chance of ${alert.snow ? 'snow' : 'rain'}. ` : ''}A forecast, not an official warning.`,
+      timeMs: null, href: '/data/weather', external: false, linkLabel: 'Five-day forecast',
+    };
+  });
+}
 
 /** The cards for the map, kinds taking turns. Empty when nothing recent has a place. */
 export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[] {
@@ -211,7 +298,7 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
   }
 
   // Kinds take turns, so three headlines in a row do not hide the earthquake.
-  const queues = [quakes, news, fires, voices];
+  const queues = [quakes, airSpots(input.weather, now), news, weatherSpots(input.weather, now), fires, voices];
   const out: Spotlight[] = [];
   const seen = new Map<string, number>();
   for (let round = 0; queues.some((q) => q.length > round); round++) {
