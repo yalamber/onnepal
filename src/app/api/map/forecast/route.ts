@@ -1,5 +1,6 @@
 import { getDb } from '@/lib/db';
-import { getD1Database } from '@/lib/cloudflare';
+import { getD1Database, getJwtSecret } from '@/lib/cloudflare';
+import { visitorKey } from '@/lib/helpers/client-key';
 import { spendBudget } from '@/lib/db/queries/api-budget';
 import { forecastCell, openMeteoUrls, parsePointForecast } from '@/lib/map/point-forecast';
 
@@ -10,14 +11,17 @@ import { forecastCell, openMeteoUrls, parsePointForecast } from '@/lib/map/point
  *
  * Open-Meteo allows a fixed number of calls a day, shared with the rest of
  * the site, and anyone can call this address. So: only cells that touch
- * Nepal are served, new cells are counted against an hourly and a daily
- * budget, and after Open-Meteo refuses or fails nothing more is asked of it
- * for a few minutes.
+ * Nepal are served, each visitor may open only so many new cells an hour
+ * (so one visitor cannot use up everyone's share), new cells are counted
+ * against an hourly and a daily budget, and after Open-Meteo refuses or
+ * fails nothing more is asked of it for a few minutes.
  */
 
 const TTL_SECONDS = 30 * 60;
 /** New cells per hour and per day. Each costs two calls; Open-Meteo allows 5,000 an hour and 10,000 a day. */
 const HOURLY_BUDGET = 600;
+/** New cells one visitor may open in an hour: far more than clicking around a region needs. */
+const VISITOR_HOURLY = 40;
 const DAILY_BUDGET = 3000;
 const PAUSE_SECONDS = 5 * 60;
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; OnNepalBot/1.0; +https://onnepal.com)' };
@@ -51,6 +55,13 @@ export async function GET(request: Request) {
   const now = new Date();
   const db = getDb(getD1Database());
   const hour = now.toISOString().slice(0, 13);
+  // The visitor's own allowance first, so a script sweeping the map runs out of its own share, not everyone's.
+  // Counted under a keyed hash of the network address and the hour: the address itself is not stored.
+  let visitor = 'unknown';
+  try { visitor = await visitorKey(request.headers.get('CF-Connecting-IP'), getJwtSecret(), hour); } catch { /* no secret in this environment: one shared bucket */ }
+  if (!(await spendBudget(db, `forecast-visitor:${visitor}`, VISITOR_HOURLY, 2 * 3600))) {
+    return json({ error: 'That is a lot of forecasts in one hour. Try again later.' }, 429, 'no-store');
+  }
   const allowed = (await spendBudget(db, `forecast:${hour}`, HOURLY_BUDGET, 2 * 3600))
     && (await spendBudget(db, `forecast:${hour.slice(0, 10)}`, DAILY_BUDGET, 2 * 86_400));
   if (!allowed) return busy();
