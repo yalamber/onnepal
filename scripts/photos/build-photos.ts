@@ -8,7 +8,8 @@
  * "city:<slug>" → a Commons file, optionally with a caption) it rereads the
  * file's details from Wikimedia Commons (the credit always comes from
  * there, never from a saved copy), refuses anything `usablePhoto` would
- * not take, makes 1600 px and 800 px wide JPEGs, puts them in the R2 bucket
+ * not take, makes 1600 px and 800 px wide JPEGs and a 240 px square one (the
+ * pin on the map), puts them in the R2 bucket
  * under photos/, and writes src/lib/photos/index.json. A photo already in
  * the bucket is not uploaded again; nothing is ever deleted or overwritten.
  * Needs ImageMagick (`magick`) and a wrangler login.
@@ -133,7 +134,8 @@ async function main() {
     }
 
     let size = had?.key === key ? { w: had.w, h: had.h } : null;
-    if (!size || !(await inBucket(photoUrl(key, 1600))) || !(await inBucket(photoUrl(key, 800)))) {
+    const pin = `https://images.onnepal.com/${key}-240.jpg`;
+    if (!size || !(await inBucket(photoUrl(key, 1600))) || !(await inBucket(photoUrl(key, 800))) || !(await inBucket(pin))) {
       const src = join(work, `${slug}-src.jpg`);
       const res = await get(d.thumb);
       if (!res.ok) { problems.push(`${id}: could not download ${d.thumb} (${res.status})`); continue; }
@@ -146,6 +148,10 @@ async function main() {
         if (w === 1600) { const [mw, mh] = magick(['identify', '-format', '%w %h', made]).trim().split(' ').map(Number); size = { w: mw, h: mh }; }
         if (!(await inBucket(photoUrl(key, w)))) upload(`${key}-${w}.jpg`, made);
       }
+      // The pin on the map: a small square cut from the middle.
+      const square = join(work, `${slug}-240.jpg`);
+      magick([src, '-auto-orient', '-strip', '-resize', '240x240^', '-gravity', 'center', '-extent', '240x240', '-interlace', 'Plane', '-quality', '78', square]);
+      if (!(await inBucket(pin))) upload(`${key}-240.jpg`, square);
       console.log(`${id}: uploaded ${key}`);
     }
     table[slug] = { key, w: size!.w, h: size!.h, ...credit };

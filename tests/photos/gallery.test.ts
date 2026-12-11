@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { seededShuffle, filterGallery, galleryCounts, creditText, tileCredit, commonsFileName, parseShow, type GalleryItem } from '@/lib/photos/gallery';
+import { groupAt, seededShuffle, filterGallery, galleryCounts, creditText, tileCredit, commonsFileName, parseShow, type GalleryItem } from '@/lib/photos/gallery';
 import { takenOnFromParts } from '@/lib/member-photos';
 import { bestMatch, filterOptions, moveActive, type OptionGroup } from '@/lib/ui/combobox';
 import { buildGallery, galleryPlaceGroups } from '@/lib/photos/gallery-items';
@@ -157,5 +157,14 @@ describe('combobox', () => {
     expect(moveActive(2, 5, 'Home')).toBe(0);
     expect(moveActive(2, 5, 'End')).toBe(4);
     expect(moveActive(2, 0, 'ArrowDown')).toBe(-1);
+  });
+});
+
+describe('groupAt', () => {
+  test('photos of the same place share a pin, in the order they came', () => {
+    const pin = (id: string, lat: number, lon: number) => ({ id, lat, lon });
+    const groups = groupAt([pin('m1', 28.2096, 83.9856), pin('abc', 27.99, 86.83), pin('m2', 28.2096, 83.9856), pin('pokhara', 28.209600001, 83.9856)]);
+    expect(groups.map((g) => g.map((p) => p.id))).toEqual([['m1', 'm2', 'pokhara'], ['abc']]);
+    expect(groupAt([])).toEqual([]);
   });
 });

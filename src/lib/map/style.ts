@@ -202,6 +202,8 @@ export function buildStyle(o: {
       // directly, the archive protocol carries none, so it is stated here.
       basemap: { type: 'vector', url: archive(MAP_TILES.basemap), ...(tiles.mode === 'direct' ? { attribution: OSM_CREDIT } : {}) },
       overlays: { type: 'vector', url: archive(MAP_TILES.overlays), attribution: CREDIT.overlays },
+      // An archive of its own, so its 11,000+ points weigh nothing until one of its layers is switched on.
+      essentials: { type: 'vector', url: archive(MAP_TILES.essentials), attribution: OSM_CREDIT },
       // Two DEM sources on purpose: MapLibre recommends not sharing one
       // between hillshade and 3D terrain.
       dem: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: DEM_MAXZOOM, attribution: CREDIT.dem },

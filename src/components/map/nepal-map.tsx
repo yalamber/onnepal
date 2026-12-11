@@ -13,7 +13,10 @@ import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 import { MapSpotlight } from './map-spotlight';
 import { LayerChips } from './layer-chips';
+import { TrekFinder } from './trek-finder';
+import { MapPhotos } from './map-photos';
 import { showPlaceCard } from './place-card';
+import { pointInNepal } from '@/lib/open-data-extra';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -76,6 +79,9 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
   /** The card for a clicked spot, while one is open, and the short wait before one opens. */
   const placeRef = useRef<Popup | null>(null);
   const placeTimer = useRef<number | null>(null);
+  /** Two things the row of buttons opens that are not layers: the photo pins and the trek finder. */
+  const [photosOn, setPhotosOn] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
   const mlRef = useRef<typeof import('maplibre-gl') | null>(null);
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
@@ -127,6 +133,18 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
     droppedNotified.current = false;
     writeHash();
   }, [writeHash]);
+  /** The card for a spot: where it is, what is nearest, and its forecast. One at a time. */
+  const openPlaceCard = useCallback((lngLat: { lng: number; lat: number }) => {
+    const map = mapRef.current;
+    const ml = mlRef.current;
+    if (!map || !ml) return;
+    popupRef.current?.remove();
+    placeRef.current?.remove();
+    const card = showPlaceCard({ map, ml, lngLat, point: map.project([lngLat.lng, lngLat.lat]), notify: (m) => notifyRef.current(m) });
+    placeRef.current = card;
+    card.on('close', () => { if (placeRef.current === card) placeRef.current = null; });
+  }, []);
+
   const notify = useCallback((message: string) => {
     setToast(message);
     if (toastTimer.current) clearTimeout(toastTimer.current);
@@ -424,14 +442,8 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         if (placeRef.current) { placeRef.current.remove(); return; }
         // A second click close behind the first is a double-click zoom, not a question about the spot.
         if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; return; }
-        const at = { lngLat: e.lngLat, point: e.point };
-        placeTimer.current = window.setTimeout(() => {
-          placeTimer.current = null;
-          popupRef.current?.remove();
-          const card = showPlaceCard({ map, ml, ...at, notify: (m) => notifyRef.current(m) });
-          placeRef.current = card;
-          card.on('close', () => { if (placeRef.current === card) placeRef.current = null; });
-        }, 260);
+        const at = e.lngLat;
+        placeTimer.current = window.setTimeout(() => { placeTimer.current = null; openPlaceCard(at); }, 260);
         return;
       }
       placeRef.current?.remove();
@@ -457,7 +469,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       map.off('mousemove', onMove);
       if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; }
     };
-  }, [overlays, ready]);
+  }, [overlays, ready, openPlaceCard]);
 
   return (
     <div className={embed ? 'nmap nmap-embed' : 'nmap'}>
@@ -474,7 +486,24 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onToggle={(key, on) => setOverlays((cur) => (on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key)))}
           loading={loadingKeys}
           failed={failedKeys}
+          actions={[
+            {
+              key: 'finder', label: 'Find a trek', pressed: finderOpen,
+              onClick: () => {
+                // The finder highlights lines of the trek layer: switch it on with it.
+                if (!finderOpen) setOverlays((cur) => (cur.includes('treks') ? cur : [...cur, 'treks']));
+                setFinderOpen((o) => !o);
+              },
+            },
+            { key: 'photos', label: 'Photos', pressed: photosOn, onClick: () => setPhotosOn((on) => !on) },
+          ]}
         />
+      )}
+      {!embed && ready && finderOpen && mapRef.current && (
+        <TrekFinder map={mapRef.current} onClose={() => setFinderOpen(false)} notify={notify} />
+      )}
+      {!embed && ready && photosOn && mapRef.current && mlRef.current && (
+        <MapPhotos map={mapRef.current} ml={mlRef.current} notify={notify} />
       )}
       {!embed && ready && mapRef.current && mlRef.current && (
         <MapTools
@@ -485,6 +514,11 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onTracksChange={onTracksChange}
           notify={notify}
           openSavedId={openSavedId}
+          onLocated={(at) => {
+            // Only where the card has something to say and can be seen: in Nepal, still in view, and not over a drawing.
+            const map = mapRef.current;
+            if (map && !toolActiveRef.current && pointInNepal(at.lng, at.lat) && map.getBounds().contains([at.lng, at.lat])) openPlaceCard(at);
+          }}
         />
       )}
       {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (

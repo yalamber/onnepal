@@ -92,3 +92,18 @@ export function seededShuffle<T>(list: T[], seed: string): T[] {
   }
   return out;
 }
+
+/**
+ * Pins sorted into places: those at the same coordinates together, in the
+ * order they came, each place where its first pin was. Used by the map,
+ * where photos of one town would otherwise sit exactly on top of each other.
+ */
+export function groupAt<T extends { lat: number; lon: number }>(pins: T[]): T[][] {
+  const places = new Map<string, T[]>();
+  for (const p of pins) {
+    const at = `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
+    const group = places.get(at);
+    if (group) group.push(p); else places.set(at, [p]);
+  }
+  return [...places.values()];
+}

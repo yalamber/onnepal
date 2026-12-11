@@ -3,9 +3,10 @@
 #
 #   1. map-build/nepal-basemap-YYYYMMDD.pmtiles   Protomaps daily build, cut to Nepal (OSM, ODbL)
 #   2. map-build/nepal-overlays-YYYYMMDD.pmtiles  boundaries, treks, peaks, health facilities
-#   3. public/map-assets/{fonts,sprites,places.json}  committed; served as static assets
+#   3. map-build/nepal-essentials-YYYYMMDD.pmtiles  petrol pumps, banks and ATMs, pharmacies, police, bus parks, airports
+#   4. public/map-assets/{fonts,sprites,places.json,nearby/}  committed; served as static assets
 #
-# Needs: brew install pmtiles tippecanoe. Then upload the two .pmtiles files
+# Needs: brew install pmtiles tippecanoe. Then upload the .pmtiles files
 # to R2 with the commands this prints, and update src/lib/map/manifest.ts.
 #
 # After fetch-overlays.ts changes the trek data, also rebuild the trek pages' data
@@ -65,7 +66,18 @@ tippecanoe "${COMMON[@]}" -o "$T/health.mbtiles" -Z7 -z12 -r1 --no-feature-limit
   -L health:"$BUILD/health.geojson"
 tile-join --force --quiet --no-tile-size-limit -o "$BUILD/$OVERLAYS.pmtiles" \
   "$T/admin.mbtiles" "$T/local.mbtiles" "$T/labels.mbtiles" "$T/treks.mbtiles" "$T/peaks.mbtiles" "$T/health.mbtiles"
+
+# Essentials (petrol pumps, banks, pharmacies…) are an archive of their own: 11,000+ points
+# would more than double the weight of a town's tiles, and the map only reads this one
+# while one of those layers is switched on.
+ESSENTIALS="nepal-essentials-$(date -u +%Y%m%d-%H%M)"
+tippecanoe "${COMMON[@]}" -o "$T/essentials.mbtiles" -Z7 -z12 -r1 --no-feature-limit --no-tile-size-limit \
+  -L essentials:"$BUILD/essentials.geojson"
+tile-join --force --quiet --no-tile-size-limit -o "$BUILD/$ESSENTIALS.pmtiles" "$T/essentials.mbtiles"
 rm -rf "$T"
+
+echo "== the \"nearest\" index (hospitals and essentials by half-degree square)"
+npx --yes tsx scripts/map/build-nearby.ts
 
 echo "== fonts and sprites (protomaps/basemaps-assets: OFL fonts, CC0 sprites)"
 if [ ! -d "$ASSETS/fonts/Noto Sans Regular" ]; then
@@ -99,12 +111,13 @@ Done. Next:
 1) Upload to R2 (production):
    npx wrangler r2 object put onnepal-images/tiles/$BASEMAP.pmtiles --file=$BUILD/$BASEMAP.pmtiles --cache-control "public, max-age=31536000, immutable" --remote
    npx wrangler r2 object put onnepal-images/tiles/$OVERLAYS.pmtiles --file=$BUILD/$OVERLAYS.pmtiles --cache-control "public, max-age=31536000, immutable" --remote
+   npx wrangler r2 object put onnepal-images/tiles/$ESSENTIALS.pmtiles --file=$BUILD/$ESSENTIALS.pmtiles --cache-control "public, max-age=31536000, immutable" --remote
    (the large upload sometimes fails with a 502: run it again)
 
-   For local dev, the same two commands with --local instead of --remote.
+   For local dev, the same commands with --local instead of --remote.
 
 2) Point the app at them in src/lib/map/manifest.ts:
-   basemap: '$BASEMAP', overlays: '$OVERLAYS', built: '$DATE'
+   basemap: '$BASEMAP', overlays: '$OVERLAYS', essentials: '$ESSENTIALS', built: '$DATE'
 
-3) Commit public/map-assets/ (fonts, sprites, places.json) and the manifest.
+3) Commit public/map-assets/ (fonts, sprites, places.json, nearby/) and the manifest.
 MSG
