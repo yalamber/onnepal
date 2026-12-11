@@ -13,6 +13,9 @@ import { showsWorkerHelp } from '@/lib/mission-contacts';
 import { MissionCard } from '@/components/missions/mission-card';
 import { WorkerHelp } from '@/components/missions/worker-help';
 import { CityBoard } from '@/components/city/city-board';
+import { PhotoFigure } from '@/components/photo-figure';
+import { cityPhoto } from '@/lib/photos';
+import { photoUrl } from '@/lib/photos/credit';
 import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
 import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
@@ -34,12 +37,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = cityFromSlug(slug);
   const inNepal = NEPAL_CITIES.some((c) => c.slug === slug);
   const abroad = inNepal ? null : diasporaCityBySlug(slug);
+  const photo = cityPhoto(slug);
+  // With a photo, the page's own card for sharing; without one, the site's default stands.
+  const social = photo
+    ? { openGraph: { title: inNepal ? city : `Nepalis in ${city}`, url: `https://onnepal.com/city/${slug}`, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] } }
+    : {};
   if (inNepal) {
     const f = cityFacts(slug);
     return {
       title: `${city}: weather, map and nearby treks`,
       description: `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`,
       alternates: { canonical: `https://onnepal.com/city/${slug}` },
+      ...social,
     };
   }
   if (abroad) {
@@ -47,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `Nepalis in ${city}: rupee rate, converter, embassy and guides`,
       description: `For Nepalis in ${city}, ${abroad.country}: today's rupee rate and a converter, the time difference with Nepal, the Nepali mission that serves you, festival dates and paperwork guides.`,
       alternates: { canonical: `https://onnepal.com/city/${slug}` },
+      ...social,
     };
   }
   return { title: `${city}`, robots: { index: false } };
@@ -80,6 +90,7 @@ export default async function CityPage({ params }: Props) {
     !abroad && coords ? getQuakes(db).catch(() => null as QuakesSnapshot | null) : Promise.resolve(null),
   ]);
   const missions = abroad ? missionsForDiasporaCity(abroad.slug) : [];
+  const photo = cityPhoto(slug);
   const conditions = wx && wx.tempC != null ? { tempC: wx.tempC, weatherCode: wx.weatherCode ?? 0, aqi: wx.aqi } : null;
   const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
   const facts = known ? cityFacts(slug) : null;
@@ -160,6 +171,8 @@ export default async function CityPage({ params }: Props) {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
+        {photo && <PhotoFigure photo={photo} priority />}
+
         {known && coords && (
           <section className="city-section" aria-labelledby="city-map-h">
             <h2 id="city-map-h">{city} on the map</h2>

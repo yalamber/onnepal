@@ -1,0 +1,47 @@
+import { describe, test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { allPhotos, cityPhoto, trekPhoto } from '@/lib/photos';
+import { allowedLicence } from '@/lib/photos/credit';
+import { TREKS } from '@/lib/treks';
+import { ALL_CITIES } from '@/lib/nepal-cities';
+
+const picks = JSON.parse(readFileSync('scripts/photos/picks.json', 'utf8')) as Record<string, string | { file: string; caption?: string }>;
+
+describe('the photo list', () => {
+  const treks = new Set(TREKS.map((t) => t.slug));
+  const cities = new Set(ALL_CITIES.map((c) => c.slug));
+
+  test('every photo is for a page that exists and was chosen by hand', () => {
+    for (const { kind, slug } of allPhotos()) {
+      expect((kind === 'trek' ? treks : cities).has(slug), `${kind}:${slug}`).toBe(true);
+      expect(picks[`${kind}:${slug}`], `${kind}:${slug} is not in picks.json`).toBeTruthy();
+    }
+  });
+
+  test('every photo is free to reuse and says who took it and where it came from', () => {
+    for (const { kind, slug, photo } of allPhotos()) {
+      const id = `${kind}:${slug}`;
+      expect(allowedLicence(photo.licence), `${id} ${photo.licence}`).toBe(true);
+      if (/^CC BY/i.test(photo.licence)) {
+        expect(photo.author.trim(), `${id} needs its photographer`).not.toBe('');
+        expect(photo.licenceUrl, `${id} needs a link to its licence`).toMatch(/^https:\/\/creativecommons\.org\/licenses\//);
+      }
+      expect(photo.source, id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(photo.caption.trim(), id).not.toBe('');
+    }
+  });
+
+  test('every photo is our own copy, in the photos folder, with its size', () => {
+    for (const { kind, slug, photo } of allPhotos()) {
+      expect(photo.key, `${kind}:${slug}`).toMatch(new RegExp(`^photos/${kind === 'trek' ? 'treks' : 'cities'}/${slug}-[0-9a-f]{6}$`));
+      expect(photo.w, `${kind}:${slug}`).toBeGreaterThanOrEqual(800);
+      expect(photo.w / photo.h, `${kind}:${slug}`).toBeGreaterThan(1.1);
+    }
+  });
+
+  test('a page without a photo has none; names every object has are not photos', () => {
+    expect(trekPhoto('no-such-trek')).toBeNull();
+    expect(cityPhoto('__proto__')).toBeNull();
+    expect(trekPhoto('constructor')).toBeNull();
+  });
+});

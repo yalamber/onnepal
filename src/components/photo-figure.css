@@ -1,0 +1,11 @@
+/* A credited photo at the head of a trek or city page. */
+.photo-fig { margin: 0; }
+.photo-fig img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 3 / 2; max-height: 600px; object-fit: cover;
+  border-radius: var(--r-lg); background: var(--ink-200);
+}
+.photo-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--ink-500); }
+.photo-cap { color: var(--ink-700); overflow-wrap: anywhere; }
+.photo-credit a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--ink-300); }
+.photo-credit a:hover { color: var(--accent); text-decoration-color: currentColor; }
