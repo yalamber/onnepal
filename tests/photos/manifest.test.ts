@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { allPhotos, cityPhoto, trekPhoto } from '@/lib/photos';
-import { allowedLicence } from '@/lib/photos/credit';
+import { allowedLicence, commonsPage } from '@/lib/photos/credit';
 import { TREKS } from '@/lib/treks';
 import { ALL_CITIES } from '@/lib/nepal-cities';
 
@@ -16,6 +16,16 @@ describe('the photo list', () => {
       expect((kind === 'trek' ? treks : cities).has(slug), `${kind}:${slug}`).toBe(true);
       expect(picks[`${kind}:${slug}`], `${kind}:${slug} is not in picks.json`).toBeTruthy();
     }
+  });
+
+  test('every photo is the file that was picked, and every pick has its photo', () => {
+    const shown = new Map(allPhotos().map(({ kind, slug, photo }) => [`${kind}:${slug}`, photo]));
+    for (const [id, pick] of Object.entries(picks)) {
+      const photo = shown.get(id);
+      expect(photo, `${id} is picked but not in the list: rebuild`).toBeTruthy();
+      expect(photo!.source, id).toBe(commonsPage(typeof pick === 'string' ? pick : pick.file));
+    }
+    expect(shown.size).toBe(Object.keys(picks).length);
   });
 
   test('every photo is free to reuse and says who took it and where it came from', () => {

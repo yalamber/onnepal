@@ -12,6 +12,10 @@
  * under photos/, and writes src/lib/photos/index.json. A photo already in
  * the bucket is not uploaded again; nothing is ever deleted or overwritten.
  * Needs ImageMagick (`magick`) and a wrangler login.
+ *
+ * A pick may set "author" where the photographer's terms ask for a credit
+ * that is not in the file's machine-readable fields (see the file page).
+ * If any pick fails, nothing is written: fix or remove the pick.
  */
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -20,7 +24,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { TREKS } from '../../src/lib/treks';
 import { ALL_CITIES } from '../../src/lib/nepal-cities';
-import { cleanAuthor, cleanCaption, commonsPage, photoUrl, usablePhoto, type CommonsMeta, type Photo } from '../../src/lib/photos/credit';
+import { cleanCaption, commonsPage, copyrightWarning, creditName, photoUrl, usablePhoto, type CommonsMeta, type Photo } from '../../src/lib/photos/credit';
 
 const UA = 'OnNepalBot/1.0 (+https://onnepal.com)';
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
@@ -28,7 +32,7 @@ const PICKS = 'scripts/photos/picks.json';
 const OUT = 'src/lib/photos/index.json';
 const BUCKET = 'onnepal-images';
 
-type Pick = string | { file: string; caption?: string };
+type Pick = string | { file: string; caption?: string; author?: string };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url: string): Promise<Response> {
@@ -46,11 +50,12 @@ interface Details extends CommonsMeta { thumb: string }
 
 async function details(title: string): Promise<Details | null> {
   const params = new URLSearchParams({
-    action: 'query', format: 'json', formatversion: '2', titles: title, prop: 'imageinfo',
-    iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1920', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions',
+    action: 'query', format: 'json', formatversion: '2', titles: title, prop: 'imageinfo|templates',
+    iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1920', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Attribution|ObjectName|Restrictions',
+    tlnamespace: '10', tllimit: 'max',
   });
   const data = (await (await get(`${COMMONS}?${params}`)).json()) as {
-    query?: { pages?: Array<{ title: string; missing?: boolean; imageinfo?: Array<{ mime?: string; width?: number; height?: number; thumburl?: string; extmetadata?: Record<string, { value?: unknown }> }> }> };
+    query?: { pages?: Array<{ title: string; missing?: boolean; templates?: Array<{ title: string }>; imageinfo?: Array<{ mime?: string; width?: number; height?: number; thumburl?: string; extmetadata?: Record<string, { value?: unknown }> }> }> };
   };
   const page = data.query?.pages?.[0];
   const ii = page?.imageinfo?.[0];
@@ -58,16 +63,22 @@ async function details(title: string): Promise<Details | null> {
   const v = (k: string): string => (typeof ii.extmetadata?.[k]?.value === 'string' ? (ii.extmetadata[k].value as string) : '');
   return {
     title: page.title, mime: ii.mime ?? '', width: ii.width ?? 0, height: ii.height ?? 0,
-    licence: v('LicenseShortName'), licenceUrl: v('LicenseUrl'), artistHtml: v('Artist'), objectName: v('ObjectName'), restrictions: v('Restrictions'),
-    thumb: ii.thumburl ?? '',
+    licence: v('LicenseShortName'), licenceUrl: v('LicenseUrl'), artistHtml: v('Artist'), attributionHtml: v('Attribution'), objectName: v('ObjectName'), restrictions: v('Restrictions'),
+    templates: (page.templates ?? []).map((t) => t.title), thumb: ii.thumburl ?? '',
   };
 }
 
 const magick = (args: string[]) => execFileSync('magick', args, { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
 
+/** Whether our copy is already there. Anything but a clear yes or no stops the build, so nothing is uploaded over a copy we could not see. */
 async function inBucket(url: string): Promise<boolean> {
-  const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30_000) }).catch(() => null);
-  return res?.status === 200;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    if (res?.status === 200) return true;
+    if (res?.status === 404) return false;
+    await sleep(3000);
+  }
+  throw new Error(`could not tell whether ${url} exists`);
 }
 
 function upload(key: string, file: string) {
@@ -96,6 +107,8 @@ async function main() {
     const d = await details(file);
     await sleep(150);
     if (!d) { problems.push(`${id}: ${file} is not on Commons`); continue; }
+    const warning = copyrightWarning(d.templates);
+    if (warning) { problems.push(`${id}: ${file} carries ${warning}`); continue; }
     if (!usablePhoto(d)) { problems.push(`${id}: ${file} is not usable (licence "${d.licence}", ${d.width}×${d.height}, ${d.mime}, restrictions "${d.restrictions}")`); continue; }
 
     const table = kind === 'trek' ? out.treks : out.cities;
@@ -104,14 +117,16 @@ async function main() {
     const fromTitle = cleanCaption(d.title, '');
     const caption = (typeof pick === 'object' && pick.caption) || fromTitle || cleanCaption(d.objectName, name);
     const credit = {
-      caption, author: cleanAuthor(d.artistHtml), licence: d.licence.trim(),
+      caption, author: (typeof pick === 'object' && pick.author) || creditName(d), licence: d.licence.trim(),
       licenceUrl: /^https?:\/\//.test(d.licenceUrl) ? d.licenceUrl.replace(/^http:/, 'https:') : '',
       source: commonsPage(d.title),
     };
     const had = (kind === 'trek' ? before.treks : before.cities)[slug];
 
     if (checkOnly) {
-      if (had && (had.author !== credit.author || had.licence !== credit.licence)) problems.push(`${id}: credit changed on Commons: was "${had.author}, ${had.licence}", now "${credit.author}, ${credit.licence}"`);
+      if (had && (had.author !== credit.author || had.licence !== credit.licence || had.licenceUrl !== credit.licenceUrl || had.source !== credit.source)) {
+        problems.push(`${id}: credit changed on Commons: was "${had.author}, ${had.licence}, ${had.licenceUrl}", now "${credit.author}, ${credit.licence}, ${credit.licenceUrl}"`);
+      }
       if (had) table[slug] = had;
       continue;
     }
@@ -137,6 +152,7 @@ async function main() {
 
   if (problems.length) console.error(`\n${problems.length} problem(s):\n  ${problems.join('\n  ')}`);
   if (checkOnly) { console.log(`Checked ${Object.keys(picks).length} credits against Commons.`); process.exit(problems.length ? 1 : 0); }
+  if (problems.length) { console.error(`\nNothing written: fix or remove those picks, then build again.`); process.exit(1); }
   writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);
   console.log(`\n${Object.keys(out.treks).length} trek photos, ${Object.keys(out.cities).length} city photos written to ${OUT}.`);
   if (problems.length) process.exit(1);

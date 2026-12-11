@@ -5,7 +5,7 @@
  *
  * Treks: photos whose camera position, as recorded on Commons, is within
  * 1 km of the route. Cities: the picture Wikidata keeps for the city
- * (matched by name and position), then photos taken within 5 km of the
+ * (matched by name and a position within 10 km), then photos taken within 5 km of the
  * centre. Only files that pass `usablePhoto` (free licence, photographer
  * named, large landscape JPEG). Ranked, best first; a person then chooses
  * (scripts/photos/picks.json). Writes map-build/photos/candidates-trek.json
@@ -16,7 +16,7 @@ import { TREKS } from '../../src/lib/treks';
 import { decodePolyline } from '../../src/lib/map/hash';
 import { haversineMeters, type LngLat } from '../../src/lib/map/geo';
 import { ALL_CITIES, cityCoords } from '../../src/lib/nepal-cities';
-import { cleanAuthor, distanceToLineMeters, usablePhoto, type CommonsMeta } from '../../src/lib/photos/credit';
+import { creditName, distanceToLineMeters, roughPosition, usablePhoto, type CommonsMeta } from '../../src/lib/photos/credit';
 
 const UA = 'OnNepalBot/1.0 (+https://onnepal.com)';
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
@@ -64,7 +64,7 @@ async function details(titles: string[]): Promise<Map<string, Omit<Candidate, 'd
     const data = await api(COMMONS, {
       action: 'query', titles: titles.slice(i, i + 40).join('|'), prop: 'imageinfo|coordinates', coprimary: 'primary',
       iiprop: 'url|size|mime|extmetadata', iiurlwidth: '330',
-      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|ObjectName|Restrictions|Assessments',
+      iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Attribution|ObjectName|Restrictions|Assessments',
     });
     for (const page of data?.query?.pages ?? []) {
       const ii = page.imageinfo?.[0];
@@ -75,7 +75,8 @@ async function details(titles: string[]): Promise<Map<string, Omit<Candidate, 'd
       out.set(page.title, {
         title: page.title, mime: ii.mime ?? '', width: ii.width ?? 0, height: ii.height ?? 0,
         licence: v('LicenseShortName'), licenceUrl: v('LicenseUrl'), artistHtml: v('Artist'), objectName: v('ObjectName'),
-        restrictions: v('Restrictions'), assessments: v('Assessments'), author: cleanAuthor(v('Artist')),
+        restrictions: v('Restrictions'), assessments: v('Assessments'), attributionHtml: v('Attribution'),
+        author: creditName({ artistHtml: v('Artist'), attributionHtml: v('Attribution'), licence: v('LicenseShortName') }),
         lat: co?.lat ?? null, lon: co?.lon ?? null, thumb: ii.thumburl ?? '',
       });
     }
@@ -157,7 +158,8 @@ async function forTrek(slug: string): Promise<Candidate[]> {
   const info = await details(titles.slice(0, 800));
   const out: Candidate[] = [];
   for (const [title, d] of info) {
-    if (d.lat == null || d.lon == null || !usablePhoto(d)) continue;
+    // A position typed to two decimals can be a kilometre or more out: not enough to say the photo is on the trail.
+    if (d.lat == null || d.lon == null || roughPosition(d.lat, d.lon) || !usablePhoto(d)) continue;
     const distM = Math.round(Math.min(...sections.map((line) => distanceToLineMeters([d.lon!, d.lat!], line))));
     if (distM > 1000) continue; // not taken on the route
     const c = { ...d, distM, via: found.get(title) ?? 'near' };
@@ -180,7 +182,8 @@ async function wikidataPictures(name: string, at: { lat: number; lon: number }):
   for (const id of ids) {
     const claims = got?.entities?.[id]?.claims ?? {};
     const co = claims.P625?.[0]?.mainsnak?.datavalue?.value;
-    if (!co || haversineMeters([at.lon, at.lat], [co.longitude, co.latitude]) > 30_000) continue;
+    // Close enough to be the same place; 30 km reached across the border (Kapilvastu matched Piprahwa, India).
+    if (!co || haversineMeters([at.lon, at.lat], [co.longitude, co.latitude]) > 10_000) continue;
     for (const claim of claims.P18 ?? []) {
       const file = claim?.mainsnak?.datavalue?.value;
       if (typeof file === 'string') files.push(`File:${file}`);
@@ -201,7 +204,8 @@ async function forCity(slug: string, name: string): Promise<Candidate[]> {
   for (const [title, d] of info) {
     if (!usablePhoto(d)) continue;
     const via = found.get(title) ?? 'near';
-    const distM = d.lat != null && d.lon != null ? Math.round(haversineMeters([at.lon, at.lat], [d.lon, d.lat])) : null;
+    const placed = d.lat != null && d.lon != null && !roughPosition(d.lat, d.lon);
+    const distM = placed ? Math.round(haversineMeters([at.lon, at.lat], [d.lon!, d.lat!])) : null;
     if (via !== 'wikidata' && (distM == null || distM > 5000)) continue;
     const c = { ...d, distM, via };
     out.push({ ...c, score: score(c) });

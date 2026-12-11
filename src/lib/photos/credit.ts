@@ -21,6 +21,10 @@ export interface CommonsMeta {
   objectName: string;
   /** e.g. "personality", "trademarked" */
   restrictions: string;
+  /** The credit the photographer asks for, as HTML, when the file gives one. */
+  attributionHtml?: string;
+  /** Templates on the file page, e.g. "Template:NoFoP-Qatar". */
+  templates?: string[];
 }
 
 /** A photo as the site shows it. */
@@ -57,17 +61,44 @@ export function cleanAuthor(html: string | undefined): string {
   if (!html) return '';
   const text = html
     .replace(/<[^>]+>/g, ' ')
+    .replace(/\barchived\b/gi, ' ')
+    .replace(/https?:\/\/\S+/g, ' ') // bare addresses
+    .replace(/\[\d+\]/g, ' ') // numbered links, "[3]"
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ').trim();
   if (!text || /^(unknown( author)?|anonymous|n\/?a|see below)\.?$/i.test(text)) return '';
   return text.length > 80 ? `${text.slice(0, 79).trim()}…` : text;
 }
 
+/**
+ * The credit to show: the photographer's own wording when the file gives
+ * one ("© Vyacheslav Argenberg"), less the licence and "Wikimedia Commons",
+ * which the credit line adds; otherwise the name from the Artist field.
+ */
+export function creditName(m: Pick<CommonsMeta, 'artistHtml' | 'attributionHtml' | 'licence'>): string {
+  const asked = cleanAuthor(m.attributionHtml)
+    .replace(/\s*[/,]\s*Wikimedia Commons\b/gi, '')
+    .replace(new RegExp(`\\s*[/,]\\s*${m.licence.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'), '')
+    .replace(/[\s,;/]+$/, '')
+    .trim();
+  return asked || cleanAuthor(m.artistHtml);
+}
+
+/**
+ * Templates Commons puts on files that are copyright problems where they
+ * stand: no freedom of panorama in that country (the building or artwork
+ * shown is still protected), or a deletion under way.
+ */
+export function copyrightWarning(templates: string[] | undefined): string | null {
+  return (templates ?? []).find((t) => /^Template:(NoFoP|Delete\b|Deletion|Copyvio|Speedy|No permission|No license|No source)/i.test(t)) ?? null;
+}
+
 /** Whether a Commons file is one we would put at the top of a page. */
 export function usablePhoto(m: CommonsMeta): boolean {
   if (m.mime !== 'image/jpeg') return false;
+  if (copyrightWarning(m.templates)) return false;
   if (!allowedLicence(m.licence)) return false;
-  if (needsCredit(m.licence) && !cleanAuthor(m.artistHtml)) return false;
+  if (needsCredit(m.licence) && !creditName(m)) return false;
   if (m.restrictions.trim()) return false;
   // Collages have many photographers behind one file; maps and diagrams are not photos.
   if (/montage|collage|\bmap\b|\bkarte\b|diagram|\blogo\b|\bflag\b|locator/i.test(m.title)) return false;
@@ -122,6 +153,15 @@ export function photoUrl(key: string, width: 800 | 1600): string {
 /** The file's page on Wikimedia Commons, where the original and its full details are. */
 export function commonsPage(title: string): string {
   return `https://commons.wikimedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_')).replace(/%3A/g, ':').replace(/%2C/g, ',')}`;
+}
+
+/**
+ * A camera position typed by hand to two decimals or fewer (about a
+ * kilometre either way) cannot tie a photo to a trail or a street.
+ */
+export function roughPosition(lat: number, lon: number): boolean {
+  const coarse = (x: number) => Math.abs(Math.round(x * 100) - x * 100) < 1e-6;
+  return coarse(lat) && coarse(lon);
 }
 
 type LngLat = [number, number];

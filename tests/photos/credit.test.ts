@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import {
-  allowedLicence, cleanAuthor, cleanCaption, photoCredit, usablePhoto, distanceToLineMeters, photoUrl, commonsPage,
+  allowedLicence, cleanAuthor, cleanCaption, photoCredit, usablePhoto, distanceToLineMeters, photoUrl, commonsPage, creditName, copyrightWarning, roughPosition,
   type CommonsMeta,
 } from '@/lib/photos/credit';
 
@@ -31,8 +31,45 @@ describe('cleanAuthor', () => {
     expect(cleanAuthor('unknown')).toBe('');
     expect(cleanAuthor(undefined)).toBe('');
   });
+  test('numbered links and addresses are not part of a name', () => {
+    expect(cleanAuthor('<a href="https://www.flickr.com/people/x">mckaysavage</a> [3]')).toBe('mckaysavage');
+    expect(cleanAuthor('Александр Пушкин archived https://web.archive.org/web/2016/http://www.panoramio.com/user/1')).toBe('Александр Пушкин');
+  });
   test('kept to a line', () => {
     expect(cleanAuthor(`A${'b'.repeat(200)}`).length).toBeLessThanOrEqual(80);
+  });
+});
+
+describe('creditName', () => {
+  test('the wording the photographer asks for, without what our credit line adds anyway', () => {
+    expect(creditName({ artistHtml: 'Argenberg', attributionHtml: '© <a href="//commons.wikimedia.org/wiki/User:Argenberg">Vyacheslav Argenberg</a>', licence: 'CC BY 4.0' })).toBe('© Vyacheslav Argenberg');
+    expect(creditName({ artistHtml: 'Black Sickle', attributionHtml: '© Sergey Pesterev / Wikimedia Commons', licence: 'CC BY-SA 4.0' })).toBe('© Sergey Pesterev');
+    expect(creditName({ artistHtml: 'x', attributionHtml: 'Bijay Chaurasia Photography, Wikimedia Commons, CC BY-SA 4.0', licence: 'CC BY-SA 4.0' })).toBe('Bijay Chaurasia Photography');
+  });
+  test('otherwise the Artist field', () => {
+    expect(creditName({ artistHtml: '<a>Asha Rai</a>', attributionHtml: '', licence: 'CC BY-SA 4.0' })).toBe('Asha Rai');
+    expect(creditName({ artistHtml: '<a>Asha Rai</a>', licence: 'CC BY-SA 4.0' })).toBe('Asha Rai');
+  });
+});
+
+describe('copyrightWarning', () => {
+  test('no freedom of panorama, deletions', () => {
+    expect(copyrightWarning(['Template:Cc-by-2.0', 'Template:NoFoP-Qatar', 'Template:NoFoP-Qatar/en'])).toBe('Template:NoFoP-Qatar');
+    expect(copyrightWarning(['Template:Delete', 'Template:Cc-by-sa-4.0'])).toBe('Template:Delete');
+    expect(copyrightWarning(['Template:Deletion request'])).toBe('Template:Deletion request');
+  });
+  test('ordinary files, and countries where photos of buildings are fine', () => {
+    expect(copyrightWarning(['Template:Cc-by-sa-4.0', 'Template:FoP-Australia', 'Template:Information'])).toBeNull();
+    expect(copyrightWarning(undefined)).toBeNull();
+  });
+});
+
+describe('roughPosition', () => {
+  test('a position typed to two decimals or fewer is too rough to tie a photo to a trail', () => {
+    expect(roughPosition(28.63, 83)).toBe(true);
+    expect(roughPosition(28.6, 83.12)).toBe(true);
+    expect(roughPosition(28.377, 83.807)).toBe(false);
+    expect(roughPosition(28.20406167, 83.94510167)).toBe(false);
   });
 });
 
@@ -50,6 +87,7 @@ describe('usablePhoto', () => {
     expect(usablePhoto(meta({ mime: 'image/svg+xml' }))).toBe(false);
     expect(usablePhoto(meta({ mime: 'image/tiff' }))).toBe(false);
     expect(usablePhoto(meta({ restrictions: 'personality' }))).toBe(false);
+    expect(usablePhoto(meta({ templates: ['Template:NoFoP-Bahrain'] }))).toBe(false);
     expect(usablePhoto(meta({ title: 'File:Pokhara montage.jpg' }))).toBe(false); // many photographers, one file
     expect(usablePhoto(meta({ title: 'File:Kathmandu Collage 2.jpg' }))).toBe(false);
     expect(usablePhoto(meta({ title: 'File:Map of the Annapurna Circuit.jpg' }))).toBe(false);

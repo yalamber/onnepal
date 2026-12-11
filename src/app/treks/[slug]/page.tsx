@@ -29,7 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    ...(photo ? { openGraph: { title, description, url, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] } } : {}),
+    ...(photo ? {
+      openGraph: { title, description, url, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [photoUrl(photo.key, 1600)] },
+    } : {}),
   };
 }
 

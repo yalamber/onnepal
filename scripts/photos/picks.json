@@ -1,11 +1,17 @@
 {
  "city:pokhara": "File:The Annapurna range from Pokhara.jpg",
- "city:doha": "File:Doha skyline in the morning (12544910974).jpg",
+ "city:doha": {
+  "file": "File:Crosswalk in Nepali guest worker neighborhood (12541778514).jpg",
+  "caption": "A street in a neighbourhood of Nepali workers, Doha"
+ },
  "city:lalitpur": {
   "file": "File:Patan-Palastplatz-14-Tauben-2013-gje.jpg",
   "caption": "Patan Durbar Square"
  },
- "city:biratnagar": "File:Aerial View of Biratnagar-IMG 8813.jpg",
+ "city:biratnagar": {
+  "file": "File:Aerial View of Biratnagar-IMG 8813.jpg",
+  "author": "Bijay Chaurasia Photography"
+ },
  "city:butwal": {
   "file": "File:Butwal city.jpg",
   "caption": "Butwal"
@@ -54,13 +60,16 @@
  },
  "city:mustang": {
   "file": "File:Over Lo manthang.jpg",
-  "caption": "Lo Manthang from above"
+  "caption": "Hills around Lo Manthang"
  },
  "city:jomsom": {
   "file": "File:Mustang jomsom.jpg",
   "caption": "Jomsom, Mustang"
  },
- "city:bandipur": "File:Bandipur, Nepal-WLV-1911.jpg",
+ "city:bandipur": {
+  "file": "File:Bandipur, Nepal-WLV-1911.jpg",
+  "author": "Bijay Chaurasia Photography"
+ },
  "city:besisahar": {
   "file": "File:Besi Sahar.JPG",
   "caption": "Besisahar"
@@ -72,7 +81,7 @@
  },
  "city:darchula": {
   "file": "File:A very beautiful view on a sunny morning.jpg",
-  "caption": "Darchula on a sunny morning"
+  "caption": "A mountain in Nepal seen from Dharchula, across the border in India"
  },
  "city:surkhet": {
   "file": "File:Itram Khola.jpg",
@@ -92,7 +101,8 @@
  },
  "city:inaruwa": {
   "file": "File:Pond of Kuruwapari Chaudharitol- Inaruwa, Kosi Municipality-WLV-2252.jpg",
-  "caption": "A pond in Kuruwapari Chaudharitol, Inaruwa"
+  "caption": "A pond in Kuruwapari Chaudharitol, Inaruwa",
+  "author": "Bijay Chaurasia Photography"
  },
  "city:charikot": {
   "file": "File:Charikot Middle Town.jpg",
@@ -106,7 +116,6 @@
   "file": "File:Tansen, Landscape, Palpa, Nepal.jpg",
   "caption": "Hills near Tansen, Palpa"
  },
- "city:kapilvastu": "File:Kapilavastu Stupas-Original-00020.jpg",
  "city:dang": "File:Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 B.jpg",
  "city:solukhumbu": {
   "file": "File:Luza, Machhermo, Mountains, Nepal.jpg",
@@ -114,10 +123,6 @@
  },
  "city:riyadh": "File:Riyadh Skyline.jpg",
  "city:muscat": "File:Central Business District, Muscat, Oman.jpg",
- "city:manama": {
-  "file": "File:Bahrain World trade Center .jpg",
-  "caption": "The Bahrain World Trade Center, Manama"
- },
  "city:kuala-lumpur": {
   "file": "File:Kuala Lumpur, Malaysia, View of KLCC.jpg",
   "caption": "Kuala Lumpur and the KLCC towers"
@@ -135,7 +140,7 @@
  },
  "city:lisbon": {
   "file": "File:Lisboa May 2013-6.jpg",
-  "caption": "Lisbon"
+  "caption": "Lisbon City Hall"
  },
  "city:new-york": "File:Lower Manhattan from Jersey City July 2014 002.jpg",
  "city:toronto": {
@@ -209,7 +214,10 @@
   "file": "File:Begnas Lake12.jpg",
   "caption": "Begnas Lake, Lekhnath"
  },
- "city:bardiya": "File:Bardia National Park.JPG",
+ "city:bardiya": {
+  "file": "File:Bardia National Park.JPG",
+  "caption": "The gate of Bardiya National Park"
+ },
  "city:dubai": {
   "file": "File:Al Bada'a - panoramio.jpg",
   "caption": "Dubai from above"
@@ -220,8 +228,8 @@
   "caption": "A market street in old Jeddah"
  },
  "city:kuwait-city": {
-  "file": "File:Kuwait (31420655062).jpg",
-  "caption": "The Kuwait Towers at night"
+  "file": "File:Near The Sharq Market (245936917).jpeg",
+  "caption": "A street near the Sharq market, Kuwait City"
  },
  "city:london": {
   "file": "File:London Skyline (125508655).jpeg",
@@ -229,7 +237,10 @@
  },
  "city:aldershot": "File:Aldershot railway station.JPG",
  "city:boston": "File:Boston from the Harbour, Massachusetts (493360) (10772382303).jpg",
- "city:sydney": "File:Sydney Opera House - Dec 2008.jpg",
+ "city:sydney": {
+  "file": "File:Sydney Opera House - Dec 2008.jpg",
+  "author": "David Iliff"
+ },
  "city:melbourne": {
   "file": "File:Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg",
   "caption": "Melbourne's centre from the Shrine of Remembrance"
@@ -242,7 +253,7 @@
  },
  "trek:jomsom-to-dolpo": {
   "file": "File:Gandaki.JPG",
-  "caption": "The Kali Gandaki valley near Jomsom"
+  "caption": "The Kali Gandaki at Kagbeni"
  },
  "trek:manaslu-circuit": "File:Manaslu range.jpg",
  "trek:dhaulagiri-trek": {
@@ -259,10 +270,6 @@
   "caption": "The one main street of a village on the trail"
  },
  "trek:kanchendjunga-2-taplejung-base-camp": "File:Gimmigela Chuli.jpg",
- "trek:dhorpatan-trek": {
-  "file": "File:Encourage to be there.jpg",
-  "caption": "On the Dhorpatan trek"
- },
  "trek:khanigaon-to-chharka-bhot": {
   "file": "File:Valley Chharka Khola, which leads to Dunai and Juphal. - panoramio.jpg",
   "caption": "The Chharka Khola valley, towards Dunai and Juphal"
@@ -297,7 +304,7 @@
  },
  "trek:tilman-s-pass": {
   "file": "File:Panch pokhari.jpg",
-  "caption": "Panch Pokhari"
+  "caption": "The temple at Panch Pokhari"
  },
  "trek:everest-base-camp-trek": {
   "file": "File:View of Tengboche from Phortse on the way to Pheriche Nepal.jpg",
@@ -436,7 +443,7 @@
  },
  "trek:makalu-basecamp": {
   "file": "File:Makalu 10039.JPG",
-  "caption": "Makalu"
+  "caption": "Peaks on the way to Makalu Base Camp"
  },
  "trek:mendokiin-la-to-shey": {
   "file": "File:Saldang, Nepal - panoramio (1).jpg",

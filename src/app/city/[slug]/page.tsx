@@ -39,24 +39,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const abroad = inNepal ? null : diasporaCityBySlug(slug);
   const photo = cityPhoto(slug);
   // With a photo, the page's own card for sharing; without one, the site's default stands.
-  const social = photo
-    ? { openGraph: { title: inNepal ? city : `Nepalis in ${city}`, url: `https://onnepal.com/city/${slug}`, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] } }
-    : {};
+  // The page's own card for sharing replaces the site's, so it carries the title and description too.
+  const social = (title: string, description: string) => (photo
+    ? {
+      openGraph: { title, description, url: `https://onnepal.com/city/${slug}`, siteName: 'OnNepal', type: 'website' as const, images: [{ url: photoUrl(photo.key, 1600), width: photo.w, height: photo.h, alt: photo.caption }] },
+      twitter: { card: 'summary_large_image' as const, title, description, images: [photoUrl(photo.key, 1600)] },
+    }
+    : {});
   if (inNepal) {
     const f = cityFacts(slug);
+    const title = `${city}: weather, map and nearby treks`;
+    const description = `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`;
     return {
-      title: `${city}: weather, map and nearby treks`,
-      description: `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`,
+      title,
+      description,
       alternates: { canonical: `https://onnepal.com/city/${slug}` },
-      ...social,
+      ...social(title, description),
     };
   }
   if (abroad) {
+    const title = `Nepalis in ${city}: rupee rate, converter, embassy and guides`;
+    const description = `For Nepalis in ${city}, ${abroad.country}: today's rupee rate and a converter, the time difference with Nepal, the Nepali mission that serves you, festival dates and paperwork guides.`;
     return {
-      title: `Nepalis in ${city}: rupee rate, converter, embassy and guides`,
-      description: `For Nepalis in ${city}, ${abroad.country}: today's rupee rate and a converter, the time difference with Nepal, the Nepali mission that serves you, festival dates and paperwork guides.`,
+      title,
+      description,
       alternates: { canonical: `https://onnepal.com/city/${slug}` },
-      ...social,
+      ...social(title, description),
     };
   }
   return { title: `${city}`, robots: { index: false } };

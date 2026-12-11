@@ -60,10 +60,11 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 ### Photos on trek and city pages
 
 - Each trek and city page can show one photo from Wikimedia Commons, credited under it: caption, photographer, licence (linked), a link to the file on Commons, and "Resized and cropped". Only CC BY, CC BY-SA, CC0 and public-domain files (`allowedLicence`); the photographer must be named when the licence asks for credit (`usablePhoto` in `src/lib/photos/credit.ts`).
-- Verified means both: the data ties the photo to the place (camera position within 1 km of the trek's line, or the picture Wikidata keeps for the city at that spot), and a person has looked at it. No people as the subject, collages, maps, signs or interiors.
+- Verified means both: the data ties the photo to the place, and a person has looked at it and read its Commons description. Treks: a camera position within 1 km of the trek's line (positions typed to two decimals or fewer do not count). Cities: a photo taken within 5 km of the centre, or the picture Wikidata keeps for a place of that name within 10 km (the city, its district, a park or landmark in it). No people as the subject, collages, maps, signs or interiors.
+- Refused automatically: non-free licences, Commons copyright warnings (no freedom of panorama in that country, deletion requests). In countries without freedom of panorama, prefer streets and landscapes to a single modern building. Credits use the photographer's own requested wording when the file gives it; where their terms ask for something the fields do not carry (read the file page), set `author` on the pick.
 - Flow: `npx --yes tsx scripts/photos/find-candidates.ts [trek|city] [slug…]` lists candidates in `map-build/photos/` (not committed) → choose by eye and record in `scripts/photos/picks.json` (`"trek:<slug>"` or `"city:<slug>"` → `"File:….jpg"`, or `{ "file", "caption" }`) → `npx --yes tsx scripts/photos/build-photos.ts` rereads each credit from Commons, uploads 1600 and 800 px copies to R2 under `photos/`, and writes `src/lib/photos/index.json`. Never hotlink Commons.
 - `build-photos.ts --check` rereads every credit and reports any that changed on Commons; run it now and then.
-- To replace a photo, change its pick and rebuild (the new copy gets a new address). To remove one, delete its pick and rebuild. Old copies stay in R2: ask the owner before deleting objects there.
+- To replace a photo, change its pick and rebuild (the new copy gets a new address). To remove one, delete its pick and rebuild. The build writes nothing if any pick fails. Old copies stay in R2: ask the owner before deleting objects there.
 
 ### Embassies and worker help
 

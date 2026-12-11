@@ -25,7 +25,7 @@
    "key": "photos/treks/jomsom-to-dolpo-922c31",
    "w": 1600,
    "h": 1067,
-   "caption": "The Kali Gandaki valley near Jomsom",
+   "caption": "The Kali Gandaki at Kagbeni",
    "author": "Arne Hückelheim",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -56,7 +56,7 @@
    "w": 1600,
    "h": 1064,
    "caption": "Suketar village",
-   "author": "Kogo",
+   "author": "kogo",
    "licence": "CC BY-SA 3.0 de",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Suketar_village.jpg"
@@ -86,20 +86,10 @@
    "w": 1600,
    "h": 1064,
    "caption": "Gimmigela Chuli",
-   "author": "Kogo",
+   "author": "kogo",
    "licence": "CC BY-SA 3.0 de",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Gimmigela_Chuli.jpg"
-  },
-  "dhorpatan-trek": {
-   "key": "photos/treks/dhorpatan-trek-3fe2d0",
-   "w": 1600,
-   "h": 1067,
-   "caption": "On the Dhorpatan trek",
-   "author": "Nabarajraut",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Encourage_to_be_there.jpg"
   },
   "khanigaon-to-chharka-bhot": {
    "key": "photos/treks/khanigaon-to-chharka-bhot-318c2a",
@@ -215,7 +205,7 @@
    "key": "photos/treks/tilman-s-pass-5d6640",
    "w": 1600,
    "h": 1068,
-   "caption": "Panch Pokhari",
+   "caption": "The temple at Panch Pokhari",
    "author": "Shiwakotibags",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -286,7 +276,7 @@
    "w": 1600,
    "h": 741,
    "caption": "Hills on the Helambu trek",
-   "author": "Sergey Pesterev",
+   "author": "© Sergey Pesterev",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rhythm_of_the_mountains.jpg"
@@ -376,7 +366,7 @@
    "w": 1600,
    "h": 1200,
    "caption": "Annapurna above the Miristi Khola valley",
-   "author": "Александр Пушкин archived https://web.archive.org/web/20161103000101/http://www…",
+   "author": "Александр Пушкин",
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mt.Annapurna,_Miristi_Khola_valley_-_panoramio.jpg"
@@ -486,7 +476,7 @@
    "w": 1600,
    "h": 1200,
    "caption": "Makalu from Island Peak",
-   "author": "mckaysavage [3]",
+   "author": "mckaysavage",
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Makalu_from_Island_Peak.jpg"
@@ -585,7 +575,7 @@
    "key": "photos/treks/makalu-basecamp-0512df",
    "w": 1600,
    "h": 1200,
-   "caption": "Makalu",
+   "caption": "Peaks on the way to Makalu Base Camp",
    "author": "Indra Rai",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -664,14 +654,14 @@
    "source": "https://commons.wikimedia.org/wiki/File:The_Annapurna_range_from_Pokhara.jpg"
   },
   "doha": {
-   "key": "photos/cities/doha-8adfa0",
+   "key": "photos/cities/doha-1b2ba3",
    "w": 1600,
-   "h": 1291,
-   "caption": "Doha skyline in the morning",
+   "h": 1064,
+   "caption": "A street in a neighbourhood of Nepali workers, Doha",
    "author": "Francisco Anzola",
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Doha_skyline_in_the_morning_(12544910974).jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Crosswalk_in_Nepali_guest_worker_neighborhood_(12541778514).jpg"
   },
   "lalitpur": {
    "key": "photos/cities/lalitpur-77e4c0",
@@ -688,7 +678,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Aerial View of Biratnagar",
-   "author": "Bijay Chaurasia",
+   "author": "Bijay Chaurasia Photography",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Biratnagar-IMG_8813.jpg"
@@ -748,7 +738,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Tansen at sunset, Palpa, Nepal",
-   "author": "Vyacheslav Argenberg",
+   "author": "© Vyacheslav Argenberg",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tansen_at_sunset,_Palpa,_Nepal.jpg"
@@ -828,7 +818,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Lukla and Lukla Airport, Nepal",
-   "author": "Vyacheslav Argenberg",
+   "author": "© Vyacheslav Argenberg",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Lukla_and_Lukla_Airport,_Nepal.jpg"
@@ -857,7 +847,7 @@
    "key": "photos/cities/mustang-58f445",
    "w": 1600,
    "h": 1067,
-   "caption": "Lo Manthang from above",
+   "caption": "Hills around Lo Manthang",
    "author": "Ummidnp",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -878,7 +868,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Bandipur, Nepal",
-   "author": "Bijay Chaurasia",
+   "author": "Bijay Chaurasia Photography",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Bandipur,_Nepal-WLV-1911.jpg"
@@ -917,7 +907,7 @@
    "key": "photos/cities/darchula-5975ae",
    "w": 1600,
    "h": 669,
-   "caption": "Darchula on a sunny morning",
+   "caption": "A mountain in Nepal seen from Dharchula, across the border in India",
    "author": "AdarshSingh88",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -968,7 +958,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "A pond in Kuruwapari Chaudharitol, Inaruwa",
-   "author": "Bijay Chaurasia",
+   "author": "Bijay Chaurasia Photography",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Pond_of_Kuruwapari_Chaudharitol-_Inaruwa,_Kosi_Municipality-WLV-2252.jpg"
@@ -998,20 +988,10 @@
    "w": 1600,
    "h": 1067,
    "caption": "Hills near Tansen, Palpa",
-   "author": "Vyacheslav Argenberg",
+   "author": "© Vyacheslav Argenberg",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tansen,_Landscape,_Palpa,_Nepal.jpg"
-  },
-  "kapilvastu": {
-   "key": "photos/cities/kapilvastu-905ac2",
-   "w": 1600,
-   "h": 1200,
-   "caption": "Kapilavastu Stupas",
-   "author": "Anandajoti",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Kapilavastu_Stupas-Original-00020.jpg"
   },
   "dang": {
    "key": "photos/cities/dang-af9bc9",
@@ -1028,7 +1008,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Luza and Machhermo, Solukhumbu",
-   "author": "Vyacheslav Argenberg",
+   "author": "© Vyacheslav Argenberg",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Luza,_Machhermo,_Mountains,_Nepal.jpg"
@@ -1053,22 +1033,12 @@
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Central_Business_District,_Muscat,_Oman.jpg"
   },
-  "manama": {
-   "key": "photos/cities/manama-147991",
-   "w": 1600,
-   "h": 1067,
-   "caption": "The Bahrain World Trade Center, Manama",
-   "author": "B.alotaby",
-   "licence": "CC BY-SA 4.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Bahrain_World_trade_Center_.jpg"
-  },
   "kuala-lumpur": {
    "key": "photos/cities/kuala-lumpur-51fcde",
    "w": 1600,
    "h": 1067,
    "caption": "Kuala Lumpur and the KLCC towers",
-   "author": "Vyacheslav Argenberg",
+   "author": "© Vyacheslav Argenberg",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_View_of_KLCC.jpg"
@@ -1108,7 +1078,7 @@
    "w": 1600,
    "h": 1067,
    "caption": "Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul",
-   "author": "Frank Schulenburg",
+   "author": "© Frank Schulenburg",
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg"
@@ -1127,7 +1097,7 @@
    "key": "photos/cities/lisbon-63781e",
    "w": 1600,
    "h": 1067,
-   "caption": "Lisbon",
+   "caption": "Lisbon City Hall",
    "author": "Alvesgaspar",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1347,7 +1317,7 @@
    "key": "photos/cities/bardiya-fafde4",
    "w": 1600,
    "h": 1200,
-   "caption": "Bardia National Park",
+   "caption": "The gate of Bardiya National Park",
    "author": "Ganesh Paudel",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1384,14 +1354,14 @@
    "source": "https://commons.wikimedia.org/wiki/File:Market_street_in_old_Jedddah,_Saudi_Arabia,_on_Friday_morning_(2)_(50703555462).jpg"
   },
   "kuwait-city": {
-   "key": "photos/cities/kuwait-city-2b9988",
+   "key": "photos/cities/kuwait-city-cf9a6b",
    "w": 1600,
-   "h": 783,
-   "caption": "The Kuwait Towers at night",
-   "author": "Jaafar Alnasser",
-   "licence": "CC BY 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Kuwait_(31420655062).jpg"
+   "h": 1056,
+   "caption": "A street near the Sharq market, Kuwait City",
+   "author": "Francisco Anzola",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Near_The_Sharq_Market_(245936917).jpeg"
   },
   "london": {
    "key": "photos/cities/london-2779b4",
@@ -1428,7 +1398,7 @@
    "w": 1600,
    "h": 884,
    "caption": "Sydney Opera House",
-   "author": "Diliff",
+   "author": "David Iliff",
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"
