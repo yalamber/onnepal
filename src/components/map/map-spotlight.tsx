@@ -20,7 +20,7 @@ type Side = 'center' | 'right' | 'left';
 
 /** The parts of the map that sit over it and hide what is under them. */
 // Each layer button, not their row: the row is as wide as the map, the buttons are not.
-const COVERS = '.nmap-tools, .nmap-search, .nmap-chip, .nmap-layers-toggle, .nmap-layers';
+const COVERS = '.nmap-tools, .nmap-search, .nmap-chip, .nmap-finder, .nmap-layers-toggle, .nmap-layers';
 
 /**
  * Where the card goes for a dot at `p` (map pixels): above it unless that
@@ -208,7 +208,9 @@ export function MapSpotlight({
       // Typing in the map's search (or any field over the map) is using the map.
       const typing = !!focus && shell.contains(focus) && !card?.contains(focus) && /^(INPUT|TEXTAREA|SELECT)$/.test(focus.tagName);
       const otherPopup = !!box.querySelector('.maplibregl-popup');
-      const nowBlocked = !!toolActiveRef.current || otherPopup || typing;
+      // The trek finder and the photo pins are the reader's own choice of what to look at.
+      const browsing = !!shell.querySelector('.nmap-finder, .nmap-photo');
+      const nowBlocked = !!toolActiveRef.current || otherPopup || typing || browsing;
       setBlocked(nowBlocked);
       box.classList.toggle('spot-blocked', nowBlocked);
       setDockOpen(!!shell.querySelector('.nmap-dock'));

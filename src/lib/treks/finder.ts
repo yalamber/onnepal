@@ -45,11 +45,11 @@ export const LENGTH_BANDS: Array<{ key: LengthBand; label: string; test: (km: nu
 
 /** By the highest point on the route: what matters for altitude. */
 export const HEIGHT_BANDS: Array<{ key: HeightBand; label: string; test: (m: number) => boolean }> = [
-  { key: 'any', label: 'Any height', test: () => true },
-  { key: 'low', label: 'Stays below 3,000 m', test: (m) => m < 3000 },
-  { key: 'mid', label: 'Tops out at 3,000 to 4,000 m', test: (m) => m >= 3000 && m < 4000 },
-  { key: 'high', label: 'Tops out at 4,000 to 5,000 m', test: (m) => m >= 4000 && m < 5000 },
-  { key: 'extreme', label: 'Goes above 5,000 m', test: (m) => m >= 5000 },
+  { key: 'any', label: 'Any highest point', test: () => true },
+  { key: 'low', label: 'Below 3,000 m', test: (m) => m < 3000 },
+  { key: 'mid', label: '3,000 to 4,000 m', test: (m) => m >= 3000 && m < 4000 },
+  { key: 'high', label: '4,000 to 5,000 m', test: (m) => m >= 4000 && m < 5000 },
+  { key: 'extreme', label: 'Above 5,000 m', test: (m) => m >= 5000 },
 ];
 
 export const PROVINCES = ['Koshi', 'Madhesh', 'Bagmati', 'Gandaki', 'Lumbini', 'Karnali', 'Sudurpashchim'];
@@ -84,6 +84,16 @@ export function filterTreks(items: TrekFinderItem[], f: TrekFilter): TrekFinderI
   if (f.sort === 'length') return found.sort((a, b) => b.km - a.km || byName(a, b));
   if (f.sort === 'height') return found.sort((a, b) => (b.highM ?? -1) - (a.highM ?? -1) || byName(a, b));
   return found.sort(byName);
+}
+
+/** A trek in one line for the list: how long, how high, where, and how it is mapped. */
+export function trekLine(t: TrekFinderItem): string {
+  const parts = [`${t.km < 10 ? t.km.toFixed(1) : Math.round(t.km)} km`];
+  if (t.highM != null) parts.push(`up to ${Math.round(t.highM).toLocaleString('en-US')} m`);
+  if (t.provinces.length) parts.push(t.provinces.join(' and '));
+  if (t.traced) parts.push('traced by OnNepal');
+  else if (!t.whole) parts.push('mapped in parts');
+  return parts.join(', ');
 }
 
 export function finderSummary(n: number, f: TrekFilter): string {

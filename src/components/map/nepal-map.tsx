@@ -13,6 +13,8 @@ import { MapTools } from './map-tools';
 import { popupNode } from './feature-popup';
 import { MapSpotlight } from './map-spotlight';
 import { LayerChips } from './layer-chips';
+import { TrekFinder } from './trek-finder';
+import { MapPhotos } from './map-photos';
 import { showPlaceCard } from './place-card';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
@@ -76,6 +78,9 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
   /** The card for a clicked spot, while one is open, and the short wait before one opens. */
   const placeRef = useRef<Popup | null>(null);
   const placeTimer = useRef<number | null>(null);
+  /** Two things the row of buttons opens that are not layers: the photo pins and the trek finder. */
+  const [photosOn, setPhotosOn] = useState(false);
+  const [finderOpen, setFinderOpen] = useState(false);
   const mlRef = useRef<typeof import('maplibre-gl') | null>(null);
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
@@ -480,7 +485,24 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onToggle={(key, on) => setOverlays((cur) => (on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key)))}
           loading={loadingKeys}
           failed={failedKeys}
+          actions={[
+            { key: 'photos', label: 'Photos', pressed: photosOn, onClick: () => setPhotosOn((on) => !on) },
+            {
+              key: 'finder', label: 'Find a trek', pressed: finderOpen,
+              onClick: () => {
+                // The finder highlights lines of the trek layer: switch it on with it.
+                if (!finderOpen) setOverlays((cur) => (cur.includes('treks') ? cur : [...cur, 'treks']));
+                setFinderOpen((o) => !o);
+              },
+            },
+          ]}
         />
+      )}
+      {!embed && ready && finderOpen && mapRef.current && (
+        <TrekFinder map={mapRef.current} onClose={() => setFinderOpen(false)} notify={notify} />
+      )}
+      {!embed && ready && photosOn && mapRef.current && mlRef.current && (
+        <MapPhotos map={mapRef.current} ml={mlRef.current} notify={notify} />
       )}
       {!embed && ready && mapRef.current && mlRef.current && (
         <MapTools

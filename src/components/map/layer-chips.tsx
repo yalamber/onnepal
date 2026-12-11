@@ -1,5 +1,6 @@
 'use client';
 
+import { Camera, Search } from 'lucide-react';
 import { OVERLAYS } from '@/lib/map/overlays';
 import type { OverlayKey } from '@/lib/map/hash';
 import { iconDataUrl } from '@/lib/map/icons';
@@ -12,12 +13,14 @@ const BY_KEY = new Map(OVERLAYS.map((o) => [o.key, o]));
  * so the data is not hidden behind the Layers panel. They switch the same
  * layers the panel does; the panel keeps the full list and the legends.
  */
-export function LayerChips({ active, onToggle, loading, failed }: {
+export function LayerChips({ active, onToggle, loading, failed, actions = [] }: {
   active: readonly OverlayKey[];
   onToggle: (key: OverlayKey, on: boolean) => void;
   loading: readonly OverlayKey[];
   /** Layers whose live data could not be loaded: switched on, but with nothing to show. */
   failed: readonly OverlayKey[];
+  /** Buttons that open something of their own (the photo pins, the trek finder) rather than a layer. */
+  actions?: Array<{ key: 'photos' | 'finder'; label: string; pressed: boolean; onClick: () => void }>;
 }) {
   return (
     <div className="nmap-chips" role="group" aria-label="Show on the map">
@@ -43,6 +46,12 @@ export function LayerChips({ active, onToggle, loading, failed }: {
           </button>
         );
       })}
+      {actions.map((a) => (
+        <button key={a.key} type="button" className="nmap-chip nmap-chip-action" aria-pressed={a.pressed} onClick={a.onClick}>
+          {a.key === 'photos' ? <Camera aria-hidden="true" /> : <Search aria-hidden="true" />}
+          {a.label}
+        </button>
+      ))}
     </div>
   );
 }

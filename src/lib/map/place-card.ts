@@ -102,3 +102,18 @@ export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
   { key: 'air', label: 'Air' },
   { key: 'weather', label: 'Weather' },
 ];
+
+/**
+ * Which of a set of pins to show so that none sits on another: taken in
+ * order (the first has priority), each is kept if it is at least `gap`
+ * pixels from every pin already kept. Run again when the map moves: pins
+ * hidden on a map of the whole country appear as the visitor zooms in.
+ */
+export function declutter(points: Array<[number, number]>, gap: number): boolean[] {
+  const kept: Array<[number, number]> = [];
+  return points.map((p) => {
+    if (kept.some((k) => Math.hypot(k[0] - p[0], k[1] - p[1]) < gap)) return false;
+    kept.push(p);
+    return true;
+  });
+}

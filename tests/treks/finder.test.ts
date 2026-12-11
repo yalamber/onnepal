@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { finderItems, filterTreks, finderSummary, LENGTH_BANDS, HEIGHT_BANDS, parseTrekFilter, type TrekFinderItem } from '@/lib/treks/finder';
+import { finderItems, filterTreks, finderSummary, trekLine, LENGTH_BANDS, HEIGHT_BANDS, parseTrekFilter, type TrekFinderItem } from '@/lib/treks/finder';
 import { TREKS } from '@/lib/treks';
 
 const item = (over: Partial<TrekFinderItem>): TrekFinderItem => ({
@@ -78,6 +78,11 @@ describe('words and addresses', () => {
     expect(finderSummary(94, ANY)).toBe('94 treks');
     expect(finderSummary(1, { ...ANY, province: 'Karnali' })).toBe('1 trek in Karnali');
     expect(finderSummary(0, { ...ANY, length: 'epic', height: 'low' })).toBe('No trek matches. Loosen one of the filters.');
+  });
+  test('a trek in one line', () => {
+    expect(trekLine(item({ km: 238.5, highM: 5413, provinces: ['Gandaki'], whole: false }))).toBe('239 km, up to 5,413 m, Gandaki, mapped in parts');
+    expect(trekLine(item({ km: 8.34, highM: null, provinces: ['Bagmati', 'Koshi'] }))).toBe('8.3 km, Bagmati and Koshi');
+    expect(trekLine(item({ km: 48, highM: 3210, provinces: ['Gandaki'], traced: true, whole: true }))).toBe('48 km, up to 3,210 m, Gandaki, traced by OnNepal');
   });
   test('a filter read from text is always a valid one', () => {
     expect(parseTrekFilter({ length: 'long', height: 'high', province: 'Gandaki', sort: 'height' })).toEqual({ length: 'long', height: 'high', province: 'Gandaki', sort: 'height' });

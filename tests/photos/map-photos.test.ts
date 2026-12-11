@@ -24,6 +24,11 @@ describe('mapPhotos', () => {
     expect(pokhara.lat).toBeCloseTo(28.21, 1);
     expect(pokhara.lon).toBeCloseTo(83.99, 1);
   });
+  test('the pin of a page photo uses the small square copy', () => {
+    const pokhara = pins.find((p) => p.item.place === 'city:pokhara')!;
+    expect(pokhara.thumb).toBe(pokhara.item.small.replace('-800.jpg', '-240.jpg'));
+    expect(pokhara.thumb).toMatch(/^https:\/\/images\.onnepal\.com\/photos\/cities\/pokhara-[0-9a-f]+-240\.jpg$/);
+  });
   test('a trek photo sits at the middle of its route', () => {
     const p = pins.find((x) => x.item.place === 'trek:annapurna-circuit')!;
     expect([p.lon, p.lat]).toEqual([84.25866, 28.5523]);
@@ -36,6 +41,8 @@ describe('mapPhotos', () => {
       ],
       day: '2026-12-12',
     });
+    const m1 = mapPhotos(withMembers).find((p) => p.item.id === 'm:m1')!;
+    expect(m1.thumb).toBe('https://images.onnepal.com/photos/members/m1-a-800.jpg');
     const ids = mapPhotos(withMembers).map((p) => p.item.id);
     expect(ids).toContain('m:m1');
     expect(ids).not.toContain('m:m2');

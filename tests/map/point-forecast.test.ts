@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { forecastCell, openMeteoUrls, parsePointForecast, daySummary, nowSummary, dayName, nepalToday, forecastNote } from '@/lib/map/point-forecast';
-import { placeCardContent, nearestEssentials, QUICK_LAYERS } from '@/lib/map/place-card';
+import { placeCardContent, nearestEssentials, declutter, QUICK_LAYERS } from '@/lib/map/place-card';
 import { OVERLAYS } from '@/lib/map/overlays';
 
 describe('forecastCell', () => {
@@ -195,5 +195,15 @@ describe('nearestEssentials', () => {
   });
   test('nothing loaded, nothing claimed', () => {
     expect(nearestEssentials(here, [])).toEqual([]);
+  });
+});
+
+describe('declutter', () => {
+  test('pins that would overlap give way to the ones before them', () => {
+    expect(declutter([[100, 100], [120, 110], [300, 100], [305, 140], [100, 160]], 50)).toEqual([true, false, true, false, true]);
+  });
+  test('far apart, all are shown; none, none', () => {
+    expect(declutter([[0, 0], [200, 0], [0, 200]], 50)).toEqual([true, true, true]);
+    expect(declutter([], 50)).toEqual([]);
   });
 });
