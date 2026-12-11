@@ -97,3 +97,92 @@
   .nmap-row > span:first-child { flex-basis: 100%; }
   .nmap-dock { bottom: calc(30px + var(--nmap-inset-bottom, 0px)); max-height: 44%; }
 }
+
+/* "Happening now" on the homepage map: dots, and one card at a time (map-spotlight.tsx). */
+.nmap { --spot-quake: var(--crimson-700); --spot-fire: var(--saffron-600); --spot-news: var(--teal-700); --spot-voice: var(--evergreen-700); }
+.spot-dot, .spot-card { --spot: var(--spot-news); }
+.spot-dot[data-kind='quake'], .spot-card[data-kind='quake'] { --spot: var(--spot-quake); }
+.spot-dot[data-kind='fire'], .spot-card[data-kind='fire'] { --spot: var(--spot-fire); }
+.spot-dot[data-kind='voice'], .spot-card[data-kind='voice'] { --spot: var(--spot-voice); }
+
+.spot-dot {
+  width: 16px; height: 16px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: var(--spot); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(15, 20, 25, 0.35);
+}
+/* A bigger target for fingers without a bigger dot. */
+.spot-dot::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
+.spot-dot::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--spot);
+  opacity: 0; pointer-events: none;
+}
+.spot-dot.is-active::after { animation: spot-ring 1.8s ease-out infinite; }
+.spot-dot:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 3px; }
+@keyframes spot-ring { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.8); opacity: 0; } }
+
+.spot-dot.is-active { z-index: 2; }
+/* While a drawing tool or another popup has the map, the dots let clicks through to it. */
+.spot-blocked .spot-dot { pointer-events: none; opacity: 0.45; }
+/* The card over the map: placed at its dot by map-spotlight.tsx (transform), under the tools (5) and search (6). */
+.spot-float {
+  position: absolute; left: 0; top: 0; z-index: 4; width: 268px; max-width: calc(100% - 24px);
+  overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); border-radius: var(--r-md);
+  box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16); will-change: transform;
+}
+.spot-card { position: relative; padding: 12px 14px 8px; border-top: 3px solid var(--spot); font-size: 13px; color: var(--ink-900); }
+.spot-body { animation: spot-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes spot-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.spot-label {
+  display: flex; align-items: center; gap: 6px; margin: 0;
+  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.03em; color: var(--ink-500);
+}
+.spot-label time { margin-left: auto; white-space: nowrap; }
+.spot-swatch { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--spot); }
+.spot-title {
+  margin: 6px 0 0; font-family: var(--font-onn-display), Georgia, serif; font-size: 18px; line-height: 1.25; font-weight: 500; color: var(--ink-900);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.spot-title.t-deva { font-family: var(--font-onn-deva), serif; font-size: 16.5px; line-height: 1.5; }
+.spot-detail { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-700); }
+.spot-link { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.spot-link:hover { color: var(--ink-900); }
+.spot-foot { display: flex; align-items: center; gap: 2px; margin: 8px -6px 0; padding-top: 6px; border-top: 1px solid var(--ink-200); }
+.spot-count { font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink-500); padding: 0 4px; }
+.spot-gap { flex: 1; }
+.spot-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink-700); cursor: pointer; }
+.spot-btn:hover { background: var(--paper-2); color: var(--ink-900); }
+.spot-btn:focus-visible, .spot-link:focus-visible, .spot-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.spot-btn svg { width: 16px; height: 16px; }
+.spot-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--spot); transform-origin: left; animation: spot-progress linear both; }
+.spot-card:hover .spot-progress, .spot-card:focus-within .spot-progress { animation-play-state: paused; }
+@keyframes spot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.spot-pill {
+  position: absolute; left: 12px; bottom: calc(34px + var(--nmap-inset-bottom, 0px)); z-index: 5;
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; font-size: 13px; color: var(--ink-900); cursor: pointer;
+}
+.spot-pill:hover { border-color: var(--ink-900); }
+.spot-pill-n { font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink-500); }
+.spot-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--spot-quake); box-shadow: 0 0 0 0 var(--spot-quake); animation: spot-pulse 2s ease-out infinite; }
+@keyframes spot-pulse { 0% { box-shadow: 0 0 0 0 rgba(138, 26, 44, 0.5); } 100% { box-shadow: 0 0 0 9px rgba(138, 26, 44, 0); } }
+
+/* On a phone: beside the tool column, under the search box, over the north of the map rather than over Nepal.
+   Below the search box in stacking order, so its results open over the card. */
+.spot-dock {
+  position: absolute; left: var(--nmap-tools-edge); right: 12px; top: 60px; z-index: 5;
+  overflow: hidden; background: var(--paper); border: 1px solid var(--ink-200); border-radius: var(--r-md); box-shadow: 0 6px 24px rgba(15, 20, 25, 0.16);
+}
+@media (max-width: 767px) {
+  .spot-title { font-size: 16.5px; -webkit-line-clamp: 2; }
+  .spot-dock .spot-detail { display: none; }
+  .spot-dock .spot-card { padding-top: 10px; }
+  .spot-dock .spot-link { margin-top: 6px; }
+  .spot-btn { width: 36px; height: 36px; }
+}
+@media (max-width: 360px) {
+  .spot-dock .spot-btn { width: 30px; }
+  .spot-dock .spot-count { padding: 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot-body, .spot-dot.is-active::after, .spot-pulse, .spot-progress { animation: none; }
+  .spot-dot.is-active::after { opacity: 0.6; transform: scale(1.6); }
+}

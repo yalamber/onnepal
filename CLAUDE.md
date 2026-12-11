@@ -74,6 +74,8 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.
 
+"Happening now" on the homepage map: the page builds a short list on the server (`buildSpotlights` in `src/lib/map/spotlight.ts`, pure and tested) from cached data: recent earthquakes and fire hotspot clusters at their own coordinates, headlines that name a town (`placeInHeadline`, English and Nepali, whole words, with a skip list for names that are usually something else), and voices tagged with a Nepal town. `src/components/map/map-spotlight.tsx` puts a dot at each and shows one card at a time (its own element over the map, moved with the dot; not a MapLibre popup, which would lose keyboard focus between cards), taking turns every 7 s while the reader is not using the map. The timing rule is `cycleStep` in `src/lib/map/spotlight-cycle.ts` (tested; that module holds what the browser needs, so the town tables stay on the server). Cards go quiet for 12 s after any click, drag, zoom or rotate, never move the map, hide while a drawing tool, another popup or the map search has the reader, skip dots under the map's controls, and can be paused, stepped or closed (closing lasts the browser session). Fire cards name the place the fires page names (the hotspots' own `near`). Voices older than 90 days are left out. On phones the card docks beside the tool column. Only the homepage passes `spotlights` to `NepalMap`; `/map` has none.
+
 ### Auth and accounts
 
 - Sign-up: display name, email, password. Login and sign-up return to `/`, or to a same-site `?next=` path (`safeNextPath`).
