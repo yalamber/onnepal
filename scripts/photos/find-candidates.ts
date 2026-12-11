@@ -94,7 +94,7 @@ async function assessedNear(lat: number, lon: number, km: number): Promise<strin
 }
 
 // Titles that are rarely a view of the place: people, signs, food, rooms, animals, close-ups.
-const UNLIKELY = /portrait|people|\bman\b|\bwoman\b|women|\bgirl|\bboy|child|porter|sherpa\b|selfie|group|\bme\b|\bus\b|\bsign|board|poster|menu|food|dal ?bhat|\broom\b|hotel|lodge|guest ?house|restaurant|shop|flower|\bbird|butterfl|insect|\bdog\b|\bcat\b|monkey|rabbit|close-?up|detail|statue|interior|inside|\bbus\b|\bjeep\b|\bcar\b|airport|plane|helicopter|toilet|rubbish|garbage/i;
+const UNLIKELY = /portrait|people|\bman\b|\bwoman\b|women|\bgirl|\bboy|child|porter|sherpa\b|selfie|group|\bme\b|\bus\b|\bsign|board|poster|menu|food|dal ?bhat|\broom\b|hotel|lodge|guest ?house|restaurant|shop|flower|\bbird|butterfl|insect|\bdog\b|\bcat\b|monkey|rabbit|close-?up|detail|statue|interior|inside|\bbus\b|\bjeep\b|\bcar\b|airport|plane|helicopter|toilet|rubbish|garbage|\bISS\d|view of earth|astronaut|satellite/i;
 const looksLikePhoto = (title: string) => /\.jpe?g$/i.test(title) && !UNLIKELY.test(title);
 // Titles that usually are one.
 const LIKELY = /\bview|panoram|\bpeak|\bpass\b|\bla\b|lake|\btal\b|pokhari|valley|village|glacier|base ?camp|ridge|range|himal|mount|sunrise|sunset|skyline|landscape|stupa|durbar|temple|river|khola|bridge|trail|trek|town|city|bazaar|hill|forest/i;

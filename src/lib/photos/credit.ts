@@ -76,9 +76,32 @@ export function usablePhoto(m: CommonsMeta): boolean {
   return aspect >= 1.2 && aspect <= 2.4;
 }
 
-/** A caption from the file's own title, unless that is a camera's file name. */
+const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)';
+
+/** What uploaders and upload tools add to a file's name that says nothing about the photo. */
+function dropClutter(t: string): string {
+  let s = t
+    .replace(/\s+-\s+Flickr\s+-\s+.*$/i, '')
+    .replace(/\s*-\s*panoramio(\s*\(\d+\))?/gi, '')
+    .replace(/\s*\(\d{5,}\)/g, '') // photo numbers from Flickr and other sites (a year in brackets stays)
+    .replace(/[-\s]+(WLV|WLE|WLM)-\d+/gi, '') // Wiki Loves contest tags
+    .replace(/[-\s]*\b(IMG|DSC|DSCN|DSCF|P)[\s_-]?\d{3,}\b/gi, '')
+    .replace(/-Original-\d+/gi, '')
+    .replace(new RegExp(`[-,\\s]+(\\d{1,2}\\s+)?${MONTH}\\s+(\\d{1,2},?\\s+)?\\d{4}\\b.*$`, 'i'), '') // "9 April 2019 1", "September 22, 2016…", "July 2014 002"
+    .replace(/[-,\s]+\d{4}-\d{2}-\d{2}(\s+[A-Z])?\b/g, '') // ISO dates, "2015-10-30 A"
+    .replace(/^\d[\d-]{4,}\s+/, '') // "160316-031 Bridge…"
+    .replace(/\s+\d{5}(?=,|$)/g, '') // postcodes after a place name
+    .replace(/(\s+\d{4})?(\s+\d{1,3})+$/, '') // "Temple 2018 14", "Hetauda 002"
+    .replace(/(\p{L})\d{1,3}$/u, '$1') // "Lake12"
+    .replace(/\s*\(\d{1,3}\)$/, '');
+  // A name written with hyphens for spaces
+  if (!/\s/.test(s.trim()) && (s.match(/-/g) ?? []).length >= 2) s = s.replace(/-/g, ' ');
+  return s.replace(/\s+/g, ' ').replace(/[\s,;:-]+$/, '').trim();
+}
+
+/** A caption from the file's own title, without the clutter, unless what is left is a camera's file name. */
 export function cleanCaption(title: string, fallback: string): string {
-  const t = title.replace(/^File:/i, '').replace(/\.(jpe?g|png|tiff?)$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  const t = dropClutter(title.replace(/^File:/i, '').replace(/\.(jpe?g|png|tiff?)$/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim());
   const letters = t.replace(/[^\p{L}]/gu, '');
   const camera = /^(dsc|dscn|dscf|img|imgp|pict|p|sam|gopr|mvi|pano|photo|image|picture)?[\s\-_]*\d[\d\s\-_.()]*$/i.test(t);
   if (camera || letters.length < 6 || t.split(' ').length < 2) return fallback;

@@ -1,5 +1,6 @@
-/* A credited photo at the head of a trek or city page. */
-.photo-fig { margin: 0; }
+/* A credited photo at the head of a trek or city page. Only the sides and top are reset:
+   unlayered CSS beats Tailwind utilities, and the page's space-y sets the bottom. */
+.photo-fig { margin-inline: 0; margin-block-start: 0; }
 .photo-fig img {
   display: block; width: 100%; height: auto;
   aspect-ratio: 3 / 2; max-height: 600px; object-fit: cover;

@@ -57,6 +57,14 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - City pages (`/city/<slug>`): Nepal cities show an embedded map (`embed` mode with overlays), district/province/elevation and nearby treks from `src/lib/city-facts.json` (written by `scripts/map/build-city-facts.ts`; every city is placed by hand in `CITY_COORDS`, and the script fails if one is missing), a five-day forecast and nearby treks (`src/lib/treks/near.ts`). Diaspora cities show a currency converter at NRB reference rates (`src/lib/convert.ts`). `/festivals.ics` is the festival calendar file (`src/lib/festivals-ics.ts`).
 - Saved routes: signed-in members keep routes in `saved_routes` (encoded polyline, private to the member) through `/api/routes`; rules in `src/lib/map/saved-routes.ts`, client hook `src/components/map/use-saved-routes.ts`. `/map#r=<id>` opens one for its owner. Route names are never shown to anyone else.
 
+### Photos on trek and city pages
+
+- Each trek and city page can show one photo from Wikimedia Commons, credited under it: caption, photographer, licence (linked), a link to the file on Commons, and "Resized and cropped". Only CC BY, CC BY-SA, CC0 and public-domain files (`allowedLicence`); the photographer must be named when the licence asks for credit (`usablePhoto` in `src/lib/photos/credit.ts`).
+- Verified means both: the data ties the photo to the place (camera position within 1 km of the trek's line, or the picture Wikidata keeps for the city at that spot), and a person has looked at it. No people as the subject, collages, maps, signs or interiors.
+- Flow: `npx --yes tsx scripts/photos/find-candidates.ts [trek|city] [slug…]` lists candidates in `map-build/photos/` (not committed) → choose by eye and record in `scripts/photos/picks.json` (`"trek:<slug>"` or `"city:<slug>"` → `"File:….jpg"`, or `{ "file", "caption" }`) → `npx --yes tsx scripts/photos/build-photos.ts` rereads each credit from Commons, uploads 1600 and 800 px copies to R2 under `photos/`, and writes `src/lib/photos/index.json`. Never hotlink Commons.
+- `build-photos.ts --check` rereads every credit and reports any that changed on Commons; run it now and then.
+- To replace a photo, change its pick and rebuild (the new copy gets a new address). To remove one, delete its pick and rebuild. Old copies stay in R2: ask the owner before deleting objects there.
+
 ### Embassies and worker help
 
 - `/embassies` and the diaspora city pages show each mission's address, phones, emails and hours from `src/lib/mission-contacts.ts`, with the date they were read (`CONTACTS_CHECKED`). Rules are in that file's header: only what the mission publishes on its own site, numbers as written (local-format numbers are marked `local` and not linked; WhatsApp-only numbers never become call links), offices and roles but no staff names or personal mobiles, and nothing the site states two ways.

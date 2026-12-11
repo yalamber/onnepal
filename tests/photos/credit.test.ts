@@ -61,6 +61,30 @@ describe('cleanCaption', () => {
     expect(cleanCaption('Annapurna South from Poon Hill', 'On the Poon Hill trek')).toBe('Annapurna South from Poon Hill');
     expect(cleanCaption('Thorong_La_pass,_Nepal_(2014).jpg', 'x')).toBe('Thorong La pass, Nepal (2014)');
   });
+  test('file-name clutter is dropped: photo numbers, upload sites, dates, contest tags', () => {
+    const cases: Array<[string, string]> = [
+      ['Doha skyline in the morning (12544910974)', 'Doha skyline in the morning'],
+      ['Boston from the Harbour, Massachusetts (493360) (10772382303)', 'Boston from the Harbour, Massachusetts'],
+      ['Histan Mandali 33200, Nepal - panoramio (1)', 'Histan Mandali, Nepal'],
+      ['Maheshpur, Bhadrapur, Nepal - panoramio', 'Maheshpur, Bhadrapur, Nepal'],
+      ['Mountains-Seen-From-Dhulikhel - Flickr - anantal', 'Mountains Seen From Dhulikhel'],
+      ['Aerial View of Biratnagar-IMG 8813', 'Aerial View of Biratnagar'],
+      ['Bandipur, Nepal-WLV-1911', 'Bandipur, Nepal'],
+      ['Janaki Temple, Janakpur-September 22, 2016-IMG 7493', 'Janaki Temple, Janakpur'],
+      ['Siddharthanagar, Nepal, 9 April 2019 1', 'Siddharthanagar, Nepal'],
+      ['Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 A', 'Landscape in Dang district, view from Ghorahi, Nepal'],
+      ['160316-031 Bridge near Tatopani', 'Bridge near Tatopani'],
+      ['Kapilavastu Stupas-Original-00020', 'Kapilavastu Stupas'],
+      ['Baglung Kalika Temple 2018 14', 'Baglung Kalika Temple'],
+      ['Begnas Lake12', 'Begnas Lake'],
+      ['Night in Shinjuku 3', 'Night in Shinjuku'],
+      ['Hong Kong from Victoria Peak1', 'Hong Kong from Victoria Peak'],
+      ['120405-018 Ama Dablam, Phortse-Pangboche', 'Ama Dablam, Phortse-Pangboche'],
+      ['Lower Manhattan from Jersey City July 2014 002', 'Lower Manhattan from Jersey City'],
+      ['Ghandruk 33700, Nepal - panoramio (12)', 'Ghandruk, Nepal'],
+    ];
+    for (const [title, want] of cases) expect(cleanCaption(title, 'x'), title).toBe(want);
+  });
   test('a camera’s file name says nothing', () => {
     for (const t of ['DSC 0123', 'IMG_20190412_101010', 'P1040567', '20141021 083015', 'Nepal', '']) expect(cleanCaption(t, 'On the Poon Hill trek'), t).toBe('On the Poon Hill trek');
   });

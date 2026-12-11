@@ -100,7 +100,9 @@ async function main() {
 
     const table = kind === 'trek' ? out.treks : out.cities;
     const key = `photos/${kind === 'trek' ? 'treks' : 'cities'}/${slug}-${createHash('sha1').update(d.title).digest('hex').slice(0, 6)}`;
-    const caption = (typeof pick === 'object' && pick.caption) || cleanCaption(d.objectName || d.title, name);
+    // The file's name, cleaned, usually says most; Commons' "object name" is often just the town's name.
+    const fromTitle = cleanCaption(d.title, '');
+    const caption = (typeof pick === 'object' && pick.caption) || fromTitle || cleanCaption(d.objectName, name);
     const credit = {
       caption, author: cleanAuthor(d.artistHtml), licence: d.licence.trim(),
       licenceUrl: /^https?:\/\//.test(d.licenceUrl) ? d.licenceUrl.replace(/^http:/, 'https:') : '',

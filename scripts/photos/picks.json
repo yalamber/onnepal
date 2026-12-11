@@ -1,1 +1,238 @@
-{}
+{
+ "city:pokhara": "File:The Annapurna range from Pokhara.jpg",
+ "city:doha": "File:Doha skyline in the morning (12544910974).jpg",
+ "city:lalitpur": {
+  "file": "File:Patan-Palastplatz-14-Tauben-2013-gje.jpg",
+  "caption": "Patan Durbar Square"
+ },
+ "city:biratnagar": "File:Aerial View of Biratnagar-IMG 8813.jpg",
+ "city:butwal": {
+  "file": "File:Butwal city.jpg",
+  "caption": "Butwal"
+ },
+ "city:hetauda": {
+  "file": "File:Hetauda 002.JPG",
+  "caption": "Hetauda and its valley"
+ },
+ "city:janakpur": "File:Janaki Temple, Janakpur-September 22, 2016-IMG 7493.jpg",
+ "city:damak": {
+  "file": "File:Damak.jpg",
+  "caption": "A roundabout in Damak"
+ },
+ "city:siddharthanagar": "File:Siddharthanagar, Nepal, 9 April 2019 1.jpg",
+ "city:tansen": "File:Tansen at sunset, Palpa, Nepal.jpg",
+ "city:gorkha": {
+  "file": "File:Kings Palace Gorkha Nepal.jpg",
+  "caption": "The King's Palace, Gorkha"
+ },
+ "city:baglung": "File:Baglung Kalika Temple 2018 14.jpg",
+ "city:ilam": {
+  "file": "File:Ilam,Nepal.jpg",
+  "caption": "Ilam town centre"
+ },
+ "city:lahan": {
+  "file": "File:Mahendra Highway in Lahan, Nepal.jpg",
+  "caption": "The Mahendra Highway in Lahan"
+ },
+ "city:banepa": "File:Banepa skyline.jpg",
+ "city:thamel": {
+  "file": "File:Thamel streets - Kathmandu, Nepal - panoramio (1).jpg",
+  "caption": "A street in Thamel, Kathmandu"
+ },
+ "city:patan": {
+  "file": "File:Patan-Palastplatz-14-Tauben-2013-gje.jpg",
+  "caption": "Patan Durbar Square"
+ },
+ "city:lukla": "File:Lukla and Lukla Airport, Nepal.jpg",
+ "city:chitwan": {
+  "file": "File:Chitwan swamp.jpg",
+  "caption": "A swamp in Chitwan"
+ },
+ "city:manang": {
+  "file": "File:Manang village.jpg",
+  "caption": "Manang village"
+ },
+ "city:mustang": {
+  "file": "File:Over Lo manthang.jpg",
+  "caption": "Lo Manthang from above"
+ },
+ "city:jomsom": {
+  "file": "File:Mustang jomsom.jpg",
+  "caption": "Jomsom, Mustang"
+ },
+ "city:bandipur": "File:Bandipur, Nepal-WLV-1911.jpg",
+ "city:besisahar": {
+  "file": "File:Besi Sahar.JPG",
+  "caption": "Besisahar"
+ },
+ "city:tatopani": "File:160316-031 Bridge near Tatopani.jpg",
+ "city:jumla": {
+  "file": "File:Tila Valley Jumla.JPG",
+  "caption": "The Tila valley, Jumla"
+ },
+ "city:darchula": {
+  "file": "File:A very beautiful view on a sunny morning.jpg",
+  "caption": "Darchula on a sunny morning"
+ },
+ "city:surkhet": {
+  "file": "File:Itram Khola.jpg",
+  "caption": "The Itram Khola, Surkhet"
+ },
+ "city:bhadrapur": {
+  "file": "File:Maheshpur, Bhadrapur, Nepal - panoramio.jpg",
+  "caption": "Rice fields at Maheshpur, Bhadrapur"
+ },
+ "city:mahendranagar": {
+  "file": "File:Dodhara Chadani Bridge, Kanchanpur.jpg",
+  "caption": "The Dodhara Chandani bridge, Kanchanpur"
+ },
+ "city:tikapur": {
+  "file": "File:Tikapur Park.jpg",
+  "caption": "Tikapur Park"
+ },
+ "city:inaruwa": {
+  "file": "File:Pond of Kuruwapari Chaudharitol- Inaruwa, Kosi Municipality-WLV-2252.jpg",
+  "caption": "A pond in Kuruwapari Chaudharitol, Inaruwa"
+ },
+ "city:charikot": {
+  "file": "File:Charikot Middle Town.jpg",
+  "caption": "Charikot"
+ },
+ "city:malangwa": {
+  "file": "File:Durga Devi Mandir.jpg",
+  "caption": "Durga Devi Mandir, Malangwa"
+ },
+ "city:palpa": {
+  "file": "File:Tansen, Landscape, Palpa, Nepal.jpg",
+  "caption": "Hills near Tansen, Palpa"
+ },
+ "city:kapilvastu": "File:Kapilavastu Stupas-Original-00020.jpg",
+ "city:dang": "File:Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 B.jpg",
+ "city:solukhumbu": {
+  "file": "File:Luza, Machhermo, Mountains, Nepal.jpg",
+  "caption": "Luza and Machhermo, Solukhumbu"
+ },
+ "city:riyadh": "File:Riyadh Skyline.jpg",
+ "city:muscat": "File:Central Business District, Muscat, Oman.jpg",
+ "city:manama": {
+  "file": "File:Bahrain World trade Center .jpg",
+  "caption": "The Bahrain World Trade Center, Manama"
+ },
+ "city:kuala-lumpur": {
+  "file": "File:Kuala Lumpur, Malaysia, View of KLCC.jpg",
+  "caption": "Kuala Lumpur and the KLCC towers"
+ },
+ "city:singapore": {
+  "file": "File:Sunrise-MarinaBay-Singapore-20090419.jpg",
+  "caption": "Marina Bay, Singapore, at sunrise"
+ },
+ "city:hong-kong": "File:Hong Kong from Victoria Peak1.jpg",
+ "city:tokyo": "File:Night in Shinjuku 3.JPG",
+ "city:seoul": "File:Gyeonghoeru (Royal Banquet Hall) at Gyeongbokgung Palace, Seoul.jpg",
+ "city:new-delhi": {
+  "file": "File:India Gate Legendary Saga Of Supreme Sacrifice.jpg",
+  "caption": "India Gate, New Delhi"
+ },
+ "city:lisbon": {
+  "file": "File:Lisboa May 2013-6.jpg",
+  "caption": "Lisbon"
+ },
+ "city:new-york": "File:Lower Manhattan from Jersey City July 2014 002.jpg",
+ "city:toronto": {
+  "file": "File:Sunset Toronto Skyline Panorama Crop from Snake Island.jpg",
+  "caption": "The Toronto skyline at sunset, from Snake Island"
+ },
+ "city:brisbane": "File:Brisbane skyline at dusk.jpg",
+ "city:kathmandu": {
+  "file": "File:Boudhanath moonlight 2015-09-29.jpg",
+  "caption": "Boudhanath stupa by moonlight"
+ },
+ "city:bhaktapur": "File:View of Bhaktapur Durbar Square.jpg",
+ "city:birgunj": {
+  "file": "File:GhadiarwaPokhari,Birganj.jpg",
+  "caption": "Ghadiarwa Pokhari, Birgunj"
+ },
+ "city:bharatpur": {
+  "file": "File:Narayani river 10.jpg",
+  "caption": "The Narayani river at Bharatpur"
+ },
+ "city:dharan": {
+  "file": "File:View Of Pindeswari Temple Area Of Dharan.jpg",
+  "caption": "Pindeshwori Temple, Dharan"
+ },
+ "city:nepalgunj": {
+  "file": "File:Bageshwori Temple 1.jpg",
+  "caption": "Bageshwori Temple, Nepalgunj"
+ },
+ "city:itahari": {
+  "file": "File:Itahari.07.jpg",
+  "caption": "Itahari from above"
+ },
+ "city:ghorahi": "File:Landscape in Dang district, view from Ghorahi, Nepal 2015-10-30 A.jpg",
+ "city:kirtipur": {
+  "file": "File:Chilancho (South Face).jpg",
+  "caption": "Chilancho stupa, Kirtipur"
+ },
+ "city:lumbini": {
+  "file": "File:Mayadevi Temple Premises.JPG",
+  "caption": "The Maya Devi Temple, Lumbini"
+ },
+ "city:damauli": {
+  "file": "File:Vyas (Damauli)0169.JPG",
+  "caption": "Damauli (Vyas), Tanahun"
+ },
+ "city:rajbiraj": {
+  "file": "File:Tribhuvan Chowk.jpg",
+  "caption": "Tribhuvan Chowk, Rajbiraj"
+ },
+ "city:mechinagar": {
+  "file": "File:Nepal Gateway at Kakarbhitta.jpg",
+  "caption": "The Nepal gateway at Kakarbhitta"
+ },
+ "city:dhulikhel": {
+  "file": "File:Mountains-Seen-From-Dhulikhel - Flickr - anantal.jpg",
+  "caption": "Mountains seen from Dhulikhel"
+ },
+ "city:namche-bazaar": {
+  "file": "File:Mountains Behind Namche Bazaar at Night.jpg",
+  "caption": "Namche Bazaar and the mountains at night"
+ },
+ "city:nagarkot": {
+  "file": "File:Langtang and jugal range of himalayas seen from Nagarkot.jpg",
+  "caption": "The Langtang and Jugal ranges from Nagarkot"
+ },
+ "city:bidur": {
+  "file": "File:Trisuli Rajmarg0710 Trisuli.JPG",
+  "caption": "The Trisuli river at Bidur"
+ },
+ "city:lekhnath": {
+  "file": "File:Begnas Lake12.jpg",
+  "caption": "Begnas Lake, Lekhnath"
+ },
+ "city:bardiya": "File:Bardia National Park.JPG",
+ "city:dubai": {
+  "file": "File:Al Bada'a - panoramio.jpg",
+  "caption": "Dubai from above"
+ },
+ "city:abu-dhabi": "File:Hazza Bin Zayed street (8714993500).jpg",
+ "city:jeddah": {
+  "file": "File:Market street in old Jedddah, Saudi Arabia, on Friday morning (2) (50703555462).jpg",
+  "caption": "A market street in old Jeddah"
+ },
+ "city:kuwait-city": {
+  "file": "File:Kuwait (31420655062).jpg",
+  "caption": "The Kuwait Towers at night"
+ },
+ "city:london": {
+  "file": "File:London Skyline (125508655).jpeg",
+  "caption": "The London skyline and Tower Bridge at dusk"
+ },
+ "city:aldershot": "File:Aldershot railway station.JPG",
+ "city:boston": "File:Boston from the Harbour, Massachusetts (493360) (10772382303).jpg",
+ "city:sydney": "File:Sydney Opera House - Dec 2008.jpg",
+ "city:melbourne": {
+  "file": "File:Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg",
+  "caption": "Melbourne's centre from the Shrine of Remembrance"
+ },
+ "city:dallas": "File:Dallas Skyline with Arts District.jpg"
+}
