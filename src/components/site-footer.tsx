@@ -49,16 +49,6 @@ const COLS = [
       { label: 'See all cities →', href: '/cities' },
     ],
   },
-  {
-    h: 'Company',
-    items: [
-      { label: 'About', href: '/about' },
-      { label: 'Press', href: '/press' },
-      { label: 'Careers', href: '/careers' },
-      { label: 'Trust & safety', href: '/trust' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
 ];
 
 export function SiteFooter() {
@@ -100,10 +90,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="t-meta">© {new Date().getFullYear()} OnNepal · Kathmandu</div>
         <div className="footer-legal">
-          <Link href="/terms">Terms</Link>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/community-guidelines">Community guidelines</Link>
-          <Link href="/status">Status</Link>
+          <a href="/map-assets/CREDITS.txt">Map credits</a>
         </div>
       </div>
     </footer>
