@@ -468,5 +468,70 @@
  "trek:nangi-gumba-shivapuri-peak": {
   "file": "File:Shivapuri peak viewpoint, 18 May 2019.jpg",
   "caption": "The viewpoint on Shivapuri peak"
+ },
+ "trek:lumthi-to-simikot": {
+  "file": "File:Simikot N.jpg",
+  "caption": "Simikot, Humla",
+  "named": "Simikot"
+ },
+ "trek:dhorpatan-trek": {
+  "file": "File:Plateau of Dhorpatan,Dhorpatan Hunting Reserve.jpg",
+  "caption": "The Dhorpatan plateau",
+  "named": "Dhorpatan"
+ },
+ "trek:nar-phu-valley-trek": {
+  "file": "File:Kang La Pass.jpg",
+  "caption": "The Kang La pass, 5,320 m",
+  "named": "Kang La"
+ },
+ "trek:jugal-himal": {
+  "file": "File:Jugal Himal Nepal.jpg",
+  "caption": "Phurbi Chhyachu, Jugal Himal, from Panch Pokhari",
+  "named": "Jugal"
+ },
+ "trek:ganesh-himal-trail": {
+  "file": "File:Ganesh himal.JPG",
+  "caption": "Ganesh Himal",
+  "named": "Ganesh Himal"
+ },
+ "trek:tiuche-lake": {
+  "file": "File:Sikles-sunrise.jpg",
+  "caption": "Sunrise from Sikles",
+  "named": "Sikles"
+ },
+ "trek:kapuche-glacier-lake": {
+  "file": "File:Kapuche Glacier Lake, Nepal.jpg",
+  "caption": "Kapuche Glacier Lake",
+  "named": "Kapuche"
+ },
+ "trek:somdang-to-syabru-bensi": {
+  "file": "File:Settlements at Syabrubesi, Langtang.JPG",
+  "caption": "Syabrubesi",
+  "named": "Syabrubesi"
+ },
+ "trek:phematang-yangle-kharka": {
+  "file": "File:Yangle Kharka in October 2013. - panoramio.jpg",
+  "caption": "Yangle Kharka",
+  "named": "Yangle Kharka"
+ },
+ "city:dhangadhi": {
+  "file": "File:Market of Dhangadhi.jpg",
+  "caption": "The market in Dhangadhi",
+  "named": "Dhangadhi"
+ },
+ "city:tulsipur": {
+  "file": "File:Gaurigaun Lake Tulsipur.jpg",
+  "caption": "Gaurigaun Lake, Tulsipur",
+  "named": "Tulsipur"
+ },
+ "city:birtamod": {
+  "file": "File:Muktinath Chowk, Birtamod.jpg",
+  "caption": "Muktinath Chowk, Birtamod",
+  "named": "Birtamod"
+ },
+ "city:kapilvastu": {
+  "file": "File:Tilaurakot, Kapilvastu Ancient Shakya Capital 01.jpg",
+  "caption": "The ruins of Tilaurakot, Kapilvastu",
+  "named": "Tilaurakot"
  }
 }
