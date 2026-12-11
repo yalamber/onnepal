@@ -39,6 +39,9 @@ function initialState(): MapState & { fit: boolean } {
 }
 
 /** Show these lines on a small, view-only map (a trek page): no tools, no link or storage writes. */
+import { MapSpotlight } from './map-spotlight';
+import type { Spotlight } from '@/lib/map/spotlight';
+
 export interface MapEmbed {
   /** Lines to draw (a trek's sections); may be empty. */
   sections: LngLat[][];
@@ -50,7 +53,7 @@ export interface MapEmbed {
   overlays?: OverlayKey[];
 }
 
-export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
+export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spotlights?: Spotlight[] } = {}) {
   const embedRef = useRef(embed);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -438,6 +441,9 @@ export default function NepalMap({ embed }: { embed?: MapEmbed } = {}) {
           notify={notify}
           openSavedId={openSavedId}
         />
+      )}
+      {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (
+        <MapSpotlight map={mapRef.current} ml={mlRef.current} items={spotlights} toolActiveRef={toolActiveRef} />
       )}
       {!embed && ready && (
         <LayersPanel

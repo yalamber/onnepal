@@ -4,6 +4,7 @@ import './home.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import NepalMapLoader from '@/components/map/nepal-map-loader';
+import type { Spotlight } from '@/lib/map/spotlight';
 
 type Sheet = 'peek' | 'half' | 'full';
 const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
@@ -13,7 +14,7 @@ const NEXT: Record<Sheet, Sheet> = { peek: 'half', half: 'full', full: 'peek' };
  * screens (open on every visit; can be hidden), and as a bottom sheet over the map on phones
  * (peek / half / full; tap or drag the handle).
  */
-export function HomeShell({ children }: { children: React.ReactNode }) {
+export function HomeShell({ children, spotlights }: { children: React.ReactNode; spotlights?: Spotlight[] }) {
   const [collapsed, setCollapsed] = useState(false);
   const [sheet, setSheet] = useState<Sheet>('peek');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,7 +115,7 @@ export function HomeShell({ children }: { children: React.ReactNode }) {
       </button>
 
       <div className="home-map">
-        <NepalMapLoader />
+        <NepalMapLoader spotlights={spotlights} />
       </div>
     </div>
   );
