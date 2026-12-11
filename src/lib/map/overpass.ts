@@ -1,6 +1,6 @@
 /**
  * Overpass API JSON → GeoJSON for the map's OSM-derived overlays (trekking
- * routes, peaks, health facilities). Used by scripts/map/fetch-overlays.ts.
+ * routes, peaks, health facilities, everyday essentials). Used by scripts/map/fetch-overlays.ts.
  * Data © OpenStreetMap contributors, ODbL.
  */
 import type { Feature, FeatureCollection, MultiLineString, Point } from 'geojson';
@@ -88,6 +88,50 @@ export function overpassPointsToGeoJSON(json: unknown, kind: 'peak' | 'health'):
         kind === 'peak'
           ? { ...names(tags), ele: parseEle(tags.ele) }
           : { ...names(tags), type: tags.amenity ?? tags.healthcare ?? null },
+    });
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+/** What a traveller or a resident looks for on the way: where to refuel, get cash, buy medicine, find the police, catch a bus or a flight. */
+export type EssentialType = 'fuel' | 'bank' | 'atm' | 'pharmacy' | 'police' | 'bus' | 'airport';
+
+const AMENITY_TYPE: Record<string, EssentialType> = { fuel: 'fuel', bank: 'bank', atm: 'atm', pharmacy: 'pharmacy', police: 'police', bus_station: 'bus' };
+
+/**
+ * Amenity and aerodrome elements → points with a `type`. A bank with a
+ * cash machine carries `atm: true`. Places tagged disused or abandoned are
+ * left out, and so are "aerodromes" that are neither named as an airport
+ * nor carry an airport code (OpenStreetMap has a few travel agents tagged
+ * that way).
+ */
+export function overpassEssentialsToGeoJSON(json: unknown): FeatureCollection<Point> {
+  const features: Feature<Point>[] = [];
+  for (const el of elementsOf(json)) {
+    const center = el.center as { lat?: number; lon?: number } | undefined;
+    const lat = typeof el.lat === 'number' ? el.lat : center?.lat;
+    const lon = typeof el.lon === 'number' ? el.lon : center?.lon;
+    if (typeof lat !== 'number' || typeof lon !== 'number') continue;
+    const tags = (el.tags ?? {}) as Tags;
+    if (tags.disused === 'yes' || tags.abandoned === 'yes') continue;
+    const n = names(tags);
+    let type: EssentialType | undefined = tags.amenity ? AMENITY_TYPE[tags.amenity] : undefined;
+    if (!type && tags.aeroway === 'aerodrome') {
+      const code = tags.iata || tags.icao;
+      if (!code && !/air\s?(port|strip|field)|विमानस्थल/i.test(`${n.name ?? ''} ${n.name_ne ?? ''}`)) continue;
+      type = 'airport';
+    }
+    if (!type) continue;
+    const operator = (tags.brand ?? tags.operator ?? '').trim().slice(0, 60);
+    features.push({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [lon, lat] },
+      properties: {
+        ...n, type,
+        ...(type === 'bank' && tags.atm === 'yes' ? { atm: true } : {}),
+        ...(operator && operator !== n.name ? { operator } : {}),
+        ...(type === 'airport' && tags.iata ? { code: tags.iata.trim().slice(0, 4).toUpperCase() } : {}),
+      },
     });
   }
   return { type: 'FeatureCollection', features };

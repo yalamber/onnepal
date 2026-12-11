@@ -8,8 +8,10 @@ describe('map icons', () => {
     expect([...used].sort()).toEqual(Object.keys(MAP_ICONS).sort());
     for (const id of used) expect(isMapIcon(id), id).toBe(true);
   });
-  test('peaks, hospitals, clinics and fires each have their own', () => {
-    expect(Object.keys(MAP_ICONS).sort()).toEqual(['onn-clinic', 'onn-fire', 'onn-fire-recent', 'onn-hospital', 'onn-peak']);
+  test('peaks, health, fires and the everyday essentials each have their own', () => {
+    expect(Object.keys(MAP_ICONS).sort()).toEqual([
+      'onn-airport', 'onn-atm', 'onn-bank', 'onn-bus', 'onn-clinic', 'onn-fire', 'onn-fire-recent', 'onn-fuel', 'onn-hospital', 'onn-peak', 'onn-pharmacy', 'onn-police',
+    ]);
   });
   test('an icon is a self-contained SVG at the size asked for', () => {
     const svg = iconSvg('onn-hospital', 3);
