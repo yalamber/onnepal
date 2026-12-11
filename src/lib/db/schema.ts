@@ -586,6 +586,13 @@ export const cityPosts = sqliteTable('city_posts', {
   index('city_posts_parent_idx').on(table.parentId),
 ]));
 
+// Counters that cap calls to outside services (see queries/api-budget.ts).
+export const apiCounters = sqliteTable('api_counters', {
+  key: text('key').primaryKey(), // "<service>:<window>"
+  n: integer('n').notNull().default(0),
+  expiresAt: integer('expires_at').notNull(), // epoch seconds
+});
+
 // Discussions
 export const discussions = sqliteTable('discussions', {
   id: text('id').primaryKey(),

@@ -12,10 +12,12 @@ const BY_KEY = new Map(OVERLAYS.map((o) => [o.key, o]));
  * so the data is not hidden behind the Layers panel. They switch the same
  * layers the panel does; the panel keeps the full list and the legends.
  */
-export function LayerChips({ active, onToggle, loading }: {
+export function LayerChips({ active, onToggle, loading, failed }: {
   active: readonly OverlayKey[];
   onToggle: (key: OverlayKey, on: boolean) => void;
   loading: readonly OverlayKey[];
+  /** Layers whose live data could not be loaded: switched on, but with nothing to show. */
+  failed: readonly OverlayKey[];
 }) {
   return (
     <div className="nmap-chips" role="group" aria-label="Show on the map">
@@ -29,7 +31,8 @@ export function LayerChips({ active, onToggle, loading }: {
             className="nmap-chip"
             aria-pressed={on}
             aria-busy={loading.includes(q.key) || undefined}
-            title={o?.legend}
+            data-failed={(on && failed.includes(q.key)) || undefined}
+            title={on && failed.includes(q.key) ? 'Could not load this just now. Switch it off and on to try again.' : o?.legend}
             onClick={() => onToggle(q.key, !on)}
           >
             {o?.icon

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
-import { LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
+import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
@@ -73,6 +73,9 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
   const [failedKeys, setFailedKeys] = useState<OverlayKey[]>([]);
   const liveCache = useRef(new Map<string, { at: number; json: unknown }>());
   const popupRef = useRef<Popup | null>(null);
+  /** The card for a clicked spot, while one is open, and the short wait before one opens. */
+  const placeRef = useRef<Popup | null>(null);
+  const placeTimer = useRef<number | null>(null);
   const mlRef = useRef<typeof import('maplibre-gl') | null>(null);
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
@@ -241,6 +244,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         map.on('styleimagemissing', (e) => addIcon(e.id));
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
+        map.addLayer(DISTRICTS_HIT_LAYER);
         for (const o of OVERLAYS) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
@@ -416,9 +420,21 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       // the local level, nearest town, height and the forecast for the spot; a view-only map in
       // a page only names the province or district when those are shown.
       if (!(f && def) && !embedRef.current) {
-        popupRef.current = showPlaceCard({ map, ml, lngLat: e.lngLat, point: e.point, previous: popupRef.current, notify: (m) => notifyRef.current(m) });
+        // A click with a card open puts it away; the next click opens another.
+        if (placeRef.current) { placeRef.current.remove(); return; }
+        // A second click close behind the first is a double-click zoom, not a question about the spot.
+        if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; return; }
+        const at = { lngLat: e.lngLat, point: e.point };
+        placeTimer.current = window.setTimeout(() => {
+          placeTimer.current = null;
+          popupRef.current?.remove();
+          const card = showPlaceCard({ map, ml, ...at, notify: (m) => notifyRef.current(m) });
+          placeRef.current = card;
+          card.on('close', () => { if (placeRef.current === card) placeRef.current = null; });
+        }, 260);
         return;
       }
+      placeRef.current?.remove();
       const content = f && def
         ? def.popup((f.properties ?? {}) as Record<string, unknown>)
         : adminPopup(
@@ -439,6 +455,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
     return () => {
       map.off('click', onClick);
       map.off('mousemove', onMove);
+      if (placeTimer.current != null) { window.clearTimeout(placeTimer.current); placeTimer.current = null; }
     };
   }, [overlays, ready]);
 
@@ -451,6 +468,14 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         </div>
       )}
       {toast && <div className="nmap-card nmap-toast" role="status" aria-live="polite">{toast}</div>}
+      {!embed && ready && (
+        <LayerChips
+          active={overlays}
+          onToggle={(key, on) => setOverlays((cur) => (on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key)))}
+          loading={loadingKeys}
+          failed={failedKeys}
+        />
+      )}
       {!embed && ready && mapRef.current && mlRef.current && (
         <MapTools
           map={mapRef.current}
@@ -464,13 +489,6 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       )}
       {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (
         <MapSpotlight map={mapRef.current} ml={mlRef.current} items={spotlights} toolActiveRef={toolActiveRef} />
-      )}
-      {!embed && ready && (
-        <LayerChips
-          active={overlays}
-          onToggle={(key, on) => setOverlays((cur) => (on ? [...new Set([...cur, key])] : cur.filter((k) => k !== key)))}
-          loading={loadingKeys}
-        />
       )}
       {!embed && ready && (
         <LayersPanel

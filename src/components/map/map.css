@@ -51,6 +51,8 @@
   pointer-events: none;
 }
 .nmap-chips::-webkit-scrollbar { display: none; }
+/* With a pointer there is no swiping the row sideways: let it wrap onto a second line instead. */
+@media (hover: hover) and (pointer: fine) { .nmap-chips { flex-wrap: wrap; overflow: visible; right: 122px; } }
 .nmap-chip {
   flex: none; pointer-events: auto;
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 9px;
@@ -61,6 +63,7 @@
 .nmap-chip:hover { border-color: var(--ink-900); }
 .nmap-chip[aria-pressed="true"] { background: var(--ink-900); border-color: var(--ink-900); color: #fff; }
 .nmap-chip[aria-busy="true"] { opacity: 0.65; }
+.nmap-chip[data-failed="true"] { background: var(--crimson-700); border-color: var(--crimson-700); text-decoration: line-through; }
 .nmap-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nmap-chip img { display: block; width: 16px; height: 16px; }
 .nmap-chip-dot { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
@@ -68,6 +71,7 @@
 .nmap-place dl { grid-template-columns: auto 1fr; }
 .nmap-place dd { font-variant-numeric: normal; }
 .nmap-place-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--ink-500); }
+.nmap-place-note a { color: inherit; }
 
 /* Bottom dock: tool hints, track list, elevation profile */
 /* A host layout can reserve space at the bottom (the homepage's sheet on phones). */

@@ -19,7 +19,8 @@ type Anchor = 'above' | 'below';
 type Side = 'center' | 'right' | 'left';
 
 /** The parts of the map that sit over it and hide what is under them. */
-const COVERS = '.nmap-tools, .nmap-search, .nmap-chips, .nmap-layers-toggle, .nmap-layers';
+// Each layer button, not their row: the row is as wide as the map, the buttons are not.
+const COVERS = '.nmap-tools, .nmap-search, .nmap-chip, .nmap-layers-toggle, .nmap-layers';
 
 /**
  * Where the card goes for a dot at `p` (map pixels): above it unless that

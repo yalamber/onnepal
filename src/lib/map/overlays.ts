@@ -439,3 +439,11 @@ export function overlayByLayerId(layerId: string): OverlayDef | undefined {
 export const LOCALLEVELS_HIT_LAYER: LayerSpecification = {
   id: 'locallevels-hit', type: 'fill', source: 'overlays', 'source-layer': 'locallevels', paint: { 'fill-opacity': 0 },
 };
+
+/**
+ * The same for districts: their tiles reach further out than local levels
+ * do, and they cover the national parks, which belong to no local level.
+ */
+export const DISTRICTS_HIT_LAYER: LayerSpecification = {
+  id: 'districts-hit', type: 'fill', source: 'overlays', 'source-layer': 'districts', paint: { 'fill-opacity': 0 },
+};
