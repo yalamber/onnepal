@@ -124,11 +124,13 @@ describe('overpassEssentialsToGeoJSON', () => {
       { type: 'node', id: 10, tags: { amenity: 'bank', name: 'No coordinates' } },
       { type: 'node', id: 11, lat: 27.77, lon: 85.37, tags: { amenity: 'cafe', name: 'Not an essential' } },
       { type: 'node', id: 12, lat: 28.2, lon: 83.98, tags: { aeroway: 'aerodrome', name: 'Suntharali Airstrip' } },
+      { type: 'node', id: 13, lat: 27.6966, lon: 85.3591, tags: { aeroway: 'aerodrome', name: 'Tribhuvan International Airport' } }, // the same airport, mapped again as a point
+      { type: 'node', id: 14, lat: 27.78, lon: 85.38, tags: { amenity: 'pharmacy', name: 'Sewa Pharmacy', operator: 'Private' } },
     ],
   });
   const by = (type: string) => fc.features.filter((f) => f.properties?.type === type).map((f) => f.properties);
   test('each kind is recognised, and what is not one is left out', () => {
-    expect(fc.features.map((f) => f.properties?.type)).toEqual(['fuel', 'bank', 'atm', 'pharmacy', 'police', 'bus', 'airport', 'airport']);
+    expect(fc.features.map((f) => f.properties?.type)).toEqual(['fuel', 'bank', 'atm', 'pharmacy', 'police', 'bus', 'airport', 'airport', 'pharmacy']);
   });
   test('who runs a pump, whether a bank has a cash machine, an airport\'s code', () => {
     expect(by('fuel')[0]).toMatchObject({ name: 'Sajha Petrol Pump', label: 'Sajha Petrol Pump', operator: 'Nepal Oil Corporation' });
@@ -137,6 +139,13 @@ describe('overpassEssentialsToGeoJSON', () => {
     expect(by('atm')[0]).toMatchObject({ name: null, label: null });
     expect(by('airport')[0]).toMatchObject({ name: 'Tribhuvan International Airport', code: 'KTM' });
     expect(by('airport')[1]).toMatchObject({ name: 'Suntharali Airstrip' });
+  });
+  test('an airport mapped twice is kept once', () => {
+    expect(by('airport').map((p) => p?.name)).toEqual(['Tribhuvan International Airport', 'Suntharali Airstrip']);
+  });
+  test('"run by" is kept only when it names someone', () => {
+    expect(by('pharmacy')[1]).toMatchObject({ name: 'Sewa Pharmacy' });
+    expect(by('pharmacy')[1]).not.toHaveProperty('operator');
   });
   test('a Nepali-only name is kept for the popup; the map draws no label for it', () => {
     expect(by('pharmacy')[0]).toMatchObject({ name: 'जनता फार्मेसी', name_ne: 'जनता फार्मेसी', label: null });

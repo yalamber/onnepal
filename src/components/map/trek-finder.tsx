@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import type { GeoJSONSource, Map as MlMap } from 'maplibre-gl';
+import type { GeoJSONSource, LineLayerSpecification, Map as MlMap } from 'maplibre-gl';
 import { decodePolyline } from '@/lib/map/hash';
 import {
   ANY_TREK, HEIGHT_BANDS, LENGTH_BANDS, PROVINCES, SORTS, filterTreks, finderSummary, trekLine,
@@ -12,7 +12,26 @@ import '@/components/ui/combobox.css';
 
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
 const MATCH = 'finder-match';
+/** Matches that OnNepal traced: they are not in the trek tiles, so their lines are fetched. */
+const TRACED = 'finder-traced';
 const PICK = 'finder-pick';
+const GLOW: NonNullable<LineLayerSpecification['paint']> = { 'line-color': '#0e7490', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 4, 12, 9], 'line-opacity': 0.45 };
+
+type Line = Array<[number, number]>;
+const lineMemo = new Map<string, Promise<Line[]>>();
+/** A trek's line, from the same static file its page draws. */
+function trekLines(slug: string): Promise<Line[]> {
+  let lines = lineMemo.get(slug);
+  if (!lines) {
+    lines = fetch(`/map-assets/treks/${slug}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
+      .then((g) => g.sections.map((s) => decodePolyline(s)).filter((s) => s.length >= 2));
+    lines.catch(() => lineMemo.delete(slug)); // not kept: the next press tries again
+    lineMemo.set(slug, lines);
+  }
+  return lines;
+}
+const asFeature = (lines: Line[]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'MultiLineString' as const, coordinates: lines } });
 
 /**
  * "Find a trek": filter the treks by length, highest point and province;
@@ -41,17 +60,17 @@ export function TrekFinder({ map, onClose, notify }: {
     return () => { live = false; };
   }, []);
 
-  // Sit just under the row of layer buttons, however many lines it takes.
+  // Sit just under the row of layer buttons, however many lines it takes (it rewraps when the
+  // window, the layers panel or the homepage's side panel changes the room it has).
   useEffect(() => {
-    const place = () => {
-      const shell = map.getContainer().parentElement;
-      const row = shell?.querySelector('.nmap-chips')?.getBoundingClientRect();
-      const frame = shell?.getBoundingClientRect();
-      if (row && frame) setTop(Math.round(row.bottom - frame.top) + 6);
-    };
+    const shell = map.getContainer().parentElement;
+    const chips = shell?.querySelector('.nmap-chips');
+    if (!shell || !chips) return;
+    const place = () => setTop(Math.round(chips.getBoundingClientRect().bottom - shell.getBoundingClientRect().top) + 6);
     place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
+    const watch = new ResizeObserver(place);
+    watch.observe(chips);
+    return () => watch.disconnect();
   }, [map]);
 
   const found = useMemo(() => filterTreks(items ?? [], filter), [items, filter]);
@@ -63,14 +82,19 @@ export function TrekFinder({ map, onClose, notify }: {
     map.addLayer({
       id: MATCH, type: 'line', source: 'overlays', 'source-layer': 'treks', filter: ['in', ['get', 'osm_id'], ['literal', []]],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: { 'line-color': '#0e7490', 'line-width': ['interpolate', ['linear'], ['zoom'], 5, 4, 12, 9], 'line-opacity': 0.45 },
+      paint: GLOW,
     }, before);
+    map.addSource(TRACED, { type: 'geojson', data: EMPTY });
+    map.addLayer({ id: TRACED, type: 'line', source: TRACED, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: GLOW }, before);
     map.addSource(PICK, { type: 'geojson', data: EMPTY });
     map.addLayer({ id: `${PICK}-casing`, type: 'line', source: PICK, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': 0.9 } }, before);
     map.addLayer({ id: PICK, type: 'line', source: PICK, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#0f1419', 'line-width': 3.5 } }, before);
     return () => {
-      for (const id of [PICK, `${PICK}-casing`, MATCH]) if (map.getLayer(id)) map.removeLayer(id);
-      if (map.getSource(PICK)) map.removeSource(PICK);
+      // Leaving the page removes the map before this runs: then there is nothing left to take off it.
+      try {
+        for (const id of [PICK, `${PICK}-casing`, TRACED, MATCH]) if (map.getLayer(id)) map.removeLayer(id);
+        for (const id of [PICK, TRACED]) if (map.getSource(id)) map.removeSource(id);
+      } catch { /* the map is gone */ }
     };
   }, [map]);
 
@@ -78,20 +102,25 @@ export function TrekFinder({ map, onClose, notify }: {
     if (!map.getLayer(MATCH)) return;
     // With no filter set every trek "matches": the glow would only repeat the trek layer.
     map.setFilter(MATCH, ['in', ['get', 'osm_id'], ['literal', filtering ? found.flatMap((t) => t.ids) : []]]);
+    // The few OnNepal traced are not in the tiles: their lines are fetched and glow the same way.
+    let live = true;
+    const traced = filtering ? found.filter((t) => t.traced) : [];
+    void Promise.all(traced.map((t) => trekLines(t.slug).catch(() => [] as Line[]))).then((all) => {
+      if (live) (map.getSource(TRACED) as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: all.filter((l) => l.length).map(asFeature) });
+    });
+    return () => { live = false; };
   }, [map, found, filtering]);
+
+  // Only the provinces that have a trek are offered.
+  const provinces = useMemo(() => PROVINCES.filter((p) => (items ?? []).some((t) => t.provinces.includes(p))), [items]);
 
   const pick = (t: TrekFinderItem) => {
     const mine = ++pickRef.current;
     setPicked(t.slug);
-    fetch(`/map-assets/treks/${t.slug}.json`)
-      .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
-      .then((g) => {
+    trekLines(t.slug)
+      .then((lines) => {
         if (mine !== pickRef.current) return; // another trek was picked meanwhile
-        const lines = g.sections.map((s) => decodePolyline(s)).filter((s) => s.length >= 2);
-        (map.getSource(PICK) as GeoJSONSource | undefined)?.setData({
-          type: 'FeatureCollection',
-          features: [{ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: lines } }],
-        });
+        (map.getSource(PICK) as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: [asFeature(lines)] });
       })
       .catch(() => notify('That trek’s line could not be loaded just now.'));
   };
@@ -137,7 +166,7 @@ export function TrekFinder({ map, onClose, notify }: {
         </select>
         <select className="dd-select" aria-label="Province" value={filter.province} onChange={(e) => set({ province: e.target.value })}>
           <option value="">Any province</option>
-          {PROVINCES.map((p) => <option key={p} value={p}>{p}</option>)}
+          {(provinces.length ? provinces : PROVINCES).map((p) => <option key={p} value={p}>{p}</option>)}
         </select>
         <select className="dd-select" aria-label="Sort by" value={filter.sort} onChange={(e) => set({ sort: e.target.value as TrekFilter['sort'] })}>
           {SORTS.map((s) => <option key={s.key} value={s.key}>Sort: {s.label.toLowerCase()}</option>)}

@@ -24,6 +24,12 @@ export function LayerChips({ active, onToggle, loading, failed, actions = [] }: 
 }) {
   return (
     <div className="nmap-chips" role="group" aria-label="Show on the map">
+      {actions.map((a) => (
+        <button key={a.key} type="button" className="nmap-chip nmap-chip-action" aria-pressed={a.pressed} onClick={a.onClick}>
+          {a.key === 'photos' ? <Camera aria-hidden="true" /> : <Search aria-hidden="true" />}
+          {a.label}
+        </button>
+      ))}
       {QUICK_LAYERS.map((q) => {
         const o = BY_KEY.get(q.key);
         const on = active.includes(q.key);
@@ -46,12 +52,6 @@ export function LayerChips({ active, onToggle, loading, failed, actions = [] }: 
           </button>
         );
       })}
-      {actions.map((a) => (
-        <button key={a.key} type="button" className="nmap-chip nmap-chip-action" aria-pressed={a.pressed} onClick={a.onClick}>
-          {a.key === 'photos' ? <Camera aria-hidden="true" /> : <Search aria-hidden="true" />}
-          {a.label}
-        </button>
-      ))}
     </div>
   );
 }

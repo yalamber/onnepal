@@ -126,6 +126,7 @@ describe('buildStyle', () => {
     const src = s.sources as Record<string, { url?: string; attribution?: string }>;
     expect(src.basemap.url).toBe(`pmtiles://https://images.onnepal.com/tiles/${MAP_TILES.basemap}.pmtiles`);
     expect(src.overlays.url).toBe(`pmtiles://https://images.onnepal.com/tiles/${MAP_TILES.overlays}.pmtiles`);
+    expect(src.essentials.url).toBe(`pmtiles://https://images.onnepal.com/tiles/${MAP_TILES.essentials}.pmtiles`);
     // The archive protocol carries no credit of its own: the basemap must state it.
     expect(src.basemap.attribution).toContain('OpenStreetMap');
     expect(src.overlays.attribution).toContain('Open Knowledge Nepal');

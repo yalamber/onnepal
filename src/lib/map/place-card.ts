@@ -7,6 +7,11 @@
 import type { OverlayKey } from './hash';
 import type { PopupContent } from './overlays';
 import { pointInNepal } from '@/lib/open-data-extra';
+import { NEARBY_REACH_KM, type NearbyFeature } from './nearby';
+
+export type { NearbyFeature };
+/** Said under the "nearest" rows: where they come from and what they are not. */
+export const NEAREST_NOTE = 'Nearest places mapped in OpenStreetMap, in a straight line. Not a complete list.';
 
 type Admin = { name?: unknown; type?: unknown; district?: unknown; province?: unknown } | null | undefined;
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
@@ -42,10 +47,8 @@ export function placeCardContent({ lat, lng, admin, district: districtUnder, nea
   };
 }
 
-export interface NearbyFeature { kind: string; name: string | null; lat: number; lng: number }
-
-/** Listed only within this distance: further than that, "nearest" is no help and the map may not have loaded what is nearer. */
-const NEAREST_KM = 60;
+/** Listed only as far as the index of nearby places can vouch that nothing is nearer. */
+const NEAREST_KM = NEARBY_REACH_KM;
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
 function away(from: { lat: number; lng: number }, to: { lat: number; lng: number }): { km: number; way: string } {
@@ -58,11 +61,17 @@ function away(from: { lat: number; lng: number }, to: { lat: number; lng: number
   return { km, way: COMPASS[Math.round(bearing / 45) % 8] };
 }
 
-const far = (km: number) => (km < 1 ? `${Math.max(10, Math.round((km * 1000) / 10) * 10)} m` : km < 10 ? `${km.toFixed(1)} km` : `${Math.round(km)} km`);
+/** 430 m, 1.1 km, 12 km: never "1000 m" or "10.0 km". */
+const far = (km: number) => {
+  const m = Math.max(10, Math.round((km * 1000) / 10) * 10);
+  if (m < 1000) return `${m} m`;
+  const tenths = Math.round(km * 10) / 10;
+  return tenths < 10 ? `${tenths.toFixed(1)} km` : `${Math.round(km)} km`;
+};
 
 /**
  * The nearest hospital, petrol pump, cash machine (or bank), pharmacy and
- * police post to a spot, from the features the map has loaded around it:
+ * police post to a spot, from the places known around it (`nearby.ts`):
  * rows of [what, "name, how far and which way"]. Straight-line distance.
  */
 export function nearestEssentials(from: { lat: number; lng: number }, features: NearbyFeature[]): [string, string][] {
@@ -95,7 +104,7 @@ export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
   { key: 'peaks', label: 'Peaks' },
   { key: 'health', label: 'Hospitals' },
   { key: 'fuel', label: 'Petrol' },
-  { key: 'money', label: 'ATMs' },
+  { key: 'money', label: 'Banks & ATMs' },
   { key: 'pharmacy', label: 'Pharmacies' },
   { key: 'quakes', label: 'Earthquakes' },
   { key: 'fires', label: 'Fires' },

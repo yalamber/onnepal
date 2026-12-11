@@ -52,7 +52,11 @@
 }
 .nmap-chips::-webkit-scrollbar { display: none; }
 /* With a pointer there is no swiping the row sideways: let it wrap onto a second line instead. */
-@media (hover: hover) and (pointer: fine) { .nmap-chips { flex-wrap: wrap; overflow: visible; right: 122px; } }
+@media (hover: hover) and (pointer: fine) {
+  .nmap-chips { flex-wrap: wrap; overflow: visible; right: 122px; }
+  /* The layers panel, when open on a wide map, lies over the end of the row: stop short of it. */
+  .nmap:has(.nmap-layers) .nmap-chips { right: 304px; }
+}
 .nmap-chip {
   flex: none; pointer-events: auto;
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 9px;
@@ -73,8 +77,10 @@
 /* "Find a trek": a panel under the layer buttons on a wide map, a sheet from the bottom on a phone. */
 .nmap-finder {
   position: absolute; left: var(--nmap-tools-edge); z-index: 5; width: min(340px, calc(100% - var(--nmap-tools-edge) - 12px));
-  max-height: calc(100% - 190px); display: flex; flex-direction: column; padding: 12px 12px 10px; background: var(--paper);
+  max-height: calc(100% - 190px - var(--nmap-inset-bottom, 0px)); display: flex; flex-direction: column; padding: 12px 12px 10px; background: var(--paper);
 }
+/* A drawing or measuring tool has the map: the finder steps aside, and is back when the tool is closed. */
+.nmap:has(.nmap-dock) .nmap-finder { display: none; }
 .nmap-finder-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .nmap-finder-head h2 { font-size: 16px; font-weight: 600; color: var(--ink-900); }
 .nmap-finder-head .nmap-btn { height: 30px; min-width: 30px; padding: 0 6px; }
@@ -95,7 +101,7 @@
 .nmap-finder-note { margin-top: 8px; font-size: 11.5px; line-height: 1.45; color: var(--ink-500); }
 .nmap-finder-back { display: none; }
 @media (max-width: 767px) {
-  .nmap-finder { top: auto !important; left: 0; right: 0; bottom: var(--nmap-inset-bottom, 0px); width: auto; max-height: 46%; border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 9; }
+  .nmap-finder { top: auto !important; left: 0; right: 0; bottom: var(--nmap-inset-bottom, 0px); width: auto; max-height: 46%; border-radius: var(--r-lg) var(--r-lg) 0 0; z-index: 7; }
   /* A picked trek needs the map: the sheet shrinks to that one trek, with a way back to the list. */
   .nmap-finder[data-picked="true"] :is(.nmap-finder-filters, .nmap-finder-count, .nmap-finder-note, .nmap-finder-list > li:not([data-picked="true"])) { display: none; }
   .nmap-finder[data-picked="true"] .nmap-finder-list { margin-top: 8px; overflow: visible; }
@@ -103,9 +109,11 @@
 }
 
 /* A photo pin: a small round picture; the viewer opens over the whole page. */
-.nmap-photo { width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; overflow: hidden; background: var(--ink-200); box-shadow: 0 2px 8px rgba(15, 20, 25, 0.35); cursor: zoom-in; }
+.nmap-photo { width: 44px; height: 44px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--ink-200); box-shadow: 0 2px 8px rgba(15, 20, 25, 0.35); cursor: zoom-in; }
 .nmap-photo[hidden] { display: none; }
-.nmap-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nmap-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* How many photos this place has, when more than one. */
+.nmap-photo-count { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink-900); color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px #fff; }
 .nmap-photo:hover { border-color: var(--accent); z-index: 2; }
 .nmap-photo:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 2px; z-index: 2; }
 

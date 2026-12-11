@@ -68,6 +68,7 @@ export function MapTools(props: {
   onLocated?: (at: { lng: number; lat: number }) => void;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
+  const locatedRef = useRef(0);
   const [tool, setTool] = useState<Tool>(null);
   const [draft, setDraft] = useState<LngLat[]>([]);
   const [closed, setClosed] = useState(false);
@@ -393,8 +394,10 @@ export function MapTools(props: {
         dot.setAttribute('aria-label', 'Your location');
         meRef.current = new ml.Marker({ element: dot }).setLngLat(at).addTo(map);
         map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 13), duration: 1200 });
-        // Once there: what is around (nearest hospital, pump, cash machine…) and the forecast.
-        map.once('moveend', () => props.onLocated?.({ lng: at[0], lat: at[1] }));
+        // Once the map has settled there (at once, for a visitor who asks for less motion): what is
+        // around and the forecast. Only the latest press counts.
+        const mine = ++locatedRef.current;
+        map.once('idle', () => { if (mine === locatedRef.current) props.onLocated?.({ lng: at[0], lat: at[1] }); });
         notify(`You are here, to within about ${formatDistance(pos.coords.accuracy)}.`);
       },
       (err) => notify(err.code === err.PERMISSION_DENIED

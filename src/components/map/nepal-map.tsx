@@ -16,6 +16,7 @@ import { LayerChips } from './layer-chips';
 import { TrekFinder } from './trek-finder';
 import { MapPhotos } from './map-photos';
 import { showPlaceCard } from './place-card';
+import { pointInNepal } from '@/lib/open-data-extra';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -486,7 +487,6 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           loading={loadingKeys}
           failed={failedKeys}
           actions={[
-            { key: 'photos', label: 'Photos', pressed: photosOn, onClick: () => setPhotosOn((on) => !on) },
             {
               key: 'finder', label: 'Find a trek', pressed: finderOpen,
               onClick: () => {
@@ -495,6 +495,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
                 setFinderOpen((o) => !o);
               },
             },
+            { key: 'photos', label: 'Photos', pressed: photosOn, onClick: () => setPhotosOn((on) => !on) },
           ]}
         />
       )}
@@ -513,7 +514,11 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onTracksChange={onTracksChange}
           notify={notify}
           openSavedId={openSavedId}
-          onLocated={openPlaceCard}
+          onLocated={(at) => {
+            // Only where the card has something to say and can be seen: in Nepal, still in view, and not over a drawing.
+            const map = mapRef.current;
+            if (map && !toolActiveRef.current && pointInNepal(at.lng, at.lat) && map.getBounds().contains([at.lng, at.lat])) openPlaceCard(at);
+          }}
         />
       )}
       {!embed && ready && mapRef.current && mlRef.current && spotlights && spotlights.length > 0 && (

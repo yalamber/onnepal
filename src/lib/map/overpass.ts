@@ -103,10 +103,13 @@ const AMENITY_TYPE: Record<string, EssentialType> = { fuel: 'fuel', bank: 'bank'
  * cash machine carries `atm: true`. Places tagged disused or abandoned are
  * left out, and so are "aerodromes" that are neither named as an airport
  * nor carry an airport code (OpenStreetMap has a few travel agents tagged
- * that way).
+ * that way). An airport mapped twice (as a point and as its outline) is
+ * kept once. "Run by" is kept only when it names someone: not "private"
+ * or "government".
  */
 export function overpassEssentialsToGeoJSON(json: unknown): FeatureCollection<Point> {
   const features: Feature<Point>[] = [];
+  const airports: Array<{ name: string; lat: number; lon: number }> = [];
   for (const el of elementsOf(json)) {
     const center = el.center as { lat?: number; lon?: number } | undefined;
     const lat = typeof el.lat === 'number' ? el.lat : center?.lat;
@@ -120,9 +123,14 @@ export function overpassEssentialsToGeoJSON(json: unknown): FeatureCollection<Po
       const code = tags.iata || tags.icao;
       if (!code && !/air\s?(port|strip|field)|विमानस्थल/i.test(`${n.name ?? ''} ${n.name_ne ?? ''}`)) continue;
       type = 'airport';
+      // The same airport again within about 5 km (its point and its outline): once is enough.
+      const called = (n.name ?? n.name_ne ?? code ?? '').toLowerCase();
+      if (airports.some((a) => a.name === called && Math.abs(a.lat - lat) < 0.05 && Math.abs(a.lon - lon) < 0.05)) continue;
+      airports.push({ name: called, lat, lon });
     }
     if (!type) continue;
-    const operator = (tags.brand ?? tags.operator ?? '').trim().slice(0, 60);
+    const said = (tags.brand ?? tags.operator ?? '').trim().slice(0, 60);
+    const operator = /^(private|public|government|govt\.?|community|ngo|yes|no|unknown)$/i.test(said) ? '' : said;
     features.push({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [lon, lat] },

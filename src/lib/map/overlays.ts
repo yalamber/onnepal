@@ -165,6 +165,9 @@ const ESSENTIAL_NAME: Record<string, string> = {
  * they are dots (there are thousands of banks); up close, icons; closer
  * still, names.
  */
+/** Essentials have a tile archive of their own (see `style.ts`). */
+const ESSENTIAL_TILES = { source: 'essentials', 'source-layer': 'essentials' } as const;
+
 function essential(o: {
   key: OverlayKey; label: string; legend: string; color: string; icon: MapIconId;
   types: string[]; iconImage: unknown; iconsFrom: number; labelsFrom: number;
@@ -174,18 +177,18 @@ function essential(o: {
     key: o.key, label: o.label, group: 'Essentials', color: o.color, icon: o.icon, legend: o.legend,
     layers: [
       {
-        id: `ov-${o.key}-dot`, type: 'circle', ...tiles('essentials'), maxzoom: o.iconsFrom, filter: only,
+        id: `ov-${o.key}-dot`, type: 'circle', ...ESSENTIAL_TILES, maxzoom: o.iconsFrom, filter: only,
         paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 1.6, o.iconsFrom, 3.6], 'circle-color': o.color, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.8 },
       },
       {
-        id: `ov-${o.key}-icon`, type: 'symbol', ...tiles('essentials'), minzoom: o.iconsFrom, filter: only,
+        id: `ov-${o.key}-icon`, type: 'symbol', ...ESSENTIAL_TILES, minzoom: o.iconsFrom, filter: only,
         layout: {
           'icon-image': o.iconImage, 'icon-size': ['interpolate', ['linear'], ['zoom'], o.iconsFrom, 0.65, o.iconsFrom + 4, 1],
           'icon-allow-overlap': true, 'icon-ignore-placement': true,
         },
       },
       {
-        id: `ov-${o.key}-label`, type: 'symbol', ...tiles('essentials'), minzoom: o.labelsFrom, filter: ['all', only, ['has', 'label']],
+        id: `ov-${o.key}-label`, type: 'symbol', ...ESSENTIAL_TILES, minzoom: o.labelsFrom, filter: ['all', only, ['has', 'label']],
         layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9 },
         paint: { 'text-color': o.color, ...HALO },
       },
@@ -196,7 +199,8 @@ function essential(o: {
       const rows: [string, string][] = [];
       const kind = ESSENTIAL_NAME[type];
       if (str(p.name) && kind) rows.push(['Kind', kind]);
-      if (str(p.operator)) rows.push(['Run by', String(p.operator)]);
+      // Only when it names someone: tiles built before the conversion learnt this still say "private".
+      if (str(p.operator) && !/^(private|public|government|govt\.?|community|ngo|yes|no|unknown)$/i.test(String(p.operator))) rows.push(['Run by', String(p.operator)]);
       if (p.atm === true) rows.push(['Cash machine', 'Yes']);
       if (str(p.code)) rows.push(['Airport code', String(p.code)]);
       return {
@@ -219,7 +223,7 @@ const ESSENTIALS: OverlayDef[] = [
   essential({ key: 'police', label: 'Police', color: '#1e3a5f', icon: 'onn-police', types: ['police'], iconImage: 'onn-police', iconsFrom: 10, labelsFrom: 13, legend: `900 offices and posts. ${NOT_COMPLETE}. Emergency: 100` }),
   essential({
     key: 'transport', label: 'Bus parks & airports', color: '#6d28d9', icon: 'onn-bus', types: ['bus', 'airport'],
-    iconImage: ['match', ['get', 'type'], 'airport', 'onn-airport', 'onn-bus'], iconsFrom: 8, labelsFrom: 11, legend: `650+ bus parks and stops, and 51 airports. ${NOT_COMPLETE}`,
+    iconImage: ['match', ['get', 'type'], 'airport', 'onn-airport', 'onn-bus'], iconsFrom: 8, labelsFrom: 11, legend: `650+ bus parks and stops, and airports and airstrips. ${NOT_COMPLETE}`,
   }),
 ];
 

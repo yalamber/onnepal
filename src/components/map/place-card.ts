@@ -2,7 +2,8 @@ import type { Map as MlMap, Popup } from 'maplibre-gl';
 import { nearestPlace } from '@/lib/open-data-extra';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
-import { nearestEssentials, placeCardContent, type NearbyFeature } from '@/lib/map/place-card';
+import { NEAREST_NOTE, nearestEssentials, placeCardContent } from '@/lib/map/place-card';
+import { cellsAround, unpackNearby, type NearbyFeature } from '@/lib/map/nearby';
 import { dayName, daySummary, forecastCell, forecastNote, nepalToday, nowSummary, type PointForecast } from '@/lib/map/point-forecast';
 import { popupNode } from './feature-popup';
 
@@ -29,29 +30,42 @@ function loadForecast(lat: number, lng: number, elevation: number | null): Promi
   return entry.p;
 }
 
-/**
- * The hospitals and everyday essentials in the tiles the map has loaded
- * around the view. Those layers start at zoom 7; further out there are none
- * to find, and the card says nothing about them.
- */
-function loadedNearby(map: MlMap): NearbyFeature[] {
-  const out: NearbyFeature[] = [];
-  const seen = new Set<string>();
-  for (const sourceLayer of ['health', 'essentials']) {
-    let features: ReturnType<MlMap['querySourceFeatures']> = [];
-    try { features = map.querySourceFeatures('overlays', { sourceLayer }); } catch { /* source not ready */ }
-    for (const f of features) {
-      if (f.geometry.type !== 'Point') continue;
-      const [lng, lat] = f.geometry.coordinates as [number, number];
-      const kind = typeof f.properties?.type === 'string' ? f.properties.type : '';
-      // A feature near a tile's edge is in both tiles.
-      const id = `${kind}:${lng.toFixed(5)},${lat.toFixed(5)}`;
-      if (!kind || seen.has(id)) continue;
-      seen.add(id);
-      out.push({ kind, name: typeof f.properties?.name === 'string' ? f.properties.name : null, lat, lng });
-    }
+const NEARBY_BASE = '/map-assets/nearby';
+let nearbyIndex: Promise<Set<string> | null> | null = null;
+const nearbyCells = new Map<string, Promise<NearbyFeature[] | null>>();
+
+function loadCell(id: string): Promise<NearbyFeature[] | null> {
+  let cell = nearbyCells.get(id);
+  if (!cell) {
+    cell = fetch(`${NEARBY_BASE}/${id}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(unpackNearby)
+      .catch(() => { nearbyCells.delete(id); return null; }); // not kept: the next card tries again
+    nearbyCells.set(id, cell);
   }
-  return out;
+  return cell;
+}
+
+/**
+ * Every hospital and everyday essential within reach of a spot, from the
+ * index of nearby places (`src/lib/map/nearby.ts`): the same answer
+ * whatever the map is showing. Null when any part could not be read: a
+ * partial list could call the wrong place the nearest.
+ */
+async function loadNearby(lat: number, lng: number): Promise<NearbyFeature[] | null> {
+  nearbyIndex ??= fetch(`${NEARBY_BASE}/index.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<{ cells?: unknown }>) : Promise.reject(new Error(String(r.status)))))
+    .then((d) => new Set<string>(Array.isArray(d.cells) ? d.cells.filter((c): c is string => typeof c === 'string') : []))
+    .catch(() => { nearbyIndex = null; return null; });
+  const index = await nearbyIndex;
+  if (!index) return null;
+  const parts = await Promise.all(cellsAround(lat, lng).filter((id) => index.has(id)).map(loadCell));
+  const all: NearbyFeature[] = [];
+  for (const part of parts) {
+    if (!part) return null;
+    all.push(...part);
+  }
+  return all;
 }
 
 function addRow(dl: HTMLElement, label: string, value: string, before?: Element | null): HTMLElement {
@@ -66,9 +80,9 @@ function addRow(dl: HTMLElement, label: string, value: string, before?: Element 
 
 /**
  * The card for a clicked spot: where it is, the nearest town, its height,
- * and the forecast for that exact spot, which arrives a moment later. The
- * forecast's rows are laid out before the card is placed, so it does not
- * grow off the map when they fill in. It does not close on a click on the
+ * the forecast for that exact spot and the nearest hospital and everyday
+ * essentials, which arrive a moment later. Their rows are laid out before
+ * the card is placed, so it does not grow off the map when they fill in. It does not close on a click on the
  * map: the map's click handler closes it, so that one click dismisses the
  * card and the next opens another.
  */
@@ -111,23 +125,45 @@ export function showPlaceCard({ map, ml, lngLat, point, notify }: {
   }
   const dropRow = (dd: HTMLElement) => { dd.previousElementSibling?.remove(); dd.remove(); };
 
-  // The nearest hospital, pump, cash machine, pharmacy and police, from what the map has loaded.
+  // Room, too, for the nearest hospital, pump, cash machine, pharmacy and police.
   const nearRows: HTMLElement[] = [];
-  const fillNearest = () => {
-    if (!dl) return;
-    nearRows.splice(0).forEach(dropRow);
-    for (const [label, text] of nearestEssentials({ lat, lng }, loadedNearby(map))) nearRows.push(addRow(dl, label, text, coordinates));
-  };
-  fillNearest();
+  let nearNote: HTMLParagraphElement | null = null;
+  if (dl && inNepal) {
+    for (const label of ['Hospital', 'Petrol pump', 'Cash machine', 'Pharmacy', 'Police']) nearRows.push(addRow(dl, label, '…', coordinates));
+    nearNote = document.createElement('p');
+    nearNote.className = 'nmap-place-note';
+    nearNote.textContent = NEAREST_NOTE;
+    dl.parentNode?.insertBefore(nearNote, (note ?? dl).nextSibling);
+  }
 
   const box = map.getContainer();
   const narrow = box.clientWidth < 640;
+  // Beside the trek finder when it is open, not under it.
+  const finder = box.parentElement?.querySelector('.nmap-finder')?.getBoundingClientRect();
+  const finderEdge = finder ? Math.round(finder.right - box.getBoundingClientRect().left) + 12 : 0;
   const inset = parseFloat(getComputedStyle(box).getPropertyValue('--nmap-inset-bottom')) || 0;
+  // Never taller than the room on the better side of the spot (under the layer buttons, above the
+  // phone's sheet): a long card scrolls inside itself rather than run off the map.
+  const pad = { top: 104, left: narrow ? 12 : Math.max(106, finderEdge), right: 12, bottom: 12 + inset };
+  const above = point.y - pad.top;
+  const below = box.clientHeight - pad.bottom - point.y;
+  node.style.maxHeight = `${Math.max(170, Math.round(Math.max(above, below)) - 44)}px`;
+  node.style.overflowY = 'auto';
+  // On a phone the map is hardly wider than the card, and left to itself the popup hangs off the
+  // side for spots a third of the way in from either edge. So its side is chosen here, and it is
+  // kept to two thirds of the width, at which one of the three positions always fits.
+  const width = narrow ? Math.max(200, Math.min(320, Math.floor(((box.clientWidth - pad.left - pad.right) * 2) / 3))) : 320;
+  const side = point.x - width / 2 >= pad.left && point.x + width / 2 <= box.clientWidth - pad.right ? ''
+    : point.x + width <= box.clientWidth - pad.right ? '-left' : '-right';
   const popup = new ml.Popup({
-    maxWidth: '320px', offset: 8, closeOnClick: false,
+    maxWidth: `${width}px`, offset: 8, closeOnClick: false,
+    ...(narrow ? { anchor: `${above >= below ? 'bottom' : 'top'}${side}` } : {}),
     // Clear of the search box and layer buttons, the tool column, and the phone's bottom sheet.
-    padding: { top: 104, left: narrow ? 12 : 106, right: 12, bottom: 12 + inset },
+    padding: pad,
   } as ConstructorParameters<typeof ml.Popup>[0]).setLngLat([lng, lat]).setDOMContent(node).addTo(map);
+  // Opening moves the keyboard focus to the card's first link, which is at its foot: a card that
+  // scrolls must still open at its top.
+  node.scrollTop = 0;
 
   void (async () => {
     let elevation: number | null = null;
@@ -172,9 +208,19 @@ export function showPlaceCard({ map, ml, lngLat, point, notify }: {
     popup.setOffset(8);
   })();
 
-  // Opened while the map was still fetching this area (after "Locate"): look again once it has.
-  if (!map.areTilesLoaded()) {
-    map.once('idle', () => { if (node.isConnected) { fillNearest(); popup.setOffset(8); } });
+  if (nearRows.length) {
+    void loadNearby(lat, lng).then((features) => {
+      if (!node.isConnected) return;
+      const found = features ? nearestEssentials({ lat, lng }, features) : [];
+      nearRows.forEach((dd, i) => {
+        const row = found[i];
+        if (!row) return dropRow(dd);
+        (dd.previousElementSibling as HTMLElement).textContent = row[0];
+        dd.textContent = row[1];
+      });
+      if (found.length === 0) nearNote?.remove();
+      popup.setOffset(8);
+    });
   }
 
   return popup;

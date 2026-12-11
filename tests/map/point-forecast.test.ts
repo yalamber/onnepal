@@ -165,7 +165,7 @@ describe('quick layer buttons', () => {
     const keys = new Set(OVERLAYS.map((o) => o.key));
     for (const q of QUICK_LAYERS) expect(keys.has(q.key), q.key).toBe(true);
     expect(new Set(QUICK_LAYERS.map((q) => q.key)).size).toBe(QUICK_LAYERS.length);
-    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(['Treks', 'Peaks', 'Hospitals', 'Petrol', 'ATMs', 'Pharmacies', 'Earthquakes', 'Fires', 'Air', 'Weather']);
+    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(['Treks', 'Peaks', 'Hospitals', 'Petrol', 'Banks & ATMs', 'Pharmacies', 'Earthquakes', 'Fires', 'Air', 'Weather']);
   });
 });
 
@@ -192,6 +192,12 @@ describe('nearestEssentials', () => {
   });
   test('a bank stands in when there is no cash machine nearer', () => {
     expect(nearestEssentials(here, [f('bank', 'Nabil Bank', 28.2096, 83.9900)])).toEqual([['Bank', 'Nabil Bank, 430 m E']]);
+  });
+  test('distances read naturally at the joins', () => {
+    const at = (dLat: number) => nearestEssentials(here, [f('fuel', null, here.lat + dLat, here.lng)])[0][1];
+    expect(at(0.008975)).toBe('1.0 km N'); // 998 m: not "1000 m"
+    expect(at(0.0896)).toBe('10 km N'); // 9.96 km: not "10.0 km"
+    expect(at(0.00004)).toBe('10 m N');
   });
   test('nothing loaded, nothing claimed', () => {
     expect(nearestEssentials(here, [])).toEqual([]);
