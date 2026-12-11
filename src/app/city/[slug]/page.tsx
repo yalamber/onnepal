@@ -12,6 +12,7 @@ import { missionsForDiasporaCity } from '@/lib/embassies';
 import { showsWorkerHelp } from '@/lib/mission-contacts';
 import { MissionCard } from '@/components/missions/mission-card';
 import { WorkerHelp } from '@/components/missions/worker-help';
+import { CityBoard } from '@/components/city/city-board';
 import { fetchCityConditions, weatherLabel, quakesNear } from '@/lib/open-data';
 import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
@@ -286,6 +287,19 @@ export default async function CityPage({ params }: Props) {
             {showsWorkerHelp(abroad.country) && (
               <div className="mt-8"><WorkerHelp /></div>
             )}
+          </section>
+        )}
+
+        {abroad && <CityBoard slug={abroad.slug} city={city} />}
+
+        {abroad && voices.length === 0 && (
+          <section>
+            <h2 className="t-eyebrow mb-2">Voices from {city}</h2>
+            <p className="text-[var(--ink-500)] max-w-xl">
+              Nobody has written about life in {city} yet. A story, a guide to the paperwork, what the first month was
+              like: <Link href={`/voices/post/new?city=${encodeURIComponent(city)}`} className="text-[var(--accent)] underline underline-offset-4">write the first one</Link>.
+              It is read before it is published.
+            </p>
           </section>
         )}
 

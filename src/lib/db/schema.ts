@@ -535,6 +535,31 @@ export const trekSuggestions = sqliteTable('trek_suggestions', {
   index('trek_suggestions_status_idx').on(table.status),
 ]));
 
+// Posts by members on the pages for cities abroad. Nothing is public until an admin approves it.
+export const cityPosts = sqliteTable('city_posts', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  city: text('city').notNull(), // slug of a city abroad
+  kind: text('kind').notNull(), // place | event | tip | question | answer
+  parentId: text('parent_id'), // an answer's question
+  title: text('title').notNull().default(''),
+  body: text('body').notNull().default(''),
+  details: text('details'), // JSON: place { category, address?, link? }, event { date, time?, venue?, link? }
+  // The member's display name when they posted: what the post is credited to.
+  creditName: text('credit_name').notNull(),
+  // When they agreed to it being shown publicly under that name (epoch seconds).
+  agreedAt: integer('agreed_at').notNull(),
+  status: text('status').notNull().default('pending'), // pending | approved | rejected
+  createdAt: integer('created_at').notNull(), // epoch seconds
+  reviewedAt: integer('reviewed_at'),
+  reviewedBy: text('reviewed_by'),
+}, (table) => ([
+  index('city_posts_user_idx').on(table.userId),
+  index('city_posts_city_status_idx').on(table.city, table.status),
+  index('city_posts_status_idx').on(table.status),
+  index('city_posts_parent_idx').on(table.parentId),
+]));
+
 // Discussions
 export const discussions = sqliteTable('discussions', {
   id: text('id').primaryKey(),

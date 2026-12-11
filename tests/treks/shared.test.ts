@@ -83,6 +83,8 @@ describe('the credit name is fixed when the trek is sent', () => {
   test('tidied, never empty, never longer than 80 characters, no control characters', () => {
     expect(cleanCreditName('  Asha   Rai ')).toBe('Asha Rai');
     expect(cleanCreditName('Asha\u0000\u0007 Rai')).toBe('Asha Rai');
+    expect(cleanCreditName('Asha\u202E Rai\u2066')).toBe('Asha Rai'); // direction marks would scramble the line it sits in
+    expect(cleanCreditName('\u3164\u3164')).toBe('a member');
     expect(cleanCreditName('x'.repeat(200))).toHaveLength(80);
     expect(cleanCreditName('')).toBe('a member');
     expect(cleanCreditName(null)).toBe('a member');

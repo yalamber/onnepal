@@ -12,7 +12,10 @@ export type NotificationType =
   | 'voice_pending' // admin-only
   | 'trek_approved'
   | 'trek_rejected'
-  | 'trek_pending'; // admin-only
+  | 'trek_pending' // admin-only
+  | 'city_post_approved'
+  | 'city_post_rejected'
+  | 'city_post_pending'; // admin-only
 
 export const ALL_NOTIFICATION_TYPES: NotificationType[] = [
   'voice_approved',
@@ -21,6 +24,9 @@ export const ALL_NOTIFICATION_TYPES: NotificationType[] = [
   'trek_approved',
   'trek_rejected',
   'trek_pending',
+  'city_post_approved',
+  'city_post_rejected',
+  'city_post_pending',
 ];
 
 // Human-readable labels used in the prefs UI and the popover empty-state
@@ -32,11 +38,14 @@ export const NOTIFICATION_LABELS: Record<NotificationType, string> = {
   trek_approved: 'When a trek I shared is published',
   trek_rejected: 'When a trek I shared is not published',
   trek_pending: 'New shared treks to review',
+  city_post_approved: 'When something I posted on a city page is published',
+  city_post_rejected: 'When something I posted on a city page is not published',
+  city_post_pending: 'New city page posts to review',
 };
 
 // Admin-only types — these are inserted into rows for users where is_admin = 1
 // and should be hidden in the prefs UI for non-admins.
-export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending', 'trek_pending'];
+export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending', 'trek_pending', 'city_post_pending'];
 
 export interface NotificationRow {
   id: string;

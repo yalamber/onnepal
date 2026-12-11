@@ -8,6 +8,7 @@ import type { LngLat } from '@/lib/map/geo';
 import { cleanRouteName } from '@/lib/map/saved-routes';
 import { trekSlug } from './facts';
 import { TREK_WARNING } from './files';
+import { stripInvisible } from '@/lib/plain-text';
 
 export const MAX_PENDING_SUGGESTIONS = 5;
 /** Shorter than this is not a trek. */
@@ -38,7 +39,7 @@ export function cleanTrekNote(raw: unknown): string | null {
  */
 export function cleanCreditName(raw: unknown): string {
   if (typeof raw !== 'string') return 'a member';
-  const name = raw.replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80).trim();
+  const name = stripInvisible(raw).replace(/\s+/g, ' ').trim().slice(0, 80).trim();
   return name || 'a member';
 }
 
