@@ -71,10 +71,14 @@ export default {
     // Only GET requests on public listing endpoints are cached.
     // POST/PATCH/DELETE always bypass cache.
     // Exactly the listing, never /api/events/<id>: an admin who has just edited an event must read it
-    // back fresh. And not when the answer depends on the reader: with no ?city= the route falls back
-    // to the reader's own town cookie, and one reader's list must not be served to everyone.
-    const personal = !url.searchParams.has('city') && /(?:^|;\s*)onnepal-city=/.test(request.headers.get('cookie') ?? '');
-    if (request.method === 'GET' && CACHEABLE_API.includes(url.pathname) && !personal) {
+    // back fresh.
+    // With no town in the address the route narrows the list to the reader's own town cookie, so
+    // such a reader is not given the shared copy. "No town" is judged as the route judges it
+    // (resolveCity: an empty or blank ?city= is no town). Whether an answer may be stored is not
+    // decided here at all: that is read from the answer itself, below.
+    const namesTown = (url.searchParams.get('city') ?? '').trim().length > 0;
+    const hasTownCookie = /(?:^|;\s*)onnepal-city=/.test(request.headers.get('cookie') ?? '');
+    if (request.method === 'GET' && CACHEABLE_API.includes(url.pathname) && (namesTown || !hasTownCookie)) {
       const cache = caches.default;
       // Cache key uses URL only — exclude request headers (cookies, auth)
       // so all users share the same cached response for the same query.
@@ -84,6 +88,10 @@ export default {
       if (cached) return cached;
 
       const response = await handler.fetch(request, env, ctx);
+
+      // The route marks an answer that depended on the reader as private. Such an answer is passed
+      // on as it is, never stored and never relabelled public, whatever this file made of the request.
+      if (/private|no-store/i.test(response.headers.get('Cache-Control') ?? '')) return response;
 
       if (response.ok) {
         // Response constructor creates a mutable copy.

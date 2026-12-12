@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
     const res = NextResponse.json({ items, total, page, totalPages: Math.ceil(total / limit) });
     // With no ?city= the list may have been narrowed to the reader's own town (a cookie): that
     // answer is theirs alone. The worker's edge cache makes the same check (worker/index.ts).
-    const personal = !sp.get('city') && !!city;
+    const personal = (sp.get('city') ?? '').trim().length === 0 && !!city;
     res.headers.set('Cache-Control', personal ? 'private, no-store' : 'public, s-maxage=300');
     return res;
   } catch (error) {
