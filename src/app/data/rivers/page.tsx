@@ -10,6 +10,7 @@ import { RiverSpark } from '@/components/data/river-spark';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/rivers' },
   title: 'River Flow in Nepal: 20 Rivers Today and the Week Ahead',
   description: 'Modelled flow on the Koshi, Narayani, Karnali, Bagmati and 16 more of Nepal\'s rivers, against what is usual for the time of year, with a seven-day forecast. From the Copernicus flood model through Open-Meteo; not gauge readings or flood warnings.',
 };

@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${cat.name} in Nepal — Discover Hidden Gems`,
     description: `Explore ${cat.name} across Nepal. Find directions, photos, and tips.`,
+    alternates: { canonical: `https://onnepal.com/places/category/${cat.slug}` },
     openGraph: { title: `${cat.name} in Nepal`, description: `Explore ${cat.name} across Nepal.` },
   };
 }

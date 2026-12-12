@@ -7,6 +7,7 @@ import { TrendBlock } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/economy' },
   title: 'Nepal Economy in Numbers: GDP, Inflation, Remittances',
   description: 'Nepal GDP, growth, inflation, remittances, population, electricity and internet access since 2000, from the World Bank World Development Indicators (CC BY 4.0).',
 };

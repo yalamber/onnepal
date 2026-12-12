@@ -7,6 +7,7 @@ import { MissionCard } from '@/components/missions/mission-card';
 import { WorkerHelp } from '@/components/missions/worker-help';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/embassies' },
   title: 'Nepali Embassies & Consulates Abroad — OnNepal',
   description:
     'Every Embassy of Nepal and Consulate General abroad, with the address, phone, email and office hours most of them publish, read from each mission\'s own site. Plus where Nepali workers abroad can get help.',

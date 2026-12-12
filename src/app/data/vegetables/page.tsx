@@ -8,6 +8,7 @@ import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { HEADLINE_STAPLES, type VegPrice } from '@/lib/open-data';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/vegetables' },
   title: 'Kalimati Vegetable Prices Today (आजको तरकारीको भाउ)',
   description:
     'Today\'s wholesale vegetable and fruit prices at Kalimati market, Kathmandu — tomato, potato, onion and 100+ commodities with min/max/average. Nepal open data.',

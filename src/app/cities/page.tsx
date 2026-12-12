@@ -9,6 +9,7 @@ import { DIASPORA_CITIES } from '@/lib/nepal-cities';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/cities' },
   title: 'Cities — OnNepal',
   description: 'Browse OnNepal by city: local weather and air, events, places and guides for every Nepal city we cover.',
 };

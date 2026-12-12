@@ -8,6 +8,7 @@ import { TrendBlock } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/society' },
   title: 'Nepal in Numbers: Health, Schools, Work and Land Since 2000',
   description: 'Child and maternal deaths, births per woman, literacy, school enrolment, drinking water and sanitation, women in work, migration, forest, energy and carbon dioxide in Nepal since 2000, from the World Bank World Development Indicators (CC BY 4.0).',
 };
