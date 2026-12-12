@@ -17,6 +17,7 @@ import { TrekFinder } from './trek-finder';
 import { MapPhotos } from './map-photos';
 import { showPlaceCard } from './place-card';
 import { pointInNepal } from '@/lib/open-data-extra';
+import { DENSITY_CLASSES, POPULATION_YEAR } from '@/lib/population';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -263,8 +264,10 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         // Every overlay is added once, hidden; toggling only flips visibility.
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         map.addLayer(DISTRICTS_HIT_LAYER);
-        for (const o of OVERLAYS) {
+        // Those that cover the country go on first, so the rest draw over them.
+        for (const o of [...OVERLAYS.filter((x) => x.under), ...OVERLAYS.filter((x) => !x.under)]) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
+          if (o.credit) map.addSource(`credit-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
         }
         // View-only lines: a trek on its own page, or one opened here by link.
@@ -498,6 +501,15 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
             { key: 'photos', label: 'Photos', pressed: photosOn, onClick: () => setPhotosOn((on) => !on) },
           ]}
         />
+      )}
+      {ready && overlays.includes('density') && (
+        // The colours of the density layer, and whose numbers they are, for as long as it is on.
+        <div className="nmap-card nmap-key" role="group" aria-label="People per square kilometre: what the colours mean">
+          <p>People per km², {POPULATION_YEAR} <span>UNFPA projection</span></p>
+          <ul>
+            {DENSITY_CLASSES.map((c) => <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>)}
+          </ul>
+        </div>
       )}
       {!embed && ready && finderOpen && mapRef.current && (
         <TrekFinder map={mapRef.current} onClose={() => setFinderOpen(false)} notify={notify} />

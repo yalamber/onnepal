@@ -117,6 +117,17 @@
 .nmap-photo:hover { border-color: var(--accent); z-index: 2; }
 .nmap-photo:focus-visible { outline: 2px solid var(--ink-900); outline-offset: 2px; z-index: 2; }
 
+/* What the density layer's colours mean: bottom left, above the scale bar. */
+.nmap-key { position: absolute; left: 12px; bottom: calc(40px + var(--nmap-inset-bottom, 0px)); z-index: 3; padding: 8px 10px; max-width: calc(100% - 76px); font-size: 12px; color: var(--ink-700); pointer-events: none; }
+.nmap-key p { font-weight: 600; color: var(--ink-900); }
+.nmap-key p span { font-weight: 400; color: var(--ink-500); }
+.nmap-key ul { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 5px; }
+.nmap-key li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.nmap-key i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(15, 20, 25, 0.18); opacity: 0.8; /* the layer is see-through too */ }
+.nmap:has(.nmap-dock) .nmap-key { display: none; }
+/* The homepage's "Happening now" button sits in the same corner: go above it. */
+.nmap:has(.spot-pill) .nmap-key { bottom: calc(80px + var(--nmap-inset-bottom, 0px)); }
+
 /* The card for a clicked spot. */
 .nmap-place dl { grid-template-columns: auto 1fr; }
 .nmap-place dd { font-variant-numeric: normal; }

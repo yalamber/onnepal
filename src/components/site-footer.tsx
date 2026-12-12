@@ -18,6 +18,7 @@ const COLS = [
       { label: 'Earthquakes', href: '/data/earthquakes' },
       { label: 'Fire hotspots', href: '/data/fires' },
       { label: 'Economy', href: '/data/economy' },
+      { label: 'Population', href: '/data/population' },
       { label: 'For agents (llms.txt)', href: '/llms.txt' },
     ],
   },
