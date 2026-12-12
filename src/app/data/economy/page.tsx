@@ -24,7 +24,8 @@ function IndicatorCard({ ind }: { ind: Indicator }) {
       <TrendBlock
         title={`${ind.label}${c.suffix ? ` · ${c.suffix}` : ''}`}
         unit={c.prefix}
-        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale }))}
+        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale, x: p.year }))}
+        xLabel="Year"
         decimals={c.decimals}
         higherIsWorse={HIGHER_IS_WORSE.has(ind.id)}
       />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getSocietyForPage, type EconomySnapshot } from '@/lib/db/queries/open-data';
-import { INDICATOR_CHART, SOCIETY_GROUPS, formatIndicator, type Indicator } from '@/lib/open-data-extra';
+import { INDICATOR_CHART, SOCIETY_GROUPS, WB_SOCIETY, formatIndicator, withCurrentDefs, type Indicator } from '@/lib/open-data-extra';
 import { TrendBlock } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
@@ -22,7 +22,8 @@ function IndicatorCard({ ind }: { ind: Indicator }) {
       <TrendBlock
         title={`${ind.label}${c.suffix ? ` · ${c.suffix}` : ''}`}
         unit={c.prefix}
-        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale }))}
+        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale, x: p.year }))}
+        xLabel="Year"
         decimals={c.decimals}
         higherIsWorse={ind.better === 'lower'}
         neutral={!ind.better}
@@ -41,7 +42,7 @@ export default async function SocietyPage() {
     console.error('[data/society] failed', e);
     return null as EconomySnapshot | null;
   });
-  const indicators = snap?.indicators ?? [];
+  const indicators = withCurrentDefs(snap?.indicators ?? [], WB_SOCIETY);
   const child = indicators.find((i) => i.id === 'SH.DYN.MORT');
   const then = child?.series[0];
   const latest = child?.series[child.series.length - 1];
@@ -54,7 +55,7 @@ export default async function SocietyPage() {
         <p className="page-hero-sub">
           How life in Nepal has changed since 2000, in the World Bank&rsquo;s development indicators
           {then && latest
-            ? `: in ${then.year}, ${Math.round(then.value)} of every 1,000 children died before the age of five; in ${latest.year}, ${Math.round(latest.value)}.`
+            ? `: at the death rates of ${then.year}, ${Math.round(then.value)} of every 1,000 babies born would have died before the age of five; at those of ${latest.year}, ${Math.round(latest.value)}.`
             : '.'}
         </p>
         <p className="mt-4">
@@ -83,7 +84,7 @@ export default async function SocietyPage() {
         <section>
           <SourceLine
             slug="society"
-            note="Annual figures; several are estimates modelled by UN agencies, and recent years are revised. Green and red mark a change only where the better direction is not in dispute; the rest are left plain. Labels are OnNepal's plain wording; each chart names its WDI series code, and the notes give the World Bank's definition in brief."
+            note="Annual figures; several are estimates modelled by UN agencies, and recent years are revised. Green and red mark a change only where the better direction is not in dispute; the rest are left plain. Labels and notes are OnNepal's plain wording of the World Bank's definitions; each chart names its WDI series code, where the full definition is. Years with no figure are left as gaps in the line, not filled in."
           />
         </section>
       </div>

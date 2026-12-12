@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import {
   pointInNepal, nearestPlace, parseNocFuel, parseNepalWeather, parseWorldBank,
-  parseFirmsCsv, formatIndicator, WEATHER_PLACES, WB_SOCIETY, SOCIETY_GROUPS, INDICATOR_CHART,
+  parseFirmsCsv, formatIndicator, WEATHER_PLACES, WB_SOCIETY, withCurrentDefs, SOCIETY_GROUPS, INDICATOR_CHART,
 } from '@/lib/open-data-extra';
 
 describe('pointInNepal', () => {
@@ -189,6 +189,23 @@ describe('the second World Bank set: health, schools, land', () => {
     }
     // Good and bad are marked only where not in dispute.
     expect(WB_SOCIETY.filter((i) => i.better).map((i) => i.id).sort()).toEqual(['SE.ADT.LITR.ZS', 'SH.DYN.MORT', 'SH.H2O.BASW.ZS', 'SH.STA.BASS.ZS', 'SH.STA.MMRT']);
+  });
+  test('stored series are shown under today\'s wording, and a series no longer listed is dropped', () => {
+    const stored = [
+      { id: 'SH.STA.MMRT', label: 'An old label', unit: 'per-100k' as const, note: 'An old note', series: [{ year: 2023, value: 142 }] },
+      { id: 'ST.INT.ARVL', label: 'Tourist arrivals', unit: 'people' as const, series: [{ year: 2020, value: 230000 }] },
+      { id: 'SH.DYN.MORT', label: 'x', unit: 'per-1000' as const, series: [] },
+    ];
+    const got = withCurrentDefs(stored, WB_SOCIETY);
+    expect(got).toHaveLength(1);
+    expect(got[0]).toMatchObject({ id: 'SH.STA.MMRT', label: 'Women dying in pregnancy or childbirth', group: 'Health', better: 'lower', series: [{ year: 2023, value: 142 }] });
+    expect(got[0].note).toMatch(/within 42 days/);
+  });
+  test('the wording keeps to the World Bank\'s definitions where a plain word would narrow them', () => {
+    const note = (id: string) => WB_SOCIETY.find((i) => i.id === id)!.note;
+    expect(note('SL.TLF.CACT.FE.ZS')).toMatch(/modelled ILO estimate/);
+    expect(note('SM.POP.NETM')).toMatch(/projections for the latest years/);
+    expect(INDICATOR_CHART['per-1000'].suffix).toBe('per 1,000 live births');
   });
   test('the new units read naturally, a net outflow with a true minus', () => {
     expect(formatIndicator('per-1000', 25.1)).toBe('25.1 per 1,000');

@@ -9,6 +9,7 @@ import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/l
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
+import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
@@ -91,7 +92,7 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
     }
     case 'society': {
       const snap = await getSocietyForPage(db, now);
-      return { updatedAt: snap?.fetchedAt ?? null, data: { country: 'NPL', indicators: snap?.indicators ?? [] } };
+      return { updatedAt: snap?.fetchedAt ?? null, data: { country: 'NPL', indicators: withCurrentDefs(snap?.indicators ?? [], WB_SOCIETY) } };
     }
     case 'fires': {
       const [snap, history] = await Promise.all([getFiresForPage(db, now), getHistory(db, 'fires', 365)]);
