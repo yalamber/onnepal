@@ -126,6 +126,14 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Event lists (`getEvents`, `getEventsCount`, a member's profile, site search, the per-city counts) leave out events whose last day has passed (`notOver`, the SQL twin of `eventIsOver`); an event's own page stays up and says it has ended. Do not list events by status alone.
 - `src/lib/festival-places.ts`: the place a festival is widely known for ("a main place to see it", never "the" place). A festival kept everywhere (Dashain, Tihar, the new year) has none. Coordinates are Wikidata's (CC0) with the item id; `npx --yes tsx scripts/check-festival-places.ts` rereads them, and a test checks each against our own town table. Festival pages name the places, link to the map, and put the first in their Event structured data. When `festivals.ts` is redone each April, redo this table with it.
 
+### Public holidays
+
+- `/holidays`, `/holidays.ics`, `/api/holidays` and the red days and "Holiday" tags on the calendar's month pages come from `src/lib/holidays.ts`: the Government's notice for one Bikram Sambat year, clause by clause, with who each holiday is for in the notice's own terms. The source is the Nepal Gazette notice of the Ministry of Home Affairs (a scanned PDF on moha.gov.np, in Nepali): read the scan itself. Secondary lists get details wrong (one had Women's Day as for women only; the notice gives it to everyone).
+- Gregorian dates are worked out from the Nepali ones with the calendar. A test checks every weekday the notice prints, and every Saturday it lists month by month, against `src/lib/calendar/bs.ts`: that checks this table and the calendar's month lengths against an official document at once.
+- Holidays the notice names without a date ("on the day": the two Eids, Bhoto Jatra, Siruwa Pawani, Mohammad Jayanti, Guru Nanak Jayanti) have none here. Do not fill one in from another calendar.
+- "For some" means a day off for that group or place, not a festival only they keep. Say it the notice's way.
+- **Each Falgun** the notice for the next year is published: redo the table from it, then move `HOLIDAYS_YEAR`. Until then the calendar marks holidays only for the year held.
+
 ### Nepali calendar and date converter
 
 - `/calendar` (today and this month), `/calendar/<year>` and `/calendar/<year>/<month>` (e.g. `/calendar/2083/poush`; a month number redirects to the name), `/date-converter` (two plain GET forms; `?bs=2083-09-01`, `?ad=2026-12-16`) and `/api/calendar`. Pure, tested logic in `src/lib/calendar/` (`bs.ts`: month lengths and day arithmetic on calendar dates, never on the machine's clock; `convert.ts`: the converter's answers and errors). UI in `src/components/calendar/`.

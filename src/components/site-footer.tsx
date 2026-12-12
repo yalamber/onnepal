@@ -36,6 +36,7 @@ const COLS = [
       { label: "What's on", href: '/whats-on' },
       { label: 'Festivals', href: '/festivals' },
       { label: 'Nepali calendar', href: '/calendar' },
+      { label: 'Public holidays', href: '/holidays' },
       { label: 'Date converter', href: '/date-converter' },
       { label: 'Land converter', href: '/land-converter' },
       { label: 'Voices', href: '/voices' },
