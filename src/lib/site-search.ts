@@ -100,6 +100,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/map', 'Map of Nepal', 'Terrain, satellite, treks, hospitals, live data and tools', ['naksa', 'satellite', 'gpx']],
   ['/treks', 'Treks of Nepal', 'Every trekking route, with maps and GPX downloads', ['trekking', 'hiking', 'trail']],
   ['/districts', 'Districts', 'All 77 districts by province', ['jilla', 'district list']],
+  ['/districts/compare', 'Compare two districts', 'Any two districts side by side: people, area, what is mapped', ['compare districts', 'district comparison', 'versus', 'vs']],
   ['/festivals', 'Festival calendar', 'Dates and countdowns for Nepal\'s festivals', ['chad parva', 'holiday']],
   ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
   ['/date-converter', 'Date converter', 'Nepali dates to English and back, and age from a date of birth', ['bs to ad', 'ad to bs', 'miti', 'age calculator', 'age', 'umer', 'date of birth']],
