@@ -1,0 +1,7 @@
+/* The hospitals directory: 811 links. Their look lives here, once, not in a class list on every one. */
+.hosp-list { font-size: 15px; line-height: 1.6; }
+.hosp-list > li + li { margin-top: 6px; }
+.hosp-list a { color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-300); text-underline-offset: 4px; }
+.hosp-list a:hover { text-decoration-color: var(--ink-900); }
+.hosp-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hosp-list span { display: block; font-size: 14px; color: var(--ink-500); }

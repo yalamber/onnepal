@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { districtsByProvince } from '@/lib/districts';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE, hospitalLabel, hospitalMapHref, hospitalsIn } from '@/lib/hospitals';
 import { SourceLine } from '@/components/data/source-line';
+import './hospitals.css';
 
 export const metadata: Metadata = {
   title: 'Hospitals in Nepal by District: a Directory with Map Links',
@@ -64,11 +65,12 @@ export default function HospitalsPage() {
                       <Link href={`/district/${d.slug}`} className="hover:underline underline-offset-4">{d.name}</Link>
                       <span className="font-normal text-[var(--ink-500)]"> · {list.length}</span>
                     </h3>
-                    <ul className="text-[15px] leading-6 space-y-1.5">
+                    {/* Plain links, not <Link>: 811 of them would each carry the router's data, and the map is a different kind of page anyway. */}
+                    <ul className="hosp-list">
                       {list.map((h) => (
                         <li key={`${h.name}-${h.lat}-${h.lon}`}>
-                          <Link href={hospitalMapHref(h)} className="text-[var(--ink-900)] underline underline-offset-4 decoration-[var(--ink-300)] hover:decoration-[var(--ink-900)]">{hospitalLabel(h)}</Link>
-                          {h.nameNe && <span className="block text-sm text-[var(--ink-500)] t-deva" lang="ne">{h.nameNe}</span>}
+                          <a href={hospitalMapHref(h)}>{hospitalLabel(h)}</a>
+                          {h.nameNe && <span className="t-deva" lang="ne">{h.nameNe}</span>}
                         </li>
                       ))}
                     </ul>
