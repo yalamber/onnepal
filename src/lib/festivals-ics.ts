@@ -1,17 +1,17 @@
 import type { Festival } from './festivals';
 
-const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-const ymd = (iso: string) => iso.replace(/-/g, '');
+export const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+export const ymd = (iso: string) => iso.replace(/-/g, '');
 
 /** The day after an ISO date, as YYYYMMDD (an all-day event's end is exclusive). */
-function dayAfter(iso: string): string {
+export function dayAfter(iso: string): string {
   const d = new Date(`${iso}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10).replace(/-/g, '');
 }
 
 /** Fold a content line so no physical line exceeds 75 bytes (RFC 5545). */
-function fold(line: string): string[] {
+export function fold(line: string): string[] {
   const enc = new TextEncoder();
   const out: string[] = [];
   let cur = '';

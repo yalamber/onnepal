@@ -120,6 +120,9 @@ describe('whenLabel', () => {
     expect(whenLabel('2026-12-12', '2026-12-10', '2026-12-14')).toBe('On now, until 14 Dec');
     expect(whenLabel('2026-12-12', '2026-12-10', '2026-12-12')).toBe('On now, last day');
     expect(whenLabel('2026-12-12', '2026-12-12', '2026-12-14')).toBe('Starts today, until 14 Dec');
+    // An event abroad is listed one day past Nepal's date: it is not "on now, until yesterday".
+    expect(whenLabel('2026-12-12', '2026-12-11', '2026-12-11')).toBe('Last day 11 Dec, local time');
+    expect(whenLabel('2027-01-01', '2026-12-30', '2026-12-31')).toBe('Last day 31 Dec 2026, local time');
   });
 });
 

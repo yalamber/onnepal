@@ -1,7 +1,25 @@
-import { eq, and, desc, sql, gte } from 'drizzle-orm';
+import { eq, and, sql, notInArray } from 'drizzle-orm';
 import { events, users } from '../schema';
 import type { Database } from '../index';
 import { generateId } from '@/lib/utils';
+import { kathmanduDayIso } from '@/lib/festivals';
+import { NEPAL_TOWN_NAMES } from '@/lib/nepal-cities';
+import { addDays } from '@/lib/whats-on';
+
+/**
+ * An event whose last day has not passed, by Nepal's date. Nobody marks an event "completed", so
+ * lists go by this and not by status alone. One outside the Nepal towns we know (abroad, mostly)
+ * keeps one more day: its evening can be after Nepal's midnight. The same rule as `eventIsOver`.
+ */
+function notOver(today: string) {
+  const yesterday = addDays(today, -1);
+  return sql`(
+    (${events.startDate} >= ${today} OR ${events.endDate} >= ${today})
+    OR ((${events.startDate} >= ${yesterday} OR ${events.endDate} >= ${yesterday})
+        AND (${events.city} IS NULL OR ${notInArray(events.city, NEPAL_TOWN_NAMES)}))
+  )`;
+}
+
 
 interface EventFilters {
   category?: string;
@@ -14,10 +32,12 @@ interface EventFilters {
 
 export async function getEvents(
   db: Database,
-  { category, search, location, city, page, limit }: EventFilters
+  { category, search, location, city, page, limit }: EventFilters,
+  today: string = kathmanduDayIso(new Date()),
 ) {
   const conditions = [
     sql`${events.status} IN ('upcoming', 'ongoing')`,
+    notOver(today),
   ];
 
   if (category) conditions.push(eq(events.category, category));
@@ -92,9 +112,10 @@ export async function getEventsBetween(db: Database, from: string, to: string) {
 
 export async function getEventsCount(
   db: Database,
-  { category, search, location, city }: { category?: string; search?: string; location?: string; city?: string }
+  { category, search, location, city }: { category?: string; search?: string; location?: string; city?: string },
+  today: string = kathmanduDayIso(new Date()),
 ) {
-  const conditions = [sql`${events.status} IN ('upcoming', 'ongoing')`];
+  const conditions = [sql`${events.status} IN ('upcoming', 'ongoing')`, notOver(today)];
   if (category) conditions.push(eq(events.category, category));
   if (search) {
     const pattern = `%${search}%`;

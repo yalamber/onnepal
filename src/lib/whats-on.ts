@@ -103,6 +103,42 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
   return out.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title));
 }
 
+/** True when an event's last day has passed. One abroad, or with no town we can place, gets one more day. */
+export function eventIsOver(
+  e: { startDate: string; endDate: string | null; city: string | null },
+  today: string,
+  townCoords: (name: string) => unknown,
+): boolean {
+  if (!isDate(e.startDate) || !isDate(today)) return false;
+  const end = isDate(e.endDate) && e.endDate >= e.startDate ? e.endDate : e.startDate;
+  const inNepal = !!e.city?.trim() && !!townCoords(e.city.trim());
+  return end < (inNepal ? today : addDays(today, -1));
+}
+
+export interface WhatsOnGroup {
+  key: 'now' | 'week' | 'month' | 'later';
+  title: string;
+  items: WhatsOnEntry[];
+}
+
+/** The list in the order a reader plans by: on now, the next 7 days, the next 30, then the rest. */
+export function groupWhatsOn(entries: readonly WhatsOnEntry[], today: string): WhatsOnGroup[] {
+  const groups: WhatsOnGroup[] = [
+    { key: 'now', title: 'On now', items: [] },
+    { key: 'week', title: 'In the next 7 days', items: [] },
+    { key: 'month', title: 'In the next 30 days', items: [] },
+    { key: 'later', title: 'Coming up', items: [] },
+  ];
+  const yesterday = addDays(today, -1);
+  for (const e of entries) {
+    // The same rule the list is built by: an event we cannot pin (abroad, mostly) gets one more day.
+    if (e.end < (e.kind === 'event' && !e.places.length ? yesterday : today)) continue;
+    const n = daysBetween(today, e.start);
+    groups[n <= 0 ? 0 : n <= 7 ? 1 : n <= 30 ? 2 : 3].items.push(e);
+  }
+  return groups.filter((g) => g.items.length > 0);
+}
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** "30 Dec", with the year when it is not `today`'s. */
@@ -113,6 +149,8 @@ function shortDate(iso: string, today: string): string {
 
 /** "30 Dec, in 18 days", "18 to 20 Dec, in 6 days", "On now, until 14 Dec". */
 export function whenLabel(today: string, start: string, end: string): string {
+  // Kept a day past Nepal's date because it is held abroad, where that day may not be over.
+  if (end < today) return `Last day ${shortDate(end, today)}, local time`;
   if (start <= today) {
     if (end === today) return start === today ? 'Today' : 'On now, last day';
     return `${start === today ? 'Starts today' : 'On now'}, until ${shortDate(end, today)}`;
@@ -160,8 +198,8 @@ export function whatsOnToGeoJSON(envelope: unknown, now: number): FeatureCollect
   const byPlace = new Map<string, { place: WhatsOnPlace; entries: WhatsOnEntry[] }>();
   for (const e of Array.isArray(items) ? items : []) {
     // The list may be a few minutes old (and the map keeps it a while longer): recheck the dates
-    // each time the pins are drawn. An event abroad is given its extra day here too.
-    if (!isEntry(e) || e.end < (e.places.length ? today : addDays(today, -1))) continue;
+    // each time the pins are drawn. (Only what has a place is drawn, so Nepal's day is the right one.)
+    if (!isEntry(e) || e.end < today) continue;
     for (const p of e.places) {
       if (!p || typeof p.name !== 'string' || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
       const key = `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;

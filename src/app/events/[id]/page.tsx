@@ -4,6 +4,9 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getEventById } from '@/lib/db/queries/events';
 import EventDetail from './event-detail';
+import { kathmanduDayIso } from '@/lib/festivals';
+import { nepalTownCoords } from '@/lib/nepal-cities';
+import { eventIsOver } from '@/lib/whats-on';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -29,11 +32,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { id } = await params;
   let initialData = null;
   let missing = false;
+  let ended = false;
   try {
     const db = getDb(getD1Database());
     const item = await getEventById(db, id);
     missing = !item;
     if (item) {
+      ended = item.status !== 'cancelled' && eventIsOver(item, kathmanduDayIso(new Date()), nepalTownCoords);
       initialData = { ...item, createdAt: item.createdAt instanceof Date ? item.createdAt.toISOString() : String(item.createdAt) };
     }
   } catch {}
@@ -56,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <>
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
-      <EventDetail initialData={initialData} />
+      <EventDetail initialData={initialData} ended={ended} />
     </>
   );
 }

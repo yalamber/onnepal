@@ -247,6 +247,9 @@ export function nepalTownCoords(name: string): { name: string; lat: number; lon:
   return at ? { name: town.name, ...at } : null;
 }
 
+/** The names of the Nepal towns we pin, as stored on an event (it is picked from the same list). */
+export const NEPAL_TOWN_NAMES: string[] = NEPAL_CITIES.filter((c) => !DISTRICTS_NOT_TOWNS.has(c.slug) && cityCoords(c.slug)).map((c) => c.name);
+
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */
 const COUNTRY_CURRENCY: Record<string, string> = {
   'Qatar': 'QAR',

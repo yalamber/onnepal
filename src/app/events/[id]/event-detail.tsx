@@ -24,7 +24,7 @@ interface Event {
   status: string; createdAt: string; userName: string | null;
 }
 
-export default function EventDetailPage({ initialData }: { initialData?: Event | null }) {
+export default function EventDetailPage({ initialData, ended = false }: { initialData?: Event | null; ended?: boolean }) {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { isAdmin } = useCurrentUser();
@@ -144,6 +144,11 @@ export default function EventDetailPage({ initialData }: { initialData?: Event |
             )}
 
             <div className="space-y-2 text-sm text-gray-600">
+              {ended && (
+                <p className="rounded-lg bg-gray-100 px-3 py-2 text-gray-700">
+                  This event has ended. <Link href="/whats-on" className="underline underline-offset-4">See what&rsquo;s on now</Link>
+                </p>
+              )}
               <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-gray-400" /> {fmtDate(item.startDate)}{item.endDate && item.endDate !== item.startDate ? ` – ${fmtDate(item.endDate)}` : ''}</p>
               {item.startTime && <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-gray-400" /> {item.startTime}{item.endTime ? ` – ${item.endTime}` : ''}</p>}
               {item.venue && <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-gray-400" /> {item.venue}{item.location ? `, ${item.location}` : ''}</p>}

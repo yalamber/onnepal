@@ -258,7 +258,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
           <a href="/llms.txt">API for developers</a>, <a href="/map-assets/CREDITS.txt">map credits</a>.
         </p>
         <p>
-          <Link href="/festivals">Festivals</Link> · <Link href="/embassies">Embassies</Link> ·{' '}
+ <Link href="/whats-on">What&rsquo;s on</Link> · <Link href="/festivals">Festivals</Link> · <Link href="/embassies">Embassies</Link> ·{' '}
           <Link href="/cities">Cities</Link> · <Link href="/photos">Photos</Link>
         </p>
       </footer>
