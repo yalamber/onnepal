@@ -25,7 +25,7 @@ function findFestival(slug: string): Festival | null {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const f = findFestival(slug);
-  if (!f) return { title: 'Festival — OnNepal' };
+  if (!f) return { title: 'Festival' };
   const dateLabel = new Date(`${f.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return {
     title: `${f.name} (${f.nepaliName}) — date, countdown & events`,

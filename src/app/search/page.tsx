@@ -7,7 +7,7 @@ import SearchClient from './search-client';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://onnepal.com/search' },
-  title: 'Search — OnNepal',
+  title: 'Search',
   description: 'Search OnNepal: districts, towns, treks, datasets, hospitals, festivals, guides, events and places.',
 };
 
