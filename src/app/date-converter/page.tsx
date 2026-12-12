@@ -7,19 +7,20 @@ import {
   adLabel, adToBs, bsLabel, bsLabelNe, firstParam, kathmanduToday, monthPath,
 } from '@/lib/calendar/bs';
 import { FIRST_AD, LAST_AD, convertAd, convertBs, convertBsText, fromToday, type ConversionResult } from '@/lib/calendar/convert';
+import { ageOn, ageWords, readBirth } from '@/lib/calendar/age';
 import '@/components/calendar/calendar.css';
 
 export const metadata: Metadata = {
-  title: 'Nepali Date Converter: BS to AD and AD to BS (मिति परिवर्तन)',
+  title: 'Nepali Date Converter: BS to AD, AD to BS, and Age (मिति परिवर्तन)',
   description:
-    'Convert a date between Nepal’s Bikram Sambat calendar (BS) and the Gregorian calendar (AD), either way, for any day from 2000 to 2090 BS (1943 to 2034 AD). Free, with the weekday and any festival on that day.',
+    'Convert a date between Nepal’s Bikram Sambat calendar (BS) and the Gregorian calendar (AD), either way, for any day from 2000 to 2090 BS (1943 to 2034 AD). Free, with the weekday and any festival on that day. Also works out an age from a date of birth, by the Nepali calendar and the English one.',
   // One address for search engines, whatever date is in the query.
   alternates: { canonical: 'https://onnepal.com/date-converter' },
 };
 
 export const dynamic = 'force-dynamic';
 
-type Query = { ad?: string; bs?: string; y?: string; m?: string; d?: string };
+type Query = { ad?: string; bs?: string; y?: string; m?: string; d?: string; born?: string; bornad?: string; by?: string; bm?: string; bd?: string };
 type RawQuery = Record<keyof Query, string | string[] | undefined>;
 
 function readQuery(q: Query, today: string): ConversionResult {
@@ -49,7 +50,10 @@ const JSON_LD = {
 export default async function DateConverterPage({ searchParams }: { searchParams: Promise<RawQuery> }) {
   const raw = await searchParams;
   // A repeated parameter arrives as a list: take the first.
-  const q: Query = { ad: firstParam(raw.ad), bs: firstParam(raw.bs), y: firstParam(raw.y), m: firstParam(raw.m), d: firstParam(raw.d) };
+  const q: Query = {
+    ad: firstParam(raw.ad), bs: firstParam(raw.bs), y: firstParam(raw.y), m: firstParam(raw.m), d: firstParam(raw.d),
+    born: firstParam(raw.born), bornad: firstParam(raw.bornad), by: firstParam(raw.by), bm: firstParam(raw.bm), bd: firstParam(raw.bd),
+  };
   const today = kathmanduToday(new Date());
   const asked = Boolean(q.ad || q.bs || q.y || q.m || q.d);
   const result = readQuery(q, today);
@@ -65,6 +69,11 @@ export default async function DateConverterPage({ searchParams }: { searchParams
       day: pick(q.d, 1, 32) ?? todayBs.day,
     },
   };
+  // A date of birth asks for an age, in place of a conversion.
+  const birth = readBirth(q);
+  const age = birth?.ok ? ageOn(birth.ad, today) : null;
+  const ageError = birth && !birth.ok ? birth.error : age && !age.ok ? age.error : null;
+  const bornBs = age?.ok ? age.value.born.bs : null;
   const festivals = value ? FESTIVALS.filter((f) => f.date <= value.ad && value.ad <= (f.endDate ?? f.date)) : [];
   const years = Array.from({ length: LAST_TABLE_BS_YEAR - FIRST_BS_YEAR + 1 }, (_, i) => FIRST_BS_YEAR + i);
 
@@ -82,7 +91,31 @@ export default async function DateConverterPage({ searchParams }: { searchParams
 
       <div className="page-shell pb-24">
         <section aria-live="polite" className="mb-10">
-          {value ? (
+          {birth ? (
+            age?.ok ? (
+              <div className="conv-result" id="age">
+                <p className="t-eyebrow mb-3">Age today</p>
+                <p className="conv-big t-display">{ageWords(age.value.bs)}</p>
+                <p className="conv-sub">by the Nepali calendar; by the English calendar, {ageWords(age.value.ad)}.</p>
+                <p className="conv-meta">
+                  Born on a {WEEKDAYS[age.value.born.weekday].en}, {bsLabel(age.value.born.bs)} BS ({adLabel(age.value.born.ad)} AD): {age.value.totalDays.toLocaleString('en-US')} days ago.
+                </p>
+                {age.value.nextBirthday && (
+                  <p className="conv-meta">
+                    {age.value.nextBirthday.inDays === 0 ? 'Today is the birthday by the Nepali calendar: ' : 'Next birthday by the Nepali calendar: '}
+                    {bsLabel(age.value.nextBirthday.bs)} BS, which is {adLabel(age.value.nextBirthday.ad)}
+                    {age.value.nextBirthday.inDays === 0 ? '.' : ` (${fromToday(today, age.value.nextBirthday.ad)}).`}
+                    {age.value.nextBirthday.provisional ? ` The calendar for ${age.value.nextBirthday.bs.year} BS is not published yet, so that day can move by one.` : ''}
+                  </p>
+                )}
+                <p className="conv-meta">
+                  The two calendars&rsquo; months are different lengths, so the two ages can differ by a few days. A form that asks for age by Nepali date wants the first.
+                </p>
+              </div>
+            ) : (
+              <p className="conv-error" role="alert">{ageError}</p>
+            )
+          ) : value ? (
             <div className="conv-result">
               <p className="t-eyebrow mb-3">{asked ? 'Result' : 'Today in Nepal'}</p>
               {result.from === 'ad' ? (
@@ -163,12 +196,52 @@ export default async function DateConverterPage({ searchParams }: { searchParams
           </section>
         </div>
 
+        <section className="conv-card mt-6" id="age-form">
+          <h2>Age from a date of birth (उमेर)</h2>
+          <div className="flex flex-wrap gap-x-10 gap-y-5">
+            <form className="cal-form" method="get" action="/date-converter">
+              <label className="cal-field">
+                Born: year (BS)
+                <select name="by" defaultValue={bornBs?.year ?? pick(q.by, FIRST_BS_YEAR, LAST_TABLE_BS_YEAR) ?? 2050}>
+                  {years.filter((y) => y <= todayBs.year).map((y) => <option key={y} value={y}>{y}</option>)}
+                </select>
+              </label>
+              <label className="cal-field">
+                Month
+                <select name="bm" defaultValue={(bornBs?.month ?? (pick(q.bm, 1, 12) ?? 1) - 1) + 1}>
+                  {BS_MONTHS.map((m, i) => <option key={m.slug} value={i + 1}>{m.en} ({m.ne})</option>)}
+                </select>
+              </label>
+              <label className="cal-field">
+                Day
+                <select name="bd" defaultValue={bornBs?.day ?? pick(q.bd, 1, 32) ?? 1}>
+                  {Array.from({ length: 32 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+                </select>
+              </label>
+              <button type="submit" className="btn btn-primary">Work out age</button>
+            </form>
+            <form className="cal-form" method="get" action="/date-converter">
+              <label className="cal-field">
+                Or born on (AD)
+                <input type="date" name="bornad" defaultValue={age?.ok ? age.value.born.ad : ''} min={FIRST_AD} max={today} required />
+              </label>
+              <button type="submit" className="btn btn-primary">Work out age</button>
+            </form>
+          </div>
+          <p className="conv-meta">
+            For anyone born from {FIRST_BS_YEAR} BS ({adLabel(FIRST_AD)}) on: the calendar&rsquo;s table starts there.
+          </p>
+        </section>
+
         <section className="mt-12 space-y-4">
           <h2 className="t-eyebrow">How it works</h2>
           <p className="cal-note">
             The Nepali year starts in mid-April, so a BS year is 56 years and about eight and a half months ahead of the
             Gregorian one: 2083 BS began on {adLabel('2026-04-14')}. You can link straight to a result,
-            like <Link href="/date-converter?bs=2083-09-01">/date-converter?bs=2083-09-01</Link> or <Link href="/date-converter?ad=2015-04-25">?ad=2015-04-25</Link>.
+            like <Link href="/date-converter?bs=2083-09-01">/date-converter?bs=2083-09-01</Link> or <Link href="/date-converter?ad=2015-04-25">?ad=2015-04-25</Link>,
+            and to an age: <Link href="/date-converter?born=2050-05-15">?born=2050-05-15</Link> (a BS date of birth) or <Link href="/date-converter?bornad=1993-08-30">?bornad=1993-08-30</Link>.
+            An age counts whole years and months from the date of birth and then the days left over; a birthday on a day its month
+            does not have that year (32 Asar, when Asar has 31 days) is kept on the month&rsquo;s last day.
           </p>
           <CalendarNote />
         </section>
