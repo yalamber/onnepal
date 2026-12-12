@@ -8,6 +8,8 @@ import { getGoldHistoryFresh } from '@/lib/db/queries/open-data';
 import type { GoldHistoryPoint } from '@/lib/nepal-data';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
+import { GoldCalculator } from '@/components/data/gold-calculator';
+import { commonWeights } from '@/lib/gold-weight';
 
 export const metadata: Metadata = {
   title: 'Gold & Silver Price in Nepal Today (आजको सुनचाँदीको भाउ)',
@@ -79,6 +81,34 @@ export default async function GoldPage() {
               or see the official rate at{' '}
               <a href="https://www.fenegosida.org" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] underline underline-offset-4">fenegosida.org</a>.
             </p>
+          </section>
+        )}
+
+        {gold && (
+          <section id="by-weight" aria-labelledby="by-weight-title" className="max-w-2xl">
+            <h2 id="by-weight-title" className="t-display mb-4" style={{ fontSize: 24 }}>By weight</h2>
+            <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)] mb-6">
+              <table className="w-full text-sm" style={{ minWidth: 320 }}>
+                <caption className="sr-only">The price of common weights of gold and silver at today&rsquo;s rate</caption>
+                <thead>
+                  <tr className="text-left border-b border-[var(--ink-200)] bg-[var(--paper-2)]">
+                    <th scope="col" className="t-meta font-normal px-4 py-2.5">Weight</th>
+                    <th scope="col" className="t-meta font-normal px-4 py-2.5 text-right">Fine gold (रू)</th>
+                    {gold.silverTola ? <th scope="col" className="t-meta font-normal px-4 py-2.5 text-right">Silver (रू)</th> : null}
+                  </tr>
+                </thead>
+                <tbody style={{ fontVariantNumeric: 'tabular-nums' }}>
+                  {commonWeights(gold.fineGoldTola).map((row, i) => (
+                    <tr key={row.label} className="border-b border-[var(--ink-100)] last:border-b-0">
+                      <th scope="row" className="px-4 py-2.5 text-left font-medium text-[var(--ink-900)]">{row.label}</th>
+                      <td className="px-4 py-2.5 text-right text-[var(--ink-900)]">{fmtNpr(row.rupees)}</td>
+                      {gold.silverTola ? <td className="px-4 py-2.5 text-right text-[var(--ink-700)]">{fmtNpr(commonWeights(gold.silverTola)[i]?.rupees ?? 0)}</td> : null}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <GoldCalculator goldPerTola={gold.fineGoldTola} silverPerTola={gold.silverTola ?? null} />
           </section>
         )}
 
