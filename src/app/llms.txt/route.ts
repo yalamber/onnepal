@@ -23,7 +23,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Fuel prices](https://onnepal.com/data/fuel): Nepal Oil Corporation petrol, diesel, kerosene, LP gas, jet fuel by depot, with Kathmandu revisions
 - [Weather](https://onnepal.com/data/weather): current conditions + 7-day forecast for 17 cities (Open-Meteo)
 - [Fire hotspots](https://onnepal.com/data/fires): satellite fire detections inside Nepal, last 7 days (NASA FIRMS)
-- [River flow](https://onnepal.com/data/rivers): modelled flow today and the week ahead on 20 of Nepal's rivers, against what is usual for the month; a model (Copernicus GloFAS through Open-Meteo, CC BY 4.0), not gauge readings or flood warnings
+- [River flow](https://onnepal.com/data/rivers): modelled flow today and the week ahead on 20 of Nepal's rivers, against what is usual for the time of year; a model (Copernicus GloFAS through Open-Meteo; API data CC BY 4.0), not gauge readings or flood warnings
 - [Economy](https://onnepal.com/data/economy): GDP, growth, inflation, remittances, population, electricity, internet since 2000 (World Bank WDI)
 - [Population](https://onnepal.com/data/population): people, density, age groups and women per 100 men in each of the 77 districts and 7 provinces; a projection for 2023, not census counts (UNFPA COD-PS, CC BY 3.0 IGO)
 - [Treks of Nepal](https://onnepal.com/treks): a page per trekking route (from OpenStreetMap route relations, plus a few traced by OnNepal along OpenStreetMap paths and marked as such) — length, highest point, elevation profile, districts — with GPX and KML files at https://onnepal.com/treks/<slug>.gpx and .kml (ODbL; for planning, not navigation)

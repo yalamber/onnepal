@@ -23,8 +23,10 @@ export function RiverSpark({ days, forecast, usual }: { days: RiverDay[]; foreca
   const upper = forecast.map((d, i): [number, number] => [x(days.length + i), y(d.max)]);
   const lows = Math.min(...days.map((d) => d.flow));
   const highs = Math.max(...days.map((d) => d.flow));
-  const label = `The last ${days.length} days ran between ${formatFlow(lows)} and ${formatFlow(highs)} m³/s`
-    + (forecast.length ? `; the forecast for the next ${forecast.length} days peaks at about ${formatFlow(Math.max(...forecast.map((d) => d.median)))} m³/s.` : '.');
+  const label = `Over the last month it ran between ${formatFlow(lows)} and ${formatFlow(highs)} m³/s`
+    + (forecast.length
+      ? `; the forecast for the next ${forecast.length} days peaks at about ${formatFlow(Math.max(...forecast.map((d) => d.median)))} m³/s, and at ${formatFlow(Math.max(...forecast.map((d) => d.max)))} in the highest of the model's runs.`
+      : '.');
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={label} className="block max-w-full h-auto">
       {usual != null && usual > 0 && (

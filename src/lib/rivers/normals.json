@@ -4,6 +4,8 @@
  "to": 2021,
  "points": {
   "koshi": {
+   "lat": 26.875,
+   "lon": 87.125,
    "months": [
     410,
     428,
@@ -23,6 +25,8 @@
    "highestYear": 2019
   },
   "arun": {
+   "lat": 27.325,
+   "lon": 87.125,
    "months": [
     170,
     194,
@@ -42,6 +46,8 @@
    "highestYear": 2020
   },
   "tamor": {
+   "lat": 26.925,
+   "lon": 87.325,
    "months": [
     51.7,
     49.4,
@@ -61,6 +67,8 @@
    "highestYear": 2021
   },
   "sunkoshi": {
+   "lat": 27.275,
+   "lon": 86.025,
    "months": [
     68.9,
     65.1,
@@ -80,6 +88,8 @@
    "highestYear": 2017
   },
   "dudhkoshi": {
+   "lat": 27.275,
+   "lon": 86.625,
    "months": [
     42.5,
     39.6,
@@ -99,6 +109,8 @@
    "highestYear": 2019
   },
   "tamakoshi": {
+   "lat": 27.625,
+   "lon": 86.025,
    "months": [
     19.2,
     18,
@@ -118,6 +130,8 @@
    "highestYear": 2017
   },
   "narayani": {
+   "lat": 27.725,
+   "lon": 84.375,
    "months": [
     229,
     244,
@@ -137,6 +151,8 @@
    "highestYear": 2017
   },
   "kaligandaki": {
+   "lat": 27.925,
+   "lon": 83.625,
    "months": [
     38,
     45.6,
@@ -156,6 +172,8 @@
    "highestYear": 2021
   },
   "trishuli": {
+   "lat": 27.975,
+   "lon": 85.125,
    "months": [
     17.7,
     14.4,
@@ -175,6 +193,8 @@
    "highestYear": 2009
   },
   "marsyangdi": {
+   "lat": 27.925,
+   "lon": 84.425,
    "months": [
     40.4,
     47.8,
@@ -194,6 +214,8 @@
    "highestYear": 2020
   },
   "budhigandaki": {
+   "lat": 28.025,
+   "lon": 84.775,
    "months": [
     17.4,
     14.8,
@@ -213,6 +235,8 @@
    "highestYear": 2009
   },
   "karnali": {
+   "lat": 28.625,
+   "lon": 81.225,
    "months": [
     319,
     334,
@@ -232,6 +256,8 @@
    "highestYear": 2013
   },
   "bheri": {
+   "lat": 28.775,
+   "lon": 81.325,
    "months": [
     66.8,
     68.2,
@@ -251,6 +277,8 @@
    "highestYear": 2013
   },
   "westseti": {
+   "lat": 29.225,
+   "lon": 80.925,
    "months": [
     61.9,
     62.5,
@@ -270,6 +298,8 @@
    "highestYear": 2013
   },
   "mahakali": {
+   "lat": 28.975,
+   "lon": 80.075,
    "months": [
     170,
     167,
@@ -289,6 +319,8 @@
    "highestYear": 2011
   },
   "bagmati": {
+   "lat": 27.175,
+   "lon": 85.475,
    "months": [
     13.8,
     15.9,
@@ -308,6 +340,8 @@
    "highestYear": 2019
   },
   "kamala": {
+   "lat": 26.925,
+   "lon": 86.175,
    "months": [
     11.1,
     10.6,
@@ -327,6 +361,8 @@
    "highestYear": 2019
   },
   "westrapti": {
+   "lat": 27.975,
+   "lon": 82.125,
    "months": [
     20.1,
     15.6,
@@ -346,6 +382,8 @@
    "highestYear": 2021
   },
   "babai": {
+   "lat": 28.325,
+   "lon": 81.725,
    "months": [
     4.5,
     3.1,
@@ -365,6 +403,8 @@
    "highestYear": 2021
   },
   "tinau": {
+   "lat": 27.675,
+   "lon": 83.425,
    "months": [
     2,
     1.1,

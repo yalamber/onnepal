@@ -46,7 +46,7 @@ export default async function DataCatalogPage() {
     { slug: 'fuel', title: 'Fuel prices', blurb: 'NOC petrol, diesel, kerosene, LPG and jet fuel by depot, with every revision.', fetchedAt: fuel?.fetchedAt },
     { slug: 'weather', title: 'Weather', blurb: 'Now and 7-day forecast for 17 cities, Terai to Khumbu.', fetchedAt: weather?.fetchedAt },
     { slug: 'fires', title: 'Fire hotspots', blurb: 'Satellite-detected fires inside Nepal, last 7 days, mapped.', fetchedAt: fires?.fetchedAt },
-    { slug: 'rivers', title: 'River flow', blurb: 'Modelled flow on 20 rivers, against the usual for the month, and the week ahead.', fetchedAt: rivers?.fetchedAt },
+    { slug: 'rivers', title: 'River flow', blurb: 'Modelled flow on 20 rivers, against the usual for the time of year, and the week ahead.', fetchedAt: rivers?.fetchedAt },
     { slug: 'economy', title: 'Economy', blurb: 'GDP, inflation, remittances, population and more since 2000.', fetchedAt: economy?.fetchedAt },
   ];
 

@@ -4,8 +4,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
   getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage } from '@/lib/db/queries/open-data';
-import { kathmanduDayIso } from '@/lib/festivals';
-import { OFFICIAL_FLOODS, RIVERS_NOTE } from '@/lib/rivers';
+import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/lib/rivers';
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
@@ -90,12 +89,13 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
     }
     case 'rivers': {
       const snap = await getRiversForPage(db, now);
-      const rows = riverRows(snap?.flows, kathmanduDayIso(now));
+      const rows = riverRows(snap?.flows, riverToday(now));
       return {
         updatedAt: snap?.fetchedAt ?? null,
         data: {
-          kind: 'model', note: RIVERS_NOTE, official: OFFICIAL_FLOODS,
-          usual: `"Usual" and "typical year" are the model's own flows at the same spot, ${RIVER_NORMALS.from} to ${RIVER_NORMALS.to}.`,
+          kind: 'model', note: RIVERS_NOTE, official: OFFICIAL_FLOODS, notice: COPERNICUS_NOTICE,
+          days: 'Daily means for the model\'s own days, which are UTC days.',
+          yardsticks: `"Usual" and "typical yearly peak" are the model's own flows at the same cell, ${RIVER_NORMALS.from} to ${RIVER_NORMALS.to}: the usual follows the monthly means; the typical yearly peak is the middle one of those years' highest daily means, so about half of years go higher.`,
           rivers: rows.map(({ point, flow, summary, normal }) => ({
             ...point, date: summary.date, flow: summary.flow, unit: 'm³/s', line: summary.line,
             vsUsual: summary.usual, trend: summary.trend, outlook: summary.outlook,

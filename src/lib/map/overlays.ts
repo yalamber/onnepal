@@ -17,7 +17,7 @@ import { aqiLabel } from '@/lib/nepal-data';
 import { weatherLabel } from '@/lib/open-data';
 import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
-import { formatFlow } from '@/lib/rivers';
+import { dayAndMonth, formatFlow } from '@/lib/rivers';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
@@ -140,9 +140,10 @@ export function riversToGeoJSON(envelope: unknown): FeatureCollection<Point> {
     const usual = (r.vsUsual ?? null) as Props | null;
     return {
       river, river_ne: str(r.riverNe), place: str(r.place), flow, date: str(r.date),
-      flow_label: `${formatFlow(flow)}`,
+      flow_label: formatFlow(flow),
       usual: str(usual?.text), trend: str(r.trend),
-      level: str(look?.level) ?? 'quiet', outlook: str(look?.text),
+      // No yardstick, no level: the dot stays the plain colour and the popup makes no claim.
+      level: str(look?.level), outlook: str(look?.text),
     };
   });
 }
@@ -498,8 +499,8 @@ export const OVERLAYS: OverlayDef[] = [
   },
   {
     key: 'rivers', label: 'River flow', group: 'Live data', color: '#1d6fa5', dataPage: '/data/rivers',
-    legend: 'Modelled flow on 20 rivers, in m³/s, and the week ahead (Copernicus GloFAS). Not gauge readings or flood warnings',
-    live: { slug: 'rivers', credit: 'River flow: <a href="https://open-meteo.com/en/docs/flood-api" target="_blank" rel="noopener">Open-Meteo</a>, Copernicus GloFAS (CC BY 4.0)', toGeoJSON: (e) => riversToGeoJSON(e) },
+    legend: 'Modelled flow on 20 rivers, in m³/s. A dot turns amber when the highest of the week\'s forecasts reaches the stretch\'s typical yearly peak, red when most do. A model, not gauge readings or flood warnings',
+    live: { slug: 'rivers', credit: 'River flow: <a href="https://open-meteo.com/en/docs/flood-api" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0); contains modified Copernicus Emergency Management Service information', toGeoJSON: (e) => riversToGeoJSON(e) },
     layers: [
       {
         id: 'ov-rivers-dot', type: 'circle', source: 'live-rivers',
@@ -509,10 +510,12 @@ export const OVERLAYS: OverlayDef[] = [
           'circle-color': ['match', ['get', 'level'], 'watch', '#b45309', 'high', '#b91c1c', 'very-high', '#7f1d1d', '#1d6fa5'],
           'circle-opacity': 0.92, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5,
         },
+        // Where two rivers meet, the smaller one's dot goes on top of the larger.
+        layout: { 'circle-sort-key': ['-', 0, ['get', 'flow']] },
       },
       {
         id: 'ov-rivers-value', type: 'symbol', source: 'live-rivers',
-        layout: { 'text-field': ['get', 'flow_label'], 'text-font': FONT_MEDIUM, 'text-size': 10.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
+        layout: { 'text-field': ['get', 'flow_label'], 'text-font': FONT_MEDIUM, 'text-size': 10.5, 'symbol-sort-key': ['get', 'flow'] },
         paint: { 'text-color': '#ffffff' },
       },
       {
@@ -525,11 +528,11 @@ export const OVERLAYS: OverlayDef[] = [
     popup: (p) => {
       const rows: [string, string][] = [];
       if (num(p.flow) != null) rows.push(['Flow', `${formatFlow(Number(p.flow))} m³/s${str(p.usual) ? `, ${p.usual}` : ''}`]);
-      if (str(p.trend)) rows.push(['This week', cap(String(p.trend))]);
+      if (str(p.trend)) rows.push(['Past week', cap(String(p.trend))]);
       if (str(p.outlook)) rows.push(['Next 7 days', String(p.outlook)]);
       return {
         title: `${str(p.river) ?? 'River'}${str(p.place) ? ` near ${p.place}` : ''}`,
-        subtitle: `${str(p.river_ne) ? `${p.river_ne} · ` : ''}modelled, not a gauge reading or a flood warning`,
+        subtitle: `${str(p.river_ne) ? `${p.river_ne} · ` : ''}the model${str(p.date) ? ` for ${dayAndMonth(String(p.date))}` : ''}, not a gauge reading or a flood warning`,
         rows,
         link: { href: '/data/rivers', label: 'All rivers' },
       };

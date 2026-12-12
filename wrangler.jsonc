@@ -21,7 +21,7 @@
 	 * Cron: refresh daily-hub caches (news RSS + forex/gold/AQI snapshot)
 	 * every 20 minutes. Handled by `scheduled` in worker/index.ts, which
 	 * calls /api/cron/refresh in-process. The hourly ":10" trigger refreshes
-	 * the heavy datasets (fires, World Bank) in a separate invocation.
+	 * the heavy datasets (fires, World Bank, river flow) in a separate invocation.
 	 */
 	"triggers": {
 		"crons": ["*/20 * * * *", "10 * * * *"]

@@ -6,7 +6,8 @@ import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldH
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
 import { fetchRiverFlows } from '@/lib/rivers/fetch';
-import type { RiverFlow } from '@/lib/rivers';
+import { riverToday, type RiverFlow } from '@/lib/rivers';
+import { spendBudget } from './api-budget';
 import {
   fetchNocFuel, fetchNepalWeather, fetchWorldBank, fetchNepalFires,
   type FuelData, type PlaceWeather, type Indicator, type Hotspot,
@@ -342,7 +343,7 @@ export function getFiresFresh(db: Database, now: Date): Promise<FiresSnapshot | 
 /** Modelled river flows. The model runs once a day; every six hours is plenty. */
 export function getRiversFresh(db: Database, now: Date): Promise<RiversSnapshot | null> {
   return getDatasetFresh(db, 'rivers', 6 * 60 * 60, async () => {
-    const flows = await fetchRiverFlows(kathmanduDayIso(now));
+    const flows = await fetchRiverFlows(riverToday(now));
     return flows ? { flows } : null;
   }, now);
 }
@@ -364,8 +365,18 @@ export async function getFiresForPage(db: Database, now: Date): Promise<FiresSna
   return (await getFiresCached(db)) ?? getFiresFresh(db, now);
 }
 
+/**
+ * The stored flows, however old (the page decides what is too old to show).
+ * Only an empty store asks the service, and then at most twice an hour
+ * across the whole site: the request is twenty rivers' worth of an
+ * allowance shared with the weather, and until the first answer is stored
+ * every visitor would otherwise send one.
+ */
 export async function getRiversForPage(db: Database, now: Date): Promise<RiversSnapshot | null> {
-  return (await getRiversCached(db)) ?? getRiversFresh(db, now);
+  const cached = await getRiversCached(db);
+  if (cached) return cached;
+  const hour = now.toISOString().slice(0, 13);
+  return (await spendBudget(db, `rivers-cold:${hour}`, 2, 2 * 3600)) ? getRiversFresh(db, now) : null;
 }
 
 export async function getEconomyForPage(db: Database, now: Date): Promise<EconomySnapshot | null> {

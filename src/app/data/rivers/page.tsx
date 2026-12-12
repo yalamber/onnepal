@@ -3,8 +3,7 @@ import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getRiversForPage, type RiversSnapshot } from '@/lib/db/queries/open-data';
-import { kathmanduDayIso } from '@/lib/festivals';
-import { OFFICIAL_FLOODS, RIVERS_NOTE, dayAndMonth, formatFlow, monthName } from '@/lib/rivers';
+import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, dayAndMonth, formatFlow, riverToday, trendWords } from '@/lib/rivers';
 import { RIVER_BASINS } from '@/lib/rivers/points';
 import { RIVER_NORMALS, riverRows, type RiverRow } from '@/lib/rivers/rows';
 import { RiverSpark } from '@/components/data/river-spark';
@@ -12,16 +11,16 @@ import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
   title: 'River Flow in Nepal: 20 Rivers Today and the Week Ahead',
-  description: 'Modelled flow on the Koshi, Narayani, Karnali, Bagmati and 16 more of Nepal\'s rivers, against what is usual for the month, with a seven-day forecast. From the Copernicus flood model (CC BY 4.0); not gauge readings or flood warnings.',
+  description: 'Modelled flow on the Koshi, Narayani, Karnali, Bagmati and 16 more of Nepal\'s rivers, against what is usual for the time of year, with a seven-day forecast. From the Copernicus flood model through Open-Meteo; not gauge readings or flood warnings.',
 };
 
 export const revalidate = 1800;
 
-const HIGH = { watch: 'Possible high flow', high: 'High flow forecast', 'very-high': 'Very high flow forecast' } as const;
+const FLAG = { rise: 'A rise in the forecast', watch: 'Possible high flow', high: 'High flow forecast', 'very-high': 'Very high flow forecast' } as const;
 
 function RiverCard({ row }: { row: RiverRow }) {
   const { point, flow, summary, normal } = row;
-  const usual = normal?.months[Number(summary.date.slice(5, 7)) - 1] ?? null;
+  const usual = summary.usual?.usual ?? null;
   const level = summary.outlook?.level;
   const flagged = level && level !== 'quiet';
   return (
@@ -36,17 +35,17 @@ function RiverCard({ row }: { row: RiverRow }) {
         <span className="text-sm text-[var(--ink-500)]">m³/s</span>
       </p>
       <p className="text-sm text-[var(--ink-700)]">
-        {[summary.usual?.text, summary.trend ? (summary.trend === 'steady' ? 'steady over the week' : `${summary.trend} over the week`) : null].filter(Boolean).join(', ') || 'modelled flow today'}
+        {[summary.usual?.text, summary.trend ? trendWords(summary.trend) : null].filter(Boolean).join(', ') || 'modelled flow'}
       </p>
       <div className="mt-3"><RiverSpark days={flow.days} forecast={flow.forecast} usual={usual} /></div>
       {flagged && summary.outlook && (
         <p className="mt-3 rounded-[var(--r-sm)] border border-[var(--ink-900)] px-3 py-2 text-sm text-[var(--ink-900)]">
-          <strong className="font-semibold">{HIGH[level as keyof typeof HIGH]}.</strong> {summary.outlook.text}
+          <strong className="font-semibold">{FLAG[level as keyof typeof FLAG]}.</strong> {summary.outlook.text}
         </p>
       )}
       {usual != null && (
         <p className="t-meta mt-auto pt-3">
-          Usual for {monthName(summary.date)}: {formatFlow(usual)} · typical year&rsquo;s peak: {formatFlow(normal!.yearlyPeak)}
+          Usual now: {formatFlow(usual)} · typical yearly peak: {formatFlow(normal!.yearlyPeak)}
         </p>
       )}
     </li>
@@ -55,7 +54,7 @@ function RiverCard({ row }: { row: RiverRow }) {
 
 export default async function RiversPage() {
   const now = new Date();
-  const today = kathmanduDayIso(now);
+  const today = riverToday(now);
   const db = getDb(getD1Database());
   const snap = await getRiversForPage(db, now).catch((e) => {
     console.error('[data/rivers] failed', e);
@@ -63,6 +62,7 @@ export default async function RiversPage() {
   });
   const rows = riverRows(snap?.flows, today);
   const flagged = rows.filter((r) => r.summary.outlook && r.summary.outlook.level !== 'quiet');
+  const high = flagged.filter((r) => r.summary.outlook!.level !== 'rise');
   const judged = rows.filter((r) => r.summary.outlook).length;
   const asOf = rows[0]?.summary.date;
 
@@ -72,7 +72,7 @@ export default async function RiversPage() {
         <div className="t-eyebrow"><span className="dot" /> Dataset · River flow</div>
         <h1 className="page-hero-title">How the rivers <em>are running.</em></h1>
         <p className="page-hero-sub">
-          Modelled flow on 20 of Nepal&rsquo;s rivers{asOf ? ` for ${dayAndMonth(asOf)}` : ''}, against what is usual for the month, and the week ahead.
+          Modelled flow on 20 of Nepal&rsquo;s rivers{asOf ? ` for ${dayAndMonth(asOf)}` : ''}, against what is usual for the time of year, and the week ahead.
         </p>
       </div>
 
@@ -91,17 +91,24 @@ export default async function RiversPage() {
               {flagged.length === 0 ? (
                 <p className="text-[var(--ink-700)] max-w-3xl">
                   {judged > 0
-                    ? `Nothing out of the ordinary in the forecast for the ${judged === rows.length ? `${rows.length} rivers` : `${judged} rivers it can be judged for`}: none is forecast to come near the highest flow of a typical year.`
+                    ? `On none of the ${judged} rivers does the model's forecast for the next week reach the stretch's typical yearly peak, or twice its usual for the time of year. That is all this says: it is not a statement that a river is safe.`
                     : 'The forecast for each river is drawn below.'}
                 </p>
               ) : (
+                <>
+                <p className="text-[var(--ink-700)] max-w-3xl mb-3">
+                  {high.length > 0
+                    ? `The model's forecast reaches the typical yearly peak, in some or most of its runs, on ${high.length === 1 ? 'one river' : `${high.length} rivers`}. They are listed first.`
+                    : `No river's forecast reaches its typical yearly peak. On ${flagged.length === 1 ? 'one' : flagged.length}, the forecast or the highest of its runs is at least twice the usual for the time of year:`}
+                </p>
                 <ul className="space-y-2 max-w-3xl">
-                  {flagged.map((r) => (
+                  {[...high, ...flagged.filter((r) => !high.includes(r))].map((r) => (
                     <li key={r.point.id} className="text-[var(--ink-900)]">
                       <strong className="font-semibold">{r.point.river} near {r.point.place}:</strong> {r.summary.outlook!.text}
                     </li>
                   ))}
                 </ul>
+                </>
               )}
             </section>
 
@@ -120,7 +127,8 @@ export default async function RiversPage() {
 
             <p className="text-sm text-[var(--ink-500)] max-w-3xl">
               Each line is the last 30 days, then the forecast for the next 7 (dashed, with the highest of the model&rsquo;s runs shaded above it), drawn from zero.
-              The dotted line is the usual for the month. &ldquo;Usual&rdquo; and &ldquo;typical year&rdquo; are the model&rsquo;s own flows at the same spot from {RIVER_NORMALS.from} to {RIVER_NORMALS.to}, not measurements.{' '}
+              The dotted line is the usual for the time of year. &ldquo;Usual&rdquo; and &ldquo;typical yearly peak&rdquo; are the model&rsquo;s own flows at the same spot from {RIVER_NORMALS.from} to {RIVER_NORMALS.to}, not measurements:
+              the usual follows the monthly means, and the typical yearly peak is the middle one of those years&rsquo; highest days, so about half of years go higher. Flows are means for a whole day (the model&rsquo;s days run on UTC); a river&rsquo;s highest moment in a day is higher than its mean.{' '}
               <Link href="/map#o=rivers" className="text-[var(--accent)] underline underline-offset-4">See the rivers on the map</Link>.
             </p>
           </>
@@ -129,7 +137,7 @@ export default async function RiversPage() {
         <section>
           <SourceLine
             slug="rivers"
-            note="Global Flood Awareness System (GloFAS v4) of the Copernicus Emergency Management Service, read through Open-Meteo. One cell of its 5 km grid per river, chosen by OnNepal near the place named; flows are simulated daily means in cubic metres a second."
+            note={`Global Flood Awareness System (GloFAS v4), read through Open-Meteo. One cell of its 5 km grid per river, chosen by OnNepal near the place named; flows are simulated daily means in cubic metres a second. ${COPERNICUS_NOTICE}`}
           />
         </section>
       </div>
