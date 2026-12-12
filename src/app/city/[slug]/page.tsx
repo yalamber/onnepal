@@ -24,6 +24,7 @@ import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
 import { treksNearCity } from '@/lib/treks/near';
 import { SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
+import { districtSlug } from '@/lib/districts/rules';
 import { kathmanduDayIso } from '@/lib/festivals';
 import { CityMap } from '@/components/city/city-map';
 import { Converter } from '@/components/city/converter';
@@ -204,7 +205,7 @@ export default async function CityPage({ params }: Props) {
                 <h2 id="city-facts-h">Where it is</h2>
                 <dl className="city-facts">
                   {facts.municipality && <div><dt>Municipality</dt><dd>{facts.municipality}</dd></div>}
-                  <div><dt>District</dt><dd>{facts.district}</dd></div>
+                  <div><dt>District</dt><dd><Link href={`/district/${districtSlug(facts.district)}`} className="underline underline-offset-4 decoration-[var(--ink-300)]">{facts.district}</Link></dd></div>
                   <div><dt>Province</dt><dd>{facts.province}</dd></div>
                   {facts.elevationM != null && <div><dt>Elevation</dt><dd>{facts.elevationM.toLocaleString('en-US')} m</dd></div>}
                   {sky?.sunrise && sky.sunset && <div><dt>Sunrise and sunset today</dt><dd>{sky.sunrise} · {sky.sunset}</dd></div>}

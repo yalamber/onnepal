@@ -2,6 +2,7 @@ import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, monthPath } from './calendar/bs';
 import { FESTIVALS } from './festivals';
 import { ALL_CITIES } from './nepal-cities';
 import { TREKS } from './treks';
+import { DISTRICTS } from './districts';
 
 export interface SitemapPath {
   path: string;
@@ -13,7 +14,7 @@ const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'eart
 
 /**
  * Every public page whose address is known without the database: the
- * sections, each dataset, each trek, each festival and each city. Sign-in and member
+ * sections, each dataset, each trek, each festival, each city and each district. Sign-in and member
  * pages are deliberately absent.
  */
 export function staticSitemapPaths(): SitemapPath[] {
@@ -26,7 +27,7 @@ export function staticSitemapPaths(): SitemapPath[] {
       changeFrequency: (slug === 'economy' || slug === 'society' || slug === 'population' ? 'monthly' : 'daily') as 'monthly' | 'daily',
       priority: 0.9,
     })),
-    ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities'].map((section) => ({
+    ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities', 'districts'].map((section) => ({
       path: `/${section}`, changeFrequency: 'daily' as const, priority: 0.85,
     })),
     { path: '/events', changeFrequency: 'daily', priority: 0.8 },
@@ -43,5 +44,6 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...TREKS.map((t) => ({ path: `/treks/${t.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
+    ...DISTRICTS.map((d) => ({ path: `/district/${d.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }
