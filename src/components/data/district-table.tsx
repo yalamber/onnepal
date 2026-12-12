@@ -1,6 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { districtSlug } from '@/lib/districts/rules';
 import {
   DENSITY_CLASSES, POPULATION, density, densityClass, formatDensity, roundPeople, share, sortDistricts, womenPer100Men,
   type DistrictSort,
@@ -59,7 +61,7 @@ export function DistrictTable() {
             return (
               <tr key={d.name} className="border-b border-[var(--ink-200)] last:border-0">
                 <th scope="row" className="px-3 py-2.5 text-left font-medium text-[var(--ink-900)]">
-                  {d.name}
+                  <Link href={`/district/${districtSlug(d.name)}`} className="underline underline-offset-4 decoration-[var(--ink-300)] hover:decoration-[var(--ink-900)]">{d.name}</Link>
                   <span className="block font-normal text-xs text-[var(--ink-500)]">{d.province}</span>
                 </th>
                 <td className="px-3 py-2.5 text-right text-[var(--ink-900)]">{roundPeople(d.total)}</td>

@@ -19,6 +19,7 @@ import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
+import { districtSlug } from '@/lib/districts/rules';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
@@ -320,7 +321,8 @@ export const OVERLAYS: OverlayDef[] = [
           ['65 and over', share(d.over65, d.total)],
           ['Women per 100 men', String(womenPer100Men(d))],
         ],
-        link: { href: '/data/population', label: 'All 77 districts' },
+        link: { href: `/district/${districtSlug(d.name)}`, label: `${d.name} district page` },
+        links: [{ href: '/data/population', label: 'All 77 districts' }],
       };
     },
   },

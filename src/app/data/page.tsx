@@ -56,6 +56,7 @@ export default async function DataCatalogPage() {
     { href: '/data/population', title: 'Population by district', blurb: 'People, density and age in all 77 districts: UNFPA’s 2023 projection.' },
     { href: '/festivals', title: 'Festival calendar', blurb: 'BS dates and countdowns for Nepal’s festivals.' },
     { href: '/embassies', title: 'Embassies & consulates', blurb: 'Every Nepali mission abroad, with official links.' },
+    { href: '/districts', title: 'Districts', blurb: 'All 77 districts by province, each with a map, its local levels and its numbers.' },
     { href: '/cities', title: 'Cities', blurb: 'Nepal’s cities and the diaspora hubs we track.' },
   ];
 

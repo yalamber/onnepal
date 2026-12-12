@@ -137,18 +137,21 @@ describe('placeCardContent', () => {
     expect(c.title).toBe('Pokhara Metropolitan City');
     expect(c.subtitle).toBe('Kaski district, Gandaki Province');
     expect(c.rows).toEqual([['Nearest town', 'Pokhara, 3 km'], ['Elevation', '…'], ['Coordinates', '28.20960, 83.98560']]);
-    expect(c.links).toEqual([{ href: '/city/pokhara', label: 'Pokhara page' }]);
+    expect(c.links).toEqual([{ href: '/city/pokhara', label: 'Pokhara page' }, { href: '/district/kaski', label: 'Kaski district' }]);
   });
   test('right in a town, no distance; far from any, no town', () => {
     expect(placeCardContent({ lat: 27.7, lng: 85.3, admin: null, near: { slug: 'kathmandu', name: 'Kathmandu', km: 0 } }).rows[0]).toEqual(['Nearest town', 'Kathmandu']);
     const far = placeCardContent({ lat: 30.1, lng: 82.2, admin: { name: 'Namkha', type: 'Rural Municipality', district: 'Humla', province: 'Karnali' }, near: { slug: 'jumla', name: 'Jumla', km: 210 } });
     expect(far.rows.map((r) => r[0])).toEqual(['Elevation', 'Coordinates']);
-    expect(far.links).toBeUndefined();
+    // No town to link, but the district has a page.
+    expect(far.links).toEqual([{ href: '/district/humla', label: 'Humla district' }]);
+    expect(placeCardContent({ lat: 27.0, lng: 80.0, admin: null, near: null }).links).toBeUndefined(); // outside Nepal: nothing to link
   });
   test('where the local level is not known (zoomed far out, or inside a national park), the district names the spot', () => {
     const c = placeCardContent({ lat: 27.5, lng: 84.4, admin: null, district: { name: 'Chitwan', province: 'Bagmati' }, near: null });
     expect(c.title).toBe('Chitwan district');
     expect(c.subtitle).toBe('Bagmati Province');
+    expect(c.links).toEqual([{ href: '/district/chitwan', label: 'Chitwan district' }]); // another spelling's address leads to the page
   });
   test('a spot in Nepal with nothing under it, and a spot over the border', () => {
     expect(placeCardContent({ lat: 27.7, lng: 85.3, admin: undefined, near: null }).title).toBe('This spot');
