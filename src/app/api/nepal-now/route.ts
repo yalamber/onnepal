@@ -3,7 +3,8 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { bsToday } from '@/lib/bs-date';
-import { getFestivalHint, countdownLabel } from '@/lib/festivals';
+import { getFestivalHint, countdownLabel, kathmanduDayIso } from '@/lib/festivals';
+import { KATHMANDU, sunMoonToday } from '@/lib/sun-moon';
 
 // "Nepal now" — the numbers strip: NRB forex, gold/silver, Kathmandu AQI +
 // temperature, today's Bikram Sambat date, and the festival countdown.
@@ -15,6 +16,7 @@ export async function GET() {
     const db = getDb(getD1Database());
     const snap = await getNumbersFresh(db, now);
     const festival = getFestivalHint(now);
+    const sky = sunMoonToday(kathmanduDayIso(now), KATHMANDU.lat, KATHMANDU.lon);
 
     return NextResponse.json(
       {
@@ -32,6 +34,12 @@ export async function GET() {
               label: countdownLabel(festival),
             }
           : null,
+        // Worked out for Kathmandu (level horizon), not fetched: sunrise and sunset as instants, the moon by Nepal's day.
+        sky: {
+          place: 'Kathmandu', sunrise: sky.sun.sunrise == null ? null : new Date(sky.sun.sunrise).toISOString(), sunset: sky.sun.sunset == null ? null : new Date(sky.sun.sunset).toISOString(),
+          daylightMinutes: sky.sun.daylightMinutes, moon: sky.moon.name, moonLitPercent: sky.moon.litPercent,
+          next: { phase: sky.moon.next.phase, at: new Date(sky.moon.next.at).toISOString() },
+        },
         numbers: snap?.numbers ?? null,
         numbersFetchedAt: snap?.fetchedAt ?? null,
       },

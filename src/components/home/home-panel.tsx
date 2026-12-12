@@ -7,6 +7,8 @@ import { countdownLabel, type FestivalHint } from '@/lib/festivals';
 import { aqiLabel } from '@/lib/nepal-data';
 import { weatherLabel } from '@/lib/open-data';
 import { relativeTime } from '@/lib/db/queries/homepage';
+import { KATHMANDU, SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
+import { kathmanduDayIso } from '@/lib/festivals';
 
 /**
  * The homepage's "Today in Nepal" sheet, beside (or, on phones, over) the
@@ -52,6 +54,18 @@ function Row({ href, label, note, value, valueStyle }: {
   );
 }
 
+/** A row that is only a figure: nothing more to open. */
+function PlainRow({ label, note, noteLang, value }: { label: string; note?: string; noteLang?: string; value: string }) {
+  return (
+    <li>
+      <div className="hp-row hp-row-plain">
+        <span className="hp-label">{label}{note && <span className={noteLang === 'ne' ? 'hp-note t-deva' : 'hp-note'} lang={noteLang}>{note}</span>}</span>
+        <span className="hp-value">{value}</span>
+      </div>
+    </li>
+  );
+}
+
 /** A row that switches a map layer on (a plain hash link the map listens for). */
 function MapRow({ layers, label, note }: { layers: string; label: string; note?: string }) {
   return (
@@ -75,6 +89,8 @@ export function HomePanel({ data }: { data: HomePanelData }) {
   const k = numbers?.kathmandu ?? null;
   const air = k ? aqiLabel(k.aqi) : null;
   const longDate = now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kathmandu' });
+  // Worked out, not fetched: always there.
+  const sky = sunMoonToday(kathmanduDayIso(now), KATHMANDU.lat, KATHMANDU.lon);
   const hasMoney = rates.size > 0 || !!numbers?.gold;
   const hasPrices = !!fuel || veg.length > 0;
 
@@ -162,6 +178,20 @@ export function HomePanel({ data }: { data: HomePanelData }) {
           </ul>
         </section>
       )}
+
+      <section className="hp-section" aria-labelledby="hp-sky">
+        <div className="hp-section-head">
+          <h2 id="hp-sky">Sun and moon</h2>
+          <Link href="/city/kathmandu">Kathmandu</Link>
+        </div>
+        <ul className="hp-rows">
+          {sky.sunrise && sky.sunset && <PlainRow label="Sunrise and sunset" value={`${sky.sunrise} · ${sky.sunset}`} />}
+          {sky.daylight && <PlainRow label="Daylight" value={sky.daylight} />}
+          <PlainRow label="Moon" note={sky.moon.nameNe ?? `${sky.moon.litPercent}% lit`} noteLang={sky.moon.nameNe ? 'ne' : undefined} value={sky.moonName} />
+          <PlainRow label="Next" value={sky.moonNext.charAt(0).toUpperCase() + sky.moonNext.slice(1)} />
+        </ul>
+        <p className="hp-fine">{SUN_NOTE}</p>
+      </section>
 
       <section className="hp-section" aria-labelledby="hp-map">
         <div className="hp-section-head">
