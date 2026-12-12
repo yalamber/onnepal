@@ -129,6 +129,13 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Event lists (`getEvents`, `getEventsCount`, a member's profile, site search, the per-city counts) leave out events whose last day has passed (`notOver`, the SQL twin of `eventIsOver`); an event's own page stays up and says it has ended. Do not list events by status alone.
 - `src/lib/festival-places.ts`: the place a festival is widely known for ("a main place to see it", never "the" place). A festival kept everywhere (Dashain, Tihar, the new year) has none. Coordinates are Wikidata's (CC0) with the item id; `npx --yes tsx scripts/check-festival-places.ts` rereads them, and a test checks each against our own town table. Festival pages name the places, link to the map, and put the first in their Event structured data. When `festivals.ts` is redone each April, redo this table with it.
 
+### Nepal time
+
+- `/time` (the time in Nepal now, and each city abroad against it) and `/time/<slug>` for every city in `DIASPORA_CITIES` (both clocks, the date the difference next changes, good hours to call, an hour-by-hour table). Pure, tested logic in `src/lib/nepal-time.ts`; the regions are in `src/lib/time-cities.ts` (a new country in the diaspora list must be given one: a test says so).
+- Nothing is kept here but the list of cities and their IANA zones: offsets and clock changes come from the runtime's own time-zone database (`Intl`), the same in the worker and the browser. Nepal is UTC+5:45 with no daylight saving; a test holds that for every month.
+- The pages are rendered per request (a clock, and a difference that changes on some days) and `LiveClock` keeps time in the browser from the server's instant. Do not cache them.
+- "A good time to call" is 7 am to 10 pm in both places: our rule of thumb, said as such on the page.
+
 ### Public holidays
 
 - `/holidays`, `/holidays.ics`, `/api/holidays` and the red days and "Holiday" tags on the calendar's month pages come from `src/lib/holidays.ts`: the Government's notice for one Bikram Sambat year, clause by clause, with who each holiday is for in the notice's own terms. The source is the Nepal Gazette notice of the Ministry of Home Affairs (a scanned PDF on moha.gov.np, in Nepali): read the scan itself. Secondary lists get details wrong (one had Women's Day as for women only; the notice gives it to everyone).

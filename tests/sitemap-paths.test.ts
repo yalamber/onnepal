@@ -21,7 +21,7 @@ describe('staticSitemapPaths', () => {
     for (const t of TREKS) expect(paths, t.slug).toContain(`/treks/${t.slug}`);
   });
   test('lists the calendar, the converter and the months of the published year', () => {
-    for (const p of ['/whats-on', '/sights', '/holidays', '/calendar', '/date-converter', '/calendar/2083', '/calendar/2083/baisakh', '/calendar/2083/chaitra', '/calendar/2082/poush']) {
+    for (const p of ['/whats-on', '/sights', '/holidays', '/time', '/time/doha', '/time/sydney', '/calendar', '/date-converter', '/calendar/2083', '/calendar/2083/baisakh', '/calendar/2083/chaitra', '/calendar/2082/poush']) {
       expect(paths, p).toContain(p);
     }
   });

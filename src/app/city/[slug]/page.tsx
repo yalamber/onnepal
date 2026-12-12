@@ -161,10 +161,10 @@ export default async function CityPage({ params }: Props) {
               </Link>
             )}
             {vsNepal && (
-              <div className="nn-chip" title={`Timezone: ${abroad!.tz}`}>
+              <Link href={`/time/${abroad!.slug}`} className="nn-chip" title={`Both clocks, and good hours to call (${abroad!.tz})`}>
                 <span className="nn-chip-label">Time</span>
                 <span className="nn-chip-value">{vsNepal}</span>
-              </div>
+              </Link>
             )}
             {nearbyQuakes.length > 0 && (
               <Link href="/data/earthquakes" className="nn-chip" title={nearbyQuakes[0].place}>
