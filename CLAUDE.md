@@ -132,7 +132,8 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Gregorian dates are worked out from the Nepali ones with the calendar. A test checks every weekday the notice prints, and every Saturday it lists month by month, against `src/lib/calendar/bs.ts`: that checks this table and the calendar's month lengths against an official document at once.
 - Holidays the notice names without a date ("on the day": the two Eids, Bhoto Jatra, Siruwa Pawani, Mohammad Jayanti, Guru Nanak Jayanti) have none here. Do not fill one in from another calendar.
 - "For some" means a day off for that group or place, not a festival only they keep. Say it the notice's way.
-- **Each Falgun** the notice for the next year is published: redo the table from it, then move `HOLIDAYS_YEAR`. Until then the calendar marks holidays only for the year held.
+- Fagu Purnima is a holiday for the whole country on one of two days by district: both entries are `for: 'all'` with an `area` and a shared `group`, so counts and "next holiday" treat it as one day for everyone.
+- The notice for the next year is published late in the year before (2083's was dated 18 Falgun 2082). Redo the table from it then, but move `HOLIDAYS_YEAR` only on 1 Baisakh: until then the old year's last holidays (Holi, Ghode Jatra) are still ahead. The calendar marks holidays only for the year held. The notice also has closing notes (provinces may add up to six holidays; services kept running): the page's source paragraph summarises them, so reread them too.
 
 ### Nepali calendar and date converter
 

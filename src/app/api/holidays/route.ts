@@ -8,12 +8,12 @@ export async function GET() {
   return NextResponse.json({
     year: HOLIDAYS_YEAR,
     source: HOLIDAYS_SOURCE,
-    note: 'The holidays the Government of Nepal set for government offices and public bodies. `for` says who gets the day off; `who` gives it in the notice’s terms when it is not everyone. `start` and `end` are Gregorian dates worked out from the Nepali date. `undated` are holidays the notice names without a date. `observances` are marked nationally with offices open and are not holidays. Saturday is the weekly day off.',
+    note: 'The holidays the Government of Nepal set for government offices and public bodies. `for` says who gets the day off; `who` gives it in the notice’s terms where it states them, or names the districts for a holiday that falls on different days by district (`area`). `start` and `end` are Gregorian dates worked out from the Nepali date. `undated` are holidays the notice names without a date. `observances` are marked nationally with offices open and are not holidays. Saturday is the weekly day off. A province can declare up to six more holidays a year, which are not listed.',
     holidays: datedHolidays().map((h) => ({
       id: h.id, name: h.name, nameNe: h.ne,
       bs: `${HOLIDAYS_YEAR}-${pad(h.month + 1)}-${pad(h.day)}`, bsMonth: BS_MONTHS[h.month].en,
       start: h.start, end: h.end, days: h.days ?? 1,
-      for: h.for, forLabel: FOR_LABEL[h.for], ...(h.who ? { who: h.who } : {}), ...(h.note ? { note: h.note } : {}),
+      for: h.for, forLabel: FOR_LABEL[h.for], ...(h.who ? { who: h.who } : {}), ...(h.area ? { area: h.area } : {}), ...(h.note ? { note: h.note } : {}),
       clause: h.clause,
     })),
     undated: undatedHolidays().map((h) => ({ id: h.id, name: h.name, nameNe: h.ne, for: h.for, forLabel: FOR_LABEL[h.for], ...(h.who ? { who: h.who } : {}), clause: h.clause })),

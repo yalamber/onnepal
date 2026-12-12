@@ -107,6 +107,8 @@ export function MonthView({ year, month, today }: { year: number; month: number;
                 const fests = festivals.get(cell.ad) ?? [];
                 const off = holidays.get(cell.ad) ?? [];
                 const offForAll = off.some((h) => h.for === 'all');
+                // The one the tag and the spoken text name: a holiday for everyone before one for some.
+                const mark = off.find((h) => h.for === 'all') ?? off[0];
                 // A holiday for everyone is a red day, like a Saturday.
                 const cls = [cell.weekday === 6 || offForAll ? 'cal-sat' : '', isToday ? 'cal-today' : ''].filter(Boolean).join(' ') || undefined;
                 return (
@@ -116,16 +118,16 @@ export function MonthView({ year, month, today }: { year: number; month: number;
                       {/* Read out in full; the short visible date drops its month on a phone. */}
                       <span className="sr-only">
                         {bsLabel({ year, month, day: cell.day })}, {WEEKDAYS[cell.weekday].en}, {adLabel(cell.ad)}
-                        {off.length > 0 && `, ${offForAll ? 'public holiday' : 'holiday for some'}`}
+                        {mark && `, ${offForAll ? 'public holiday' : 'holiday for some'}${mark.area ? ` in ${mark.area}` : ''}: ${mark.name}`}
                       </span>
                       <time className="cal-ad" dateTime={cell.ad} aria-hidden="true">
                         <span className="cal-ad-month">{AD_MONTH[m - 1]} </span>{d}
                       </time>
                     </div>
                     {isToday && <span className="cal-today-tag">Today</span>}
-                    {off.length > 0 && (
-                      <Link className={offForAll ? 'cal-off' : 'cal-off cal-off-some'} href={`/holidays#${off[0].id}`} aria-hidden="true" tabIndex={-1}>
-                        {offForAll ? 'Holiday' : 'Holiday for some'}
+                    {mark && (
+                      <Link className={offForAll ? 'cal-off' : 'cal-off cal-off-some'} href={`/holidays#${mark.id}`} aria-hidden="true" tabIndex={-1}>
+                        {offForAll ? (mark.area ? `Holiday: ${mark.area.replace(/^the /, '')}` : 'Holiday') : 'Holiday for some'}
                       </Link>
                     )}
                     {fests.map((f) => (
@@ -139,7 +141,7 @@ export function MonthView({ year, month, today }: { year: number; month: number;
         </tbody>
       </table>
       <p className="t-meta mt-3">
-        Saturday, in red, is the weekly day off in Nepal{year === HOLIDAYS_YEAR ? '; so are public holidays for everyone' : ''}. Small numbers are the Gregorian date.
+        {year === HOLIDAYS_YEAR ? 'Saturdays (the weekly day off) and public holidays for everyone are in red.' : 'Saturday, in red, is the weekly day off in Nepal.'} Small numbers are the Gregorian date.
       </p>
 
       {monthHolidays.length > 0 && (
@@ -155,7 +157,7 @@ export function MonthView({ year, month, today }: { year: number; month: number;
                 <li key={h.id}>
                   <span className="cal-list-date">{a === b ? a : `${a}–${b}`} {BS_MONTHS[month].en} · {adRange(from, to)}</span>
                   <Link href={`/holidays#${h.id}`}>{h.name}</Link>
-                  <span className="text-[var(--ink-500)]">{h.for === 'all' ? 'For everyone' : `For: ${h.who}`}</span>
+                  <span className="text-[var(--ink-500)]">{h.for !== 'all' ? `For: ${h.who}` : h.area ? `For everyone in ${h.area}` : 'For everyone'}</span>
                 </li>
               );
             })}
