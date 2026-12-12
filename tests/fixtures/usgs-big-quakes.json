@@ -1,0 +1,152 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "us20002ek5",
+   "properties": {
+    "mag": 6.3,
+    "place": "42 km SSE of Kod?ri??, Nepal",
+    "time": 1431416214490,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002ek5",
+    "magType": "mww",
+    "type": "earthquake",
+    "net": "us"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.1617,
+     27.625,
+     15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "us20002926",
+   "properties": {
+    "mag": 7.8,
+    "place": "67 km NNE of Bharatpur, Nepal",
+    "time": 1429942285950,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us20002926",
+    "magType": "mww",
+    "type": "earthquake",
+    "net": "us"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.7314,
+     28.2305,
+     8.22
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "usp000j88b",
+   "properties": {
+    "mag": 6.9,
+    "place": "43 km NW of Mangan, India",
+    "time": 1316349651830,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000j88b",
+    "magType": "mww",
+    "type": "earthquake",
+    "net": "us"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.155,
+     27.73,
+     50
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "usp0003k6t",
+   "properties": {
+    "mag": 6.9,
+    "place": "9 km WSW of Triyuga, Nepal",
+    "time": 588121749560,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp0003k6t",
+    "magType": "mw",
+    "type": "earthquake",
+    "net": "us"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.616,
+     26.755,
+     57.4
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "iscgem885333",
+   "properties": {
+    "mag": 6.3,
+    "place": "142 km NNW of Saga, China",
+    "time": -352732406260,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem885333",
+    "magType": "mw",
+    "type": "earthquake",
+    "net": "iscgem"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     84.553,
+     30.472,
+     15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "iscgem903650",
+   "properties": {
+    "mag": 6.87,
+    "place": "28 km WNW of B?glung, Nepal",
+    "time": -1060278045200,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem903650",
+    "magType": "mw",
+    "type": "earthquake",
+    "net": "iscgem"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     83.32,
+     28.378,
+     15
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "iscgem904745",
+   "properties": {
+    "mag": 8,
+    "place": "1934 Bihar-Nepal Earthquake",
+    "time": -1134832594180,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem904745",
+    "magType": "mw",
+    "type": "earthquake",
+    "net": "iscgem"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.941,
+     27.275,
+     15
+    ]
+   }
+  }
+ ]
+}

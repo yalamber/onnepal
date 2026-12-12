@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
-import { getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getBigQuakesForPage, getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { BIG_QUAKES_NOTE, ISC_GEM, quakeDate, quakeTitle } from '@/lib/big-quakes';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
-  title: 'Recent Earthquakes in Nepal (भूकम्प)',
-  description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, from the USGS public-domain feed. Nepal open data.',
+  title: 'Earthquakes in Nepal: Recent, and the Large Ones Since 1900 (भूकम्प)',
+  description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, and every one of magnitude 6 or more since 1900, from 1934 to 2015 and after. USGS and ISC-GEM catalogues. Nepal open data.',
 };
 
 export const revalidate = 300;
@@ -37,6 +38,9 @@ export default async function EarthquakesPage() {
     return null as QuakesSnapshot | null;
   });
   const quakes = snap?.quakes ?? [];
+  const big = (await getBigQuakesForPage(db, now).catch(() => null))?.quakes ?? [];
+  // Newest first for reading down the century; the list arrives largest first.
+  const byDate = [...big].sort((a, b) => b.timeMs - a.timeMs);
   const largest = quakes.reduce<(typeof quakes)[number] | null>((m, q) => (!m || q.mag > m.mag ? q : m), null);
 
   return (
@@ -50,6 +54,9 @@ export default async function EarthquakesPage() {
         </p>
         <p className="mt-4">
           <Link href="/map#o=provinces,quakes" className="t-meta underline underline-offset-4 text-[var(--accent)]">View on the map →</Link>
+          {big.length > 0 && (
+            <a href="#big-quakes" className="t-meta underline underline-offset-4 text-[var(--accent)] ml-5">The large ones since 1900 ↓</a>
+          )}
         </p>
       </div>
 
@@ -98,6 +105,49 @@ export default async function EarthquakesPage() {
           )}
           <SourceLine slug="earthquakes" note="Magnitudes are revised as USGS reviews events — each entry links to its event page." />
         </section>
+
+        {big.length > 0 && (
+          <section aria-labelledby="big-quakes" className="max-w-3xl">
+            <h2 id="big-quakes" className="t-display" style={{ fontSize: 26 }}>The large ones since 1900</h2>
+            <p className="text-[var(--ink-700)] mt-2">
+              {big.length} earthquakes of magnitude 6 or more in and around Nepal. The largest: <strong>M{big[0].mag.toFixed(1)}</strong>, the {quakeTitle(big[0])} of {quakeDate(big[0].timeMs)}.
+              {' '}<Link href="/map#o=provinces,bigquakes" className="text-[var(--accent)] underline underline-offset-4">See them on the map</Link>.
+            </p>
+            <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)] mt-5" role="region" aria-label="Large earthquakes since 1900" tabIndex={0}>
+              <table className="w-full text-sm" style={{ minWidth: 520 }}>
+                <thead>
+                  <tr className="text-left border-b border-[var(--ink-200)] bg-[var(--paper-2)]">
+                    <th scope="col" className="t-meta font-normal px-3 py-2.5">Date</th>
+                    <th scope="col" className="t-meta font-normal px-3 py-2.5 text-right">Magnitude</th>
+                    <th scope="col" className="t-meta font-normal px-3 py-2.5">Earthquake</th>
+                    <th scope="col" className="t-meta font-normal px-3 py-2.5 text-right">Depth</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byDate.map((q) => (
+                    <tr key={q.id} className="border-b border-[var(--ink-200)] last:border-0 align-top">
+                      <td className="px-3 py-2.5 whitespace-nowrap text-[var(--ink-700)]">{quakeDate(q.timeMs)}</td>
+                      <td className="px-3 py-2.5 text-right font-semibold text-[var(--ink-900)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{q.mag.toFixed(1)}</td>
+                      <th scope="row" className="px-3 py-2.5 text-left font-normal">
+                        <a href={q.url} target="_blank" rel="noopener noreferrer" className="text-[var(--ink-900)] underline underline-offset-4 decoration-[var(--ink-300)] hover:decoration-[var(--ink-900)]">{quakeTitle(q)}</a>
+                        {q.name && <span className="block text-xs text-[var(--ink-500)]">{q.place}</span>}
+                        {q.source === 'isc-gem' && <span className="block text-xs text-[var(--ink-500)]">ISC-GEM catalogue</span>}
+                      </th>
+                      <td className="px-3 py-2.5 text-right whitespace-nowrap text-[var(--ink-700)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{q.depthKm == null ? '' : `${Math.round(q.depthKm)} km`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="t-meta mt-3">
+              {BIG_QUAKES_NOTE} Source:{' '}
+              <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">USGS earthquake catalogue</a> (public domain); events before 1973 are from the{' '}
+              <a href={ISC_GEM.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.name}</a>,{' '}
+              <a href={ISC_GEM.licenseUrl} target="_blank" rel="license noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.license}</a>, and this list is offered on the same terms.
+              Names are those in general use, added by OnNepal; everything else is as catalogued. JSON: <a href="/api/data/earthquakes" className="underline underline-offset-4">/api/data/earthquakes</a> (<code>largest</code>).
+            </p>
+          </section>
+        )}
 
         <section className="rounded-[var(--r-lg)] border border-[var(--ink-200)] p-8 max-w-2xl">
           <h2 className="t-display" style={{ fontSize: 20 }}>Felt one?</h2>

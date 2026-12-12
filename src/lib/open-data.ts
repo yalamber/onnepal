@@ -19,6 +19,8 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; OnNepalBot/1.0; +https://on
 
 // ---- Shared source registry (used by dataset pages and /api/data) ---------
 
+import { bigQuakesUrl, parseBigQuakes, type BigQuake } from './big-quakes';
+
 export interface DatasetSource {
   name: string;
   url: string;
@@ -323,6 +325,24 @@ export function weatherLabel(code: number): string {
   if (code <= 82) return 'Showers';
   if (code <= 86) return 'Snow showers';
   return 'Thunderstorm';
+}
+
+/**
+ * Magnitude 6 and above since 1900 in the same box: about twenty events,
+ * one small request. Null on failure, so a stored list is never replaced by
+ * an empty one.
+ */
+export async function fetchNepalBigQuakes(): Promise<BigQuake[] | null> {
+  try {
+    const res = await fetch(bigQuakesUrl(), withTimeout());
+    if (!res.ok) throw new Error(`usgs ${res.status}`);
+    const quakes = parseBigQuakes(await res.json());
+    // The catalogue has held at least 20 of these for years: fewer is a broken answer.
+    return quakes.length >= 15 ? quakes : null;
+  } catch (err) {
+    console.error('[open-data] large quakes failed', err instanceof Error ? err.message : err);
+    return null;
+  }
 }
 
 /** Nepal + margin bounding box, matching the spec. */
