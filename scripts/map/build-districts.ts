@@ -95,12 +95,12 @@ function main() {
     const localLevels = locals
       .filter((l) => (l.properties as { district?: string }).district === name)
       .map((l) => l.properties as { name: string; type: string })
-      // National parks and reserves sit in the same file as local levels: they are listed under protected areas.
-      .filter((l) => LOCAL_LEVEL_TYPES.includes(l.type as (typeof LOCAL_LEVEL_TYPES)[number]))
       .map((l) => ({ name: l.name, type: l.type }))
       // Two local levels (Bansagadhi, Binayee Tribeni) are drawn in two pieces: listed once.
       .filter((l, i, list) => list.findIndex((o) => o.name === l.name && o.type === l.type) === i)
       .sort((a, b) => typeRank(a.type) - typeRank(b.type) || a.name.localeCompare(b.name));
+    const odd = localLevels.find((l) => !LOCAL_LEVEL_TYPES.includes(l.type as (typeof LOCAL_LEVEL_TYPES)[number]));
+    if (odd) throw new Error(`${name}: ${odd.name} is a "${odd.type}", not one of the four kinds of local level`);
     if (localLevels.length === 0) throw new Error(`${name} has no local levels: the names in the two boundary files do not match`);
 
     const inBox = (at: LngLat) => at[0] >= bbox[0] && at[0] <= bbox[2] && at[1] >= bbox[1] && at[1] <= bbox[3];

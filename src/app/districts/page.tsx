@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { districtsByProvince } from '@/lib/districts';
+import { ALSO_WRITTEN, districtsByProvince } from '@/lib/districts';
 import { POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople } from '@/lib/population';
 
 export const metadata: Metadata = {
@@ -38,12 +38,12 @@ export default function DistrictsPage() {
                   <li key={d.slug}>
                     <Link href={`/district/${d.slug}`} className="flex items-baseline justify-between gap-4 h-full px-4 py-3 rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors">
                       <span>
-                        <span className="block font-medium text-[var(--ink-900)]">{d.name}</span>
+                        <span className="block font-medium text-[var(--ink-900)]">{d.name}{ALSO_WRITTEN[d.slug] ? <span className="font-normal text-[var(--ink-500)]"> ({ALSO_WRITTEN[d.slug][0]})</span> : null}</span>
                         <span className="block text-sm text-[var(--ink-500)]">{d.localLevels.length} local levels</span>
                       </span>
                       {p && (
                         <span className="text-right text-sm text-[var(--ink-700)] shrink-0" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          <span className="block">{roundPeople(p.total)}</span>
+                          <span className="block">{roundPeople(p.total)} people</span>
                           <span className="block text-[var(--ink-500)]">{formatDensity(density(p))} per km²</span>
                         </span>
                       )}

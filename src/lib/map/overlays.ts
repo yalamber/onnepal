@@ -293,11 +293,7 @@ export const OVERLAYS: OverlayDef[] = [
       adminLabel('ov-districts-label', 'district', 7, 11.5, 12, '#3b4350'),
     ],
     clickLayers: [],
-    popup: (p) => ({
-      title: `${str(p.name) ?? 'District'} District`,
-      rows: str(p.province) ? [['Province', String(p.province)]] : [],
-      ...(str(p.name) ? { link: { href: `/district/${districtSlug(String(p.name))}`, label: `${p.name} district page` } } : {}),
-    }),
+    popup: (p) => ({ title: `${str(p.name) ?? 'District'} District`, rows: str(p.province) ? [['Province', String(p.province)]] : [] }),
   },
   {
     // The districts coloured by how many people live in each square kilometre. The numbers are

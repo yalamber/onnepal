@@ -8,6 +8,7 @@ import type { OverlayKey } from './hash';
 import type { PopupContent } from './overlays';
 import { pointInNepal } from '@/lib/open-data-extra';
 import { NEARBY_REACH_KM, type NearbyFeature } from './nearby';
+import { districtSlug } from '@/lib/districts/rules';
 
 export type { NearbyFeature };
 /** Said under the "nearest" rows: where they come from and what they are not. */
@@ -43,7 +44,12 @@ export function placeCardContent({ lat, lng, admin, district: districtUnder, nea
     title: name ? `${name}${type ? ` ${type}` : ''}` : district ? `${district} district` : inNepal ? 'This spot' : 'Outside Nepal',
     ...(where ? { subtitle: where } : {}),
     rows,
-    ...(town ? { links: [{ href: `/city/${town.slug}`, label: `${town.name} page` }] } : {}),
+    ...(town || district ? {
+      links: [
+        ...(town ? [{ href: `/city/${town.slug}`, label: `${town.name} page` }] : []),
+        ...(district ? [{ href: `/district/${districtSlug(district)}`, label: `${district} district` }] : []),
+      ],
+    } : {}),
   };
 }
 

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { DISTRICTS, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
-import { AREA_NOTE, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
+import { notFound, redirect } from 'next/navigation';
+import { ALSO_WRITTEN, DISTRICTS, DISTRICTS_BUILT, canonicalDistrictSlug, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
+import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 import { DistrictMap } from '@/components/district/district-map';
 import '@/components/map/map.css';
 import '../../city/city.css';
@@ -11,28 +11,38 @@ interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const d = districtBySlug(slug);
+  const d = districtBySlug(canonicalDistrictSlug(slug, SLUGS) ?? '');
   if (!d) return { title: 'District not found', robots: { index: false } };
-  const title = `${d.name} District, ${d.province} Province: map, local levels and numbers`;
-  const description = `${d.name} district in ${d.province} Province, Nepal: a map, its ${d.localLevels.length} local levels (${localLevelSummary(d.localLevels)}), people and density, hospitals and other places mapped in it, and its treks.`;
-  return { title, description, alternates: { canonical: `https://onnepal.com/district/${slug}` } };
+  const other = ALSO_WRITTEN[d.slug];
+  const title = `${d.name}${other ? ` (${other[0]})` : ''} District, ${d.province} Province: map, local levels and numbers`;
+  const description = `${d.name} district${other ? `, also written ${other.join(' or ')},` : ''} in ${d.province} Province, Nepal: a map, its ${d.localLevels.length} local levels (${localLevelSummary(d.localLevels)}), people and density, and the health facilities and other places mapped in it${districtTreks(d.name).length > 0 ? ', with the treks that pass through' : ''}.`;
+  return { title, description, alternates: { canonical: `https://onnepal.com/district/${d.slug}` } };
 }
+
+const SLUGS = DISTRICTS.map((d) => d.slug);
 
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
 export default async function DistrictPage({ params }: Props) {
   const { slug } = await params;
-  const d = districtBySlug(slug);
+  // /district/Kaski and /district/chitwan lead to the page; anything else is not a district.
+  const canonical = canonicalDistrictSlug(slug, SLUGS);
+  if (!canonical) notFound();
+  if (canonical !== slug) redirect(`/district/${canonical}`);
+  const d = districtBySlug(canonical);
   if (!d) notFound();
+  const other = ALSO_WRITTEN[d.slug];
   const people = districtPopulation(d.name);
   const treks = districtTreks(d.name);
   const towns = districtTowns(d.name);
   const neighbours = DISTRICTS.filter((o) => o.province === d.province && o.slug !== d.slug);
+  const builtOn = new Date(`${DISTRICTS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const m = d.mapped;
   // Only what has been mapped is listed: "0 pharmacies" would read as "there are none", which the map cannot know.
   const some = (...parts: Array<[number, string, string]>) => parts.filter(([n]) => n > 0).map(([n, one, many]) => plural(n, one, many)).join(', ');
   const mapped = ([
-    [some([m.hospitals, 'hospital', 'hospitals'], [m.clinics, 'clinic or health post', 'clinics and health posts']), ['districts', 'health']],
+    // One figure: OpenStreetMap's "hospital" tag is used for many health posts, so the split would mislead.
+    [m.hospitals + m.clinics > 0 ? `${plural(m.hospitals + m.clinics, 'health facility', 'health facilities')} (hospitals, health posts and clinics)` : '', ['districts', 'health']],
     [some([m.pharmacies, 'pharmacy', 'pharmacies']), ['districts', 'pharmacy']],
     [some([m.banks, 'bank branch', 'bank branches'], [m.atms, 'cash machine', 'cash machines']), ['districts', 'money']],
     [some([m.fuel, 'petrol pump', 'petrol pumps']), ['districts', 'fuel']],
@@ -45,14 +55,15 @@ export default async function DistrictPage({ params }: Props) {
         <div className="t-eyebrow"><span className="dot" /> District · {d.province} Province</div>
         <h1 className="page-hero-title">{d.name} <em>district.</em></h1>
         <p className="page-hero-sub">
-          {localLevelSummary(d.localLevels).replace(/^./, (c) => c.toUpperCase())}
+          {other ? `Also written ${other.join(' or ')}. ` : ''}{localLevelSummary(d.localLevels).replace(/^./, (c) => c.toUpperCase())}
           {people ? `, and about ${roundPeople(people.total)} people by the United Nations' projection for ${POPULATION_YEAR}.` : '.'}
         </p>
       </div>
 
       <div className="page-shell pb-24 space-y-14">
         <section aria-label={`Map of ${d.name} district`}>
-          <DistrictMap slug={d.slug} bbox={d.bbox} />
+          {/* Keyed: moving from one district's page to another's must start a new map, which reads its frame once. */}
+          <DistrictMap key={d.slug} slug={d.slug} bbox={d.bbox} />
           <p className="city-note">
             The district&rsquo;s edge (the heavy line), its local levels, health facilities and peaks. Click one for details.{' '}
             <Link href={districtMapHref(d, ['districts', 'locallevels'])}>Open the full map here</Link> for satellite, terrain, measuring and route drawing.
@@ -72,7 +83,9 @@ export default async function DistrictPage({ params }: Props) {
                 <div><dt>Area</dt><dd>{people.areaKm2.toLocaleString('en-US')} km²</dd></div>
               </dl>
               <p className="city-note">
-                {POPULATION_NOTE} {AREA_NOTE.split(', so ')[0]}. <Link href="/data/population">All 77 districts compared</Link>
+                {POPULATION_NOTE} {AREA_NOTE} Source: <a href={POPULATION.source} target="_blank" rel="noopener noreferrer">UNFPA, Common Operational Dataset on Population Statistics</a>,{' '}
+                <a href={POPULATION_LICENCE_URL} target="_blank" rel="license noopener noreferrer">CC BY 3.0 IGO</a>. {POPULATION_CHANGES}{' '}
+                <Link href="/data/population">All 77 districts compared</Link>
               </p>
             </section>
           )}
@@ -83,12 +96,12 @@ export default async function DistrictPage({ params }: Props) {
               {mapped.map(([text, layers]) => (
                 <li key={text}>
                   <span style={{ fontSize: 15, color: 'var(--ink-900)' }}>{text}</span>
-                  <Link href={districtMapHref(d, layers)} style={{ fontWeight: 400, fontSize: 13 }}>Show on the map</Link>
+                  <Link href={districtMapHref(d, layers)} style={{ fontWeight: 400, fontSize: 13 }} aria-label={`Show the ${text.replace(/^[\d,]+ /, '')} on the map`}>Show on the map</Link>
                 </li>
               ))}
             </ul>
             <p className="city-note">
-              {mapped.length === 0 ? 'OpenStreetMap has little mapped here yet. ' : ''}Counted from OpenStreetMap, which is not a complete register: these are the ones mapped so far, and there are more on the ground. What is not listed has not been mapped; that does not mean there is none.
+              {mapped.length === 0 ? 'OpenStreetMap has little mapped here yet. ' : ''}Counted from OpenStreetMap as it stood on {builtOn}: rough figures, not a register. Its tags are not checked, some places are mapped twice and others not at all, and what is not listed has not been mapped, which does not mean there is none. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL).
             </p>
           </section>
         </div>
@@ -129,7 +142,7 @@ export default async function DistrictPage({ params }: Props) {
 
         {(towns.length > 0 || neighbours.length > 0) && (
           <section className="city-section" aria-labelledby="district-more-h">
-            <h2 id="district-more-h">Nearby</h2>
+            <h2 id="district-more-h">More places</h2>
             {towns.length > 0 && (
               <p className="city-links"><span className="text-[var(--ink-500)]">Towns in {d.name}:</span> {towns.map((t) => <Link key={t.slug} href={`/city/${t.slug}`}>{t.name}</Link>)}</p>
             )}

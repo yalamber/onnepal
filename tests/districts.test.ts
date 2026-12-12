@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { DISTRICTS, LOCAL_LEVEL_TYPES, districtBySlug, districtMapHref, districtSlug, districtTowns, districtTreks, districtsByProvince, localLevelSummary } from '@/lib/districts';
+import { ALSO_WRITTEN, DISTRICTS, LOCAL_LEVEL_TYPES, canonicalDistrictSlug, districtBySlug, districtMapHref, districtSlug, districtTowns, districtTreks, districtsByProvince, localLevelSummary } from '@/lib/districts';
+import { NEPAL_CITIES } from '@/lib/nepal-cities';
+import { cityFacts } from '@/lib/city-facts';
 import { districtPopulation } from '@/lib/population';
 import { TREKS } from '@/lib/treks';
 import { decodeState } from '@/lib/map/hash';
@@ -77,5 +79,46 @@ describe('the wording', () => {
     expect(state.lat).toBeLessThan(28.7);
     expect(state.zoom).toBeGreaterThanOrEqual(7);
     expect(state.zoom).toBeLessThanOrEqual(12);
+  });
+});
+
+describe('finding a district by another spelling', () => {
+  const known = DISTRICTS.map((d) => d.slug);
+  test('common spellings and capital letters lead to the page', () => {
+    expect(canonicalDistrictSlug('chitwan', known)).toBe('chitawan');
+    expect(canonicalDistrictSlug('Kavre', known)).toBe('kabhrepalanchok');
+    expect(canonicalDistrictSlug('kavrepalanchok', known)).toBe('kabhrepalanchok');
+    expect(canonicalDistrictSlug('nawalpur', known)).toBe('nawalparasi-east');
+    expect(canonicalDistrictSlug('Kaski', known)).toBe('kaski');
+    expect(canonicalDistrictSlug('kaski', known)).toBe('kaski');
+    expect(canonicalDistrictSlug('eastern-rukum', known)).toBe('rukum-east');
+    expect(canonicalDistrictSlug('atlantis', known)).toBeNull();
+    expect(canonicalDistrictSlug('', known)).toBeNull();
+  });
+  test('every other spelling belongs to a real district and is not itself a district\'s address', () => {
+    for (const [slug, others] of Object.entries(ALSO_WRITTEN)) {
+      expect(known, slug).toContain(slug);
+      for (const o of others) expect(known, o).not.toContain(districtSlug(o));
+    }
+  });
+});
+
+describe('links into and out of district pages', () => {
+  test('every town page\'s district has a page', () => {
+    for (const c of NEPAL_CITIES) {
+      const f = cityFacts(c.slug);
+      if (f) expect(districtBySlug(districtSlug(f.district)), `${c.slug}: ${f.district}`).toBeDefined();
+    }
+  });
+  test('the layers a district page opens on the map all exist, for the smallest district and the largest', () => {
+    for (const slug of ['bhaktapur', 'dolpa', 'humla', 'kaski']) {
+      for (const layers of [['districts', 'health'], ['districts', 'pharmacy'], ['districts', 'money'], ['districts', 'fuel'], ['districts', 'police'], ['districts', 'locallevels']]) {
+        const href = districtMapHref(districtBySlug(slug)!, layers);
+        const state = decodeState(href.slice(href.indexOf('#')));
+        expect(state.overlays, href).toEqual(layers);
+        expect(state.zoom, href).toBeGreaterThanOrEqual(7);
+        expect(state.zoom, href).toBeLessThanOrEqual(12);
+      }
+    }
   });
 });

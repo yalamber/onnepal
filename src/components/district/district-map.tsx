@@ -16,7 +16,8 @@ export function DistrictMap({ slug, bbox }: { slug: string; bbox: [number, numbe
   const [sections, setSections] = useState<LngLat[][] | null>(null);
   useEffect(() => {
     let live = true;
-    fetch(`/map-assets/districts/${slug}.json`)
+    // Eight seconds at most: a stalled request must not leave the page without its map.
+    fetch(`/map-assets/districts/${slug}.json`, { signal: AbortSignal.timeout(8000) })
       .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
       .then((d) => { if (live) setSections(d.sections.map((s) => decodePolyline(s)).filter((s) => s.length >= 3)); })
       .catch(() => { if (live) setSections([]); });
@@ -26,7 +27,7 @@ export function DistrictMap({ slug, bbox }: { slug: string; bbox: [number, numbe
   return (
     <>
       {sections == null
-        ? <div className="nmap-placeholder nmap-embed" aria-hidden="true" />
+        ? <div className="nmap-placeholder nmap-embed" role="status">Loading the map…</div>
         : <NepalMapLoader embed={{ sections, bbox, base: 'streets', overlays: ['locallevels', 'health', 'peaks'] }} />}
       <noscript><p className="city-note">The map needs JavaScript. The rest of this page works without it.</p></noscript>
     </>
