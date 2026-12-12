@@ -74,6 +74,8 @@ export function overpassRoutesToGeoJSON(json: unknown): FeatureCollection<MultiL
 /** Nodes → points. Peaks carry `ele`; health facilities carry `type`. */
 export function overpassPointsToGeoJSON(json: unknown, kind: 'peak' | 'health'): FeatureCollection<Point> {
   const features: Feature<Point>[] = [];
+  // Named health facilities already taken, to drop one mapped twice (as a point and as its building).
+  const taken: Array<{ name: string; lat: number; lon: number }> = [];
   for (const el of elementsOf(json)) {
     // `out center` gives ways/relations a centre point.
     const center = el.center as { lat?: number; lon?: number } | undefined;
@@ -81,16 +83,45 @@ export function overpassPointsToGeoJSON(json: unknown, kind: 'peak' | 'health'):
     const lon = typeof el.lon === 'number' ? el.lon : center?.lon;
     if (typeof lat !== 'number' || typeof lon !== 'number') continue;
     const tags = (el.tags ?? {}) as Tags;
+    if (kind === 'health') {
+      const called = (tags['name:en'] ?? tags.name ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (called) {
+        // About 300 m: the same name that close is the same place.
+        if (taken.some((t) => t.name === called && Math.abs(t.lat - lat) < 0.0027 && Math.abs(t.lon - lon) < 0.003)) continue;
+        taken.push({ name: called, lat, lon });
+      }
+    }
     features.push({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [lon, lat] },
       properties:
         kind === 'peak'
           ? { ...names(tags), ele: parseEle(tags.ele) }
-          : { ...names(tags), type: tags.amenity ?? tags.healthcare ?? null },
+          : { ...names(tags), type: healthType(tags) },
     });
   }
   return { type: 'FeatureCollection', features };
+}
+
+// "Hospital" in English, Nepali and romanised Nepali, and the teaching and specialist institutions that are
+// hospitals without the word (B.P. Koirala Institute of Health Sciences, Gangalal National Heart Centre).
+const SAYS_HOSPITAL = /hospital|a{1,2}spatal|nursing\s+home|medical\s+college|college\s+of\s+medical\s+sciences|(institute|academy)\s+of\s+(health|medical|child\s+health|neurolog\w*|psychiatry|oph?thalmology)|institute\s+and\s+allied\s+sciences|trauma\s+cent|heart\s+cent|cancer\s+cent|अस्पताल|हस्पिटल|हास्पिटल|हस्पताल/i;
+const SAYS_SMALLER = /health\s*-?\s*post|sub\s*-?\s*health|clinic|medical\s+hall|pharmacy|dispensary|स्वास्थ्य\s*चौकी|क्लिनिक/i;
+
+/**
+ * Hospital, or clinic (which here also means health post, health centre
+ * and anything else that treats people). OpenStreetMap's hospital tag is
+ * used in Nepal for health posts, clinics and medical halls too: about a
+ * third of the places tagged so are named as one of those, or have no name.
+ * On this map a "hospital" is where someone may head in an emergency, so a
+ * place is one only if it is tagged as a hospital AND its own name says so.
+ * Everything else is a clinic: wrongly calling a hospital a clinic costs a
+ * label; wrongly calling a health post a hospital could cost someone hours.
+ */
+export function healthType(tags: Record<string, string | undefined>): 'hospital' | 'clinic' {
+  if ((tags.amenity ?? tags.healthcare) !== 'hospital') return 'clinic';
+  const called = [tags.name, tags['name:en'], tags['name:ne']].filter(Boolean).join(' ');
+  return SAYS_HOSPITAL.test(called) && !SAYS_SMALLER.test(called) ? 'hospital' : 'clinic';
 }
 
 /** What a traveller or a resident looks for on the way: where to refuel, get cash, buy medicine, find the police, catch a bus or a flight. */
