@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { TOOLS } from '@/lib/tools';
 import { TREKS } from '@/lib/treks';
 import type { NumbersSnapshot, NewsItem } from '@/lib/db/queries/daily';
 import type { VoiceListItem } from '@/lib/db/queries/voices';
@@ -251,6 +252,20 @@ export function HomePanel({ data }: { data: HomePanelData }) {
           </ul>
         </section>
       )}
+
+      <section className="hp-section" aria-labelledby="hp-tools">
+        <div className="hp-section-head">
+          <h2 id="hp-tools">Tools</h2>
+          <Link href="/data#tools">All tools</Link>
+        </div>
+        <ul className="hp-news">
+          {TOOLS.map((t) => (
+            <li key={t.href}>
+              <Link href={t.href}><span className="hp-news-title">{t.title}</span></Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <footer className="hp-foot">
         <p>
