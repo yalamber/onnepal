@@ -443,6 +443,44 @@ export const OVERLAYS: OverlayDef[] = [
     },
   },
   {
+    key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c', icon: 'onn-hospital',
+    legend: '800+ hospitals and 3,700 clinics and health posts from OpenStreetMap. A hospital here is one tagged as a hospital and named as one. Not a complete register',
+    layers: [
+      {
+        // From afar there are too many for icons: dots, then icons from zoom 10.
+        id: 'ov-health-dot', type: 'circle', ...tiles('health'), maxzoom: 10,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, ['match', ['get', 'type'], 'hospital', 2.5, 1.5], 13, ['match', ['get', 'type'], 'hospital', 6, 4]],
+          'circle-color': ['match', ['get', 'type'], 'hospital', '#be123c', '#e879a0'],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1,
+        },
+      },
+      {
+        id: 'ov-health-icon', type: 'symbol', ...tiles('health'), minzoom: 10,
+        layout: {
+          'icon-image': ['match', ['get', 'type'], 'hospital', 'onn-hospital', 'onn-clinic'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 14, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'type'], 'hospital', 1, 0],
+        },
+      },
+      {
+        id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'label'],
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9 },
+        paint: { 'text-color': '#9f1239', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-health-dot', 'ov-health-icon'],
+    popup: (p) => ({
+      title: str(p.name) ?? 'Health facility',
+      ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
+      // "Clinic" covers health posts and health centres too (`healthType`).
+      rows: str(p.type) ? [['Type', p.type === 'hospital' ? 'Hospital' : 'Clinic or health post']] : [],
+    }),
+  },
+  ...ESSENTIALS,
+  // After hospitals and the everyday essentials: a town has hundreds of those, and they are drawn
+  // without thinning, so a place to see beneath them would be buried.
+  {
     key: 'sights', label: 'Sights', group: 'Outdoors', color: '#b45309', icon: 'onn-sight-heritage', dataPage: '/sights',
     legend: 'The World Heritage sites, and temples, stupas, palaces, museums, lakes, waterfalls and caves that have a Wikipedia article; not a complete list. Zoom in for more',
     live: {
@@ -498,42 +536,6 @@ export const OVERLAYS: OverlayDef[] = [
       };
     },
   },
-  {
-    key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c', icon: 'onn-hospital',
-    legend: '800+ hospitals and 3,700 clinics and health posts from OpenStreetMap. A hospital here is one tagged as a hospital and named as one. Not a complete register',
-    layers: [
-      {
-        // From afar there are too many for icons: dots, then icons from zoom 10.
-        id: 'ov-health-dot', type: 'circle', ...tiles('health'), maxzoom: 10,
-        paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, ['match', ['get', 'type'], 'hospital', 2.5, 1.5], 13, ['match', ['get', 'type'], 'hospital', 6, 4]],
-          'circle-color': ['match', ['get', 'type'], 'hospital', '#be123c', '#e879a0'],
-          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1,
-        },
-      },
-      {
-        id: 'ov-health-icon', type: 'symbol', ...tiles('health'), minzoom: 10,
-        layout: {
-          'icon-image': ['match', ['get', 'type'], 'hospital', 'onn-hospital', 'onn-clinic'],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.6, 14, 1],
-          'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['match', ['get', 'type'], 'hospital', 1, 0],
-        },
-      },
-      {
-        id: 'ov-health-label', type: 'symbol', ...tiles('health'), minzoom: 12.5, filter: ['has', 'label'],
-        layout: { 'text-field': ['get', 'label'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9 },
-        paint: { 'text-color': '#9f1239', ...HALO },
-      },
-    ],
-    clickLayers: ['ov-health-dot', 'ov-health-icon'],
-    popup: (p) => ({
-      title: str(p.name) ?? 'Health facility',
-      ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
-      // "Clinic" covers health posts and health centres too (`healthType`).
-      rows: str(p.type) ? [['Type', p.type === 'hospital' ? 'Hospital' : 'Clinic or health post']] : [],
-    }),
-  },
-  ...ESSENTIALS,
   {
     key: 'quakes', label: 'Earthquakes', group: 'Live data', color: '#7c2d12', dataPage: '/data/earthquakes',
     legend: 'Magnitude 4+ in the last 90 days (USGS)',
