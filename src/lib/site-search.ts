@@ -102,6 +102,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/districts', 'Districts', 'All 77 districts by province', ['jilla', 'district list']],
   ['/districts/compare', 'Compare two districts', 'Any two districts side by side: people, area, what is mapped', ['compare districts', 'district comparison', 'versus', 'vs']],
   ['/festivals', 'Festival calendar', 'Dates and countdowns for Nepal\'s festivals', ['chad parva', 'holiday']],
+  ['/number-in-words', 'Number in words', 'An amount in Nepali and English words, in lakh and crore, for a cheque', ['number to words', 'amount in words', 'cheque', 'lakh', 'crore', 'ankalai akshar', 'akshar']],
   ['/sun', 'Sunrise, sunset and full moons', 'A year of sunrise and sunset for any town, and every new and full moon', ['sunrise', 'sunset', 'full moon', 'purnima', 'aunsi', 'daylight', 'surya']],
   ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
   ['/date-converter', 'Date converter', 'Nepali dates to English and back, and age from a date of birth', ['bs to ad', 'ad to bs', 'miti', 'age calculator', 'age', 'umer', 'date of birth']],
