@@ -82,6 +82,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
         <div className="flex flex-wrap gap-3 mt-12">
           <Link className="btn btn-primary" href="/date-converter">Convert a date</Link>
           <Link className="btn btn-ghost" href={`/calendar/${bs.year}`}>All of {bs.year}</Link>
+          <Link className="btn btn-ghost" href="/holidays">Public holidays</Link>
           <Link className="btn btn-ghost" href="/festivals">Festival dates</Link>
         </div>
 

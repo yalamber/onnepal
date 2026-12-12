@@ -21,6 +21,9 @@
 .cal-today-tag { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--teal-700); }
 .cal-fest { display: block; margin-top: 6px; font-size: 12px; line-height: 1.25; color: var(--crimson-700); text-decoration: none; overflow-wrap: anywhere; }
 .cal-fest:hover { text-decoration: underline; }
+/* A public holiday: a small tag under the day. On a phone the red number says it; the list below names it. */
+.cal-off { display: inline-block; margin-top: 6px; padding: 1px 6px; border-radius: var(--r-xs); background: var(--crimson-100); color: var(--crimson-700); font-size: 11px; font-weight: 600; text-decoration: none; }
+.cal-off-some { background: var(--ink-100); color: var(--ink-700); font-weight: 500; }
 .cal-grid td:target { box-shadow: inset 0 0 0 2px var(--ink-900); }
 
 @media (max-width: 640px) {
@@ -32,6 +35,9 @@
   .cal-ad { font-size: 10px; }
   .cal-ad-month { display: none; }
   .cal-today-tag { display: none; }
+  /* The red number says a holiday for everyone; a holiday for some is a grey dot. Names are in the list below. */
+  .cal-off { display: none; }
+  .cal-off.cal-off-some { display: block; font-size: 0; margin: 4px auto 0; padding: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-300); }
   /* On a phone a festival is a dot; the names are in the list under the grid. */
   .cal-fest { font-size: 0; margin: 4px auto 0; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson-600); }
 }

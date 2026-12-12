@@ -1,0 +1,31 @@
+/* Public holidays: dated tables that become stacked rows on a phone. */
+.hol-table { width: 100%; border-collapse: collapse; margin-top: 16px; border-top: 1px solid var(--ink-900); }
+.hol-table th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-500); padding: 10px 16px 10px 0; border-bottom: 1px solid var(--ink-200); }
+.hol-table td, .hol-table tbody th { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--ink-200); vertical-align: top; font-size: 15px; line-height: 1.5; text-align: left; font-weight: 400; }
+/* A link to one holiday (from the calendar or a calendar app) must not land under the fixed header. */
+.hol-table tr, .hol-list li { scroll-margin-top: 90px; }
+.hol-table tr:target td, .hol-table tr:target th, .hol-list li:target { background: var(--teal-100); }
+.hol-date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-900); }
+.hol-day { display: block; font-size: 13px; color: var(--ink-500); }
+.hol-bs a { color: var(--ink-700); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.hol-name { font-weight: 600; color: var(--ink-900); }
+.hol-ne { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-500); }
+.hol-note { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-500); }
+.hol-who { color: var(--ink-700); max-width: 340px; }
+.hol-past td { color: var(--ink-500); }
+.hol-past .hol-name, .hol-past .hol-date { color: var(--ink-500); font-weight: 500; }
+.hol-next { margin-top: 20px; padding: 16px 20px; border: 1px solid var(--ink-200); border-left: 3px solid var(--crimson-600); border-radius: var(--r-md); background: #fff; max-width: 640px; }
+.hol-next strong { color: var(--ink-900); }
+.hol-group { margin-top: 56px; scroll-margin-top: 90px; }
+.hol-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--ink-900); }
+.hol-list li { padding: 14px 0; border-bottom: 1px solid var(--ink-200); }
+.hol-source { margin-top: 56px; font-size: 14px; line-height: 1.7; color: var(--ink-500); max-width: 760px; }
+.hol-source a { color: var(--ink-700); text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 720px) {
+  .hol-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hol-table tr { display: grid; grid-template-columns: 104px 1fr; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--ink-200); }
+  .hol-table td, .hol-table tbody th { padding: 0; border: 0; }
+  .hol-table td.hol-date { grid-row: 1 / span 2; white-space: normal; }
+  .hol-table td.hol-bs, .hol-table td.hol-who { grid-column: 2; font-size: 14px; }
+}
