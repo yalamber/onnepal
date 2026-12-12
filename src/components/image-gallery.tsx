@@ -40,7 +40,7 @@ export function ImageGallery({ images, alt = 'Image' }: ImageGalleryProps) {
       <div>
         <button
           onClick={() => setLightbox(true)}
-          className="block w-full overflow-hidden rounded-lg focus:outline-none"
+          className="block w-full overflow-hidden rounded-lg focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <img
             src={images[selected]}

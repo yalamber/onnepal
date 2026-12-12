@@ -39,7 +39,7 @@ function PriceTable({ rows }: { rows: VegPrice[] }) {
           {rows.map((r) => (
             <tr key={r.name} className="border-b border-[var(--ink-100)] last:border-b-0">
               <td className="px-4 py-2.5">
-                {r.nameEn && <span className="font-medium text-[var(--ink-900)]">{r.nameEn}</span>}
+                {r.nameEn && <span className="font-medium text-[var(--ink-900)]">{vegEnglish(r.name) ?? r.nameEn}</span>}
                 <span className={`t-deva ${r.nameEn ? 't-meta ml-2' : 'text-[var(--ink-900)]'}`}>{r.name}</span>
               </td>
               <td className="px-4 py-2.5 text-[var(--ink-700)]">{vegUnit(r.unit) ?? <span className="t-deva" lang="ne">{r.unit}</span>}</td>
