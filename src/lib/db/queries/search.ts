@@ -1,17 +1,20 @@
 import { sql } from 'drizzle-orm';
 import { events, places, voices } from '../schema';
 import type { Database } from '../index';
+import { searchSite, type SiteEntryType } from '@/lib/site-search';
 
 export interface SearchResult {
   id: string;
   title: string;
   description: string | null;
-  type: 'voice' | 'event' | 'place';
+  type: 'voice' | 'event' | 'place' | SiteEntryType;
   imageUrl: string | null;
   href: string;
 }
 
 export interface SearchResults {
+  /** The site's own pages: datasets, districts, treks, hospitals… (`src/lib/site-search.ts`). */
+  pages: SearchResult[];
   voices: SearchResult[];
   events: SearchResult[];
   places: SearchResult[];
@@ -28,7 +31,12 @@ function parseFirstImage(imageUrlsJson: string | null): string | null {
   }
 }
 
-/** Search published guides, upcoming events and places; `location` narrows by city. */
+/** The site's pages that match, shaped like the other results. Not narrowed by city: a district or a dataset is not "in" one. */
+export function sitePages(query: string): SearchResult[] {
+  return searchSite(query, 12).map((e) => ({ id: `${e.type}:${e.href}:${e.title}`, title: e.title, description: e.description, type: e.type, imageUrl: null, href: e.href }));
+}
+
+/** Search the site's pages, and published guides, upcoming events and places; `location` narrows the last three by city. */
 export async function searchAll(db: Database, query: string, location?: string): Promise<SearchResults> {
   const pattern = `%${query}%`;
   const loc = location && location.trim().length > 0 ? `%${location.trim()}%` : null;
@@ -64,6 +72,7 @@ export async function searchAll(db: Database, query: string, location?: string):
   ]);
 
   return {
+    pages: sitePages(query),
     voices: voiceRows.map((r) => ({
       id: r.id, title: r.title, description: r.excerpt, type: 'voice' as const, imageUrl: r.coverImageUrl, href: `/voices/${r.slug}`,
     })),
