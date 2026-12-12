@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { FESTIVALS, getFestivalHint, countdownLabel, kathmanduDayIso } from '@/lib/festivals';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/festivals' },
   title: 'Nepali Festival Calendar — dates & countdowns',
   description:
     'Upcoming Nepali festivals with dates and countdowns — Dashain, Tihar, Holi, Indra Jatra, Lhosar, Chhath and more. Updated for the current Bikram Sambat year.',

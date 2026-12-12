@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${f.name} (${f.nepaliName}) — date, countdown & events`,
     description: `${f.name} falls on ${dateLabel}. ${f.blurb} See related events and local guides on OnNepal.`,
+    alternates: { canonical: `https://onnepal.com/festival/${f.slug}` },
   };
 }
 

@@ -9,6 +9,7 @@ import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/fires' },
   title: 'Forest Fire Hotspots in Nepal, Last 7 Days',
   description: 'Satellite-detected fire hotspots inside Nepal over the last 7 days, mapped and grouped by nearest town, from NASA FIRMS (NOAA-20 VIIRS). Nepal open data.',
 };

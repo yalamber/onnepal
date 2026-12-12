@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
     return {
       title: `${name} (@${username}) on OnNepal`,
       description: user.bio || `${name} on OnNepal: guides and posts.`,
+      alternates: { canonical: `https://onnepal.com/profile/${encodeURIComponent(username)}` },
       openGraph: {
         title: `${name} on OnNepal`,
         description: user.bio || `View ${name}'s profile on OnNepal.`,

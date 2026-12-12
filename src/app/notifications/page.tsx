@@ -6,7 +6,8 @@ import { getSession } from '@/lib/auth/session';
 import { getNotifications, getNotificationsCount } from '@/lib/db/queries/notifications';
 import { NotificationsList } from './notifications-list';
 
-export const metadata: Metadata = { title: 'Notifications — OnNepal' };
+// A signed-in member's own page: not for search engines.
+export const metadata: Metadata = { title: 'Notifications — OnNepal', robots: { index: false } };
 
 export default async function NotificationsPage({
   searchParams,

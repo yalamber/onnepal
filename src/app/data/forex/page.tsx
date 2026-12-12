@@ -10,6 +10,7 @@ import { SourceLine } from '@/components/data/source-line';
 import { ForexConverter } from '@/components/data/forex-converter';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/forex' },
   title: 'Nepal Exchange Rates Today: Dollar, Rupee and More (आजको विनिमय दर)',
   description:
     'Today\'s official NRB exchange rates for USD, GBP, EUR, AUD, CAD, AED, SAR, QAR, MYR, KRW, JPY, INR with 30-day trends. Nepal open data.',

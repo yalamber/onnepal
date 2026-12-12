@@ -5,6 +5,7 @@ import PlacesClient from './places-client';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/places' },
   title: 'Places — Discover Hidden Gems in Nepal',
   description: 'Explore temples, trekking trails, lakes, viewpoints, and hidden gems across Nepal.',
   openGraph: { title: 'Places in Nepal', description: 'Discover hidden gems across Nepal.' },

@@ -5,6 +5,7 @@ import EventsClient from './events-client';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/events' },
   title: 'Events in Nepal — Discover What\'s Happening',
   description: 'Find events happening in Nepal. Concerts, festivals, workshops, sports, and more.',
   openGraph: { title: 'Events in Nepal', description: 'Discover events happening in Nepal.' },
