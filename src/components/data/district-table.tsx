@@ -2,8 +2,8 @@
 
 import { useMemo, useState } from 'react';
 import {
-  DENSITY_CLASSES, density, densityClass, formatDensity, roundPeople, share, sortDistricts, womenPer100Men,
-  type DistrictPopulation, type DistrictSort,
+  DENSITY_CLASSES, POPULATION, density, densityClass, formatDensity, roundPeople, share, sortDistricts, womenPer100Men,
+  type DistrictSort,
 } from '@/lib/population';
 
 const COLUMNS: Array<{ key: DistrictSort; label: string; numeric: boolean; wide?: boolean }> = [
@@ -17,9 +17,11 @@ const COLUMNS: Array<{ key: DistrictSort; label: string; numeric: boolean; wide?
 
 /**
  * The 77 districts, sortable by any column. Numbers are a projection, so
- * they are shown to three figures; the JSON has them in full.
+ * they are shown to two figures; the JSON has them in full.
  */
-export function DistrictTable({ rows }: { rows: DistrictPopulation[] }) {
+export function DistrictTable() {
+  // Read here rather than handed down: the table is in this file's bundle once, not also in the page's data.
+  const rows = POPULATION.districts;
   const [by, setBy] = useState<DistrictSort>('total');
   const [descending, setDescending] = useState(true);
   const sorted = useMemo(() => sortDistricts(rows, by, descending), [rows, by, descending]);
@@ -31,7 +33,7 @@ export function DistrictTable({ rows }: { rows: DistrictPopulation[] }) {
   };
 
   return (
-    <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)]">
+    <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)]" role="region" aria-label="People by district" tabIndex={0}>
       <table className="w-full text-sm" style={{ minWidth: 560 }}>
         <caption className="sr-only">People by district; press a column heading to sort by it</caption>
         <thead>

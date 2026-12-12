@@ -4,10 +4,15 @@
  * under CC BY 3.0 IGO), with each district's area from the map's own
  * shapes. `districts.json` is written by scripts/data/build-population.ts.
  *
- * The figures are a PROJECTION for the reference year, not census counts,
- * and run a few percent above the 2021 census in every district. Whatever
- * shows them must say so: use `POPULATION_NOTE`, and round what is shown
+ * The figures are a PROJECTION for the reference year, not census counts.
+ * By the source's own technical note they were modelled from the 2001 and
+ * 2011 censuses, before the 2021 results, and they run high: about 6% above
+ * the 2021 census for the country, and above it in every district, the 34
+ * that lost people between the censuses included. Whatever shows them must
+ * say so (`POPULATION_NOTE`), and must round what it shows to two figures
  * (`roundPeople`) so a modelled number does not read as a head count.
+ * Areas are measured from the map's own district shapes and differ from the
+ * areas in official tables (`AREA_NOTE`), so densities do too.
  * Small (15 KB) and free of server imports: the map uses it too.
  */
 import data from './districts.json';
@@ -27,7 +32,13 @@ export interface DistrictPopulation {
 
 export const POPULATION = data as { year: number; source: string; built: string; districts: DistrictPopulation[] };
 export const POPULATION_YEAR = POPULATION.year;
-export const POPULATION_NOTE = `A projection for ${POPULATION.year} published by UNFPA, not a census count. It runs 1% to 10% above the 2021 census in every district.`;
+export const POPULATION_NOTE = `A projection for ${POPULATION.year} published by UNFPA, not a census count. It was modelled from the 2001 and 2011 censuses, before the 2021 results were out, and it runs high: about 6% above the 2021 census for the country as a whole, and roughly 1% to 10% above it in every district, including those where the census found fewer people than ten years before.`;
+/** What OnNepal did to the source's table: the licence asks that changes be named. */
+export const POPULATION_CHANGES = 'OnNepal merged the source\'s five-year age groups into three (under 15, 15 to 64, 65 and over) and added each district\'s area, measured from its own map.';
+export const AREA_NOTE = 'Areas are measured from the map\'s district shapes (Open Knowledge Nepal, MIT), not taken from official tables, and differ from those by more than 10% in a few districts (Salyan, Banke, Darchula, Udayapur, Syangja), so the densities here will not match official ones.';
+export const POPULATION_LICENCE_URL = 'https://creativecommons.org/licenses/by/3.0/igo/';
+/** The map's credit line while the density layer is on. */
+export const POPULATION_CREDIT = `Population: <a href="https://data.humdata.org/dataset/cod-ps-npl" target="_blank" rel="noopener">UNFPA</a> projection for ${POPULATION.year} (<a href="${POPULATION_LICENCE_URL}" target="_blank" rel="noopener">CC BY 3.0 IGO</a>)`;
 
 const BY_NAME = new Map(POPULATION.districts.map((d) => [d.name.toLowerCase(), d]));
 /** By the name the map gives the district. */
@@ -58,17 +69,23 @@ export function densityClass(perKm2: number): number {
   return i < 0 ? DENSITY_CLASSES.length - 1 : i;
 }
 
-/** A projected number to three figures: 645,341 → "645,000", 5,768 → "5,770", 30,899,443 → "30.9 million". */
+/**
+ * A projected number to two figures, which is as much as a model that runs
+ * several percent high can bear: 645,341 → "650,000", 5,768 → "5,800",
+ * 2,181,575 → "2.2 million", 30,899,443 → "31 million".
+ */
 export function roundPeople(n: number): string {
   if (!Number.isFinite(n) || n <= 0) return '0';
-  if (n >= 1_000_000) return `${(n / 1_000_000).toPrecision(3).replace(/\.?0+$/, '')} million`;
-  const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 2);
-  return (Math.round(n / step) * step).toLocaleString('en-US');
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
+  const rounded = Math.round(n / step) * step;
+  if (rounded >= 1_000_000) return `${Number((rounded / 1_000_000).toPrecision(2))} million`;
+  return rounded.toLocaleString('en-US');
 }
 
-/** 5,270 per km², 309, 57, 2.5. */
+/** 5,270 per km², 309, 57, 2.5; never "10.0". */
 export function formatDensity(perKm2: number): string {
-  if (perKm2 < 10) return (Math.round(perKm2 * 10) / 10).toFixed(1);
+  const tenths = Math.round(perKm2 * 10) / 10;
+  if (tenths < 10) return tenths.toFixed(1);
   return (perKm2 < 1000 ? Math.round(perKm2) : Math.round(perKm2 / 10) * 10).toLocaleString('en-US');
 }
 

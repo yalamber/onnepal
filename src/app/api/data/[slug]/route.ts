@@ -6,7 +6,7 @@ import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGo
   getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
-import { POPULATION, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
+import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
 // { dataset, updatedAt, source: {name,url,license}, data }.
@@ -91,7 +91,7 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: Date.parse(`${POPULATION.built}T00:00:00Z`),
         data: {
-          year: POPULATION.year, kind: 'projection', note: POPULATION_NOTE,
+          year: POPULATION.year, kind: 'projection', note: POPULATION_NOTE, changes: POPULATION_CHANGES, areaNote: AREA_NOTE,
           national: { ...all, perKm2: Math.round(density(all) * 10) / 10 },
           provinces: provinceTotals(POPULATION.districts).map((p) => ({ ...p, perKm2: Math.round(density(p) * 10) / 10 })),
           districts: POPULATION.districts.map((d) => ({ ...d, perKm2: Math.round(density(d) * 10) / 10 })),

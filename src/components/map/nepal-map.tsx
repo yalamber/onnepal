@@ -267,6 +267,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         // Those that cover the country go on first, so the rest draw over them.
         for (const o of [...OVERLAYS.filter((x) => x.under), ...OVERLAYS.filter((x) => !x.under)]) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
+          if (o.credit) map.addSource(`credit-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.credit });
           for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
         }
         // View-only lines: a trek on its own page, or one opened here by link.

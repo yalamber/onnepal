@@ -17,7 +17,7 @@ import { aqiLabel } from '@/lib/nepal-data';
 import { weatherLabel } from '@/lib/open-data';
 import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
-import { POPULATION, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
+import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
   title: string;
@@ -39,6 +39,12 @@ export interface OverlayDef {
   dataPage?: string;
   /** Drawn beneath every other overlay: a fill that covers the country must not bury their lines and dots. */
   under?: boolean;
+  /**
+   * Attribution HTML for the map's credit line while this overlay is on, for one that draws
+   * someone else's numbers on our own tiles. The map adds an empty source `credit-<key>` that
+   * carries it; the overlay lists a layer on that source so it comes and goes with the rest.
+   */
+  credit?: string;
   layers: LayerSpecification[];
   /** Layers that answer clicks with a popup. */
   clickLayers: string[];
@@ -255,12 +261,13 @@ export const OVERLAYS: OverlayDef[] = [
   {
     // The districts coloured by how many people live in each square kilometre. The numbers are
     // not in the tiles: the colour is matched on the district's name (`densityFill`).
-    key: 'density', label: 'People per km²', group: 'Boundaries', color: '#1b7589', dataPage: '/data/population', under: true,
+    key: 'density', label: 'People per km²', group: 'Boundaries', color: '#1b7589', dataPage: '/data/population', under: true, credit: POPULATION_CREDIT,
     legend: `By district; darker is denser, from under 50 to over 800. A UNFPA projection for ${POPULATION_YEAR}, not a census count. Click a district for its numbers`,
     layers: [
       { id: 'ov-density-fill', type: 'fill', ...tiles('districts'), paint: { 'fill-color': densityFill(POPULATION.districts), 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.7, 11, 0.38] } },
       { id: 'ov-density-line', type: 'line', ...tiles('districts'), paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 11, 1.4] } },
       adminLabel('ov-density-label', 'district', 7, 11.5, 12, '#12303a'),
+      { id: 'ov-density-credit', type: 'circle', source: 'credit-density' },
     ] as unknown as LayerSpecification[],
     clickLayers: ['ov-density-fill'],
     popup: (p) => {

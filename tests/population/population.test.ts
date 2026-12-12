@@ -3,7 +3,7 @@ import { OVERLAYS } from '@/lib/map/overlays';
 import { decodeState } from '@/lib/map/hash';
 import {
   POPULATION, DENSITY_CLASSES, density, densityClass, densityFill, districtPopulation, formatDensity, nationalTotals,
-  provinceTotals, roundPeople, share, sortDistricts, womenPer100Men, type DistrictPopulation,
+  POPULATION_NOTE, provinceTotals, roundPeople, share, sortDistricts, womenPer100Men, type DistrictPopulation,
 } from '@/lib/population';
 
 const d = (over: Partial<DistrictPopulation>): DistrictPopulation => ({
@@ -46,13 +46,15 @@ describe('the rules', () => {
     expect([49.9, 50, 199, 200, 799, 800, 5270].map(densityClass)).toEqual([0, 1, 2, 3, 4, 5, 5]);
     expect(DENSITY_CLASSES.map((c) => c.below)).toEqual([50, 100, 200, 400, 800, Infinity]);
   });
-  test('a projection is shown to three figures, not to the last person', () => {
-    expect(roundPeople(645_341)).toBe('645,000');
-    expect(roundPeople(5_768)).toBe('5,770');
-    expect(roundPeople(996)).toBe('996');
-    expect(roundPeople(2_181_575)).toBe('2.18 million');
-    expect(roundPeople(30_899_443)).toBe('30.9 million');
-    expect(roundPeople(1_000_000)).toBe('1 million');
+  test('a projection is shown to two figures, not to the last person', () => {
+    expect(roundPeople(645_341)).toBe('650,000');
+    expect(roundPeople(5_768)).toBe('5,800');
+    expect(roundPeople(45_675)).toBe('46,000');
+    expect(roundPeople(96)).toBe('96');
+    expect(roundPeople(2_181_575)).toBe('2.2 million');
+    expect(roundPeople(30_899_443)).toBe('31 million');
+    expect(roundPeople(996_243)).toBe('1 million'); // rounds up across the million
+    expect(roundPeople(100_000_000)).toBe('100 million');
     expect(roundPeople(0)).toBe('0');
   });
   test('density reads naturally at every size', () => {
@@ -60,6 +62,7 @@ describe('the rules', () => {
     expect(formatDensity(309.1)).toBe('309');
     expect(formatDensity(57.4)).toBe('57');
     expect(formatDensity(2.48)).toBe('2.5');
+    expect(formatDensity(9.96)).toBe('10');
   });
   test('shares and the balance of women and men', () => {
     expect(share(300, 1000)).toBe('30%');
@@ -99,10 +102,13 @@ describe('the density layer on the map', () => {
   });
   test('it says, in the panel and in every popup, that this is a projection', () => {
     expect(o.legend).toMatch(/projection for 2023, not a census count/);
+    expect(POPULATION_NOTE).toMatch(/not a census count.*2001 and 2011 censuses.*runs high/);
+    expect(o.credit).toContain('creativecommons.org/licenses/by/3.0/igo/');
+    expect(o.layers.map((l) => l.id)).toContain('ov-density-credit');
     const p = o.popup({ name: 'Kaski', province: 'Gandaki' });
     expect(p.title).toBe('Kaski District');
     expect(p.subtitle).toBe('Gandaki Province · a projection for 2023 (UNFPA), not a census count');
-    expect(p.rows).toEqual([['People', 'about 645,000'], ['Per km²', '309'], ['Under 15', '21%'], ['65 and over', '7%'], ['Women per 100 men', '104']]);
+    expect(p.rows).toEqual([['People', 'about 650,000'], ['Per km²', '309'], ['Under 15', '21%'], ['65 and over', '7%'], ['Women per 100 men', '104']]);
     expect(p.link).toEqual({ href: '/data/population', label: 'All 77 districts' });
   });
   test('a district it has no numbers for still gets its name', () => {

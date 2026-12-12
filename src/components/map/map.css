@@ -125,6 +125,8 @@
 .nmap-key li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .nmap-key i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(15, 20, 25, 0.18); opacity: 0.8; /* the layer is see-through too */ }
 .nmap:has(.nmap-dock) .nmap-key { display: none; }
+/* The homepage's "Happening now" button sits in the same corner: go above it. */
+.nmap:has(.spot-pill) .nmap-key { bottom: calc(80px + var(--nmap-inset-bottom, 0px)); }
 
 /* The card for a clicked spot. */
 .nmap-place dl { grid-template-columns: auto 1fr; }
