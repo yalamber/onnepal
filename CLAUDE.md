@@ -125,6 +125,10 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - Bikram Sambat month lengths are not a formula: each year's are published before it starts. The table is the one in `nepali-date-converter`. Checked in December 2026: three independently kept tables agree for 2000–2083 and 2087–2090, every month start of 2083 was read against the published calendar, and the tables disagree (by one day at most) for 2084–2086, which are not published yet.
 - `LAST_PUBLISHED_BS_YEAR` is the last year checked against its published calendar. Month and year pages stop there (later ones are 404s); the converter and API answer up to 2090 but mark later dates `provisional` and say they can move by a day. **Each April**, when the new year's calendar is out: check its twelve month starts (if the table is wrong, put the year's lengths in `CORRECTIONS` in `bs.ts`), add the anchors to `tests/calendar-bs.test.ts`, then move the constant.
 
+### Land converter
+
+`/land-converter` converts Nepal's land units (ropani, aana, paisa, daam in the hills; bigha, kattha, dhur in the Tarai) to square feet, square metres, acres and hectares and back, and reads an area as a land paper writes it (`?r=1&a=2&p=3&d=0`, `?b=0&k=5&dh=10`). Plain GET forms like the date converter, so every result has an address. Rules in `src/lib/land-units.ts` (pure, tested): the units are fixed in square feet (a ropani is 74 feet by 74 feet, 5,476; a bigha 72,900) and everything is worked out from those, because the metric figures in common use are rounded copies that disagree in the last digit (a ropani is quoted as both 508.72 and 508.74 m²; it is 508.737). The note says so, and that for a sale the land ownership certificate is what counts: keep both. A land paper's figures are rounded at the smallest unit first and the whole units taken from that (`hillParts`, `teraiParts`), so a hair under an aana never reads "3 paisa 4 daam".
+
 ### Homepage
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.

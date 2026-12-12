@@ -33,6 +33,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [What's on](https://onnepal.com/whats-on): festivals and events in Nepal that are on now or in the next 90 days, with dates in both calendars and places, and events for Nepalis abroad listed apart; calendar file at https://onnepal.com/whats-on.ics
 - [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
 - [Nepali calendar](https://onnepal.com/calendar): today's Bikram Sambat date and every month from 2000 BS at /calendar/<year>/<month> (e.g. /calendar/2083/poush), with Gregorian dates and festivals; [date converter](https://onnepal.com/date-converter) BS to AD and back (\`?bs=2083-09-01\` or \`?ad=2026-12-16\`)
+- [Land converter](https://onnepal.com/land-converter): Nepal's land units (ropani, aana, paisa, daam; bigha, kattha, dhur) to square feet and square metres and back, e.g. /land-converter?amount=4&unit=aana, or a land paper's figures: ?r=1&a=2&p=3&d=0 (ropani-aana-paisa-daam), ?b=0&k=5&dh=10 (bigha-kattha-dhur). Worked out from the units' sizes in feet (a ropani is 5,476 square feet, a bigha 72,900)
 - [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
 
 ## Context surfaces
