@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     return {
       title: item.title,
       description: item.description?.slice(0, 160) || `${item.title} — event on OnNepal`,
+      alternates: { canonical: `https://onnepal.com/events/${encodeURIComponent(id)}` },
       openGraph: {
         title: item.title,
         description: item.description?.slice(0, 160) || `${item.title} on OnNepal`,

@@ -37,27 +37,24 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   metadataBase: new URL('https://onnepal.com'),
+  // No title, description or address for shared links here either: a page that set none of its own
+  // would be shared under the homepage's. Without them a link preview falls back to the page's own
+  // title and description.
   openGraph: {
-    title: "OnNepal — Nepal, in Numbers.",
-    description: "Nepal's open data portal — exchange rates, gold, vegetable prices, earthquakes, air quality, festivals, embassies.",
     siteName: 'OnNepal',
     type: 'website',
     locale: 'en_US',
-    url: 'https://onnepal.com',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "OnNepal — Nepal, in Numbers.",
-    description: "Nepal's open data portal — exchange rates, gold, vegetable prices, earthquakes, air quality, festivals, embassies.",
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  alternates: {
-    canonical: 'https://onnepal.com',
-  },
+  // No canonical address here: a page that sets none would inherit it and claim to be the homepage.
+  // Each page names its own (tests/canonical.test.ts).
   manifest: '/manifest.webmanifest',
   other: {
     'geo.region': 'NP',

@@ -8,6 +8,7 @@ import { DistrictTable } from '@/components/data/district-table';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/population' },
   title: `Nepal Population by District (${POPULATION_YEAR} projection)`,
   description: `People, density, age and the balance of women and men in each of Nepal's 77 districts and 7 provinces: UNFPA's ${POPULATION_YEAR} projection (CC BY 3.0 IGO), as a sortable table, a map layer and JSON.`,
 };

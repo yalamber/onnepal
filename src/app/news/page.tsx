@@ -7,6 +7,7 @@ import { relativeTime } from '@/lib/db/queries/homepage';
 import { NEWS_SOURCES } from '@/lib/news-sources';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/news' },
   title: 'Nepal News — headlines from every major portal',
   description:
     'The latest headlines from OnlineKhabar, BBC Nepali, Setopati, Ratopati, Khabarhub and more — in one place. Click through to read on the source portal.',

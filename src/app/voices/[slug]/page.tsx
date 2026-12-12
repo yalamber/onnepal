@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: `${v.title} — Voices on OnNepal`,
       description: v.excerpt ?? v.content.slice(0, 160),
+      alternates: { canonical: `https://onnepal.com/voices/${v.slug}` },
     };
   } catch {
     return { title: 'Voice — OnNepal' };

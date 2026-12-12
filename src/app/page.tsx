@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
@@ -11,6 +12,8 @@ import { HEADLINE_STAPLES } from '@/lib/open-data';
 import { HomeShell } from '@/components/home/home-shell';
 import { HomePanel, type HomePanelData } from '@/components/home/home-panel';
 import { buildSpotlights, type Spotlight } from '@/lib/map/spotlight';
+
+export const metadata: Metadata = { alternates: { canonical: 'https://onnepal.com' } };
 
 export const revalidate = 60;
 

@@ -12,6 +12,7 @@ import { GoldCalculator } from '@/components/data/gold-calculator';
 import { commonWeights } from '@/lib/gold-weight';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/data/gold' },
   title: 'Gold & Silver Price in Nepal Today (आजको सुनचाँदीको भाउ)',
   description: 'Today\'s fine gold (छापावाल) and silver price per tola in Nepal, published by FENEGOSIDA, with the 3-month daily trend. Nepal open data.',
 };

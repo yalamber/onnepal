@@ -14,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${cat.name} Events in Nepal`,
     description: `Discover ${cat.name} events happening in Nepal.`,
+    alternates: { canonical: `https://onnepal.com/events/category/${cat.slug}` },
     openGraph: { title: `${cat.name} Events in Nepal`, description: `Discover ${cat.name} events in Nepal.` },
   };
 }

@@ -6,6 +6,7 @@ import { resolveCity } from '@/lib/helpers/city';
 import SearchClient from './search-client';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/search' },
   title: 'Search — OnNepal',
   description: 'Search OnNepal: districts, towns, treks, datasets, hospitals, festivals, guides, events and places.',
 };

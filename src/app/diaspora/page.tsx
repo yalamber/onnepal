@@ -11,6 +11,7 @@ import { NepalNumbers } from '@/components/home/nepal-numbers';
 import { NewsDigest } from '@/components/home/news-digest';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/diaspora' },
   title: 'Nepali Diaspora Hub — your thread back home',
   description:
     'For Nepalis abroad: today\'s NPR exchange rate, gold price, festival countdowns, news from home, guides for consular processes, and Nepali community pages for Doha, Dubai, Kuala Lumpur, London, Sydney, New York and more.',

@@ -6,6 +6,7 @@ import { getPublishedVoices } from '@/lib/db/queries/voices';
 import { imageUrl } from '@/lib/image-utils';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://onnepal.com/voices' },
   title: 'Voices — OnNepal',
   description: 'Articles, essays, and guides written by Nepal residents — neighborhood by neighborhood.',
 };
