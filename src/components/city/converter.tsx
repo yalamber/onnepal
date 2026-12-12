@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { fromNpr, parseAmount, toNpr, type Quote } from '@/lib/convert';
+import './converter.css';
 
 /** Two linked boxes: local money on one side, rupees on the other, at NRB reference rates. */
 export function Converter({ currency, quote, rateDate }: { currency: string; quote: Quote; rateDate: string }) {

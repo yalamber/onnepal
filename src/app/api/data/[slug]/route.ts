@@ -11,11 +11,15 @@ import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
+import { DATASET_TABLES, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
+import { DATA_SOURCES } from '@/lib/sources';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
 // { dataset, updatedAt, source: {name,url,license}, data }.
 // Unknown slugs return a 404 JSON response.
+// /api/data/<slug>.csv (or ?format=csv) gives a table of the same answer for a
+// spreadsheet; ?table=<key> picks another of the dataset's tables (src/lib/data-csv.ts).
 
 const CACHE_HEADERS = {
   'Cache-Control': 'public, max-age=300, s-maxage=300',
@@ -63,7 +67,9 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
           quakes: snap?.quakes ?? [],
           // Magnitude 6 and above since 1900. Events marked "isc-gem" are from the ISC-GEM
           // catalogue (CC BY-SA 3.0), so this list is offered under that licence too.
-          largest: { since: BIG_QUAKES_SINCE, minMagnitude: BIG_QUAKES_MIN_MAG, note: BIG_QUAKES_NOTE, updatedAt: big?.fetchedAt ?? null, license: ISC_GEM.license, licenseUrl: ISC_GEM.licenseUrl, sources: ['USGS earthquake catalogue (public domain)', `${ISC_GEM.citation} (${ISC_GEM.by}; ${ISC_GEM.license})`], changes: BIG_QUAKES_CHANGES, quakes: big?.quakes ?? [] },
+          largest: { since: BIG_QUAKES_SINCE, minMagnitude: BIG_QUAKES_MIN_MAG, note: BIG_QUAKES_NOTE, updatedAt: big?.fetchedAt ?? null, license: ISC_GEM.license, licenseUrl: ISC_GEM.licenseUrl, sources: ['USGS earthquake catalogue (public domain)', `${ISC_GEM.citation} (${ISC_GEM.by}; ${ISC_GEM.license})`], changes: BIG_QUAKES_CHANGES,
+            // As the changes say: no depth for the events from the older catalogue, where it is often an assumed value.
+            quakes: (big?.quakes ?? []).map((q) => (q.source === 'isc-gem' ? { ...q, depthKm: null } : q)) },
         },
       };
     }
@@ -144,9 +150,19 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
   }
 }
 
-export async function GET(_request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const source = DATASET_SOURCES[slug];
+function unknownTable(slug: string, table: string | null) {
+  return NextResponse.json(
+    { error: `Unknown table '${table}' for '${slug}'. Tables: ${(DATASET_TABLES[slug] ?? []).map((t) => t.key).join(', ')}` },
+    { status: 404, headers: CACHE_HEADERS },
+  );
+}
+
+export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
+  const query = request.nextUrl.searchParams;
+  const { slug, csv, table: tableKey } = csvRequest((await params).slug, query.get('format'), query.get('table'));
+  const source = Object.hasOwn(DATASET_SOURCES, slug) ? DATASET_SOURCES[slug] : undefined;
+  // A table the dataset does not have is refused before anything is fetched.
+  if (csv && source && !hasTable(slug, tableKey)) return unknownTable(slug, tableKey);
   try {
     const db = getDb(getD1Database());
     const result = await loadDataset(slug, db, new Date());
@@ -155,6 +171,21 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
         { error: `Unknown dataset '${slug}'. Datasets: ${Object.keys(DATASET_SOURCES).join(', ')}` },
         { status: 404, headers: CACHE_HEADERS },
       );
+    }
+    if (csv) {
+      const table = datasetTable(slug, tableKey, result.data);
+      if (!table) return unknownTable(slug, tableKey);
+      const mind = DATA_SOURCES.find((r) => r.href === `/data/${slug}`)?.mind;
+      const body = toCsv(table, aboutRows({ slug, table, source, mind, updatedAt: result.updatedAt }));
+      return new NextResponse(body, {
+        headers: {
+          ...CACHE_HEADERS,
+          // A table with nothing in it is a store that has not filled yet: do not keep that for long.
+          ...(table.rows.length === 0 ? { 'Cache-Control': 'public, max-age=60, s-maxage=60' } : {}),
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${csvFileName(slug, table.key, table.key === DATASET_TABLES[slug][0].key)}"`,
+        },
+      });
     }
     return NextResponse.json(
       { dataset: slug, updatedAt: result.updatedAt, source, data: result.data },

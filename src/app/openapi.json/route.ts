@@ -80,10 +80,12 @@ const SPEC = {
           'Datasets: forex (NRB rates + 30-day USD history), gold (per-tola prices + daily history), vegetables (Kalimati wholesale table), earthquakes (USGS M4+ last 90 days, and in `largest` the catalogued M6+ since 1900, incomplete for the early decades, from USGS and, before 1973, the ISC-GEM catalogue, CC BY-SA 3.0), air (Kathmandu AQI/PM2.5/temperature + ~90 days of daily averages), fuel (NOC retail prices by depot + Kathmandu revisions), weather (current + 7-day forecast, 17 cities), fires (NASA FIRMS hotspots inside Nepal, last 7 days + daily counts), rivers (modelled flow on 20 rivers with the week ahead, from the Copernicus flood model: not gauge readings or flood warnings), economy (World Bank indicators since 2000), society (World Bank indicators since 2000 on health, schooling, work, land and energy), hospitals (hospitals by name and district with coordinates, from OpenStreetMap under ODbL; not a register), population (people, density and age by district and province: a UNFPA projection for 2023, not census counts). Unknown datasets return 404 JSON.',
         parameters: [
           { name: 'dataset', in: 'path', required: true, schema: { type: 'string', enum: ['forex', 'gold', 'vegetables', 'earthquakes', 'air', 'fuel', 'weather', 'fires', 'rivers', 'economy', 'society', 'population', 'hospitals'] } },
+          { name: 'format', in: 'query', required: false, schema: { type: 'string', enum: ['csv'] }, description: 'csv gives a table for a spreadsheet in place of JSON (the same as adding .csv to the dataset name). The file opens with rows naming the source and licence, then a blank line, then the table.' },
+          { name: 'table', in: 'query', required: false, schema: { type: 'string' }, description: 'With csv: which of the dataset\'s tables. An unknown name is answered with the list of names.' },
         ],
         responses: {
-          '200': { description: 'Dataset envelope', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } } } },
-          '404': { description: 'Unknown dataset' },
+          '200': { description: 'Dataset envelope; with csv, a table', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } }, 'text/csv': { schema: { type: 'string' } } } },
+          '404': { description: 'Unknown dataset, or with csv an unknown table' },
         },
       },
     },
