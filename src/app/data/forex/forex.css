@@ -1,0 +1,16 @@
+/* Currency pages (/data/forex/<code>). */
+.fx-lead { color: var(--ink-700); max-width: 62ch; line-height: 1.6; }
+.fx-lead + .fx-lead { margin-top: 12px; }
+
+.fx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.fx-facts li { border: 1px solid var(--ink-200); border-radius: var(--r-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fx-facts li span { font-size: 13px; color: var(--ink-500); }
+.fx-facts li strong { font-size: 18px; font-weight: 500; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+
+.fx-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+
+.fx-links { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.fx-links li { display: inline-flex; align-items: baseline; gap: 8px; border: 1px solid var(--ink-200); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.fx-links a { color: var(--ink-900); }
+.fx-links a:hover { color: var(--accent); }
+.fx-links .fx-sub { font-size: 12px; color: var(--ink-500); }

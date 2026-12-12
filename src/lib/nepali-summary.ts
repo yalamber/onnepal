@@ -32,7 +32,7 @@ export function goldSummaryNe(gold: { fineGoldTola: number; silverTola: number |
 }
 
 /** Nepali names of the currencies Nepal Rastra Bank quotes that the site keeps. */
-const CURRENCY_NE: Record<string, string> = {
+export const CURRENCY_NE: Record<string, string> = {
   USD: 'अमेरिकी डलर', EUR: 'युरो', GBP: 'पाउण्ड स्टर्लिङ', AUD: 'अष्ट्रेलियन डलर', CAD: 'क्यानेडियन डलर',
   INR: 'भारतीय रुपैयाँ', AED: 'युएई दिराम', QAR: 'कतारी रियाल', SAR: 'साउदी रियाल', MYR: 'मलेसियन रिङ्गिट',
   JPY: 'जापानी येन', KRW: 'दक्षिण कोरियाली वन', KWD: 'कुवेती दिनार', OMR: 'ओमानी रियाल', BHD: 'बहराइनी दिनार',
@@ -51,6 +51,13 @@ export function forexSummaryNe(rates: Rate[] | null | undefined): string | null 
     .filter((r): r is Rate => !!r)
     .map((r) => `${CURRENCY_NE[r.iso3]} ${neNumber(r.unit)} = ${rs(r.sell)}`);
   return others.length ? `${lead} अन्य मुद्राको बिक्री दर: ${others.join(', ')}।` : lead;
+}
+
+/** One currency's rate for its own page: the amount the rate is for, then both rates. */
+export function currencySummaryNe(rate: Rate | null | undefined): string | null {
+  const name = rate && Object.hasOwn(CURRENCY_NE, rate.iso3) ? CURRENCY_NE[rate.iso3] : null;
+  if (!rate || !name || !(rate.buy > 0) || !(rate.sell > 0)) return null;
+  return `नेपाल राष्ट्र बैंकले तोकेको आजको विनिमय दर: ${name} ${neNumber(rate.unit)} को खरिद दर ${rs(rate.buy)} र बिक्री दर ${rs(rate.sell)} छ।`;
 }
 
 export function fuelSummaryNe(prices: Partial<Record<string, number>> | null | undefined): string | null {

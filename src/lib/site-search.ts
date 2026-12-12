@@ -5,6 +5,8 @@
  * match in memory, no database. `matchEntries` is the pure rule; `SITE_ENTRIES`
  * is the list, built once from those tables (server only).
  */
+import { CURRENCY_PAGES } from './forex-pages';
+import { CURRENCY_NE } from './nepali-summary';
 import { DISTRICTS, PROVINCE_LIST, ALSO_WRITTEN } from '@/lib/districts';
 import { TREKS } from '@/lib/treks';
 import { FESTIVALS } from '@/lib/festivals';
@@ -21,6 +23,8 @@ export interface SiteEntry {
   href: string;
   /** Other names and words it should be found by (other spellings, a Nepali name, a topic). */
   also?: string[];
+  /** Comes after another entry that matches just as well: a currency after a place whose name starts the same way. */
+  low?: boolean;
 }
 
 /** Lowercased, accents folded, punctuation to spaces: "Kabhrepalanchok" and "kabhre-palanchok" meet. */
@@ -58,7 +62,7 @@ export function matchEntries(entries: SiteEntry[], query: string, limit = 12): S
       const all = [title, ...others].join(' ');
       if (words.every((w) => all.split(' ').some((x) => x.startsWith(w)))) best = 50;
     }
-    if (best > 0) hits.push({ entry, score: best });
+    if (best > 0) hits.push({ entry, score: best - (entry.low ? 1 : 0) });
   }
   return hits
     .sort((a, b) => b.score - a.score || ORDER.indexOf(a.entry.type) - ORDER.indexOf(b.entry.type) || a.entry.title.length - b.entry.title.length || a.entry.title.localeCompare(b.entry.title))
@@ -67,7 +71,7 @@ export function matchEntries(entries: SiteEntry[], query: string, limit = 12): S
 }
 
 const DATASETS: Array<[string, string, string, string[]]> = [
-  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 12 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate', 'converter', 'currency converter', 'usd to npr']],
+  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 17 currencies', ['rupee', 'forex', 'currency', 'dollar rate', 'remittance rate', 'converter', 'currency converter', 'exchange rate', 'binimaya dar']],
   ['gold', 'Gold and silver prices', 'Fine gold and silver per tola, day by day', ['gold price', 'silver', 'tola', 'sun', 'chandi', 'gold per gram', 'lal', 'gold calculator']],
   ['vegetables', 'Vegetable prices', 'Kalimati wholesale market, daily', ['kalimati', 'tarkari', 'tomato', 'onion', 'potato']],
   ['fuel', 'Fuel prices', 'Petrol, diesel, kerosene and cooking gas from Nepal Oil Corporation', ['petrol price', 'diesel', 'lpg', 'gas', 'noc']],
@@ -82,6 +86,14 @@ const DATASETS: Array<[string, string, string, string[]]> = [
   ['population', 'Population by district', 'People, density and age in all 77 districts', ['census', 'people', 'density', 'jansankhya']],
   ['hospitals', 'Hospitals', '811 hospitals by district, with map links', ['hospital', 'aspatal', 'ambulance', 'emergency']],
 ];
+
+/** What people type for a currency besides its name and code. */
+const CURRENCY_ALSO: Record<string, string[]> = {
+  USD: ['dollar', 'american dollar', 'usa', 'america', 'united states'], GBP: ['pound', 'pound sterling', 'uk', 'britain', 'england'], EUR: ['europe', 'portugal'],
+  AUD: ['australia'], CAD: ['canada'], AED: ['dirham', 'dubai', 'uae', 'emirates'], SAR: ['riyal', 'saudi arabia'], QAR: ['riyal', 'qatar riyal', 'qatar'],
+  KWD: ['dinar', 'kuwait dinar', 'kuwait'], OMR: ['rial', 'oman rial', 'oman'], BHD: ['dinar', 'bahrain dinar', 'bahrain'], MYR: ['ringgit', 'malaysia ringgit', 'malaysia'],
+  JPY: ['yen', 'japan'], KRW: ['won', 'korean won', 'korea'], INR: ['bharu', 'भारु', 'indian currency', 'india'], SGD: ['singapore'], HKD: ['hong kong'],
+};
 
 const PAGES: Array<[string, string, string, string[]]> = [
   ['/map', 'Map of Nepal', 'Terrain, satellite, treks, hospitals, live data and tools', ['naksa', 'satellite', 'gpx']],
@@ -104,6 +116,7 @@ function build(): SiteEntry[] {
   const out: SiteEntry[] = [];
   for (const [slug, title, description, also] of DATASETS) out.push({ title, description, type: 'dataset', href: `/data/${slug}`, also });
   for (const [href, title, description, also] of PAGES) out.push({ title, description, type: 'page', href, also });
+  out.push(...currencyEntries());
   for (const p of PROVINCE_LIST) out.push({ title: `${p.name} Province`, description: `${p.districts.length} districts; capital ${p.capital}`, type: 'province', href: `/province/${p.slug}`, also: [p.name, p.capital] });
   for (const d of DISTRICTS) {
     out.push({ title: `${d.name} district`, description: `${d.province} Province, ${d.localLevels.length} local levels`, type: 'district', href: `/district/${d.slug}`, also: [d.name, ...(ALSO_WRITTEN[d.slug] ?? []), ...d.localLevels.map((l) => l.name)] });
@@ -116,6 +129,34 @@ function build(): SiteEntry[] {
   return out;
 }
 
+/**
+ * A page per currency. The title is the currency alone: with "to Nepali rupee" in every one, a
+ * search for "nepali" or "rupee" would be seventeen currencies and nothing else.
+ */
+function currencyEntries(): SiteEntry[] {
+  return CURRENCY_PAGES.map((c) => ({
+    title: `${c.name[0].toUpperCase()}${c.name.slice(1)} (${c.iso3})`,
+    description: 'To Nepali rupees: today\'s rate, round amounts and the rate day by day',
+    type: 'dataset' as const,
+    href: `/data/forex/${c.slug}`,
+    also: [c.iso3, c.plural, CURRENCY_NE[c.iso3] ?? c.name, ...(CURRENCY_ALSO[c.iso3] ?? [])],
+    low: true,
+  }));
+}
+
+const MONEY_NOISE = new Set(['to', 'in', 'into', 'npr', 'nrs', 'rs', 'nepali', 'nepalese', 'rupee', 'rupees', 'rate', 'rates', 'today', 'convert', 'price', 'exchange', 'ko', 'bhau', 'dar']);
+
+/**
+ * "100 usd to npr", "qatar riyal rate today" → "usd", "qatar riyal": what is left of a question
+ * about a rate once the amount and the words every such question has are taken away. Null when
+ * the query has none of those words (it is not such a question) or nothing is left.
+ */
+export function moneyQuery(query: string): string | null {
+  const words = searchKey(query).split(' ').filter(Boolean);
+  const kept = words.filter((w) => !MONEY_NOISE.has(w) && !/^\d+$/.test(w));
+  return kept.length > 0 && kept.length < words.length ? kept.join(' ') : null;
+}
+
 let cached: SiteEntry[] | null = null;
 export function siteEntries(): SiteEntry[] {
   return (cached ??= build());
@@ -123,5 +164,11 @@ export function siteEntries(): SiteEntry[] {
 
 /** The pages of the site that match a query, best first. */
 export function searchSite(query: string, limit = 12): SiteEntry[] {
-  return matchEntries(siteEntries(), query, limit);
+  const hits = matchEntries(siteEntries(), query, limit);
+  // A question about a rate also finds the currency it names, first.
+  const money = moneyQuery(query);
+  const currencies = money ? matchEntries(currencyEntries(), money, 3) : [];
+  if (currencies.length === 0) return hits;
+  const seen = new Set(currencies.map((c) => c.href));
+  return [...currencies, ...hits.filter((h) => !seen.has(h.href))].slice(0, limit);
 }

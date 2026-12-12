@@ -121,6 +121,26 @@ describe('the tables each dataset offers', () => {
     expect(datasetTable('forex', null, data)).toMatchObject({ key: 'rates', columns: ['date', 'currency', 'name', 'units', 'buy_npr', 'sell_npr'], rows: [['2026-12-12', 'INR', 'Indian Rupee', 100, 160, 160.15]] });
     expect(datasetTable('forex', 'usd-history', data)!.rows).toEqual([['2026-11-12', 149.61, 150.21]]);
   });
+  test('forex: every currency day by day, a row each, with the amount a rate is for', () => {
+    const data = {
+      rates: null, // the amounts do not depend on today's table having been read
+      units: { USD: 1, JPY: 10 },
+      days: [
+        { date: '2026-12-11', rates: { USD: { buy: 148.13, sell: 148.73 }, CHF: { buy: 180, sell: 181 } } },
+        { date: '2026-12-12', rates: { USD: { buy: 147.58, sell: 148.18 }, JPY: { buy: 9.15, sell: 9.19 } } },
+      ],
+    };
+    expect(datasetTable('forex', 'days', data)).toMatchObject({
+      columns: ['date', 'currency', 'units', 'buy_npr', 'sell_npr'],
+      rows: [
+        ['2026-12-11', 'USD', 1, 148.13, 148.73],
+        ['2026-12-11', 'CHF', null, 180, 181], // a currency we hold no amount for: not guessed
+        ['2026-12-12', 'USD', 1, 147.58, 148.18],
+        ['2026-12-12', 'JPY', 10, 9.15, 9.19],
+      ],
+    });
+    expect(datasetTable('forex', 'days', {})!.rows).toEqual([]);
+  });
   test('gold and air: a row a day', () => {
     expect(datasetTable('gold', null, { history: [{ day: '2026-10-01', tola: 293300, silver: 4425 }] })).toMatchObject({ columns: ['day', 'fine_gold_npr_per_tola', 'silver_npr_per_tola'], rows: [['2026-10-01', 293300, 4425]] });
     const air = datasetTable('air', null, { history: [{ day: '2026-09-11', aqi: 84, pm25: 19.2 }] })!;

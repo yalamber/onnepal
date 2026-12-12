@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { fetchForexHistory } from '@/lib/nepal-data';
+import { getForexDays } from '@/lib/db/queries/open-data';
+import { CURRENCY_PAGES, currencyPath, seriesOf, withToday, type ForexDay } from '@/lib/forex-pages';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 import { ForexConverter } from '@/components/data/forex-converter';
@@ -13,24 +14,27 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://onnepal.com/data/forex' },
   title: 'Nepal Exchange Rates Today: Dollar, Rupee and More (आजको विनिमय दर)',
   description:
-    'Today\'s official NRB exchange rates for USD, GBP, EUR, AUD, CAD, AED, SAR, QAR, MYR, KRW, JPY, INR with 30-day trends. Nepal open data.',
+    'Today\'s official NRB exchange rates for USD, GBP, EUR, AUD, CAD, AED, SAR, QAR, KWD, MYR, KRW, JPY, INR and more, with 30-day trends and a page for each currency.',
 };
 
 export const revalidate = 300;
 
-const TABLE_ORDER = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'AED', 'SAR', 'QAR', 'KWD', 'OMR', 'BHD', 'SGD', 'HKD', 'KRW', 'JPY', 'MYR', 'INR'];
+const TABLE_ORDER = CURRENCY_PAGES.map((c) => c.iso3);
 const TREND_CURRENCIES = ['USD', 'GBP', 'AUD'];
 
 export default async function ForexPage() {
   const now = new Date();
   const db = getDb(getD1Database());
 
-  const [snap, ...histories] = await Promise.all([
+  // The trends come from the days the site keeps, not from asking the bank while the page waits.
+  const [snap, stored] = await Promise.all([
     getNumbersFresh(db, now).catch((e) => { console.error('[data/forex] numbers failed', e); return null as NumbersSnapshot | null; }),
-    ...TREND_CURRENCIES.map((c) => fetchForexHistory(c, now, 30)),
+    getForexDays(db).catch((e) => { console.error('[data/forex] days failed', e); return [] as ForexDay[]; }),
   ]);
 
   const forex = snap?.numbers.forex ?? null;
+  const days = withToday(stored, forex);
+  const histories = TREND_CURRENCIES.map((c) => seriesOf(days, c).slice(-31));
   const bySym = forex ? new Map(forex.rates.map((r) => [r.iso3, r])) : null;
   const summaryNe = forexSummaryNe(forex?.rates);
 
@@ -55,7 +59,7 @@ export default async function ForexPage() {
           </section>
         )}
 
-        <section className="space-y-6">
+        {histories.some((h) => h.length >= 2) && <section className="space-y-6">
           <h2 className="t-eyebrow">30-day trends · NRB sell</h2>
           {TREND_CURRENCIES.map((c, i) => {
             const h = histories[i] ?? [];
@@ -69,11 +73,12 @@ export default async function ForexPage() {
               />
             );
           })}
-        </section>
+        </section>}
 
         {forex && bySym && (
           <section>
             <h2 className="t-eyebrow mb-4">All tracked rates</h2>
+            <p className="t-meta mb-3">Each currency has a page of its own, with round amounts and its rate day by day.</p>
             <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)]">
               <table className="w-full text-sm" style={{ minWidth: 480 }}>
                 <thead>
@@ -91,7 +96,7 @@ export default async function ForexPage() {
                     return (
                       <tr key={sym} className="border-b border-[var(--ink-100)] last:border-b-0">
                         <td className="px-4 py-3">
-                          <span className="font-medium text-[var(--ink-900)]">{sym}</span>
+                          <Link href={currencyPath(sym) ?? '/data/forex'} className="font-medium text-[var(--ink-900)] underline underline-offset-4 decoration-[var(--ink-200)] hover:decoration-[var(--accent)]">{sym}</Link>
                           <span className="t-meta ml-2">{r.name}</span>
                         </td>
                         <td className="px-4 py-3 text-right text-[var(--ink-700)]">{r.unit}</td>

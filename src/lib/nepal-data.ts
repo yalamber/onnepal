@@ -6,6 +6,7 @@
  * stores whatever succeeded, and the UI omits missing tiles. Never let one
  * flaky upstream take down the whole strip.
  */
+import { mergeDays, parseNrbDays, type ForexDay } from './forex-pages';
 
 export interface ForexRate {
   iso3: string;
@@ -31,7 +32,7 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; OnNepalBot/1.0; +https://on
 
 // Currencies we keep (NRB returns ~20; trim to the ones Nepalis + diaspora
 // actually check: US/UK/EU/AU plus the big labor-destination currencies).
-const KEEP_CURRENCIES = new Set([
+export const KEEP_CURRENCIES: ReadonlySet<string> = new Set([
   'USD', 'EUR', 'GBP', 'AUD', 'INR', 'AED', 'QAR', 'SAR', 'MYR', 'JPY', 'KRW', 'CAD',
   // Remaining diaspora corridors (NRB publishes all of these):
   'KWD', 'OMR', 'BHD', 'SGD', 'HKD',
@@ -223,6 +224,35 @@ export async function fetchForexHistory(
     return points;
   } catch (err) {
     console.error('[nepal-data] forex history failed', err instanceof Error ? err.message : err);
+    return [];
+  }
+}
+
+/**
+ * Every kept currency's rates for the trailing days, oldest first: one request to the bank (two
+ * or three if it pages the answer). If the long request fails, the month-long one the site has
+ * always made is tried instead. [] when the bank gives nothing; never throws.
+ */
+export async function fetchForexDays(now: Date, days = 95): Promise<ForexDay[]> {
+  const to = now.toISOString().slice(0, 10);
+  const ask = async (span: number, perPage: number, page: number) => {
+    const from = new Date(now.getTime() - span * 86_400_000).toISOString().slice(0, 10);
+    const res = await fetch(`https://www.nrb.org.np/api/forex/v1/rates?page=${page}&per_page=${perPage}&from=${from}&to=${to}`, { signal: AbortSignal.timeout(12_000), headers: UA });
+    if (!res.ok) throw new Error(`NRB days ${res.status}`);
+    return parseNrbDays(await res.json(), KEEP_CURRENCIES);
+  };
+  try {
+    const first = await ask(days, 100, 1);
+    let all = first.days;
+    for (let page = 2; page <= Math.min(first.pages, 3); page++) all = mergeDays(all, (await ask(days, 100, page)).days);
+    if (all.length > 0) return all;
+  } catch (err) {
+    console.error('[nepal-data] forex days failed, trying a month', err instanceof Error ? err.message : err);
+  }
+  try {
+    return (await ask(30, 35, 1)).days;
+  } catch (err) {
+    console.error('[nepal-data] forex month failed', err instanceof Error ? err.message : err);
     return [];
   }
 }

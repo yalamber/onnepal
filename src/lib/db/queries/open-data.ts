@@ -9,7 +9,8 @@ import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
 import type { BigQuake } from '@/lib/big-quakes';
 import { fetchNepalBigQuakes, fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishName, type VegPrice, type Quake, type AirHistoryPoint } from '@/lib/open-data';
-import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
+import { fetchForexDays, fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint, type NepalNumbers } from '@/lib/nepal-data';
+import { backfillDue, mergeDays, withToday, type ForexDay } from '@/lib/forex-pages';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
 import { fetchRiverFlows } from '@/lib/rivers/fetch';
@@ -204,6 +205,45 @@ export async function getUsdHistoryFresh(db: Database, now: Date): Promise<Forex
     console.error('[open-data] usd history refresh failed, serving stale', err);
   }
   return snap?.points ?? [];
+}
+
+// ---- Every currency, day by day (the currency pages) -------------------------
+
+const FOREX_DAYS_KEY = 'forex-days';
+
+interface ForexDaysStore { days: ForexDay[]; backfilledAt: number | null; triedAt: number | null }
+
+/** The days kept, oldest first. Reads the store only: a page never waits on the bank. */
+export async function getForexDays(db: Database): Promise<ForexDay[]> {
+  const snap = await readSnapshot<ForexDaysStore>(db, FOREX_DAYS_KEY);
+  return Array.isArray(snap?.days) ? snap.days : [];
+}
+
+/**
+ * Called by the cron with the rates it has just fetched: today's are laid over the days kept,
+ * so the record grows by itself. Once a day the bank is also asked for its last three months,
+ * which fills the days before the site began keeping them and takes in any correction (see
+ * `backfillDue`: an hour's wait after a try that got nothing). Writes
+ * only when something changed. Returns how many days are kept.
+ */
+export async function syncForexDays(db: Database, today: NepalNumbers['forex'], now: Date): Promise<number> {
+  const snap = await readSnapshot<ForexDaysStore>(db, FOREX_DAYS_KEY);
+  const stored: ForexDaysStore = { days: Array.isArray(snap?.days) ? snap.days : [], backfilledAt: snap?.backfilledAt ?? null, triedAt: snap?.triedAt ?? null };
+  let days = withToday(stored.days, today);
+  let { backfilledAt, triedAt } = stored;
+  if (backfillDue(stored, now.getTime(), !!today)) {
+    triedAt = now.getTime();
+    const fresh = await fetchForexDays(now);
+    if (fresh.length > 0) {
+      // The bank's own record corrects the days kept; today's rates, read in this same run, go on top.
+      days = withToday(mergeDays(days, fresh), today);
+      backfilledAt = now.getTime();
+    }
+  }
+  if (days !== stored.days || backfilledAt !== stored.backfilledAt || triedAt !== stored.triedAt) {
+    await writeSnapshot(db, FOREX_DAYS_KEY, { days, backfilledAt, triedAt } satisfies ForexDaysStore, now);
+  }
+  return days.length;
 }
 
 // ---- Gold history (FENEGOSIDA's own daily series, snapshot-gated) ----------
