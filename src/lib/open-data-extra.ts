@@ -469,7 +469,7 @@ export function formatIndicator(unit: IndicatorUnit, v: number): string {
     case 'usd-bn': return `US$${(v / 1e9).toFixed(1)} bn`;
     case 'usd': return `US$${Math.round(v).toLocaleString('en-US')}`;
     case 'pct': return `${v.toFixed(1)}%`;
-    case 'people-m': return `${(v / 1e6).toFixed(2)} million`;
+    case 'people-m': return `${(v / 1e6).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} million`;
     case 'years': return `${v.toFixed(1)} years`;
     case 'per-1000': return `${v.toFixed(1)} per 1,000`;
     case 'per-100k': return `${Math.round(v).toLocaleString('en-US')} per 100,000`;

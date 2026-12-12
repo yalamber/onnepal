@@ -205,6 +205,25 @@ describe('the tables each dataset offers', () => {
     expect(t.notes![0][1]).toMatch(/OnNepal's words/);
     expect(datasetTable('economy', null, data)!.rows).toHaveLength(5);
   });
+  test('neighbours: one row for each country and indicator, each with its own year', () => {
+    const data = {
+      note: 'Latest year for each country.', countriesAre: 'India and China, and the other members of SAARC.',
+      indicators: [{ id: 'NY.GDP.PCAP.CD', label: 'GDP per person', unit: 'usd', note: 'Current US dollars' }, { id: 'SP.POP.TOTL', label: 'Population', unit: 'people-m', note: null }],
+      countries: [
+        { iso3: 'NPL', name: 'Nepal', figures: { 'NY.GDP.PCAP.CD': { value: 1535.88, year: 2025 }, 'SP.POP.TOTL': { value: 29618118, year: 2025 } } },
+        { iso3: 'AFG', name: 'Afghanistan', figures: { 'NY.GDP.PCAP.CD': { value: 416.9, year: 2024 }, 'SP.POP.TOTL': null } },
+      ],
+    };
+    const t = datasetTable('neighbours', null, data)!;
+    expect(t.columns).toEqual(['country', 'iso3', 'code', 'indicator', 'unit', 'definition', 'year', 'value']);
+    expect(t.rows).toEqual([
+      ['Nepal', 'NPL', 'NY.GDP.PCAP.CD', 'GDP per person', 'US dollars', 'Current US dollars', 2025, 1535.88],
+      ['Nepal', 'NPL', 'SP.POP.TOTL', 'Population', 'people', null, 2025, 29618118],
+      ['Afghanistan', 'AFG', 'NY.GDP.PCAP.CD', 'GDP per person', 'US dollars', 'Current US dollars', 2024, 416.9],
+      ['Afghanistan', 'AFG', 'SP.POP.TOTL', 'Population', 'people', null, null, null],
+    ]);
+    expect(t.notes!.map((n) => n[0])).toEqual(['Note', 'Countries', 'Changes']);
+  });
   test('population: districts and provinces, with the note that it is a projection', () => {
     const row = { name: 'Achham', province: 'Sudurpashchim', total: 234175, female: 126330, male: 107845, under15: 84936, working: 134487, over65: 14752, areaKm2: 1703, perKm2: 137.5 };
     const data = { year: 2023, note: 'A projection.', changes: 'Changes.', areaNote: 'Areas are ours.', districts: [row], provinces: [{ ...row, name: 'Sudurpashchim', districts: 9, province: undefined }] };
