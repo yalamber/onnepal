@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getBigQuakesForPage, getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data';
-import { BIG_QUAKES_NOTE, ISC_GEM, quakeDate, quakeTitle } from '@/lib/big-quakes';
+import { BIG_QUAKES_CHANGES, BIG_QUAKES_NOTE, ISC_GEM, quakeDate, quakeTitle } from '@/lib/big-quakes';
 import { SourceLine } from '@/components/data/source-line';
 
 export const metadata: Metadata = {
   title: 'Earthquakes in Nepal: Recent, and the Large Ones Since 1900 (भूकम्प)',
-  description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, and every one of magnitude 6 or more since 1900, from 1934 to 2015 and after. USGS and ISC-GEM catalogues. Nepal open data.',
+  description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, and the catalogued ones of magnitude 6 or more since 1900, from 1934 to 2015 and after. USGS and ISC-GEM catalogues. Nepal open data.',
 };
 
 export const revalidate = 300;
@@ -113,7 +113,7 @@ export default async function EarthquakesPage() {
           <section aria-labelledby="big-quakes" className="max-w-3xl">
             <h2 id="big-quakes" className="t-display" style={{ fontSize: 26 }}>The large ones since 1900</h2>
             <p className="text-[var(--ink-700)] mt-2">
-              {big.length} earthquakes of magnitude 6 or more in and around Nepal. The largest: <strong>M{big[0].mag.toFixed(1)}</strong>, the {quakeTitle(big[0])} of {quakeDate(big[0].timeMs)}.
+              The {big.length} catalogued earthquakes of magnitude 6 or more in and around Nepal. The largest: <strong>M{big[0].mag.toFixed(1)}</strong>, the {quakeTitle(big[0])} of {quakeDate(big[0].timeMs)}.
               {' '}<Link href="/map#o=provinces,bigquakes" className="text-[var(--accent)] underline underline-offset-4">See them on the map</Link>.
             </p>
             <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)] mt-5" role="region" aria-label="Large earthquakes since 1900" tabIndex={0}>
@@ -133,10 +133,10 @@ export default async function EarthquakesPage() {
                       <td className="px-3 py-2.5 text-right font-semibold text-[var(--ink-900)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{q.mag.toFixed(1)}</td>
                       <th scope="row" className="px-3 py-2.5 text-left font-normal">
                         <a href={q.url} target="_blank" rel="noopener noreferrer" className="text-[var(--ink-900)] underline underline-offset-4 decoration-[var(--ink-300)] hover:decoration-[var(--ink-900)]">{quakeTitle(q)}</a>
-                        {q.name && <span className="block text-xs text-[var(--ink-500)]">{q.place}</span>}
+                        {q.name && q.place && <span className="block text-xs text-[var(--ink-500)]">{q.place}</span>}
                         {q.source === 'isc-gem' && <span className="block text-xs text-[var(--ink-500)]">ISC-GEM catalogue</span>}
                       </th>
-                      <td className="px-3 py-2.5 text-right whitespace-nowrap text-[var(--ink-700)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{q.depthKm == null ? '' : `${Math.round(q.depthKm)} km`}</td>
+                      <td className="px-3 py-2.5 text-right whitespace-nowrap text-[var(--ink-700)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{q.depthKm == null || q.source === 'isc-gem' ? '' : `${Math.round(q.depthKm)} km`}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -145,9 +145,9 @@ export default async function EarthquakesPage() {
             <p className="t-meta mt-3">
               {BIG_QUAKES_NOTE} Source:{' '}
               <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">USGS earthquake catalogue</a> (public domain); events before 1973 are from the{' '}
-              <a href={ISC_GEM.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.name}</a>,{' '}
+              <a href="https://doi.org/10.31905/d808b825" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ISC-GEM Earthquake Catalogue</a> of the {ISC_GEM.by},{' '}
               <a href={ISC_GEM.licenseUrl} target="_blank" rel="license noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.license}</a>, and this list is offered on the same terms.
-              Names are those in general use, added by OnNepal; everything else is as catalogued. JSON: <a href={JSON_ADDRESS} className="underline underline-offset-4">{JSON_ADDRESS}</a> (<code>largest</code>).
+              {' '}{BIG_QUAKES_CHANGES} JSON: <a href={JSON_ADDRESS} className="underline underline-offset-4">{JSON_ADDRESS}</a> (<code>largest</code>).
             </p>
           </section>
         )}

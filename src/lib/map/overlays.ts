@@ -18,7 +18,7 @@ import { weatherLabel } from '@/lib/open-data';
 import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
-import { quakeDate, quakeYear } from '@/lib/big-quakes';
+import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
@@ -115,7 +115,7 @@ export function bigQuakesToGeoJSON(envelope: unknown): FeatureCollection<Point> 
     const mag = num(q.mag);
     const timeMs = num(q.timeMs);
     const id = str(q.id);
-    if (mag == null || timeMs == null || !id || !/^[a-z0-9]+$/i.test(id)) return null;
+    if (mag == null || timeMs == null || !id || !EVENT_ID.test(id)) return null;
     return {
       id, mag, timeMs, year: String(quakeYear(timeMs)), mag_label: `${mag.toFixed(1)} · ${quakeYear(timeMs)}`,
       title: str(q.name) ?? str(q.place) ?? 'Earthquake', place: str(q.place), depthKm: num(q.depthKm), source: str(q.source),
@@ -481,10 +481,10 @@ export const OVERLAYS: OverlayDef[] = [
   },
   {
     key: 'bigquakes', label: 'Large earthquakes since 1900', group: 'Live data', color: '#7f1d1d', dataPage: '/data/earthquakes',
-    legend: 'Magnitude 6 and above, 1900 to now. Early ones are less certain. USGS; before 1973, the ISC-GEM catalogue (CC BY-SA 3.0)',
+    legend: 'The catalogued ones of magnitude 6 and above, 1900 to now; the early record is incomplete and less certain. USGS; before 1973, the ISC-GEM catalogue (CC BY-SA 3.0)',
     live: {
       slug: 'earthquakes',
-      credit: 'Earthquakes: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS</a>; before 1973, <a href="https://www.isc.ac.uk/iscgem/" target="_blank" rel="noopener">ISC-GEM</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)',
+      credit: 'Earthquakes: <a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS</a>; before 1973, <a href="https://doi.org/10.31905/d808b825" target="_blank" rel="noopener">ISC-GEM Earthquake Catalogue</a>, International Seismological Centre (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>)',
       toGeoJSON: (e) => bigQuakesToGeoJSON(e),
     },
     layers: [
@@ -510,12 +510,13 @@ export const OVERLAYS: OverlayDef[] = [
       const rows: [string, string][] = [];
       if (num(p.timeMs) != null) rows.push(['When', quakeDate(Number(p.timeMs))]);
       if (str(p.place) && str(p.place) !== str(p.title)) rows.push(['Where', String(p.place)]);
-      if (num(p.depthKm) != null) rows.push(['Depth', `${whole(Number(p.depthKm))} km`]);
+      // Before 1973 the catalogue's depth is often an assumed value: not shown as if measured.
+      if (num(p.depthKm) != null && str(p.source) !== 'isc-gem') rows.push(['Depth', `${whole(Number(p.depthKm))} km`]);
       rows.push(['Catalogue', str(p.source) === 'isc-gem' ? 'ISC-GEM (CC BY-SA 3.0), through USGS' : 'USGS']);
       return {
         title: `${mag != null ? `M${mag.toFixed(1)} ` : ''}${str(p.title) ?? 'earthquake'}`,
         rows,
-        ...(id && /^[a-z0-9]+$/i.test(id) ? { link: { href: `https://earthquake.usgs.gov/earthquakes/eventpage/${id}`, label: 'USGS event page' } } : {}),
+        ...(id && EVENT_ID.test(id) ? { link: { href: `https://earthquake.usgs.gov/earthquakes/eventpage/${id}`, label: 'USGS event page' } } : {}),
       };
     },
   },

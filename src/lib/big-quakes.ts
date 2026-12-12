@@ -15,12 +15,21 @@ export const BIG_QUAKES_SINCE = 1900;
 export const BIG_QUAKES_MIN_MAG = 6;
 export const ISC_GEM = {
   name: 'ISC-GEM Global Instrumental Earthquake Catalogue',
+  by: 'International Seismological Centre and GEM Foundation',
+  /** The citation the catalogue asks for (without a year: we cannot tell which edition USGS serves). */
+  citation: 'International Seismological Centre, ISC-GEM Earthquake Catalogue, https://doi.org/10.31905/d808b825',
   url: 'https://www.isc.ac.uk/iscgem/',
   license: 'CC BY-SA 3.0',
   licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
 };
-/** The catalogue is thin for the early years: said wherever the list is shown. */
-export const BIG_QUAKES_NOTE = 'Magnitude 6 and above since 1900, as catalogued. Earthquakes before the 1960s were recorded by few instruments: their size and place are less certain, and some of magnitude 6 may be missing.';
+/**
+ * The catalogue is not complete for the early years, by its own account: it
+ * was built systematically only for the larger earthquakes of those decades.
+ * Said wherever the list is shown; never call the list "every" earthquake.
+ */
+export const BIG_QUAKES_NOTE = 'The catalogued earthquakes of magnitude 6 and above since 1900. The record is not complete for the early decades: before 1960 it was built systematically only from about magnitude 6¼, and before 1918 only from about 7.5, so smaller ones from those years are mostly missing, and the size and place of early ones are less certain.';
+/** What OnNepal changed: the licence of the older events asks that changes be named. */
+export const BIG_QUAKES_CHANGES = 'Changes by OnNepal: names in general use added to a few; place names tidied; dates given by Nepal\'s calendar (for a few, a day later than the catalogue\'s UTC date); magnitudes shown to one decimal. Depths are left out for events before 1973, where the catalogue often holds an assumed value, not a measured one.';
 
 export interface BigQuake {
   id: string;
@@ -28,7 +37,8 @@ export interface BigQuake {
   timeMs: number;
   /** The name it is generally known by, for the few that have one. */
   name: string | null;
-  place: string;
+  /** Where it was, as the catalogue words it; null when the catalogue gives a title in its place. */
+  place: string | null;
   depthKm: number | null;
   lat: number;
   lon: number;
@@ -47,11 +57,13 @@ export function bigQuakesUrl(): string {
   return `https://earthquake.usgs.gov/fdsnws/event/1/query?${q}`;
 }
 
+/** The catalogue's ids: letters and digits, and for its "official" records an underscore. Anything else is not an id. */
+export const EVENT_ID = /^[a-z0-9_]+$/i;
+
 /** Names in general use, by the catalogue's own id. Only those not in doubt. */
 const NAMES: Record<string, string> = {
   iscgem904745: 'Bihar–Nepal earthquake',
   us20002926: 'Gorkha earthquake',
-  us20002ejl: 'Dolakha earthquake',
   usp0003k6t: 'Udayapur earthquake',
   usp0001959: 'Bajhang earthquake',
   usp000j88b: 'Sikkim earthquake',
@@ -86,12 +98,16 @@ export function parseBigQuakes(geojson: unknown): BigQuake[] {
     const c = Array.isArray(f?.geometry?.coordinates) ? (f.geometry.coordinates as unknown[]) : [];
     const id = typeof f?.id === 'string' ? f.id : '';
     const [lon, lat, depth] = c;
-    if (!/^[a-z0-9]+$/i.test(id) || typeof p.mag !== 'number' || typeof p.time !== 'number' || typeof lat !== 'number' || typeof lon !== 'number') continue;
+    if (!EVENT_ID.test(id) || typeof p.mag !== 'number' || typeof p.time !== 'number' || typeof lat !== 'number' || typeof lon !== 'number') continue;
     if (p.mag < BIG_QUAKES_MIN_MAG || (p.type != null && p.type !== 'earthquake')) continue;
+    // For a few famous events the catalogue gives a title ("1934 Bihar-Nepal Earthquake") where the
+    // place would be: that is a name, not a place.
+    const worded = cleanPlace(typeof p.place === 'string' ? p.place : null);
+    const titled = /earthquake$/i.test(worded);
     out.push({
       id, mag: p.mag, timeMs: p.time,
-      name: NAMES[id] ?? null,
-      place: cleanPlace(typeof p.place === 'string' ? p.place : null),
+      name: NAMES[id] ?? (titled ? worded.replace(/Earthquake$/, 'earthquake') : null),
+      place: titled ? null : worded,
       depthKm: typeof depth === 'number' && Number.isFinite(depth) ? depth : null,
       lat, lon,
       // Built from the id, never taken from the answer: it is rendered as a link.
@@ -109,4 +125,4 @@ export function quakeDate(timeMs: number): string {
 export const quakeYear = (timeMs: number): number => Number(new Date(timeMs).toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Asia/Kathmandu' }));
 
 /** "Gorkha earthquake" or, with no name, where it was. */
-export const quakeTitle = (q: Pick<BigQuake, 'name' | 'place'>): string => q.name ?? q.place;
+export const quakeTitle = (q: Pick<BigQuake, 'name' | 'place'>): string => q.name ?? q.place ?? 'Earthquake';

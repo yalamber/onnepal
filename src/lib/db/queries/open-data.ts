@@ -351,9 +351,15 @@ export function getBigQuakesFresh(db: Database, now: Date): Promise<BigQuakesSna
   }, now);
 }
 export const getBigQuakesCached = (db: Database) => readSnapshot<{ quakes: BigQuake[] }>(db, 'quakes-big');
-/** Stored, however old; only an empty store asks the catalogue (one small request). */
+/**
+ * Stored, however old. Only an empty store asks the catalogue, and then at
+ * most twice an hour site-wide: with the catalogue down, every visitor to
+ * the earthquakes page and JSON would otherwise wait on it.
+ */
 export async function getBigQuakesForPage(db: Database, now: Date): Promise<BigQuakesSnapshot | null> {
-  return (await getBigQuakesCached(db)) ?? getBigQuakesFresh(db, now);
+  const cached = await getBigQuakesCached(db);
+  if (cached) return cached;
+  return (await spendBudget(db, `quakes-big-cold:${now.toISOString().slice(0, 13)}`, 2, 2 * 3600)) ? getBigQuakesFresh(db, now) : null;
 }
 
 /** Modelled river flows. The model runs once a day; every six hours is plenty. */
