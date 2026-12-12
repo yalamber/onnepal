@@ -14,14 +14,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const db = getDb(getD1Database());
     const v = await getVoiceBySlug(db, slug);
-    if (!v) return { title: 'Voice not found — OnNepal' };
+    if (!v) return { title: 'Voice not found' };
     return {
-      title: `${v.title} — Voices on OnNepal`,
+      title: `${v.title} — Voices`,
       description: v.excerpt ?? v.content.slice(0, 160),
       alternates: { canonical: `https://onnepal.com/voices/${v.slug}` },
     };
   } catch {
-    return { title: 'Voice — OnNepal' };
+    return { title: 'Voice' };
   }
 }
 

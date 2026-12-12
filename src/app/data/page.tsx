@@ -10,7 +10,7 @@ import { TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://onnepal.com/data' },
-  title: 'Nepal Open Data — OnNepal',
+  title: 'Nepal Open Data',
   description:
     'Live open datasets for Nepal: NRB exchange rates, gold, Kalimati vegetable prices, fuel prices, earthquakes, fire hotspots, air quality, weather and World Bank indicators — plus the festival calendar and embassy directory. Attributed, linked, and served as JSON for agents.',
 };
