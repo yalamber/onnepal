@@ -19,6 +19,8 @@ const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; OnNepalBot/1.0; +https://on
 
 // ---- Shared source registry (used by dataset pages and /api/data) ---------
 
+import { bigQuakesUrl, parseBigQuakes, type BigQuake } from './big-quakes';
+
 export interface DatasetSource {
   name: string;
   url: string;
@@ -31,7 +33,7 @@ export const DATASET_SOURCES: Record<string, DatasetSource> = {
   forex: { name: 'Nepal Rastra Bank', url: 'https://www.nrb.org.np', license: 'Official reference rates, attributed' },
   gold: { name: 'FENEGOSIDA', url: 'https://www.fenegosida.org', license: 'Published trade-body prices, attributed' },
   vegetables: { name: 'Kalimati Fruits & Vegetable Market Development Board', url: 'https://kalimatimarket.gov.np', license: 'Government-published factual prices, attributed' },
-  earthquakes: { name: 'USGS Earthquake Hazards Program', url: 'https://earthquake.usgs.gov', license: 'Public domain (US government work)' },
+  earthquakes: { name: 'USGS Earthquake Hazards Program', url: 'https://earthquake.usgs.gov', license: 'Public domain (US government work); the list since 1900 ("largest" in the JSON) includes ISC-GEM events and is CC BY-SA 3.0' },
   air: { name: 'Open-Meteo', url: 'https://open-meteo.com', license: 'CC BY 4.0, attributed' },
   fuel: { name: 'Nepal Oil Corporation', url: 'https://noc.org.np/retailprice', license: 'Government-published factual prices, attributed' },
   weather: { name: 'Open-Meteo', url: 'https://open-meteo.com', license: 'CC BY 4.0, attributed' },
@@ -323,6 +325,24 @@ export function weatherLabel(code: number): string {
   if (code <= 82) return 'Showers';
   if (code <= 86) return 'Snow showers';
   return 'Thunderstorm';
+}
+
+/**
+ * Magnitude 6 and above since 1900 in the same box: about twenty events,
+ * one small request. Null on failure, so a stored list is never replaced by
+ * an empty one.
+ */
+export async function fetchNepalBigQuakes(): Promise<BigQuake[] | null> {
+  try {
+    const res = await fetch(bigQuakesUrl(), { ...withTimeout(), headers: UA });
+    if (!res.ok) throw new Error(`usgs ${res.status}`);
+    const quakes = parseBigQuakes(await res.json());
+    // The catalogue has held at least 20 of these for years: fewer is a broken answer.
+    return quakes.length >= 15 ? quakes : null;
+  } catch (err) {
+    console.error('[open-data] large quakes failed', err instanceof Error ? err.message : err);
+    return null;
+  }
 }
 
 /** Nepal + margin bounding box, matching the spec. */

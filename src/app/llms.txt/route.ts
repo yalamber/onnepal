@@ -18,7 +18,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Exchange rates](https://onnepal.com/data/forex): NRB reference rates for 12 currencies + 30-day trends
 - [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
 - [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily
-- [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS)
+- [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS); and the catalogued M6+ since 1900, incomplete for the early decades (USGS; before 1973 the ISC-GEM catalogue, CC BY-SA 3.0)
 - [Air quality](https://onnepal.com/data/air): US AQI and PM2.5 for 17 cities; Kathmandu temperature + ~90 days of daily averages
 - [Fuel prices](https://onnepal.com/data/fuel): Nepal Oil Corporation petrol, diesel, kerosene, LP gas, jet fuel by depot, with Kathmandu revisions
 - [Weather](https://onnepal.com/data/weather): current conditions + 7-day forecast for 17 cities (Open-Meteo)

@@ -1,7 +1,8 @@
 import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
-import { fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishName, type VegPrice, type Quake, type AirHistoryPoint } from '@/lib/open-data';
+import type { BigQuake } from '@/lib/big-quakes';
+import { fetchNepalBigQuakes, fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishName, type VegPrice, type Quake, type AirHistoryPoint } from '@/lib/open-data';
 import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
@@ -338,6 +339,27 @@ export function getFiresFresh(db: Database, now: Date): Promise<FiresSnapshot | 
     }
     return { hotspots: hotspots.slice(0, MAX_STORED_HOTSPOTS) };
   }, now);
+}
+
+export type BigQuakesSnapshot = { quakes: BigQuake[]; fetchedAt: number };
+
+/** The large earthquakes since 1900. The list changes when one strikes or the catalogue is revised: weekly is plenty. */
+export function getBigQuakesFresh(db: Database, now: Date): Promise<BigQuakesSnapshot | null> {
+  return getDatasetFresh(db, 'quakes-big', 7 * 24 * 60 * 60, async () => {
+    const quakes = await fetchNepalBigQuakes();
+    return quakes ? { quakes } : null;
+  }, now);
+}
+export const getBigQuakesCached = (db: Database) => readSnapshot<{ quakes: BigQuake[] }>(db, 'quakes-big');
+/**
+ * Stored, however old. Only an empty store asks the catalogue, and then at
+ * most twice an hour site-wide: with the catalogue down, every visitor to
+ * the earthquakes page and JSON would otherwise wait on it.
+ */
+export async function getBigQuakesForPage(db: Database, now: Date): Promise<BigQuakesSnapshot | null> {
+  const cached = await getBigQuakesCached(db);
+  if (cached) return cached;
+  return (await spendBudget(db, `quakes-big-cold:${now.toISOString().slice(0, 13)}`, 2, 2 * 3600)) ? getBigQuakesFresh(db, now) : null;
 }
 
 /** Modelled river flows. The model runs once a day; every six hours is plenty. */

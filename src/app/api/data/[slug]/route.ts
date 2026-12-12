@@ -3,7 +3,8 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
-  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage } from '@/lib/db/queries/open-data';
+  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage } from '@/lib/db/queries/open-data';
+import { BIG_QUAKES_CHANGES, BIG_QUAKES_MIN_MAG, BIG_QUAKES_NOTE, BIG_QUAKES_SINCE, ISC_GEM } from '@/lib/big-quakes';
 import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/lib/rivers';
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
@@ -53,8 +54,16 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return { updatedAt: snap?.fetchedAt ?? null, data: { prices: snap?.rows ?? [], history } };
     }
     case 'earthquakes': {
-      const snap = await getQuakesFresh(db, now);
-      return { updatedAt: snap?.fetchedAt ?? null, data: { quakes: snap?.quakes ?? [] } };
+      const [snap, big] = await Promise.all([getQuakesFresh(db, now), getBigQuakesForPage(db, now).catch(() => null)]);
+      return {
+        updatedAt: snap?.fetchedAt ?? null,
+        data: {
+          quakes: snap?.quakes ?? [],
+          // Magnitude 6 and above since 1900. Events marked "isc-gem" are from the ISC-GEM
+          // catalogue (CC BY-SA 3.0), so this list is offered under that licence too.
+          largest: { since: BIG_QUAKES_SINCE, minMagnitude: BIG_QUAKES_MIN_MAG, note: BIG_QUAKES_NOTE, updatedAt: big?.fetchedAt ?? null, license: ISC_GEM.license, licenseUrl: ISC_GEM.licenseUrl, sources: ['USGS earthquake catalogue (public domain)', `${ISC_GEM.citation} (${ISC_GEM.by}; ${ISC_GEM.license})`], changes: BIG_QUAKES_CHANGES, quakes: big?.quakes ?? [] },
+        },
+      };
     }
     case 'air': {
       const [snap, history] = await Promise.all([
