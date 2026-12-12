@@ -174,7 +174,11 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
     history: (d) => ({ columns: ['day', 'fine_gold_npr_per_tola', 'silver_npr_per_tola'], rows: list(d.history).map((p) => [str(p.day), num(p.tola), num(p.silver)]) }),
   },
   vegetables: {
-    prices: (d) => ({ columns: ['item_en', 'item_ne', 'unit', 'min_npr', 'max_npr', 'avg_npr'], rows: list(d.prices).map((r) => [str(r.nameEn), str(r.name), str(r.unit), num(r.min), num(r.max), num(r.avg)]) }),
+    prices: (d) => ({
+      columns: ['item_en', 'item_ne', 'unit_en', 'unit_ne', 'min_npr', 'max_npr', 'avg_npr'],
+      rows: list(d.prices).map((r) => [str(r.en) ?? str(r.nameEn), str(r.name), str(r.unitEn), str(r.unit), num(r.min), num(r.max), num(r.avg)]),
+      notes: notes([['Names', d.namesNote]]),
+    }),
     history: (d) => ({
       columns: ['item_key', 'day', 'min_npr', 'max_npr', 'avg_npr'],
       rows: Object.entries(obj(d.history)).flatMap(([key, points]) => list(points).map((p) => {
