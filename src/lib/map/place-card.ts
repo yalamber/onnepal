@@ -109,6 +109,7 @@ export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
   { key: 'whatson', label: "What's on" },
   { key: 'treks', label: 'Treks' },
   { key: 'peaks', label: 'Peaks' },
+  { key: 'sights', label: 'Sights' },
   { key: 'health', label: 'Hospitals' },
   { key: 'fuel', label: 'Petrol' },
   { key: 'money', label: 'Banks & ATMs' },

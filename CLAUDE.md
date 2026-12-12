@@ -108,6 +108,13 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - The board (`src/components/city/city-board.tsx`) fetches `/api/city-posts?city=<slug>` in the browser, uncached, so a withdrawn or taken-down post is gone at once even though the city page itself is cached. Do not move the posts into the cached page.
 - Nepal city pages do not take posts (`canPostToCity`).
 
+### Places to see (sights)
+
+- `/sights`, the map's "Sights" layer (`sights` in `OVERLAYS`, read from `/api/sights`) and `/api/sights` all come from `src/lib/sights/index.json`, written by `npx --yes tsx scripts/map/build-sights.ts` from Wikidata (CC0): places in Nepal of the listed kinds (temples, stupas, monasteries, palaces, forts, museums, lakes, waterfalls, caves) that have coordinates **and** an article in English Wikipedia. That bar is what makes a place worth a pin; it is not a complete list of anything and the page says so. Rules and names in `src/lib/sights/rules.ts`.
+- The script drops anything outside Nepal's outline (it caught one bad coordinate on the first run) and marks positions typed to two decimals or fewer as `rough` (the card and the page say "approximate"). After a rebuild, read the diff and look at the pins on the map before committing: Wikidata is edited by anyone.
+- World Heritage: the four properties are checked by count, and the seven monument zones of the Kathmandu Valley property are named by item id in the script (UNESCO list no. 121). The valley itself is listed without a pin. The one-line notes on the page (what each is, year inscribed) are from UNESCO's list entries.
+- From afar the map shows only the heritage sites; the rest appear from zoom 7.5, thinned where they crowd, and all of them from zoom 11.
+
 ### What's on (festivals and events with a place)
 
 - `buildWhatsOn` in `src/lib/whats-on.ts` (pure, tested) lists festivals and admin-posted events that are on now or start within N days, each with the places it can be pinned at. `/api/whats-on` serves it; the map's "What's on" layer (`whatson` in `OVERLAYS`, read from `live.url`) draws one pin per place, since several things share a place. Reuse the builder for any page that says what is on.

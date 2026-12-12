@@ -189,7 +189,7 @@ describe("what's on", () => {
 
   test('reads its own endpoint, not a dataset', () => {
     expect(whatson.live).toMatchObject({ slug: 'whats-on', url: '/api/whats-on' });
-    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson')) expect(o.live!.url, o.key).toBeUndefined();
+    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson' && x.key !== 'sights')) expect(o.live!.url, o.key).toBeUndefined();
   });
 
   test('a pin lists what is on at its place, each a link to its page with its day beside it', () => {
@@ -233,5 +233,33 @@ describe("what's on", () => {
     const keys = OVERLAYS.map((o) => o.key);
     expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('air'));
     expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('weather'));
+  });
+});
+
+describe('sights', () => {
+  const sights = OVERLAYS.find((o) => o.key === 'sights')!;
+
+  test('reads the sights list and credits Wikidata', () => {
+    expect(sights.live).toMatchObject({ slug: 'sights', url: '/api/sights' });
+    expect(sights.live!.credit).toContain('Wikidata');
+  });
+
+  test('a pin says what the place is, where, and links to its article', () => {
+    expect(sights.popup({ name: 'Phewa Lake', what: 'Lake', near: '3 km from Pokhara', wiki: 'Phewa_Lake', rough: 0, heritage: 0 })).toEqual({
+      title: 'Phewa Lake',
+      rows: [['What', 'Lake'], ['Where', '3 km from Pokhara']],
+      link: { href: 'https://en.wikipedia.org/wiki/Phewa_Lake', label: 'Wikipedia' },
+    });
+  });
+
+  test('says when the position is only approximate, and copes with a bare pin', () => {
+    expect(sights.popup({ name: 'Mustang Caves', what: 'Cave', near: '', wiki: 'Mustang_Caves', rough: 1 }).rows).toEqual([['What', 'Cave'], ['Position', 'Approximate: given only to about a kilometre']]);
+    expect(sights.popup({})).toEqual({ title: 'A place to see', rows: [] });
+  });
+
+  test('from afar only the World Heritage sites show', () => {
+    const icon = sights.layers.find((l) => l.id === 'ov-sights-icon')!;
+    expect(JSON.stringify(icon.filter)).toContain('heritage');
+    expect(sights.clickLayers).toEqual(['ov-sights-icon']);
   });
 });

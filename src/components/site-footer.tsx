@@ -31,6 +31,7 @@ const COLS = [
     items: [
       { label: 'News', href: '/news' },
       { label: 'Treks', href: '/treks' },
+      { label: 'Places to see', href: '/sights' },
       { label: 'Photos', href: '/photos' },
       { label: "What's on", href: '/whats-on' },
       { label: 'Festivals', href: '/festivals' },

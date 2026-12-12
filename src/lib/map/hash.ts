@@ -10,7 +10,7 @@ export const BASE_KEYS = ['streets', 'terrain', 'satellite'] as const;
 export type BaseKey = (typeof BASE_KEYS)[number];
 
 export const OVERLAY_KEYS = [
-  'provinces', 'districts', 'density', 'locallevels', 'protected', 'treks', 'peaks', 'health',
+  'provinces', 'districts', 'density', 'locallevels', 'protected', 'treks', 'peaks', 'sights', 'health',
   'fuel', 'money', 'pharmacy', 'police', 'transport',
   'whatson', 'quakes', 'bigquakes', 'fires', 'rivers', 'air', 'weather',
 ] as const;

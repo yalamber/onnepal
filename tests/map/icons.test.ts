@@ -11,6 +11,7 @@ describe('map icons', () => {
   test('peaks, health, fires, the everyday essentials and what is on each have their own', () => {
     expect(Object.keys(MAP_ICONS).sort()).toEqual([
       'onn-airport', 'onn-atm', 'onn-bank', 'onn-bus', 'onn-clinic', 'onn-event', 'onn-festival', 'onn-fire', 'onn-fire-recent', 'onn-fuel', 'onn-hospital', 'onn-peak', 'onn-pharmacy', 'onn-police',
+      'onn-sight-built', 'onn-sight-heritage', 'onn-sight-sacred', 'onn-sight-water', 'onn-sight-wild',
     ]);
   });
   test('an icon is a self-contained SVG at the size asked for', () => {
