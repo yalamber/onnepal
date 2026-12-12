@@ -4,7 +4,7 @@ import { CalendarNote } from '@/components/calendar/sources';
 import { FESTIVALS } from '@/lib/festivals';
 import {
   BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, LAST_TABLE_BS_YEAR, WEEKDAYS,
-  adLabel, adToBs, bsLabel, bsLabelNe, kathmanduToday, monthPath,
+  adLabel, adToBs, bsLabel, bsLabelNe, firstParam, kathmanduToday, monthPath,
 } from '@/lib/calendar/bs';
 import { FIRST_AD, LAST_AD, convertAd, convertBs, convertBsText, fromToday, type ConversionResult } from '@/lib/calendar/convert';
 import '@/components/calendar/calendar.css';
@@ -20,12 +20,19 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 type Query = { ad?: string; bs?: string; y?: string; m?: string; d?: string };
+type RawQuery = Record<keyof Query, string | string[] | undefined>;
 
 function readQuery(q: Query, today: string): ConversionResult {
   if (q.ad) return convertAd(q.ad);
   if (q.bs) return convertBsText(q.bs);
   if (q.y || q.m || q.d) return convertBs(Number(q.y), Number(q.m) - 1, Number(q.d));
   return convertAd(today);
+}
+
+/** A whole number in a range from a form field, or null. */
+function pick(text: string | undefined, min: number, max: number): number | null {
+  const n = Number(text);
+  return text && Number.isInteger(n) && n >= min && n <= max ? n : null;
 }
 
 const JSON_LD = {
@@ -39,15 +46,26 @@ const JSON_LD = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'NPR' },
 };
 
-export default async function DateConverterPage({ searchParams }: { searchParams: Promise<Query> }) {
-  const q = await searchParams;
+export default async function DateConverterPage({ searchParams }: { searchParams: Promise<RawQuery> }) {
+  const raw = await searchParams;
+  // A repeated parameter arrives as a list: take the first.
+  const q: Query = { ad: firstParam(raw.ad), bs: firstParam(raw.bs), y: firstParam(raw.y), m: firstParam(raw.m), d: firstParam(raw.d) };
   const today = kathmanduToday(new Date());
   const asked = Boolean(q.ad || q.bs || q.y || q.m || q.d);
   const result = readQuery(q, today);
   const value = result.ok ? result.value : null;
   // What the forms start on: the date just converted, or today.
-  const shown = value ?? { ad: today, bs: adToBs(today) ?? { year: LAST_PUBLISHED_BS_YEAR, month: 0, day: 1 } };
-  const festival = value ? FESTIVALS.find((f) => f.date <= value.ad && value.ad <= (f.endDate ?? f.date)) : undefined;
+  const todayBs = adToBs(today) ?? { year: LAST_PUBLISHED_BS_YEAR, month: 0, day: 1 };
+  const shown = value ?? {
+    ad: today,
+    // After a date that does not exist ("30 Mangsir"), keep what the reader chose.
+    bs: {
+      year: pick(q.y, FIRST_BS_YEAR, LAST_TABLE_BS_YEAR) ?? todayBs.year,
+      month: (pick(q.m, 1, 12) ?? todayBs.month + 1) - 1,
+      day: pick(q.d, 1, 32) ?? todayBs.day,
+    },
+  };
+  const festivals = value ? FESTIVALS.filter((f) => f.date <= value.ad && value.ad <= (f.endDate ?? f.date)) : [];
   const years = Array.from({ length: LAST_TABLE_BS_YEAR - FIRST_BS_YEAR + 1 }, (_, i) => FIRST_BS_YEAR + i);
 
   return (
@@ -57,8 +75,8 @@ export default async function DateConverterPage({ searchParams }: { searchParams
         <div className="t-eyebrow"><span className="dot" /> Date converter · मिति परिवर्तन</div>
         <h1 className="page-hero-title">BS to AD, <em>and back.</em></h1>
         <p className="page-hero-sub">
-          Convert any date between Nepal&rsquo;s Bikram Sambat calendar and the Gregorian one: for forms, citizenship and
-          passport papers, birthdays and anniversaries.
+          Convert a date between Nepal&rsquo;s Bikram Sambat calendar and the Gregorian one, for any day from 2000 to
+          2090 BS (1943 to 2034 AD): for forms, citizenship and passport papers, birthdays and anniversaries.
         </p>
       </div>
 
@@ -80,9 +98,15 @@ export default async function DateConverterPage({ searchParams }: { searchParams
                   <p className="conv-meta">is {bsLabel(value.bs)} BS, <span className="t-deva" lang="ne">{bsLabelNe(value.bs)}</span>.</p>
                 </>
               )}
-              {festival && (
+              {festivals.length > 0 && (
                 <p className="conv-meta">
-                  That day is <Link href={`/festival/${festival.slug}`}>{festival.name}</Link>.
+                  That day is{' '}
+                  {festivals.map((f, i) => (
+                    <span key={f.slug}>
+                      {i > 0 && (i === festivals.length - 1 ? ' and ' : ', ')}
+                      <Link href={`/festival/${f.slug}`}>{f.name}</Link>
+                    </span>
+                  ))}.
                 </p>
               )}
               {value.provisional ? (

@@ -5,7 +5,7 @@ import { JumpForm, MonthView } from '@/components/calendar/month-view';
 import { CalendarNote } from '@/components/calendar/sources';
 import {
   BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, WEEKDAYS,
-  adLabel, adToBs, bsLabelNe, kathmanduToday, monthPath, weekdayOf,
+  adLabel, adToBs, bsLabel, bsLabelNe, firstParam, kathmanduToday, monthPath, weekdayOf,
 } from '@/lib/calendar/bs';
 
 export const metadata: Metadata = {
@@ -18,8 +18,12 @@ export const metadata: Metadata = {
 // Reads the pickers' ?y=&m= and the clock, so it is rendered per request (it is only arithmetic).
 export const dynamic = 'force-dynamic';
 
-export default async function CalendarPage({ searchParams }: { searchParams: Promise<{ y?: string; m?: string }> }) {
-  const { y, m } = await searchParams;
+type Query = Record<'y' | 'm', string | string[] | undefined>;
+
+export default async function CalendarPage({ searchParams }: { searchParams: Promise<Query> }) {
+  const q = await searchParams;
+  const y = firstParam(q.y);
+  const m = firstParam(q.m);
   if (y || m) {
     const year = Number(y);
     const month = Number(m);
@@ -30,15 +34,20 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
 
   const today = kathmanduToday(new Date());
   const bs = adToBs(today);
-  // The table ends in 2090 BS; past it there is nothing honest to show but the pickers.
+  // A new year whose calendar has not been checked here yet (or a date past the table): say the
+  // date, say it is provisional, and offer the months we do publish.
   if (!bs || bs.year > LAST_PUBLISHED_BS_YEAR) {
     return (
       <main>
         <div className="page-hero">
           <div className="t-eyebrow"><span className="dot" /> Nepali calendar · नेपाली पात्रो</div>
-          <h1 className="page-hero-title">The Nepali <em>calendar.</em></h1>
+          <h1 className="page-hero-title">
+            {bs ? <>Today is <em className="t-deva" lang="ne">{bsLabelNe(bs)}.</em></> : <>The Nepali <em>calendar.</em></>}
+          </h1>
           <p className="page-hero-sub">
-            This year&rsquo;s calendar has not been checked here yet. Earlier months are below.
+            {bs && <>{bsLabel(bs)}: {WEEKDAYS[weekdayOf(today)].en}, {adLabel(today)}. </>}
+            The calendar for this year has not been checked here against the published one yet, so the day can be one
+            out and the month is not shown. Earlier months are below.
           </p>
         </div>
         <div className="page-shell pb-24">

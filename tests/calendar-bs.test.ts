@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, LAST_TABLE_BS_YEAR,
-  adToBs, bsToAd, daysInBsMonth, isProvisional, monthFestivals, monthGrid, monthPath,
+  adToBs, bsToAd, daysInBsMonth, festivalSpans, firstParam, isProvisional, monthFestivals, monthGrid, monthPath,
   neighbours, parseAdIso, parseBsIso, parseMonthSlug, toNpDigits, weekdayOf,
 } from '@/lib/calendar/bs';
 
@@ -185,5 +185,41 @@ describe('monthFestivals', () => {
     expect(map.get('2026-12-17')?.map((f) => f.slug)).toEqual(['b']);
     expect(map.has('2026-12-18')).toBe(false);
     expect([...map.values()].flat().some((f) => f.slug === 'c' || f.slug === 'd')).toBe(false);
+  });
+});
+
+describe('festivalSpans', () => {
+  const list = [
+    { slug: 'tihar', name: 'Tihar', date: '2026-11-08', endDate: '2026-11-11' },
+    { slug: 'one', name: 'One day', date: '2026-10-20' },
+    { slug: 'spill', name: 'Starts earlier', date: '2026-10-15', endDate: '2026-10-19' },
+    { slug: 'over', name: 'Runs past the end', date: '2026-11-15', endDate: '2026-11-18' },
+    { slug: 'out', name: 'Another month', date: '2026-12-25' },
+  ];
+
+  it('gives each festival once, with the days it covers in the month, in date order', () => {
+    const spans = festivalSpans(2083, 6, list); // Kartik: 18 Oct – 16 Nov 2026
+    expect(spans.map((s) => s.festival.slug)).toEqual(['spill', 'one', 'tihar', 'over']);
+    expect(spans[2]).toMatchObject({ fromDay: 22, toDay: 25, fromAd: '2026-11-08', toAd: '2026-11-11', beganEarlier: false, continues: false });
+    expect(spans[1]).toMatchObject({ fromDay: 3, toDay: 3, fromAd: '2026-10-20', toAd: '2026-10-20' });
+  });
+
+  it('says when a festival began before the month or runs past it', () => {
+    const spans = festivalSpans(2083, 6, list);
+    expect(spans[0]).toMatchObject({ fromDay: 1, toDay: 2, beganEarlier: true, continues: false });
+    expect(spans[3]).toMatchObject({ fromDay: 29, toDay: 30, beganEarlier: false, continues: true });
+  });
+
+  it('is empty outside the table', () => {
+    expect(festivalSpans(1999, 0, list)).toEqual([]);
+  });
+});
+
+describe('firstParam', () => {
+  it('takes one value from a query parameter however it arrives', () => {
+    expect(firstParam('2083')).toBe('2083');
+    expect(firstParam(['a', 'b'])).toBe('a');
+    expect(firstParam([])).toBeUndefined();
+    expect(firstParam(undefined)).toBeUndefined();
   });
 });

@@ -11,7 +11,8 @@ import {
 
 interface Props { params: Promise<{ year: string }> }
 
-export const revalidate = 300;
+// Today is marked, and a cached copy can be served a day late: rendered per request.
+export const dynamic = 'force-dynamic';
 
 function resolve(text: string): number | null {
   if (!/^\d{4}$/.test(text)) return null;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ad = `${firstDay(year).slice(0, 4)}–${lastDay(year).slice(0, 4)}`;
   return {
     title: `Nepali Calendar ${year} BS (${ad}): all twelve months`,
-    description: `The Bikram Sambat year ${year} (${toNpDigits(year)}) month by month, from ${adLabel(firstDay(year))} to ${adLabel(lastDay(year))}, with Gregorian dates and festivals.`,
+    description: `The Bikram Sambat year ${year} (${toNpDigits(year)}) month by month, from ${adLabel(firstDay(year))} to ${adLabel(lastDay(year))}, with the Gregorian date of every day.`,
     alternates: { canonical: `https://onnepal.com/calendar/${year}` },
   };
 }

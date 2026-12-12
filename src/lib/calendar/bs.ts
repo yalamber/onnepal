@@ -232,6 +232,47 @@ export function monthFestivals<T extends DatedThing>(year: number, month: number
   return out;
 }
 
+export interface FestivalSpan<T> {
+  festival: T;
+  /** First and last day of this month the festival covers. */
+  fromDay: number;
+  toDay: number;
+  fromAd: string;
+  toAd: string;
+  /** It started before this month began. */
+  beganEarlier: boolean;
+  /** It runs on after this month ends. */
+  continues: boolean;
+}
+
+/** Each festival that touches a BS month, once, with the days of the month it covers. */
+export function festivalSpans<T extends DatedThing>(year: number, month: number, festivals: readonly T[]): FestivalSpan<T>[] {
+  const n = daysInBsMonth(year, month);
+  if (n == null) return [];
+  const first = bsToAd(year, month, 1)!;
+  const last = bsToAd(year, month, n)!;
+  const spans: FestivalSpan<T>[] = [];
+  for (const festival of festivals) {
+    const end = festival.endDate ?? festival.date;
+    if (end < first || festival.date > last) continue;
+    const fromAd = festival.date < first ? first : festival.date;
+    const toAd = end > last ? last : end;
+    spans.push({
+      festival, fromAd, toAd,
+      fromDay: adToBs(fromAd)!.day,
+      toDay: adToBs(toAd)!.day,
+      beganEarlier: festival.date < first,
+      continues: end > last,
+    });
+  }
+  return spans.sort((a, b) => a.fromDay - b.fromDay || a.toDay - b.toDay);
+}
+
+/** One value of a query parameter: a repeated parameter (?ad=a&ad=b) arrives as a list. */
+export function firstParam(v: string | string[] | undefined): string | undefined {
+  return Array.isArray(v) ? v[0] : v;
+}
+
 /** Today's civil date in Nepal (YYYY-MM-DD). */
 export function kathmanduToday(now: Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);

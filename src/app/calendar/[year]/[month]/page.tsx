@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { JumpForm, MonthView, monthSpanShort } from '@/components/calendar/month-view';
 import { CalendarNote } from '@/components/calendar/sources';
 import { buildBreadcrumbJsonLd } from '@/lib/breadcrumbs';
+import { FESTIVALS } from '@/lib/festivals';
 import {
-  BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, daysInBsMonth, kathmanduToday, monthPath, parseMonthSlug, toNpDigits,
+  BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, daysInBsMonth, festivalSpans, kathmanduToday, monthPath, parseMonthSlug, toNpDigits,
 } from '@/lib/calendar/bs';
 
 interface Props { params: Promise<{ year: string; month: string }> }
 
-// "Today" is marked on the grid, so the page is refreshed every few minutes.
-export const revalidate = 300;
+// "Today" is marked on the grid, and a cached copy can be served a day late, so the page is
+// rendered per request. It is only arithmetic.
+export const dynamic = 'force-dynamic';
 
 /** The year and month an address names, if we publish that month. */
 function resolve(yearText: string, monthText: string): { year: number; month: number } | null {
@@ -28,9 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!at) return { title: 'Month not found', robots: { index: false } };
   const name = `${BS_MONTHS[at.month].en} ${at.year}`;
   const span = monthSpanShort(at.year, at.month);
+  const festivals = festivalSpans(at.year, at.month, FESTIVALS);
   return {
     title: `${name} Nepali Calendar (${span})`,
-    description: `${name} BS (${BS_MONTHS[at.month].ne} ${toNpDigits(at.year)}) day by day: ${daysInBsMonth(at.year, at.month)} days, ${span}, with the Gregorian date of each day, Saturdays and festivals.`,
+    description: `${name} BS (${BS_MONTHS[at.month].ne} ${toNpDigits(at.year)}) day by day: ${daysInBsMonth(at.year, at.month)} days, ${span}, with the Gregorian date of each day${festivals.length ? `, Saturdays, and ${listNames(festivals.map((s) => s.festival.name))}` : ' and Saturdays'}.`,
     alternates: { canonical: `https://onnepal.com${monthPath(at.year, at.month)}` },
   };
 }
@@ -40,7 +43,7 @@ export default async function CalendarMonthPage({ params }: Props) {
   const at = resolve(y, m);
   if (!at) notFound();
   // One address per month: /calendar/2083/9 goes to /calendar/2083/poush.
-  if (m !== BS_MONTHS[at.month].slug) redirect(monthPath(at.year, at.month));
+  if (m !== BS_MONTHS[at.month].slug) permanentRedirect(monthPath(at.year, at.month));
   const { year, month } = at;
   const today = kathmanduToday(new Date());
 
@@ -80,6 +83,11 @@ export default async function CalendarMonthPage({ params }: Props) {
       </div>
     </main>
   );
+}
+
+/** "Dashain", "Dashain and Tihar", "Dashain, Tihar and Chhath". */
+function listNames(names: string[]): string {
+  return names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
 function ordinal(n: number): string {

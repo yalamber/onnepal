@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { FESTIVALS } from '@/lib/festivals';
 import {
   BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, WEEKDAYS,
-  adLabel, bsLabel, bsToAd, daysInBsMonth, monthFestivals, monthGrid, monthPath, neighbours, toNpDigits,
+  adLabel, bsLabel, bsToAd, daysInBsMonth, festivalSpans, monthFestivals, monthGrid, monthPath, neighbours, toNpDigits,
 } from '@/lib/calendar/bs';
 import './calendar.css';
 
@@ -23,6 +23,16 @@ export function monthSpanShort(year: number, month: number): string {
   return f.getUTCFullYear() === l.getUTCFullYear()
     ? `${name(f)} – ${name(l)} ${l.getUTCFullYear()}`
     : `${name(f)} ${f.getUTCFullYear()} – ${name(l)} ${l.getUTCFullYear()}`;
+}
+
+/** "8 November 2026" or "8 to 11 November 2026" / "30 October to 2 November 2026". */
+function adRange(from: string, to: string): string {
+  if (from === to) return adLabel(from);
+  const [fy, fm, fd] = from.split('-').map(Number);
+  const [ty, tm] = to.split('-').map(Number);
+  if (fy === ty && fm === tm) return `${fd} to ${adLabel(to)}`;
+  if (fy === ty) return `${adLabel(from).replace(` ${fy}`, '')} to ${adLabel(to)}`;
+  return `${adLabel(from)} to ${adLabel(to)}`;
 }
 
 /** Year and month pickers that go to a month's page. Works without scripts: an ordinary GET form. */
@@ -53,17 +63,8 @@ export function MonthView({ year, month, today }: { year: number; month: number;
   const { prev, next } = neighbours(year, month);
   const name = (p: { year: number; month: number }) => `${BS_MONTHS[p.month].en} ${p.year}`;
 
-  // Each festival once, at the first day it covers in this month.
-  const listed = new Set<string>();
-  const festivalRows: { ad: string; day: number; slug: string; name: string; nepaliName: string }[] = [];
-  for (const cell of grid.flat()) {
-    if (!cell) continue;
-    for (const f of festivals.get(cell.ad) ?? []) {
-      if (listed.has(f.slug)) continue;
-      listed.add(f.slug);
-      festivalRows.push({ ad: cell.ad, day: cell.day, slug: f.slug, name: f.name, nepaliName: f.nepaliName });
-    }
-  }
+  // Each festival once, with every day of the month it covers: on a phone the grid shows only dots.
+  const spans = festivalSpans(year, month, FESTIVALS);
 
   return (
     <>
@@ -102,10 +103,10 @@ export function MonthView({ year, month, today }: { year: number; month: number;
                   <td key={di} id={`d${cell.day}`} className={cls} aria-current={isToday ? 'date' : undefined}>
                     <div className="cal-day">
                       <span className="cal-bs" lang="ne" aria-hidden="true">{toNpDigits(cell.day)}</span>
-                      <span className="sr-only">{bsLabel({ year, month, day: cell.day })}, {WEEKDAYS[cell.weekday].en}, </span>
-                      <time className="cal-ad" dateTime={cell.ad}>
+                      {/* Read out in full; the short visible date drops its month on a phone. */}
+                      <span className="sr-only">{bsLabel({ year, month, day: cell.day })}, {WEEKDAYS[cell.weekday].en}, {adLabel(cell.ad)}</span>
+                      <time className="cal-ad" dateTime={cell.ad} aria-hidden="true">
                         <span className="cal-ad-month">{AD_MONTH[m - 1]} </span>{d}
-                        <span className="sr-only"> {cell.ad.slice(0, 4)}</span>
                       </time>
                     </div>
                     {isToday && <span className="cal-today-tag">Today</span>}
@@ -121,15 +122,22 @@ export function MonthView({ year, month, today }: { year: number; month: number;
       </table>
       <p className="t-meta mt-3">Saturday, in red, is the weekly day off in Nepal. Small numbers are the Gregorian date.</p>
 
-      {festivalRows.length > 0 && (
+      {spans.length > 0 && (
         <section className="mt-12">
           <h2 className="t-eyebrow mb-4">Festivals this month</h2>
           <ul className="cal-list">
-            {festivalRows.map((f) => (
-              <li key={f.slug}>
-                <span className="cal-list-date">{f.day} {BS_MONTHS[month].en} · {adLabel(f.ad)}</span>
-                <Link href={`/festival/${f.slug}`}>{f.name}</Link>
-                <span className="t-deva text-[var(--ink-500)]" lang="ne">{f.nepaliName}</span>
+            {spans.map((s) => (
+              <li key={s.festival.slug}>
+                <span className="cal-list-date">
+                  {s.fromDay === s.toDay ? s.fromDay : `${s.fromDay}–${s.toDay}`} {BS_MONTHS[month].en} · {adRange(s.fromAd, s.toAd)}
+                </span>
+                <Link href={`/festival/${s.festival.slug}`}>{s.festival.name}</Link>
+                <span className="t-deva text-[var(--ink-500)]" lang="ne">{s.festival.nepaliName}</span>
+                {(s.beganEarlier || s.continues) && (
+                  <span className="text-[var(--ink-500)]">
+                    {s.beganEarlier && s.continues ? 'began last month and runs into the next' : s.beganEarlier ? 'began last month' : 'runs into next month'}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -148,11 +156,11 @@ export function YearView({ year, today }: { year: number; today: string }) {
         return (
           <section key={mo.slug} className="cal-mini">
             <div className="cal-mini-head">
-              <Link href={monthPath(year, month)}>{mo.en}</Link>
+              <h2><Link href={monthPath(year, month)}>{mo.en}</Link></h2>
               <span className="t-deva text-[var(--ink-500)]" lang="ne">{mo.ne}</span>
             </div>
             <p className="cal-mini-span">{monthSpanShort(year, month)}</p>
-            <table>
+            <table aria-label={`${mo.en} ${year}`}>
               <thead>
                 <tr>{WEEKDAYS.map((w, i) => <th key={w.en} scope="col" abbr={w.en} className={i === 6 ? 'cal-sat' : undefined}>{w.short[0]}</th>)}</tr>
               </thead>
@@ -162,6 +170,7 @@ export function YearView({ year, today }: { year: number; today: string }) {
                     {week.map((cell, di) => (
                       <td key={di} className={cell ? [cell.weekday === 6 ? 'cal-sat' : '', cell.ad === today ? 'cal-mini-today' : ''].filter(Boolean).join(' ') || undefined : undefined}>
                         {cell ? cell.day : ''}
+                        {cell?.ad === today && <span className="sr-only"> (today)</span>}
                       </td>
                     ))}
                   </tr>
