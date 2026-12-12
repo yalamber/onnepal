@@ -1,7 +1,7 @@
 /**
  * Marker icons for our own map layers: a summit, a hospital, a clinic, a
  * fire, and the everyday essentials (fuel, bank, cash machine, pharmacy,
- * police, bus park, airport) and what's on (a calendar leaf). Drawn here as small SVGs and handed to the map at run time, so
+ * police, bus park, airport), places to see, and what's on (a calendar leaf). Drawn here as small SVGs and handed to the map at run time, so
  * they need no sprite sheet. Each is a 24×24 drawing shown at `size`
  * pixels; ids start with "onn-" to keep clear of the basemap's sprite.
  *
@@ -73,6 +73,27 @@ export const MAP_ICONS = {
   'onn-airport': {
     size: 22,
     body: disc('#334155') + '<path d="M12 5.2c.7 0 1.1.8 1.1 1.8v3l5 3v1.5l-5-1.5v2.9l1.6 1.2v1.1L12 17.5l-2.7.7v-1.1l1.6-1.2V13l-5 1.5V13l5-3V7c0-1 .4-1.8 1.1-1.8z" fill="#fff"/>',
+  },
+  // Places to see: a disc with a white sign for each kind; a World Heritage site is a star on gold.
+  'onn-sight-sacred': {
+    size: 20,
+    body: disc('#9a3412') + '<path d="M12 5.4 8 9.2h8zM12 9.6 6.2 14.2h11.6z" fill="#fff"/>' + line('M8.6 14.2v3.6h6.8v-3.6', 1.5),
+  },
+  'onn-sight-built': {
+    size: 20,
+    body: disc('#713f12') + line('M7 17.4v-6.8l5-3.6 5 3.6v6.8M10.4 17.4v-3.3a1.6 1.6 0 0 1 3.2 0v3.3', 1.5),
+  },
+  'onn-sight-water': {
+    size: 20,
+    body: disc('#0369a1') + line('M6.4 10.4c1.4-1.2 2.8-1.2 4.2 0s2.8 1.2 4.2 0c.9-.8 1.9-1.1 2.8-.8M6.4 14.6c1.4-1.2 2.8-1.2 4.2 0s2.8 1.2 4.2 0c.9-.8 1.9-1.1 2.8-.8', 1.6),
+  },
+  'onn-sight-wild': {
+    size: 20,
+    body: disc('#166534') + line('M6.4 16.6h11.2M8 16.6c0-4.6 1.8-7.4 4-7.4s4 2.8 4 7.4', 1.6),
+  },
+  'onn-sight-heritage': {
+    size: 24,
+    body: disc('#b45309') + '<path d="m12 6.2 1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill="#fff"/>',
   },
   // What's on: a calendar leaf. Crimson for a festival's own place, teal for an event's town.
   'onn-festival': { size: 24, body: calendarLeaf('#b3253a') },
