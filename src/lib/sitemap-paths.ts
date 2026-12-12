@@ -39,6 +39,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/sights', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/calendar', changeFrequency: 'daily', priority: 0.9 },
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },
+    { path: '/land-converter', changeFrequency: 'monthly', priority: 0.8 },
     // The published year and the one before it, month by month; older months are reached from these.
     ...[LAST_PUBLISHED_BS_YEAR, LAST_PUBLISHED_BS_YEAR - 1].flatMap((year) => [
       { path: `/calendar/${year}`, changeFrequency: 'monthly' as const, priority: 0.7 },
