@@ -96,6 +96,8 @@
 .hp { padding: 28px 28px 32px; color: var(--ink-900); }
 .hp-head { padding-bottom: 22px; border-bottom: 1px solid var(--ink-900); }
 .hp-title { font-size: 30px; line-height: 1.25; font-weight: 500; letter-spacing: 0; margin: 0; }
+.hp-title-link { color: inherit; text-decoration: none; }
+.hp-title-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .hp-date { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-500); }
 .hp-festival { color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-300); text-underline-offset: 4px; }
 .hp-festival:hover { text-decoration-color: var(--accent); }

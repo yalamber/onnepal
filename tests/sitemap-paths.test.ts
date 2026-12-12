@@ -20,6 +20,11 @@ describe('staticSitemapPaths', () => {
     expect(paths).toContain('/treks');
     for (const t of TREKS) expect(paths, t.slug).toContain(`/treks/${t.slug}`);
   });
+  test('lists the calendar, the converter and the months of the published year', () => {
+    for (const p of ['/calendar', '/date-converter', '/calendar/2083', '/calendar/2083/baisakh', '/calendar/2083/chaitra', '/calendar/2082/poush']) {
+      expect(paths, p).toContain(p);
+    }
+  });
   test('leaves out sign-in pages and private pages', () => {
     for (const p of ['/login', '/signup', '/account', '/saved', '/admin', '/notifications']) expect(paths).not.toContain(p);
   });

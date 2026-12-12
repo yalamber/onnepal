@@ -1,4 +1,4 @@
-import NepaliDate from 'nepali-date-converter';
+import { adToBs, kathmanduToday } from './calendar/bs';
 
 /**
  * Bikram Sambat "today" for Nepal, regardless of where the worker runs.
@@ -6,8 +6,8 @@ import NepaliDate from 'nepali-date-converter';
  * Two steps:
  *  1. Resolve the current civil date in Asia/Kathmandu (UTC+5:45) via Intl —
  *     workerd ships full ICU so the named timezone works.
- *  2. Convert that AD date to BS via nepali-date-converter (lookup-table
- *     based; verified against the panchang for the 2083 cycle).
+ *  2. Convert that AD date to BS with the calendar's own table
+ *     (src/lib/calendar/bs.ts), so the homepage and the calendar always agree.
  */
 
 export interface BsToday {
@@ -29,24 +29,12 @@ function toNpDigits(n: number): string {
 const BS_MONTHS_EN = ['Baisakh', 'Jestha', 'Ashadh', 'Shrawan', 'Bhadra', 'Ashwin', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'];
 const BS_MONTHS_NP = ['वैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज', 'कात्तिक', 'मंसिर', 'पुस', 'माघ', 'फागुन', 'चैत'];
 
-function kathmanduDateParts(now: Date): { y: number; m: number; d: number } {
-  const fmt = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kathmandu',
-    year: 'numeric', month: '2-digit', day: '2-digit',
-  });
-  const [y, m, d] = fmt.format(now).split('-').map(Number);
-  return { y, m, d };
-}
-
 export function bsToday(now: Date): BsToday | null {
   try {
-    const { y, m, d } = kathmanduDateParts(now);
-    // NepaliDate AD constructor takes a JS Date; build one at UTC noon for the
-    // KTM civil date so no timezone math can shift the day.
-    const nd = new NepaliDate(new Date(Date.UTC(y, m - 1, d, 12)));
-    const year = nd.getYear();
-    const monthIndex = nd.getMonth();
-    const day = nd.getDate();
+    // The same table and corrections as the calendar pages (src/lib/calendar/bs.ts).
+    const bs = adToBs(kathmanduToday(now));
+    if (!bs) return null; // past the table (it ends in 2090 BS): the UI just omits the BS date
+    const { year, month: monthIndex, day } = bs;
     return {
       year,
       monthIndex,
@@ -55,8 +43,6 @@ export function bsToday(now: Date): BsToday | null {
       en: `${BS_MONTHS_EN[monthIndex]} ${day}, ${year}`,
     };
   } catch (err) {
-    // Out-of-range years (the converter's table ends around 2090 BS) or any
-    // ICU hiccup — the UI just omits the BS date.
     console.error('[bs-date] conversion failed', err);
     return null;
   }

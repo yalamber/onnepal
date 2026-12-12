@@ -157,6 +157,20 @@ const SPEC = {
         responses: { '200': { description: 'Daily numbers snapshot. Fields are null when an upstream is unavailable.' } },
       },
     },
+    '/api/calendar': {
+      get: {
+        summary: 'Bikram Sambat (Nepali) calendar: today, a date converted either way, or every day of a month',
+        parameters: [
+          { name: 'ad', in: 'query', schema: { type: 'string', format: 'date' }, description: 'A Gregorian date (YYYY-MM-DD) to give in BS' },
+          { name: 'bs', in: 'query', schema: { type: 'string' }, description: 'A BS date (YYYY-MM-DD, e.g. 2083-09-01) to give in the Gregorian calendar' },
+          { name: 'month', in: 'query', schema: { type: 'string' }, description: 'A BS month (YYYY-MM, e.g. 2083-09): every day with its Gregorian date and weekday' },
+        ],
+        responses: {
+          '200': { description: 'The date in both calendars with weekday; `provisional` is true for BS years whose official calendar is not published yet. With no parameter: today in Nepal.' },
+          '400': { description: 'Not a date, or outside 2000–2090 BS' },
+        },
+      },
+    },
     '/api/search': {
       get: {
         summary: 'Search guides, events and places',

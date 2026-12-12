@@ -30,6 +30,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Treks of Nepal](https://onnepal.com/treks): a page per trekking route (from OpenStreetMap route relations, plus a few traced by OnNepal along OpenStreetMap paths and marked as such) — length, highest point, elevation profile, districts — with GPX and KML files at https://onnepal.com/treks/<slug>.gpx and .kml (ODbL; for planning, not navigation)
 - [Map of Nepal](https://onnepal.com/map): interactive open-source map — provinces, districts, 753 local levels, trekking routes, peaks, health facilities, live earthquakes/fires/air; measure, draw routes with elevation profiles, import/export GPX/KML
 - [Festivals](https://onnepal.com/festivals): Nepali festival calendar (BS dates, countdowns); hub pages at /festival/<slug>
+- [Nepali calendar](https://onnepal.com/calendar): today's Bikram Sambat date and every month from 2000 BS at /calendar/<year>/<month> (e.g. /calendar/2083/poush), with Gregorian dates and festivals; [date converter](https://onnepal.com/date-converter) BS to AD and back (\`?bs=2083-09-01\` or \`?ad=2026-12-16\`)
 - [Embassies](https://onnepal.com/embassies): Every Embassy of Nepal and Consulate General abroad, with official links
 
 ## Context surfaces
@@ -51,6 +52,7 @@ All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page
 
 - [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, rivers, economy, society, population — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
 - [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
+- [Calendar](https://onnepal.com/api/calendar): today's BS date; \`?ad=YYYY-MM-DD\` or \`?bs=YYYY-MM-DD\` converts a date; \`?month=2083-09\` lists a BS month. Dates after the last published BS year are marked \`provisional\`
 - [Events](https://onnepal.com/api/events): \`?search&category&city&page&limit\`
 - [Places](https://onnepal.com/api/places): \`?search&category&city&page&limit\`
 - [Voices](https://onnepal.com/api/voices): \`?search&category&city&featured&page&limit\`
