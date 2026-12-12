@@ -11,7 +11,7 @@ import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
-import { DATASET_TABLES, csvFileName, csvRequest, datasetTable, toCsv } from '@/lib/data-csv';
+import { DATASET_TABLES, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
@@ -150,10 +150,19 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
   }
 }
 
+function unknownTable(slug: string, table: string | null) {
+  return NextResponse.json(
+    { error: `Unknown table '${table}' for '${slug}'. Tables: ${(DATASET_TABLES[slug] ?? []).map((t) => t.key).join(', ')}` },
+    { status: 404, headers: CACHE_HEADERS },
+  );
+}
+
 export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   const query = request.nextUrl.searchParams;
   const { slug, csv, table: tableKey } = csvRequest((await params).slug, query.get('format'), query.get('table'));
   const source = Object.hasOwn(DATASET_SOURCES, slug) ? DATASET_SOURCES[slug] : undefined;
+  // A table the dataset does not have is refused before anything is fetched.
+  if (csv && source && !hasTable(slug, tableKey)) return unknownTable(slug, tableKey);
   try {
     const db = getDb(getD1Database());
     const result = await loadDataset(slug, db, new Date());
@@ -165,26 +174,14 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }
     if (csv) {
       const table = datasetTable(slug, tableKey, result.data);
-      if (!table) {
-        return NextResponse.json(
-          { error: `Unknown table '${tableKey}' for '${slug}'. Tables: ${(DATASET_TABLES[slug] ?? []).map((t) => t.key).join(', ')}` },
-          { status: 404, headers: CACHE_HEADERS },
-        );
-      }
+      if (!table) return unknownTable(slug, tableKey);
       const mind = DATA_SOURCES.find((r) => r.href === `/data/${slug}`)?.mind;
-      const licence = table.licence ?? `${source.license}${source.licenseUrl ? ` (${source.licenseUrl})` : ''}`;
-      const body = toCsv(table, [
-        ['Dataset', `${slug}: ${table.title}`],
-        ['Source', `${source.name} (${source.url})`],
-        ['Licence', licence],
-        ...(mind ? [['Bear in mind', mind] as [string, string]] : []),
-        ...(table.notes ?? []),
-        ['From', `https://onnepal.com/data/${slug}`],
-        ['Updated', result.updatedAt ? new Date(result.updatedAt).toISOString() : 'unknown'],
-      ]);
+      const body = toCsv(table, aboutRows({ slug, table, source, mind, updatedAt: result.updatedAt }));
       return new NextResponse(body, {
         headers: {
           ...CACHE_HEADERS,
+          // A table with nothing in it is a store that has not filled yet: do not keep that for long.
+          ...(table.rows.length === 0 ? { 'Cache-Control': 'public, max-age=60, s-maxage=60' } : {}),
           'Content-Type': 'text/csv; charset=utf-8',
           'Content-Disposition': `attachment; filename="${csvFileName(slug, table.key, table.key === DATASET_TABLES[slug][0].key)}"`,
         },

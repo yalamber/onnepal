@@ -22,7 +22,7 @@ export function SourceLine({ slug, note }: { slug: string; note?: string }) {
           {tables.map((t, i) => (
             <span key={t.key}>
               {i > 0 ? ', ' : ''}
-              <a href={csvHref(slug, t.key)} download className="underline underline-offset-4">{tables.length === 1 ? 'download' : t.title.toLowerCase()}</a>
+              <a href={csvHref(slug, t.key)} download aria-label={`${t.title}: download as a CSV file`} className="underline underline-offset-4">{tables.length === 1 ? 'download' : t.title}</a>
             </span>
           ))}
         </>

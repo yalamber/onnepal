@@ -84,8 +84,8 @@ const SPEC = {
           { name: 'table', in: 'query', required: false, schema: { type: 'string' }, description: 'With csv: which of the dataset\'s tables. An unknown name is answered with the list of names.' },
         ],
         responses: {
-          '200': { description: 'Dataset envelope', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } } } },
-          '404': { description: 'Unknown dataset' },
+          '200': { description: 'Dataset envelope; with csv, a table', content: { 'application/json': { schema: { $ref: '#/components/schemas/DatasetEnvelope' } }, 'text/csv': { schema: { type: 'string' } } } },
+          '404': { description: 'Unknown dataset, or with csv an unknown table' },
         },
       },
     },
