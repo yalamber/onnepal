@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: { params: Promise<{ currency:
 }
 
 const money = (n: number) => n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Foreign money: grouped in thousands, not in lakhs. */
+const foreign = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const plain = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const rupees = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
@@ -50,84 +52,90 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
     getForexDays(db).catch((e) => { console.error('[data/forex/currency] days failed', e); return [] as ForexDay[]; }),
   ]);
 
+  // Everything on the page is the latest day held, today's rates included when they were read:
+  // each figure is named by its date, so a day the bank could not be reached still reads true.
   const forex = snap?.numbers.forex ?? null;
-  const rate = forex?.rates.find((r) => r.iso3 === c.iso3) ?? null;
-  const all = seriesOf(withToday(stored, forex), c.iso3);
-  const points = all.slice(-CHART_DAYS);
+  const points = seriesOf(withToday(stored, forex), c.iso3).slice(-CHART_DAYS);
   const stats = rateStats(points);
+  const latest = stats?.latest ?? null;
+  const quote = latest ? { buy: latest.buy, sell: latest.sell, unit: c.unit } : null;
+  const readToday = !!latest && forex?.date === latest.date && forex.rates.some((r) => r.iso3 === c.iso3 && r.unit === c.unit);
   const month = changeOver(points, 30);
   const flat = isFlat(points);
-  const unit = rate ? unitWords(c, rate.unit) : unitWords(c, 1);
-  const summaryNe = currencySummaryNe(rate);
+  const unit = unitWords(c, c.unit);
+  const it = c.unit > 1 ? 'them' : 'it';
+  const summaryNe = readToday && latest ? currencySummaryNe({ iso3: c.iso3, unit: c.unit, buy: latest.buy, sell: latest.sell }) : null;
   const cities = DIASPORA_CITIES.filter((city) => c.countries.includes(city.country));
   const Name = c.name[0].toUpperCase() + c.name.slice(1);
   const Plural = c.plural[0].toUpperCase() + c.plural.slice(1);
   const moved = (n: number) => `रू ${money(Math.abs(n))} ${n > 0 ? 'higher' : 'lower'}`;
+  // The sign comes from the change itself; a percentage that rounds to nothing is left out.
+  const percent = (change: number, pct: number) => (Math.abs(pct) < 0.005 ? '' : ` (${change > 0 ? '+' : '−'}${Math.abs(pct).toFixed(2)}%)`);
 
   return (
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/data/forex">Exchange rates</Link> · {c.iso3}</div>
         <h1 className="page-hero-title">{Name} to <em>Nepali rupee.</em></h1>
-        {rate && forex ? (
+        {latest ? (
           <p className="page-hero-sub">
-            Nepal Rastra Bank&rsquo;s reference rate for {dateWords(forex.date)}: a bank buys {unit} at <strong>रू {money(rate.buy)}</strong> and
-            sells it at <strong>रू {money(rate.sell)}</strong>.
+            Nepal Rastra Bank&rsquo;s reference rate for {dateWords(latest.date)}: a bank buys {unit} at <strong>रू {money(latest.buy)}</strong> and
+            sells {it} at <strong>रू {money(latest.sell)}</strong>.
+            {!readToday && ' Newer rates could not be read from the bank just now: this is the latest one held here.'}
           </p>
         ) : (
-          <p className="page-hero-sub">Today&rsquo;s rate from Nepal Rastra Bank could not be read just now. The days before it are below.</p>
+          <p className="page-hero-sub">The rates could not be read from Nepal Rastra Bank just now. Please try again in a little while.</p>
         )}
         {summaryNe && <p className="page-hero-ne t-deva" lang="ne">{summaryNe}</p>}
       </div>
 
       <div className="page-shell pb-24 space-y-14">
-        {rate && forex && (
+        {quote && latest && (
           <section aria-labelledby="fx-convert-h" className="max-w-2xl">
-            <h2 id="fx-convert-h" className="t-display mb-4" style={{ fontSize: 24 }}>Convert {c.plural} and rupees</h2>
-            <Converter currency={c.iso3} quote={{ buy: rate.buy, sell: rate.sell, unit: rate.unit }} rateDate={forex.date} />
+            <h2 id="fx-convert-h" className="t-display mb-4" style={{ fontSize: 24 }}>Convert {c.plural} and Nepali rupees</h2>
+            <Converter currency={c.iso3} quote={quote} rateDate={latest.date} />
           </section>
         )}
 
-        {stats && stats.days > 1 && (
+        {stats && latest && stats.days > 1 && (
           <section aria-labelledby="fx-moved-h">
             <h2 id="fx-moved-h" className="t-display mb-4" style={{ fontSize: 24 }}>How the rate has moved</h2>
             {flat ? (
               <p className="fx-lead">
-                The rate has not moved in the {stats.days} days kept here, since {dateWords(stats.from)}.
-                {c.iso3 === 'INR' && ' Nepal Rastra Bank holds the Nepali rupee at a fixed rate to the Indian rupee: 160 Nepali rupees for 100 Indian.'}
+                The rate has not moved in the last {stats.days} published days, since {dateWords(stats.from)}.
+                {c.iso3 === 'INR' && ` Nepal Rastra Bank holds the Nepali rupee at a fixed rate to the Indian rupee: a bank buys ${unit} for रू ${money(latest.buy)}.`}
               </p>
             ) : (
-              <ul className="fx-facts">
-                {stats.previous && stats.dayChange != null && (
-                  <li>
-                    <span>Since {dateWords(stats.previous.date, false)}</span>
-                    <strong>{stats.dayChange === 0 ? 'No change' : moved(stats.dayChange)}</strong>
-                  </li>
-                )}
-                {month && (
-                  <li>
-                    <span>Over 30 days, since {dateWords(month.since.date, false)}</span>
-                    <strong>{month.change === 0 ? 'No change' : `${moved(month.change)} (${month.pct > 0 ? '+' : '−'}${Math.abs(month.pct).toFixed(2)}%)`}</strong>
-                  </li>
-                )}
-                <li>
-                  <span>Highest since {dateWords(stats.from, false)}</span>
-                  <strong>रू {money(stats.high.buy)}</strong>
-                  <span>on {dateWords(stats.high.date, false)}</span>
-                </li>
-                <li>
-                  <span>Lowest since {dateWords(stats.from, false)}</span>
-                  <strong>रू {money(stats.low.buy)}</strong>
-                  <span>on {dateWords(stats.low.date, false)}</span>
-                </li>
-              </ul>
-            )}
-            {!flat && (
               <>
-                <p className="t-meta mt-3">The buying rate for {unit}: what a bank pays for it. A higher figure means more rupees for the same {c.plural}.</p>
+                <p className="t-meta mb-3">The buying rate on {dateWords(latest.date)}, against the days before it.</p>
+                <ul className="fx-facts">
+                  {stats.previous && stats.dayChange != null && (
+                    <li>
+                      <span>Since {dateWords(stats.previous.date, false)}</span>
+                      <strong>{stats.dayChange === 0 ? 'No change' : moved(stats.dayChange)}</strong>
+                    </li>
+                  )}
+                  {month && (
+                    <li>
+                      <span>Over 30 days, since {dateWords(month.since.date, false)}</span>
+                      <strong>{month.change === 0 ? 'No change' : `${moved(month.change)}${percent(month.change, month.pct)}`}</strong>
+                    </li>
+                  )}
+                  <li>
+                    <span>Highest since {dateWords(stats.from, false)}</span>
+                    <strong>रू {money(stats.high.buy)}</strong>
+                    <span>on {dateWords(stats.high.date, false)}</span>
+                  </li>
+                  <li>
+                    <span>Lowest since {dateWords(stats.from, false)}</span>
+                    <strong>रू {money(stats.low.buy)}</strong>
+                    <span>on {dateWords(stats.low.date, false)}</span>
+                  </li>
+                </ul>
+                <p className="t-meta mt-3">The buying rate for {unit}: what a bank pays for {it}. A higher figure means more Nepali rupees for the same {c.plural}.</p>
                 <div className="mt-6">
                   <TrendBlock
-                    title={`${unit} in rupees · NRB buying rate`}
+                    title={`${unit} in Nepali rupees · NRB buying rate`}
                     unit="रू"
                     neutral
                     points={points.map((p) => ({ label: dayLabel(p.date), value: p.buy }))}
@@ -138,13 +146,13 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
           </section>
         )}
 
-        {rate && forex && (
+        {quote && (
           <section aria-labelledby="fx-amounts-h">
             <h2 id="fx-amounts-h" className="t-display mb-4" style={{ fontSize: 24 }}>Round amounts</h2>
             <div className="fx-tables">
               <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)]">
                 <table className="w-full text-sm">
-                  <caption className="t-meta text-left px-4 py-3">{Plural} to rupees, at the buying rate</caption>
+                  <caption className="t-meta text-left px-4 py-3">{Plural} to Nepali rupees, at the buying rate</caption>
                   <thead>
                     <tr className="text-left border-y border-[var(--ink-200)]">
                       <th scope="col" className="t-meta font-normal px-4 py-2">{c.iso3}</th>
@@ -152,7 +160,7 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
                     </tr>
                   </thead>
                   <tbody>
-                    {amountRows(c, rate).map((r) => (
+                    {amountRows(c, quote).map((r) => (
                       <tr key={r.amount} className="border-b border-[var(--ink-100)] last:border-b-0">
                         <th scope="row" className="px-4 py-2 font-normal text-left text-[var(--ink-700)]">{plain(r.amount)}</th>
                         <td className="px-4 py-2 text-right text-[var(--ink-900)]" style={{ fontVariantNumeric: 'tabular-nums' }}>रू {money(r.npr)}</td>
@@ -163,7 +171,7 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
               </div>
               <div className="overflow-x-auto rounded-[var(--r-md)] border border-[var(--ink-200)]">
                 <table className="w-full text-sm">
-                  <caption className="t-meta text-left px-4 py-3">Rupees to {c.plural}, at the selling rate</caption>
+                  <caption className="t-meta text-left px-4 py-3">Nepali rupees to {c.plural}, at the selling rate</caption>
                   <thead>
                     <tr className="text-left border-y border-[var(--ink-200)]">
                       <th scope="col" className="t-meta font-normal px-4 py-2">Nepali rupees</th>
@@ -171,10 +179,10 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
                     </tr>
                   </thead>
                   <tbody>
-                    {rupeeRows(rate).map((r) => (
+                    {rupeeRows(quote).map((r) => (
                       <tr key={r.npr} className="border-b border-[var(--ink-100)] last:border-b-0">
                         <th scope="row" className="px-4 py-2 font-normal text-left text-[var(--ink-700)]">रू {rupees(r.npr)}</th>
-                        <td className="px-4 py-2 text-right text-[var(--ink-900)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{money(r.amount)}</td>
+                        <td className="px-4 py-2 text-right text-[var(--ink-900)]" style={{ fontVariantNumeric: 'tabular-nums' }}>{foreign(r.amount)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -187,8 +195,8 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
         <section aria-labelledby="fx-which-h" className="max-w-2xl">
           <h2 id="fx-which-h" className="t-display mb-3" style={{ fontSize: 24 }}>Which rate is yours</h2>
           <p className="fx-lead">
-            If you hold {c.plural} and want rupees, a bank is buying from you: look at the buying rate. If you hold rupees and need {c.plural}, it is
-            selling to you: look at the selling rate.
+            If you hold {c.plural} and want Nepali rupees, a bank is buying from you: look at the buying rate. If you hold Nepali rupees and
+            need {c.plural}, it is selling to you: look at the selling rate.
           </p>
           <p className="fx-lead">
             These are reference rates, the same for the whole country for the day. They are not an offer. Banks, money changers and
@@ -204,7 +212,7 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
               {cities.map((city) => (
                 <li key={city.slug}>
                   <Link href={`/city/${city.slug}`}>{city.name}</Link>
-                  <Link href={`/time/${city.slug}`} className="fx-sub">time difference</Link>
+                  <Link href={`/time/${city.slug}`} className="fx-sub" aria-label={`Time difference between ${city.name} and Nepal`}>time difference</Link>
                 </li>
               ))}
             </ul>

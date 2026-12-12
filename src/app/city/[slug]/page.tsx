@@ -315,7 +315,7 @@ export default async function CityPage({ params }: Props) {
               <Converter currency={currency} quote={{ buy: rate.buy, sell: rate.sell, unit: rate.unit }} rateDate={numbersSnap.numbers.forex.date} />
             )}
             <p className="city-links">
-              {currency && currencyPath(currency) && <Link href={currencyPath(currency)!}>{currency} to rupees: round amounts and the rate day by day</Link>}
+              {currency && currencyPath(currency) && <Link href={currencyPath(currency)!}>{currency} to Nepali rupees: round amounts and the rate day by day</Link>}
               <Link href="/data/forex">All rates and 30-day trends</Link>
               <a href="/festivals.ics">Add Nepal&rsquo;s festivals to your calendar</a>
               <Link href="/festivals">Festival dates</Link>

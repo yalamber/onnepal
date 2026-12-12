@@ -169,12 +169,12 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
       return { columns: ['date', 'currency', 'name', 'units', 'buy_npr', 'sell_npr'], rows: list(today.rates).map((r) => [str(today.date), str(r.iso3), str(r.name), num(r.unit), num(r.buy), num(r.sell)]) };
     },
     'usd-history': (d) => ({ columns: ['date', 'buy_npr', 'sell_npr'], rows: list(d.usdHistory).map((p) => [str(p.date), num(p.buy), num(p.sell)]) }),
-    // One row for each currency on each day. A rate is for `units` of the currency (10 yen, 100 won), as today's table gives it.
+    // One row for each currency on each day. A rate is for `units` of the currency (10 yen, 100 won).
     days: (d) => {
-      const units = new Map(list(obj(d.rates).rates).map((r) => [str(r.iso3), num(r.unit)]));
+      const units = obj(d.units);
       return {
         columns: ['date', 'currency', 'units', 'buy_npr', 'sell_npr'],
-        rows: list(d.days).flatMap((day) => Object.entries(obj(day.rates)).map(([iso, r]) => [str(day.date), iso, units.get(iso) ?? null, num(obj(r).buy), num(obj(r).sell)])),
+        rows: list(d.days).flatMap((day) => Object.entries(obj(day.rates)).map(([iso, r]) => [str(day.date), iso, Object.hasOwn(units, iso) ? num(units[iso]) : null, num(obj(r).buy), num(obj(r).sell)])),
       };
     },
   },

@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CURRENCY_PAGES, amountRows, changeOver, currencyBySlug, currencyPath, dateWords, isFlat, mergeDays, parseNrbDays,
+  CURRENCY_PAGES, CURRENCY_UNITS, amountRows, backfillDue, changeOver, currencyBySlug, currencyPath, dateWords, isFlat, mergeDays, parseNrbDays,
   rateStats, rupeeRows, seriesOf, unitWords, withToday, type ForexDay,
 } from '@/lib/forex-pages';
 import { KEEP_CURRENCIES } from '@/lib/nepal-data';
 import { CURRENCY_NE, currencySummaryNe } from '@/lib/nepali-summary';
 import { DIASPORA_CITIES, countryCurrency } from '@/lib/nepal-cities';
+import { matchEntries, moneyQuery, searchSite, siteEntries } from '@/lib/site-search';
 
 const day = (date: string, usd: [number, number], extra: Record<string, [number, number]> = {}): ForexDay => ({ date, rates: { USD: usd, ...extra } });
 
@@ -17,6 +18,11 @@ describe('the currencies with a page', () => {
       expect(c.slug).toBe(c.iso3.toLowerCase());
     }
     expect(new Set(CURRENCY_PAGES.map((c) => c.slug)).size).toBe(CURRENCY_PAGES.length);
+  });
+
+  it('hold the amount the bank quotes each for, as its table of 12 December 2026 had them', () => {
+    const quoted: Record<string, number> = { INR: 100, USD: 1, EUR: 1, GBP: 1, AUD: 1, CAD: 1, SGD: 1, JPY: 10, SAR: 1, QAR: 1, AED: 1, MYR: 1, KRW: 100, HKD: 1, KWD: 1, BHD: 1, OMR: 1 };
+    expect(CURRENCY_UNITS).toEqual(quoted);
   });
 
   it('are found by address, in either case, and nothing else is', () => {
@@ -74,6 +80,19 @@ describe('parseNrbDays', () => {
     expect(pages).toBe(2);
   });
 
+  it('reads the bank’s refusal (a 200 with no days) as no days', () => {
+    expect(parseNrbDays({ status: { code: 400 }, errors: { validation: { per_page: ['The per page may not be greater than 100.'] } }, data: { payload: null }, pagination: null }, KEEP_CURRENCIES)).toEqual({ days: [], pages: 1 });
+  });
+
+  it('leaves out a rate quoted for another amount than the one held for the currency', () => {
+    const odd = { data: { payload: [{ date: '2026-12-11', rates: [
+      { currency: { iso3: 'JPY', unit: 100 }, buy: '92.0', sell: '92.4' }, // yen are held per 10
+      { currency: { iso3: 'USD', unit: 1 }, buy: '148.13', sell: '148.73' },
+    ] }] } };
+    expect(parseNrbDays(odd, KEEP_CURRENCIES).days).toEqual([{ date: '2026-12-11', rates: { USD: [148.13, 148.73] } }]);
+    expect(withToday([], { date: '2026-12-12', rates: [{ iso3: 'JPY', unit: 100, buy: 92, sell: 92.4 }, { iso3: 'USD', unit: 1, buy: 147.58, sell: 148.18 }] })).toEqual([{ date: '2026-12-12', rates: { USD: [147.58, 148.18] } }]);
+  });
+
   it('gives nothing for an answer of another shape, and never throws', () => {
     for (const bad of [null, undefined, 'x', 5, {}, { data: null }, { data: { payload: 'no' } }, { data: { payload: [null, 5, { date: '2026-12-10' }] } }]) {
       expect(parseNrbDays(bad, KEEP_CURRENCIES)).toEqual({ days: [], pages: 1 });
@@ -89,6 +108,11 @@ describe('mergeDays and withToday', () => {
     expect(merged.map((d) => d.date)).toEqual(['2026-12-09', '2026-12-10', '2026-12-11']);
     // The corrected day keeps a currency the newer answer did not carry.
     expect(merged[1].rates).toEqual({ USD: [147.76, 148.36], EUR: [160, 160.6] });
+  });
+
+  it('takes days in any order, and the same day twice', () => {
+    const merged = mergeDays([], [day('2026-12-11', [3, 3]), day('2026-12-09', [1, 1]), day('2026-12-10', [2, 2]), day('2026-12-09', [1.5, 1.5])]);
+    expect(merged.map((d) => [d.date, d.rates.USD[0]])).toEqual([['2026-12-09', 1.5], ['2026-12-10', 2], ['2026-12-11', 3]]);
   });
 
   it('keeps only the latest days asked for', () => {
@@ -153,10 +177,79 @@ describe('seriesOf, rateStats and changeOver', () => {
     expect(changeOver([], 30)).toBeNull();
   });
 
+  it('does not measure across a hole in the days kept', () => {
+    const holed = [{ date: '2026-09-01', buy: 150, sell: 150.6 }, { date: '2026-12-11', buy: 148, sell: 148.6 }, { date: '2026-12-12', buy: 147, sell: 147.6 }];
+    expect(changeOver(holed, 30)).toBeNull(); // 1 September is not "30 days ago"
+    const near = [{ date: '2026-11-08', buy: 150, sell: 150.6 }, { date: '2026-12-12', buy: 147, sell: 147.6 }];
+    expect(changeOver(near, 30)!.since.date).toBe('2026-11-08'); // four days before the cut: the last rate published by then
+  });
+
   it('knows a rate that has not moved', () => {
     expect(isFlat(seriesOf(days, 'INR'))).toBe(true);
     expect(isFlat(seriesOf(days, 'USD'))).toBe(false);
     expect(isFlat(seriesOf(days.slice(0, 1), 'USD'))).toBe(false); // one day shows nothing
+  });
+});
+
+describe('backfillDue', () => {
+  const H = 3_600_000;
+  const now = Date.parse('2026-12-12T10:00:00Z');
+
+  it('asks the bank for its record when it never has, and then once a day', () => {
+    expect(backfillDue({ backfilledAt: null, triedAt: null }, now, true)).toBe(true);
+    expect(backfillDue({ backfilledAt: now - 2 * H, triedAt: now - 2 * H }, now, true)).toBe(false);
+    expect(backfillDue({ backfilledAt: now - 24 * H, triedAt: now - 24 * H }, now, true)).toBe(true);
+    // A cron that fires a few minutes early still counts.
+    expect(backfillDue({ backfilledAt: now - 24 * H + 120_000, triedAt: now - 24 * H + 120_000 }, now, true)).toBe(true);
+  });
+
+  it('waits an hour after a try that got nothing', () => {
+    expect(backfillDue({ backfilledAt: null, triedAt: now - 20 * 60_000 }, now, true)).toBe(false);
+    expect(backfillDue({ backfilledAt: null, triedAt: now - 40 * 60_000 }, now, true)).toBe(false);
+    expect(backfillDue({ backfilledAt: null, triedAt: now - 60 * 60_000 }, now, true)).toBe(true);
+    expect(backfillDue({ backfilledAt: now - 30 * H, triedAt: now - 10 * 60_000 }, now, true)).toBe(false);
+  });
+
+  it('does not ask in a run where the bank has just failed to give today’s rates', () => {
+    expect(backfillDue({ backfilledAt: null, triedAt: null }, now, false)).toBe(false);
+  });
+});
+
+describe('in the site search', () => {
+  const first = (q: string) => searchSite(q)[0]?.href;
+  const hrefs = (q: string) => searchSite(q).map((e) => e.href);
+
+  it('finds a currency by its code, its name, its country and in Nepali', () => {
+    expect(first('usd')).toBe('/data/forex/usd');
+    expect(first('riyal')).toMatch(/^\/data\/forex\/(sar|qar)$/);
+    expect(hrefs('canada')).toContain('/data/forex/cad');
+    expect(hrefs('portugal')).toContain('/data/forex/eur');
+    expect(hrefs('अमेरिकी डलर')).toContain('/data/forex/usd');
+  });
+
+  it('answers a question about a rate with the currency it names', () => {
+    expect(moneyQuery('100 usd to npr')).toBe('usd');
+    expect(moneyQuery('qatar riyal rate today')).toBe('qatar riyal');
+    expect(moneyQuery('pokhara')).toBeNull();
+    expect(moneyQuery('nepali rupee')).toBeNull();
+    expect(first('100 usd to npr')).toBe('/data/forex/usd');
+    expect(first('dollar to npr')).toBe('/data/forex/usd');
+    expect(first('qatar riyal rate today')).toBe('/data/forex/qar');
+  });
+
+  it('does not crowd out everything else for the words every currency page shares', () => {
+    for (const q of ['nepali', 'rupee', 'npr', 'rate']) {
+      const n = hrefs(q).filter((h) => /^\/data\/forex\/[a-z]{3}$/.test(h)).length;
+      expect(n, q).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('puts a place before a currency that starts the same way, and the city before its currency', () => {
+    expect(first('sa')).not.toMatch(/^\/data\/forex\//);
+    expect(first('in')).not.toMatch(/^\/data\/forex\//);
+    expect(first('dubai')).toBe('/city/dubai');
+    expect(first('singapore')).toBe('/city/singapore');
+    expect(matchEntries(siteEntries(), 'om', 3)[0].href).not.toBe('/data/forex/omr');
   });
 });
 

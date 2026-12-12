@@ -123,7 +123,8 @@ describe('the tables each dataset offers', () => {
   });
   test('forex: every currency day by day, a row each, with the amount a rate is for', () => {
     const data = {
-      rates: { date: '2026-12-12', rates: [{ iso3: 'JPY', name: 'Japanese Yen', unit: 10, buy: 9.15, sell: 9.19 }, { iso3: 'USD', name: 'U.S. Dollar', unit: 1, buy: 147.58, sell: 148.18 }] },
+      rates: null, // the amounts do not depend on today's table having been read
+      units: { USD: 1, JPY: 10 },
       days: [
         { date: '2026-12-11', rates: { USD: { buy: 148.13, sell: 148.73 }, CHF: { buy: 180, sell: 181 } } },
         { date: '2026-12-12', rates: { USD: { buy: 147.58, sell: 148.18 }, JPY: { buy: 9.15, sell: 9.19 } } },
@@ -133,7 +134,7 @@ describe('the tables each dataset offers', () => {
       columns: ['date', 'currency', 'units', 'buy_npr', 'sell_npr'],
       rows: [
         ['2026-12-11', 'USD', 1, 148.13, 148.73],
-        ['2026-12-11', 'CHF', null, 180, 181], // not in today's table: the amount is not guessed
+        ['2026-12-11', 'CHF', null, 180, 181], // a currency we hold no amount for: not guessed
         ['2026-12-12', 'USD', 1, 147.58, 148.18],
         ['2026-12-12', 'JPY', 10, 9.15, 9.19],
       ],

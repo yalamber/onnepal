@@ -10,7 +10,7 @@ import type { Database } from '../index';
 import type { BigQuake } from '@/lib/big-quakes';
 import { fetchNepalBigQuakes, fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishName, type VegPrice, type Quake, type AirHistoryPoint } from '@/lib/open-data';
 import { fetchForexDays, fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint, type NepalNumbers } from '@/lib/nepal-data';
-import { mergeDays, withToday, type ForexDay } from '@/lib/forex-pages';
+import { backfillDue, mergeDays, withToday, type ForexDay } from '@/lib/forex-pages';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
 import { fetchRiverFlows } from '@/lib/rivers/fetch';
@@ -210,8 +210,6 @@ export async function getUsdHistoryFresh(db: Database, now: Date): Promise<Forex
 // ---- Every currency, day by day (the currency pages) -------------------------
 
 const FOREX_DAYS_KEY = 'forex-days';
-const FOREX_BACKFILL_SECONDS = 24 * 60 * 60; // the bank is asked for its own record once a day
-const FOREX_RETRY_SECONDS = 60 * 60;         // and again an hour after it did not answer
 
 interface ForexDaysStore { days: ForexDay[]; backfilledAt: number | null; triedAt: number | null }
 
@@ -224,7 +222,8 @@ export async function getForexDays(db: Database): Promise<ForexDay[]> {
 /**
  * Called by the cron with the rates it has just fetched: today's are laid over the days kept,
  * so the record grows by itself. Once a day the bank is also asked for its last three months,
- * which fills the days before the site began keeping them and takes in any correction. Writes
+ * which fills the days before the site began keeping them and takes in any correction (see
+ * `backfillDue`: an hour's wait after a try that got nothing). Writes
  * only when something changed. Returns how many days are kept.
  */
 export async function syncForexDays(db: Database, today: NepalNumbers['forex'], now: Date): Promise<number> {
@@ -232,12 +231,11 @@ export async function syncForexDays(db: Database, today: NepalNumbers['forex'], 
   const stored: ForexDaysStore = { days: Array.isArray(snap?.days) ? snap.days : [], backfilledAt: snap?.backfilledAt ?? null, triedAt: snap?.triedAt ?? null };
   let days = withToday(stored.days, today);
   let { backfilledAt, triedAt } = stored;
-  const due = (at: number | null, seconds: number) => at == null || now.getTime() - at > seconds * 1000;
-  if (due(backfilledAt, FOREX_BACKFILL_SECONDS) && due(triedAt, FOREX_RETRY_SECONDS)) {
+  if (backfillDue(stored, now.getTime(), !!today)) {
     triedAt = now.getTime();
     const fresh = await fetchForexDays(now);
     if (fresh.length > 0) {
-      // The bank's record first, then today's on top: the two agree, and today's is the newer read.
+      // The bank's own record corrects the days kept; today's rates, read in this same run, go on top.
       days = withToday(mergeDays(days, fresh), today);
       backfilledAt = now.getTime();
     }

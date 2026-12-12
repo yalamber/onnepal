@@ -19,18 +19,21 @@ export interface CurrencyPage {
   where: string;
   /** The countries in our cities list whose pages convert in it. */
   countries: string[];
+  /** How much of it the bank's rate is for: 1, but 10 yen and 100 won or Indian rupees. Held here so a day's rate can be read without today's table. */
+  unit: number;
   /** The table of round amounts counts in these: 100 yen at a time, not one. */
   step: number;
 }
 
-const page = (iso3: string, name: string, plural: string, where: string, countries: string[], step = 1): CurrencyPage =>
-  ({ iso3, slug: iso3.toLowerCase(), name, plural, where, countries, step });
+const page = (iso3: string, name: string, plural: string, where: string, countries: string[], unit = 1, step = 1): CurrencyPage =>
+  ({ iso3, slug: iso3.toLowerCase(), name, plural, where, countries, unit, step });
 
 /** In the order the rates table shows them. */
 export const CURRENCY_PAGES: readonly CurrencyPage[] = [
   page('USD', 'US dollar', 'US dollars', 'the United States', ['USA']),
   page('GBP', 'British pound', 'British pounds', 'the United Kingdom', ['UK']),
-  page('EUR', 'euro', 'euros', 'the countries that use the euro', ['Portugal']),
+  // Portugal is the one country using the euro that we have a city page for: the heading names what it lists.
+  page('EUR', 'euro', 'euros', 'Portugal', ['Portugal']),
   page('AUD', 'Australian dollar', 'Australian dollars', 'Australia', ['Australia']),
   page('CAD', 'Canadian dollar', 'Canadian dollars', 'Canada', ['Canada']),
   page('AED', 'UAE dirham', 'UAE dirhams', 'the United Arab Emirates', ['UAE']),
@@ -41,13 +44,19 @@ export const CURRENCY_PAGES: readonly CurrencyPage[] = [
   page('BHD', 'Bahraini dinar', 'Bahraini dinars', 'Bahrain', ['Bahrain']),
   page('SGD', 'Singapore dollar', 'Singapore dollars', 'Singapore', ['Singapore']),
   page('HKD', 'Hong Kong dollar', 'Hong Kong dollars', 'Hong Kong', ['Hong Kong']),
-  page('KRW', 'South Korean won', 'South Korean won', 'South Korea', ['South Korea'], 1000),
-  page('JPY', 'Japanese yen', 'Japanese yen', 'Japan', ['Japan'], 100),
+  page('KRW', 'South Korean won', 'South Korean won', 'South Korea', ['South Korea'], 100, 1000),
+  page('JPY', 'Japanese yen', 'Japanese yen', 'Japan', ['Japan'], 10, 100),
   page('MYR', 'Malaysian ringgit', 'Malaysian ringgit', 'Malaysia', ['Malaysia']),
-  page('INR', 'Indian rupee', 'Indian rupees', 'India', ['India'], 100),
+  page('INR', 'Indian rupee', 'Indian rupees', 'India', ['India'], 100, 100),
 ];
 
 const BY_SLUG = new Map(CURRENCY_PAGES.map((c) => [c.slug, c]));
+const UNIT = new Map(CURRENCY_PAGES.map((c) => [c.iso3, c.unit]));
+/** A rate quoted for another amount than the one we hold for the currency cannot sit beside the days kept. */
+const unitFits = (iso3: string, unit: unknown) => typeof unit !== 'number' || !UNIT.has(iso3) || UNIT.get(iso3) === unit;
+
+/** The amount each currency's rate is for, by code. */
+export const CURRENCY_UNITS: Readonly<Record<string, number>> = Object.fromEntries(CURRENCY_PAGES.map((c) => [c.iso3, c.unit]));
 
 export function currencyBySlug(slug: string): CurrencyPage | null {
   return BY_SLUG.get(slug.toLowerCase()) ?? null;
@@ -86,9 +95,9 @@ export function parseNrbDays(answer: unknown, keep: ReadonlySet<string>): { days
     const e = (entry && typeof entry === 'object' ? entry : {}) as { date?: unknown; rates?: unknown };
     if (!isDay(e.date) || !Array.isArray(e.rates)) continue;
     const rates: ForexDay['rates'] = {};
-    for (const r of e.rates as Array<{ currency?: { iso3?: unknown }; buy?: unknown; sell?: unknown }>) {
+    for (const r of e.rates as Array<{ currency?: { iso3?: unknown; unit?: unknown }; buy?: unknown; sell?: unknown }>) {
       const iso = r?.currency?.iso3;
-      if (typeof iso !== 'string' || !keep.has(iso)) continue;
+      if (typeof iso !== 'string' || !keep.has(iso) || !unitFits(iso, r.currency?.unit)) continue;
       const buy = Number(r.buy);
       const sell = Number(r.sell);
       if (Number.isFinite(buy) && buy > 0 && Number.isFinite(sell) && sell > 0) rates[iso] = [buy, sell];
@@ -124,10 +133,10 @@ export function mergeDays(stored: readonly ForexDay[], fresh: readonly ForexDay[
 }
 
 /** Today's published rates as a day. */
-export function dayOf(today: { date: string; rates: Array<{ iso3: string; buy: number; sell: number }> } | null | undefined): ForexDay | null {
+export function dayOf(today: { date: string; rates: Array<{ iso3: string; unit?: number; buy: number; sell: number }> } | null | undefined): ForexDay | null {
   if (!today || !isDay(today.date)) return null;
   const rates: ForexDay['rates'] = {};
-  for (const r of today.rates) if (r.buy > 0 && r.sell > 0) rates[r.iso3] = [r.buy, r.sell];
+  for (const r of today.rates) if (r.buy > 0 && r.sell > 0 && unitFits(r.iso3, r.unit)) rates[r.iso3] = [r.buy, r.sell];
   return Object.keys(rates).length ? { date: today.date, rates } : null;
 }
 
@@ -135,6 +144,17 @@ export function dayOf(today: { date: string; rates: Array<{ iso3: string; buy: n
 export function withToday(stored: readonly ForexDay[], today: Parameters<typeof dayOf>[0]): ForexDay[] {
   const d = dayOf(today);
   return d ? mergeDays(stored, [d]) : (stored as ForexDay[]);
+}
+
+/**
+ * Whether to ask the bank for its own record now: once a day, an hour after a try that got
+ * nothing, and not at all in a run where it has just failed to give today's rates. Five minutes'
+ * slack, so a cron that fires a moment early does not wait for the next one.
+ */
+export function backfillDue(store: { backfilledAt: number | null; triedAt: number | null }, nowMs: number, hasToday: boolean): boolean {
+  if (!hasToday) return false;
+  const due = (at: number | null, hours: number) => at == null || nowMs - at >= hours * 3_600_000 - 300_000;
+  return due(store.backfilledAt, 24) && due(store.triedAt, 1);
 }
 
 // ---- One currency ------------------------------------------------------------
@@ -193,7 +213,8 @@ export function changeOver(points: readonly RatePoint[], days: number): { since:
   for (const p of points) {
     if (p.date <= cut) since = p; else break;
   }
-  if (!since) return null;
+  // A hole in the days kept: "over 30 days" must not reach back months.
+  if (!since || since.date < addDays(cut, -7)) return null;
   return { since, change: round2(latest.buy - since.buy), pct: round2(((latest.buy - since.buy) / since.buy) * 100) };
 }
 

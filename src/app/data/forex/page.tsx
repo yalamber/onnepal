@@ -5,7 +5,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh, type NumbersSnapshot } from '@/lib/db/queries/daily';
 import { getForexDays } from '@/lib/db/queries/open-data';
-import { currencyPath, seriesOf, withToday, type ForexDay } from '@/lib/forex-pages';
+import { CURRENCY_PAGES, currencyPath, seriesOf, withToday, type ForexDay } from '@/lib/forex-pages';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 import { ForexConverter } from '@/components/data/forex-converter';
@@ -14,12 +14,12 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://onnepal.com/data/forex' },
   title: 'Nepal Exchange Rates Today: Dollar, Rupee and More (आजको विनिमय दर)',
   description:
-    'Today\'s official NRB exchange rates for USD, GBP, EUR, AUD, CAD, AED, SAR, QAR, MYR, KRW, JPY, INR with 30-day trends. Nepal open data.',
+    'Today\'s official NRB exchange rates for USD, GBP, EUR, AUD, CAD, AED, SAR, QAR, KWD, MYR, KRW, JPY, INR and more, with 30-day trends and a page for each currency.',
 };
 
 export const revalidate = 300;
 
-const TABLE_ORDER = ['USD', 'GBP', 'EUR', 'AUD', 'CAD', 'AED', 'SAR', 'QAR', 'KWD', 'OMR', 'BHD', 'SGD', 'HKD', 'KRW', 'JPY', 'MYR', 'INR'];
+const TABLE_ORDER = CURRENCY_PAGES.map((c) => c.iso3);
 const TREND_CURRENCIES = ['USD', 'GBP', 'AUD'];
 
 export default async function ForexPage() {
@@ -59,7 +59,7 @@ export default async function ForexPage() {
           </section>
         )}
 
-        <section className="space-y-6">
+        {histories.some((h) => h.length >= 2) && <section className="space-y-6">
           <h2 className="t-eyebrow">30-day trends · NRB sell</h2>
           {TREND_CURRENCIES.map((c, i) => {
             const h = histories[i] ?? [];
@@ -73,7 +73,7 @@ export default async function ForexPage() {
               />
             );
           })}
-        </section>
+        </section>}
 
         {forex && bySym && (
           <section>
