@@ -74,16 +74,24 @@ interface Curation {
 }
 const curation = JSON.parse(readFileSync(CURATION, 'utf8')) as Curation;
 
+/** Wikidata's query service has bad minutes: a 5xx or 429 is tried again, three times in all. */
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(90_000) });
-  if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
-  return (await res.json()) as T;
+  let last = '';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(90_000) });
+    if (res.ok) return (await res.json()) as T;
+    last = `${new URL(url).host} answered ${res.status}`;
+    if (res.status < 500 && res.status !== 429) break;
+    await new Promise((r) => setTimeout(r, attempt * 10_000));
+  }
+  throw new Error(last);
 }
 
 type Row = {
   item: { value: string }; lat: { value: string }; lon: { value: string }; prec?: { value: string };
   kind?: { value: string }; article: { value: string }; whs?: { value: string };
 };
+type NameRow = { item: { value: string }; en?: { value: string }; ne?: { value: string }; alt?: { value: string } };
 const qid = (uri: string) => uri.split('/').pop()!;
 
 function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
@@ -166,6 +174,27 @@ async function main() {
 
   const articlePoint = await wikipediaPoints([...found.values()].map((e) => e.wiki));
 
+  // Other names for search ("Boudhanath" for the article "Boudha Stupa"), and the Nepali name.
+  const names = new Map<string, { ne?: string; alt: Set<string> }>();
+  const idList = [...found.keys()];
+  for (let i = 0; i < idList.length; i += 100) {
+    const values = idList.slice(i, i + 100).map((id) => `wd:${id}`).join(' ');
+    const { results: nr } = await getJson<{ results: { bindings: NameRow[] } }>(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(`
+      SELECT ?item ?en ?ne ?alt WHERE {
+        VALUES ?item { ${values} }
+        OPTIONAL { ?item rdfs:label ?en. FILTER(LANG(?en) = "en") }
+        OPTIONAL { ?item rdfs:label ?ne. FILTER(LANG(?ne) = "ne") }
+        OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) = "en") }
+      }`)}`);
+    for (const r of nr.bindings) {
+      const id = qid(r.item.value);
+      const n = names.get(id) ?? { alt: new Set<string>() };
+      if (r.ne?.value) n.ne = r.ne.value.trim();
+      for (const v of [r.en?.value, r.alt?.value]) if (v && v.trim().length > 2 && v.trim().length <= 60) n.alt.add(v.trim());
+      names.set(id, n);
+    }
+  }
+
   const sights: Sight[] = [];
   const dropped: string[] = [];
   const ids = [...found.keys()].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
@@ -199,12 +228,18 @@ async function main() {
     if (!pointInNepal(at.lon, at.lat)) { dropped.push(`${id} ${name0}: ${at.lat}, ${at.lon} is outside Nepal's outline`); continue; }
 
     const town = kind === 'park' || kind === 'heritage' ? null : nearestTown(at, fix?.name ?? name0);
+    const name = fix?.name ?? name0;
+    const known = names.get(id);
+    // Only names that add something: not the name itself in other case, and a handful at most, in a fixed order.
+    const alt = [...(known?.alt ?? [])].filter((a) => a.toLowerCase() !== name.toLowerCase()).sort((a, b) => a.localeCompare(b, 'en')).slice(0, 6);
     sights.push({
       id,
-      name: fix?.name ?? name0,
+      name,
       kind,
       lat: Math.round(at.lat * 1e5) / 1e5, lon: Math.round(at.lon * 1e5) / 1e5,
       wiki: e.wiki,
+      ...(known?.ne && /[\u0900-\u097F]/.test(known.ne) ? { ne: known.ne } : {}),
+      ...(alt.length ? { alt } : {}),
       ...(site ? { heritage: 'site' as const } : zone ? { heritage: 'zone' as const } : {}),
       ...(site && !site.pin ? { noPin: true } : {}),
       ...(at.rough ? { rough: true } : {}),

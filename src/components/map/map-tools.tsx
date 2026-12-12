@@ -10,6 +10,8 @@ import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
 import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
 import type { Place } from '@/lib/map/search';
+import type { OverlayKey } from '@/lib/map/hash';
+import { wikipediaUrl } from '@/lib/sights/rules';
 import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { singleFlight } from '@/lib/single-flight';
 import { TOOL_BUTTONS, type ToolButtonKey } from '@/lib/map/tool-labels';
@@ -53,6 +55,13 @@ function boundsOf(points: LngLat[]): [[number, number], [number, number]] | null
   return [[w, s], [e, n]];
 }
 
+/** How close the map goes for a search result with no extent: a temple wants the street, a park the district. */
+function searchZoom(p: Place): number {
+  if (p.kind === 'peak') return 12;
+  if (p.kind !== 'sight') return 11;
+  return p.sight === 'park' ? 10 : p.sight === 'lake' || p.sight === 'heritage' ? 13 : 15;
+}
+
 export function MapTools(props: {
   map: MlMap;
   ml: MapLibre;
@@ -66,6 +75,8 @@ export function MapTools(props: {
   openSavedId: string | null;
   /** Called with the visitor's position once the map has moved to it. */
   onLocated?: (at: { lng: number; lat: number }) => void;
+  /** Switch a layer on (a place found by search belongs to one). */
+  onShowOverlay?: (key: OverlayKey) => void;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const locatedRef = useRef(0);
@@ -410,10 +421,18 @@ export function MapTools(props: {
   const onSearchPick = (p: Place) => {
     popupRef.current?.remove();
     if (p.bbox) map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: 60, maxZoom: 13, duration: 900 });
-    else map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), p.kind === 'peak' ? 12 : 11), duration: 900 });
+    else map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), searchZoom(p)), duration: 900 });
+    // A place to see is on the Sights layer: switch it on, so its pin and its neighbours are there.
+    if (p.kind === 'sight') props.onShowOverlay?.('sights');
     popupRef.current = new ml.Popup({ maxWidth: '260px', offset: 8 })
       .setLngLat([p.lon, p.lat])
-      .setDOMContent(popupNode({ title: p.name, subtitle: [p.nameNe, p.detail].filter(Boolean).join(' · ') || undefined, rows: [], ...(p.kind === 'trek' && p.slug ? { links: trekLinks(p.slug) } : {}) }))
+      .setDOMContent(popupNode({
+        title: p.name,
+        subtitle: [p.nameNe, p.detail].filter(Boolean).join(' · ') || undefined,
+        rows: [],
+        ...(p.kind === 'trek' && p.slug ? { links: trekLinks(p.slug) } : {}),
+        ...(p.kind === 'sight' && p.wiki ? { link: { href: wikipediaUrl(p.wiki), label: 'Wikipedia' } } : {}),
+      }))
       .addTo(map);
   };
 

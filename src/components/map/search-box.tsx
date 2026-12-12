@@ -1,12 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { searchPlaces, type Place } from '@/lib/map/search';
+import { searchPlaces, withSights, withTowns, type Place } from '@/lib/map/search';
+import { NEPAL_CITIES, nepalTownCoords } from '@/lib/nepal-cities';
+import type { Sight } from '@/lib/sights/rules';
 import { MAP_TILES } from '@/lib/map/manifest';
 
 const KIND_LABEL: Record<Place['kind'], string> = {
-  province: 'Province', district: 'District', city: 'City', locallevel: 'Local level', trek: 'Trek', peak: 'Peak',
+  province: 'Province', district: 'District', city: 'City', sight: 'Place to see', locallevel: 'Local level', trek: 'Trek', peak: 'Peak',
 };
+
+/** The towns the site lists (towns only: not its district-named entries). */
+const TOWNS = NEPAL_CITIES.flatMap((c) => { const at = nepalTownCoords(c.name); return at ? [at] : []; });
 
 export function SearchBox({ onPick }: { onPick: (p: Place) => void }) {
   const [q, setQ] = useState('');
@@ -20,9 +25,18 @@ export function SearchBox({ onPick }: { onPick: (p: Place) => void }) {
   const loadIndex = () => {
     if (requested.current) return;
     requested.current = true;
+    // The index file, and the places to see (temples, lakes, heritage sites), which have their own
+    // list. Without the second the search still works: it just finds fewer things.
+    const sights = fetch('/api/sights')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { const list = (d as { sights?: unknown } | null)?.sights; return Array.isArray(list) ? (list as Sight[]) : []; })
+      .catch(() => [] as Sight[]);
     fetch(`${MAP_TILES.assets}/places.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d) => setIndex(Array.isArray(d) ? (d as Place[]) : []))
+      .then(async (d) => {
+        const places = Array.isArray(d) ? (d as Place[]) : [];
+        setIndex(withTowns(withSights(places, await sights), TOWNS));
+      })
       .catch(() => { requested.current = false; setFailed(true); });
   };
 
@@ -39,7 +53,7 @@ export function SearchBox({ onPick }: { onPick: (p: Place) => void }) {
       <input
         className="nmap-input"
         type="search"
-        placeholder="Search places, peaks, treks…"
+        placeholder="Search towns, temples, lakes, peaks, treks…"
         aria-label="Search the map"
         autoComplete="off"
         value={q}

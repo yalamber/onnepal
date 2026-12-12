@@ -21,6 +21,10 @@ export interface Sight {
   lon: number;
   /** Its article's title in English Wikipedia. */
   wiki: string;
+  /** Its name in Nepali, from Wikidata, where it has one. */
+  ne?: string;
+  /** Other names people look for it by (Wikidata's English label and aliases): for search only. */
+  alt?: string[];
   /** 'site': a World Heritage property. 'zone': one of the Kathmandu Valley property's seven monument zones. */
   heritage?: 'site' | 'zone';
   /** Listed, but too large or vague for a pin (the Kathmandu Valley as a whole). */
@@ -99,6 +103,7 @@ export function sightsToGeoJSON(envelope: unknown): FeatureCollection<Point> {
       properties: {
         id: s.id,
         name: s.name,
+        ne: s.ne ?? '',
         group: groupOf(s.kind),
         what: kindLine(s),
         near: nearLine(s) ?? '',
