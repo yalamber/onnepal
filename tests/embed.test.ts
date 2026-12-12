@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { EMBED_DEFAULT_CURRENCIES, EMBED_MAX_AGE_MS, embedCurrencies, embedHeight, embedSnippet, todayWidgetHtml } from '@/lib/embed';
+import { EMBED_DATE_HEIGHT, EMBED_DEFAULT_CURRENCIES, EMBED_MAX_AGE_MS, dateWidgetHtml, embedCurrencies, embedDateSnippet, embedHeight, embedSnippet, secondsToKathmanduMidnight, todayWidgetHtml } from '@/lib/embed';
 
 const numbers = {
   forex: { date: '2026-12-12', rates: [
@@ -139,5 +139,48 @@ describe('the code to paste', () => {
     const code = embedSnippet(['USD', 'AED'], 'light');
     expect(code).toBe(`<iframe src="https://onnepal.com/embed/today?currency=USD,AED" title="Nepal: exchange rates and gold" width="320" height="${embedHeight(2, true)}" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>`);
     expect(embedSnippet(EMBED_DEFAULT_CURRENCIES, 'dark')).toContain('src="https://onnepal.com/embed/today?theme=dark"');
+  });
+});
+
+describe('the Nepali date widget', () => {
+  // 12 December 2026 is 26 Mangsir 2083, a Saturday.
+  const noon = new Date('2026-12-12T06:15:00Z');
+  const html = dateWidgetHtml({ now: noon, theme: 'light' });
+
+  test('today in Nepal\'s calendar, in Nepali and in English, with the weekday and the English date', () => {
+    expect(html).toContain('<div class="d" lang="ne">मंसिर २६, २०८३</div>');
+    expect(html).toContain('Mangsir 26, 2083 BS · Saturday');
+    expect(html).toContain('12 December 2026');
+  });
+  test('the day is Nepal\'s: it changes at 18:15 UTC, not at midnight UTC', () => {
+    expect(dateWidgetHtml({ now: new Date('2026-12-12T18:10:00Z'), theme: 'light' })).toContain('Mangsir 26, 2083');
+    const after = dateWidgetHtml({ now: new Date('2026-12-12T18:20:00Z'), theme: 'light' });
+    expect(after).toContain('Mangsir 27, 2083 BS · Sunday');
+    expect(after).toContain('13 December 2026');
+  });
+  test('a festival that is near is named with its countdown; none is named when none is near', () => {
+    expect(html).toMatch(/<p class="f">[^<]+ <span lang="ne">[^<]+<\/span>: (in \d+ days|today|tomorrow|happening now)\.<\/p>/);
+  });
+  test('whole in itself, like the other widget: no script, nothing loaded, links opening outside', () => {
+    expect(html.startsWith('<!doctype html>')).toBe(true);
+    expect(html).not.toMatch(/<script|<img|<link[^>]+href=|url\(/i);
+    for (const a of html.match(/<a [^>]*>/g) ?? []) expect(a).toMatch(/target="_blank" rel="noopener"/);
+    expect(html).toContain('<a href="https://onnepal.com/calendar"');
+    expect(dateWidgetHtml({ now: noon, theme: 'dark' })).toContain('<body class="dark">');
+    expect(dateWidgetHtml({ now: noon, theme: 'x"' as never })).toContain('<body class="light">');
+  });
+  test('past the end of the calendar\'s table it gives the English date only, not a wrong Nepali one', () => {
+    const far = dateWidgetHtml({ now: new Date('2040-01-01T06:00:00Z'), theme: 'light' });
+    expect(far).not.toContain('class="d"');
+    expect(far).toContain('1 January 2040');
+  });
+  test('a stored copy must not outlive the day: seconds to midnight in Nepal', () => {
+    expect(secondsToKathmanduMidnight(new Date('2026-12-12T18:14:00Z'))).toBe(60);
+    expect(secondsToKathmanduMidnight(new Date('2026-12-12T18:15:00Z'))).toBe(86400);
+    expect(secondsToKathmanduMidnight(new Date('2026-12-12T06:15:00Z'))).toBe(12 * 3600);
+  });
+  test('the code to paste', () => {
+    expect(embedDateSnippet('light')).toBe(`<iframe src="https://onnepal.com/embed/date" title="Nepali date today" width="320" height="${EMBED_DATE_HEIGHT}" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>`);
+    expect(embedDateSnippet('dark')).toContain('/embed/date?theme=dark"');
   });
 });

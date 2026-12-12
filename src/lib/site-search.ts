@@ -110,7 +110,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
   ['/data/week', 'This week in numbers', 'How the dollar, gold, vegetables, air and earthquakes moved in seven days', ['this week', 'weekly', 'week', 'changes', 'trend']],
   ['/data', 'All datasets', 'Open data about Nepal, each with its source', ['open data', 'api', 'json']],
-  ['/embed', 'Rates widget for your site', 'Today’s exchange rates and gold in a small box to paste into any page', ['embed', 'widget', 'iframe', 'for my website', 'blog']],
+  ['/embed', 'Rates widget for your site', 'Today’s exchange rates and gold in a small box to paste into any page', ['embed', 'widget', 'iframe', 'for my website', 'blog', 'nepali date widget']],
   ['/data/sources', 'Sources and licences', 'Where the figures come from, and on what terms', ['source', 'licence', 'license', 'credits', 'attribution']],
   ['/diaspora', 'Diaspora', 'For Nepalis abroad: cities, missions and guides', ['abroad', 'bidesh', 'nrn']],
 ];

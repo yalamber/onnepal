@@ -8,6 +8,9 @@
  * sits on other people's sites under their name.
  */
 import type { NepalNumbers } from './nepal-data';
+import { bsToday } from './bs-date';
+import { WEEKDAYS, kathmanduToday, weekdayOf } from './calendar/bs';
+import { countdownLabel, getFestivalHint } from './festivals';
 
 /** The currencies a widget can show, with the names the site uses for them. */
 const NAMES: Record<string, string> = {
@@ -108,4 +111,42 @@ export function embedSnippet(currencies: string[], theme: 'light' | 'dark'): str
   const usual = currencies.join(',') === EMBED_DEFAULT_CURRENCIES.join(',');
   const query = [usual ? '' : `currency=${currencies.join(',')}`, theme === 'dark' ? 'theme=dark' : ''].filter(Boolean).join('&');
   return `<iframe src="https://onnepal.com/embed/today${query ? `?${query}` : ''}" title="Nepal: exchange rates and gold" width="320" height="${embedHeight(currencies.length, true)}" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>`;
+}
+
+// ---- Today's Nepali date -----------------------------------------------------
+
+const DATE_CSS = '.d{font-size:26px;line-height:1.25;font-weight:600;margin:2px 0 4px}.s{font-size:14px;opacity:.85}.f{font-size:13px;margin:10px 0 0;opacity:.9}';
+
+/** Seconds until the day changes in Nepal (UTC+5:45): a stored copy of the date must not outlive it. */
+export function secondsToKathmanduMidnight(now: Date): number {
+  const DAY = 86_400_000;
+  const local = now.getTime() + (5 * 60 + 45) * 60_000;
+  return Math.max(1, Math.ceil((DAY - (((local % DAY) + DAY) % DAY)) / 1000));
+}
+
+/**
+ * Today's date in Nepal's calendar as a whole page for a frame: the Bikram
+ * Sambat date in Nepali and in English, the weekday, the English date, and the
+ * next festival if one is near. The day is Nepal's, whatever the reader's clock.
+ */
+export function dateWidgetHtml({ now, theme }: { now: Date; theme: 'light' | 'dark' }): string {
+  const bs = bsToday(now);
+  const ad = kathmanduToday(now);
+  const weekday = WEEKDAYS[weekdayOf(ad)];
+  const hint = getFestivalHint(now, 45);
+  const festival = hint
+    ? `<p class="f">${esc(hint.festival.name)} <span lang="ne">${esc(hint.festival.nepaliName)}</span>: ${esc(countdownLabel(hint).toLowerCase())}.</p>`
+    : '';
+  const body = bs
+    ? `<div class="d" lang="ne">${esc(bs.np)}</div><div class="s">${esc(bs.en)} BS · ${esc(weekday.en)} <span lang="ne">${esc(weekday.ne)}</span></div><div class="s">${esc(longDay(ad))}</div>${festival}`
+    : `<div class="s">${esc(longDay(ad))}</div>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nepali date today</title><style>${CSS}${DATE_CSS}</style></head><body class="${theme === 'dark' ? 'dark' : 'light'}"><h1>Nepali date today</h1>${body}<p>Nepal’s calendar, from <a href="https://onnepal.com/calendar" target="_blank" rel="noopener">OnNepal</a>.</p></body></html>`;
+}
+
+/** Room for a festival line that wraps in a narrow place. */
+export const EMBED_DATE_HEIGHT = 230;
+
+/** The code to paste for the date. */
+export function embedDateSnippet(theme: 'light' | 'dark'): string {
+  return `<iframe src="https://onnepal.com/embed/date${theme === 'dark' ? '?theme=dark' : ''}" title="Nepali date today" width="320" height="${EMBED_DATE_HEIGHT}" style="border:0;max-width:100%" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>`;
 }
