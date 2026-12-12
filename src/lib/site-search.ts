@@ -89,6 +89,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/festivals', 'Festival calendar', 'Dates and countdowns for Nepal\'s festivals', ['chad parva', 'holiday']],
   ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
   ['/date-converter', 'Date converter', 'Nepali dates to English and back', ['bs to ad', 'ad to bs', 'miti']],
+  ['/land-converter', 'Land converter', 'Ropani, aana, bigha and kattha to square feet and metres', ['ropani', 'aana', 'anna', 'paisa', 'daam', 'bigha', 'kattha', 'dhur', 'jagga', 'land area', 'square feet']],
   ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
   ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
   ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
