@@ -2,7 +2,9 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, getRiversCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { riverToday } from '@/lib/rivers';
+import { riverRows } from '@/lib/rivers/rows';
 import { bsToday } from '@/lib/bs-date';
 import { getFestivalHint } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
@@ -35,7 +37,7 @@ export default async function HomePage() {
   const db = getDb(getD1Database());
   const now = new Date();
 
-  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather] = await Promise.all([
+  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather, rivers] = await Promise.all([
     getNumbers(db).catch((e) => { console.error('[home] numbers failed', e); return null as NumbersSnapshot | null; }),
     getKalimati(db).catch((e) => { console.error('[home] kalimati failed', e); return null as KalimatiSnapshot | null; }),
     getQuakes(db).catch((e) => { console.error('[home] quakes failed', e); return null as QuakesSnapshot | null; }),
@@ -45,6 +47,7 @@ export default async function HomePage() {
     getFiresCached(db).catch((e) => { console.error('[home] fires failed', e); return null; }),
     getPublishedVoices(db, { limit: 20 }).catch((e) => { console.error('[home] voices failed', e); return [] as VoiceListItem[]; }),
     getNepalWeatherCached(db).catch((e) => { console.error('[home] weather failed', e); return null; }),
+    getRiversCached(db).catch((e) => { console.error('[home] rivers failed', e); return null; }),
   ]);
 
   const ktmFuel = fuel?.depots.find((d) => d.depot === 'Kathmandu')?.prices;
@@ -78,6 +81,11 @@ export default async function HomePage() {
       {
         quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices,
         weather: nepalWeather ? { places: nepalWeather.places, fetchedAt: nepalWeather.fetchedAt } : null,
+        // Only rivers with a high flow in the forecast become cards: in the dry months, none.
+        rivers: riverRows(rivers?.flows, riverToday(now)).map(({ point, summary }) => ({
+          id: point.id, river: point.river, place: point.place, lat: point.lat, lon: point.lon, date: summary.date,
+          level: summary.outlook?.level ?? null, text: summary.outlook?.text ?? null,
+        })),
       },
       now.getTime(),
     );

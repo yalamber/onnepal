@@ -159,6 +159,51 @@ export interface SpotlightInput {
   voices: VoiceIn[];
   /** The Nepal-wide weather and air board (17 towns), with when it was read. */
   weather?: { places: PlaceWeatherIn[]; fetchedAt: number } | null;
+  /** The rivers as the rivers page words them (`riverRows`): only those with a high flow in the forecast become cards. */
+  rivers?: RiverIn[] | null;
+}
+
+export interface RiverIn {
+  id: string;
+  river: string;
+  place: string;
+  lat: number;
+  lon: number;
+  /** The model's day the flow is for, "2026-07-14". */
+  date: string;
+  /** The outlook's level and sentence, as `outlook` in src/lib/rivers gives them. */
+  level: string | null;
+  text: string | null;
+}
+
+const RIVER_WORDS: Record<string, string> = {
+  'very-high': 'a very high flow in the forecast',
+  high: 'a high flow in the forecast',
+  watch: 'a high flow is possible',
+};
+const RIVER_ORDER = ['very-high', 'high', 'watch'];
+
+/**
+ * Rivers whose forecast reaches the stretch's typical yearly peak, most
+ * serious first: at most three cards. A rise that is only large for the
+ * season is not one: in winter that is a few cubic metres. The flows are a
+ * model's, and every card says it is not a flood warning.
+ */
+function riverSpots(rivers: SpotlightInput['rivers'], now: number): Array<Omit<Spotlight, 'stack'>> {
+  if (!Array.isArray(rivers)) return [];
+  return rivers
+    .filter((r) => r && typeof r.level === 'string' && RIVER_ORDER.includes(r.level) && typeof r.text === 'string' && r.text
+      && Number.isFinite(r.lat) && Number.isFinite(r.lon)
+      // The model runs daily: a flow more than two days old is not "now".
+      && now - Date.parse(`${r.date}T00:00:00Z`) < 3 * DAY)
+    .sort((a, b) => RIVER_ORDER.indexOf(a.level!) - RIVER_ORDER.indexOf(b.level!) || a.river.localeCompare(b.river))
+    .slice(0, 3)
+    .map((r) => ({
+      id: `river:${r.id}:${r.date}`, kind: 'river' as const, lon: r.lon, lat: r.lat, label: 'River flow, modelled',
+      title: `${r.river} near ${r.place}: ${RIVER_WORDS[r.level!]}`,
+      detail: `${r.text} A model's forecast, not a flood warning.`,
+      timeMs: null, href: '/data/rivers', external: false, linkLabel: 'All rivers',
+    }));
 }
 
 /** US AQI categories, from "unhealthy for sensitive groups" up. */
@@ -314,7 +359,10 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
   }
 
   // Kinds take turns, so three headlines in a row do not hide the earthquake.
-  const queues = [quakes, airSpots(input.weather, now), news, weatherSpots(input.weather, now), fires, voices];
+  // Broken river data costs only the river cards.
+  let rivers: Draft[] = [];
+  try { rivers = riverSpots(input.rivers, now); } catch { rivers = []; }
+  const queues = [quakes, rivers, airSpots(input.weather, now), news, weatherSpots(input.weather, now), fires, voices];
   const out: Spotlight[] = [];
   const seen = new Map<string, number>();
   for (let round = 0; queues.some((q) => q.length > round); round++) {
