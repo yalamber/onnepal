@@ -259,7 +259,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
       <section className="hp-section" aria-labelledby="hp-tools">
         <div className="hp-section-head">
           <h2 id="hp-tools">Tools</h2>
-          <Link href="/data#tools">All tools</Link>
+          <Link href="/tools">All tools</Link>
         </div>
         <ul className="hp-news">
           {TOOLS.map((t) => (
