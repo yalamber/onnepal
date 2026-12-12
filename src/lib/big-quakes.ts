@@ -29,6 +29,8 @@ export const ISC_GEM = {
  */
 export const BIG_QUAKES_NOTE = 'The catalogued earthquakes of magnitude 6 and above since 1900. The record is not complete for the early decades: before 1960 it was built systematically only from about magnitude 6¼, and before 1918 only from about 7.5, so smaller ones from those years are mostly missing, and the size and place of early ones are less certain.';
 /** What OnNepal changed: the licence of the older events asks that changes be named. */
+/** The same, for a copy that carries the catalogue's own times and magnitudes (the CSV file). */
+export const BIG_QUAKES_FILE_CHANGES = 'Changes by OnNepal: names in general use added to a few; place names tidied; depths left out for events before 1973, where the catalogue often holds an assumed value, not a measured one. Times (UTC) and magnitudes are the catalogue\'s.';
 export const BIG_QUAKES_CHANGES = 'Changes by OnNepal: names in general use added to a few; place names tidied; dates given by Nepal\'s calendar (for a few, a day later than the catalogue\'s UTC date); magnitudes shown to one decimal. Depths are left out for events before 1973, where the catalogue often holds an assumed value, not a measured one.';
 
 export interface BigQuake {
