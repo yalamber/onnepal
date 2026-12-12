@@ -4,6 +4,8 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getKalimatiFresh, getHistory, historyKeyForStaple, type KalimatiSnapshot } from '@/lib/db/queries/open-data';
 import { SourceLine } from '@/components/data/source-line';
+import { VegFinder } from '@/components/data/veg-finder';
+import { VEG_NAMES_NOTE, vegEnglish, vegUnit } from '@/lib/veg-names';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { HEADLINE_STAPLES, type VegPrice } from '@/lib/open-data';
 
@@ -40,7 +42,7 @@ function PriceTable({ rows }: { rows: VegPrice[] }) {
                 {r.nameEn && <span className="font-medium text-[var(--ink-900)]">{r.nameEn}</span>}
                 <span className={`t-deva ${r.nameEn ? 't-meta ml-2' : 'text-[var(--ink-900)]'}`}>{r.name}</span>
               </td>
-              <td className="px-4 py-2.5 t-deva text-[var(--ink-700)]">{r.unit}</td>
+              <td className="px-4 py-2.5 text-[var(--ink-700)]">{vegUnit(r.unit) ?? <span className="t-deva" lang="ne">{r.unit}</span>}</td>
               <td className="px-4 py-2.5 text-right text-[var(--ink-700)]"><Price n={r.min} /></td>
               <td className="px-4 py-2.5 text-right text-[var(--ink-900)] font-medium"><Price n={r.avg} /></td>
               <td className="px-4 py-2.5 text-right text-[var(--ink-700)]"><Price n={r.max} /></td>
@@ -77,7 +79,6 @@ export default async function VegetablesPage() {
 
   const rows = snap?.rows ?? [];
   const staples = rows.filter((r) => r.nameEn);
-  const rest = rows.filter((r) => !r.nameEn);
   const summaryNe = vegSummaryNe(rows);
 
   return (
@@ -115,14 +116,11 @@ export default async function VegetablesPage() {
           </section>
         )}
 
-        {rest.length > 0 && (
-          <section>
-            <details>
-              <summary className="t-eyebrow cursor-pointer">All {rest.length} other commodities</summary>
-              <div className="mt-4">
-                <PriceTable rows={rest} />
-              </div>
-            </details>
+        {rows.length > 0 && (
+          <section aria-labelledby="veg-all">
+            <h2 id="veg-all" className="t-eyebrow mb-4">All {rows.length} commodities</h2>
+            <VegFinder rows={rows.map((r) => ({ name: r.name, en: vegEnglish(r.name), unit: r.unit, unitEn: vegUnit(r.unit), min: r.min, max: r.max, avg: r.avg, staple: Boolean(r.nameEn) }))} />
+            <p className="t-meta mt-3">{VEG_NAMES_NOTE}</p>
           </section>
         )}
 

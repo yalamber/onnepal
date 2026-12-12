@@ -12,6 +12,7 @@ import type { Database } from '@/lib/db';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
 import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE, NEIGHBOURS_WHO } from '@/lib/neighbours';
+import { VEG_NAMES_NOTE, vegEnglish, vegUnit } from '@/lib/veg-names';
 import { DATASET_TABLES, INDICATOR_UNITS, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
@@ -58,7 +59,8 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
         ...headline.map((en) => getHistory(db, historyKeyForStaple(en), 90)),
       ]);
       const history = Object.fromEntries(headline.map((en, i) => [historyKeyForStaple(en), histories[i]]));
-      return { updatedAt: snap?.fetchedAt ?? null, data: { prices: snap?.rows ?? [], history } };
+      // `nameEn` is set for the staples only (it is their history key); `en` and `unitEn` are OnNepal's English for every row we have a name for.
+      return { updatedAt: snap?.fetchedAt ?? null, data: { namesNote: VEG_NAMES_NOTE, prices: (snap?.rows ?? []).map((r) => ({ ...r, en: vegEnglish(r.name), unitEn: vegUnit(r.unit) })), history } };
     }
     case 'earthquakes': {
       const [snap, big] = await Promise.all([getQuakesFresh(db, now), getBigQuakesForPage(db, now).catch(() => null)]);
