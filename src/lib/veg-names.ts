@@ -103,11 +103,20 @@ export const VEG_OTHER_ENGLISH: Record<string, string> = {
   "ताजा माछा(छडी)": "Fish, fresh (chhadi)",
 };
 
+/**
+ * Staples whose stored label is loose. The label cannot change (it is the key the price history is kept
+ * under), so the better name is given here and shown in its place.
+ */
+export const VEG_STAPLE_SHOWN: Record<string, string> = {
+  // Kagati is a lime; nibuwa is the lemon.
+  'कागती': 'Lime (kagati)',
+};
+
 export const VEG_NAMES_NOTE = 'English names are OnNepal\'s, added beside the market board\'s Nepali ones. A few that have no settled English name are written as they sound.';
 
 /** Spaces, zero-width joiners and the like are not part of a name. */
 const squash = (s: string) => s.replace(/[\s\u200b-\u200d\ufeff]/g, '');
-const BY_KEY = new Map([...Object.entries(VEG_STAPLES), ...Object.entries(VEG_OTHER_ENGLISH)].map(([np, en]) => [squash(np), en]));
+const BY_KEY = new Map([...Object.entries(VEG_STAPLES), ...Object.entries(VEG_OTHER_ENGLISH), ...Object.entries(VEG_STAPLE_SHOWN)].map(([np, en]) => [squash(np), en]));
 
 /** The English name for one of the board's commodities, or null when there is none yet. */
 export function vegEnglish(nepaliName: string): string | null {
