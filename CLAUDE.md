@@ -139,7 +139,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 ### Homepage
 
-`src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.
+`src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. The panel's "Tools" rows and the data page's "Tools" cards both come from `src/lib/tools.ts`: add a new converter or calculator there. "Show" rows switch map layers through the URL hash.
 
 The panel's "Sun and moon" rows (sunrise, sunset, daylight, the moon's phase and the next new or full moon, for Kathmandu), the sunrise and sunset on Nepal town pages, and `sky` in `/api/nepal-now` are worked out, not fetched: `src/lib/sun-moon.ts` (NOAA's solar series and the main terms of Meeus's lunar longitude), tested against published times to three minutes for the sun and twenty for a new or full moon. Days are Nepal's calendar days; a new, quarter or full moon is named on the day its instant falls. Times are for a level horizon and the page says so (`SUN_NOTE`). It does not work out tithi: do not label days with one from this.
 

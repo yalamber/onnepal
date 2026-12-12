@@ -6,6 +6,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getNumbers } from '@/lib/db/queries/daily';
 import { getKalimati, getQuakes, getFuelCached, getNepalWeatherCached, getEconomyCached, getFiresCached, getRiversCached, getSocietyCached } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES } from '@/lib/open-data';
+import { TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
   title: 'Nepal Open Data — OnNepal',
@@ -108,6 +109,26 @@ export default async function DataCatalogPage() {
                   <span>
                     <span className="t-display block" style={{ fontSize: 20 }}>{d.title}</span>
                     <span className="text-[var(--ink-500)] text-sm mt-1.5 block">{d.blurb}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1.5 transition-colors" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="tools">
+          <h2 className="t-eyebrow mb-4">Tools</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {TOOLS.map((t) => (
+              <li key={t.href}>
+                <Link
+                  href={t.href}
+                  className="flex items-start justify-between gap-3 p-5 h-full rounded-[var(--r-md)] border border-[var(--ink-200)] bg-[var(--paper)] hover:border-[var(--ink-900)] transition-colors group"
+                >
+                  <span>
+                    <span className="t-display block" style={{ fontSize: 20 }}>{t.title}</span>
+                    <span className="text-[var(--ink-500)] text-sm mt-1.5 block">{t.blurb}</span>
                   </span>
                   <ArrowRight className="h-4 w-4 text-[var(--ink-300)] group-hover:text-[var(--accent)] shrink-0 mt-1.5 transition-colors" />
                 </Link>

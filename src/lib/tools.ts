@@ -1,0 +1,10 @@
+/** The site's converters and calculators, in one list: for the data page and the homepage panel. */
+export interface Tool { href: string; title: string; blurb: string }
+
+export const TOOLS: Tool[] = [
+  { href: '/data/forex#convert', title: 'Currency converter', blurb: 'Any currency Nepal Rastra Bank quotes to rupees and back, at today’s reference rates.' },
+  { href: '/data/gold#by-weight', title: 'Gold and silver by weight', blurb: 'The price of any weight in grams, tola or lal, at the day’s rate.' },
+  { href: '/date-converter', title: 'Date converter', blurb: 'Nepali dates (BS) to English dates (AD) and back.' },
+  { href: '/date-converter#age-form', title: 'Age calculator', blurb: 'Age from a date of birth, by the Nepali calendar and the English one.' },
+  { href: '/land-converter', title: 'Land converter', blurb: 'Ropani, aana, bigha and kattha to square feet and metres.' },
+];
