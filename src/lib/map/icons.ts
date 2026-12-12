@@ -1,7 +1,7 @@
 /**
  * Marker icons for our own map layers: a summit, a hospital, a clinic, a
  * fire, and the everyday essentials (fuel, bank, cash machine, pharmacy,
- * police, bus park, airport). Drawn here as small SVGs and handed to the map at run time, so
+ * police, bus park, airport) and what's on (a calendar leaf). Drawn here as small SVGs and handed to the map at run time, so
  * they need no sprite sheet. Each is a 24×24 drawing shown at `size`
  * pixels; ids start with "onn-" to keep clear of the basemap's sprite.
  *
@@ -19,6 +19,12 @@ const flame = (colour: string) =>
 const badge = (colour: string) => `<rect x="2" y="2" width="20" height="20" rx="5" fill="${colour}" stroke="#fff" stroke-width="1.6"/>`;
 const disc = (colour: string) => `<circle cx="12" cy="12" r="10" fill="${colour}" stroke="#fff" stroke-width="1.8"/>`;
 const line = (d: string, width: number) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+const calendarLeaf = (colour: string) =>
+  `<rect x="3" y="4.6" width="18" height="16.4" rx="3.6" fill="${colour}" stroke="#fff" stroke-width="1.6"/>` +
+  '<path d="M3.8 9.6h16.4" stroke="#fff" stroke-width="1.5"/>' +
+  line('M8 2.8v3.6M16 2.8v3.6', 1.8) +
+  '<path d="m12 11.4 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/>';
 
 export const MAP_ICONS = {
   'onn-peak': {
@@ -68,6 +74,9 @@ export const MAP_ICONS = {
     size: 22,
     body: disc('#334155') + '<path d="M12 5.2c.7 0 1.1.8 1.1 1.8v3l5 3v1.5l-5-1.5v2.9l1.6 1.2v1.1L12 17.5l-2.7.7v-1.1l1.6-1.2V13l-5 1.5V13l5-3V7c0-1 .4-1.8 1.1-1.8z" fill="#fff"/>',
   },
+  // What's on: a calendar leaf. Crimson for a festival's own place, teal for an event's town.
+  'onn-festival': { size: 24, body: calendarLeaf('#b3253a') },
+  'onn-event': { size: 22, body: calendarLeaf('#0c5e6e') },
 } as const satisfies Record<string, MapIcon>;
 
 export type MapIconId = keyof typeof MAP_ICONS;

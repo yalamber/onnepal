@@ -228,6 +228,14 @@ export function cityCoords(slug: string): { lat: number; lon: number } | null {
   return Object.prototype.hasOwnProperty.call(CITY_COORDS, slug) ? CITY_COORDS[slug] : null;
 }
 
+/** The centre of a Nepal town from its name as typed ("Pokhara", " patan "), or null if it is not one we place. */
+export function nepalTownCoords(name: string): { lat: number; lon: number } | null {
+  const wanted = name.trim().toLowerCase();
+  if (!wanted) return null;
+  const slug = NEPAL_CITIES.find((c) => c.name.toLowerCase() === wanted || c.slug === wanted)?.slug;
+  return slug ? cityCoords(slug) : null;
+}
+
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */
 const COUNTRY_CURRENCY: Record<string, string> = {
   'Qatar': 'QAR',

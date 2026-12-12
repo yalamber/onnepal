@@ -182,3 +182,44 @@ describe('trek popups', () => {
     expect(treks.popup!({ osm_id: 1, name: 'Somewhere' }).links).toBeUndefined();
   });
 });
+
+describe("what's on", () => {
+  const whatson = OVERLAYS.find((o) => o.key === 'whatson')!;
+  const items = (list: unknown) => ({ place: 'Tundikhel, Kathmandu', pin: 'site', items: JSON.stringify(list) });
+
+  test('reads its own endpoint, not a dataset', () => {
+    expect(whatson.live).toMatchObject({ slug: 'whats-on', url: '/api/whats-on' });
+    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson')) expect(o.live!.url, o.key).toBeUndefined();
+  });
+
+  test('a pin lists what is on at its place, each with its day and page', () => {
+    const out = whatson.popup(items([
+      { title: 'Tamu Lhosar', when: '30 Dec, in 18 days', href: '/festival/tamu-lhosar' },
+      { title: 'Sonam Lhosar', when: '7 Feb 2027, in 57 days', href: '/festival/sonam-lhosar' },
+    ]));
+    expect(out.title).toBe('Tundikhel, Kathmandu');
+    expect(out.subtitle).toBeUndefined();
+    expect(out.rows).toEqual([['30 Dec, in 18 days', 'Tamu Lhosar'], ['7 Feb 2027, in 57 days', 'Sonam Lhosar']]);
+    expect(out.links).toEqual([{ href: '/festival/tamu-lhosar', label: 'Tamu Lhosar' }, { href: '/festival/sonam-lhosar', label: 'Sonam Lhosar' }]);
+  });
+
+  test('a single thing gets a plain link, and a town pin says it is the town', () => {
+    const out = whatson.popup({ place: 'Pokhara', pin: 'town', items: JSON.stringify([{ title: 'Street festival', when: '18 to 20 Dec, in 6 days', href: '/events/abc_1-2' }]) });
+    expect(out.subtitle).toMatch(/town centre/);
+    expect(out.links).toEqual([{ href: '/events/abc_1-2', label: 'Event page' }]);
+    expect(whatson.popup(items([{ title: 'Holi', when: 'Today', href: '/festival/holi' }])).links).toEqual([{ href: '/festival/holi', label: 'About the festival' }]);
+  });
+
+  test('links anywhere but our festival and event pages are dropped, and a broken list still names the place', () => {
+    const out = whatson.popup(items([
+      { title: 'Bad', when: 'Today', href: 'https://example.com/x' },
+      { title: 'Worse', when: 'Today', href: 'javascript:alert(1)' },
+      { title: 'Odd', when: 'Today', href: '/festival/../admin' },
+      { title: 'Fine', when: 'Today', href: '/festival/holi' },
+      { title: 5, when: 'Today', href: '/festival/holi' },
+    ]));
+    expect(out.rows).toEqual([['Today', 'Fine']]);
+    expect(whatson.popup({ place: 'Devghat', items: '{not json' })).toEqual({ title: 'Devghat', rows: [], links: [] });
+    expect(whatson.popup({}).title).toBe("What's on");
+  });
+});

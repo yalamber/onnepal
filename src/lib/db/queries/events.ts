@@ -62,6 +62,31 @@ export async function getEvents(
     .offset(offset);
 }
 
+/**
+ * Events that overlap a span of days (YYYY-MM-DD), for "what's on". Chosen by
+ * their dates: an event whose day has passed is left out whatever its status says.
+ */
+export async function getEventsBetween(db: Database, from: string, to: string) {
+  return db
+    .select({
+      id: events.id,
+      title: events.title,
+      startDate: events.startDate,
+      endDate: events.endDate,
+      city: events.city,
+      venue: events.venue,
+      status: events.status,
+    })
+    .from(events)
+    .where(and(
+      sql`${events.status} IN ('upcoming', 'ongoing')`,
+      sql`COALESCE(${events.endDate}, ${events.startDate}) >= ${from}`,
+      sql`${events.startDate} <= ${to}`,
+    ))
+    .orderBy(events.startDate)
+    .limit(200);
+}
+
 export async function getEventsCount(
   db: Database,
   { category, search, location, city }: { category?: string; search?: string; location?: string; city?: string }

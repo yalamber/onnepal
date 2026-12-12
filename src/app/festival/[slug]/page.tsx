@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { FESTIVALS, kathmanduDayIso, type Festival } from '@/lib/festivals';
+import { festivalPlaces, mapLinkFor } from '@/lib/festival-places';
+import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, adToBs, monthPath } from '@/lib/calendar/bs';
 import { getEvents } from '@/lib/db/queries/events';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 
@@ -80,6 +82,9 @@ export default async function FestivalPage({ params }: Props) {
           ? 'Tomorrow'
           : `${daysUntil} days to go`;
 
+  const places = festivalPlaces(festival.slug);
+  const bs = adToBs(festival.date);
+
   const eventJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -89,7 +94,15 @@ export default async function FestivalPage({ params }: Props) {
     startDate: festival.date,
     ...(festival.endDate && { endDate: festival.endDate }),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: { '@type': 'Country', name: 'Nepal' },
+    // A place the festival is known for, where there is one; otherwise the country.
+    location: places.length
+      ? {
+          '@type': 'Place',
+          name: places[0].name,
+          geo: { '@type': 'GeoCoordinates', latitude: places[0].lat, longitude: places[0].lon },
+          address: { '@type': 'PostalAddress', addressCountry: 'NP' },
+        }
+      : { '@type': 'Country', name: 'Nepal' },
     url: `https://onnepal.com/festival/${festival.slug}`,
   };
 
@@ -113,7 +126,25 @@ export default async function FestivalPage({ params }: Props) {
           <span className="text-[var(--ink-700)]">
             {fmt(festival.date)}{festival.endDate ? ` — ${fmt(festival.endDate)}` : ''}
           </span>
+          {bs && bs.year <= LAST_PUBLISHED_BS_YEAR && (
+            <Link className="text-[var(--ink-700)] underline underline-offset-4" href={`${monthPath(bs.year, bs.month)}#d${bs.day}`}>
+              {bs.day} {BS_MONTHS[bs.month].en} {bs.year}
+            </Link>
+          )}
         </div>
+        {places.length > 0 && (
+          <p className="mt-5 text-[var(--ink-700)]">
+            {places.length > 1 ? 'Main places to see it: ' : 'A main place to see it: '}
+            {places.map((p, i) => (
+              <span key={p.wikidata}>
+                {i > 0 && (i === places.length - 1 ? ' and ' : ', ')}
+                {/* The map reads its view from the address: a plain link, so it loads with this place in view. */}
+                <a className="underline underline-offset-4 text-[var(--accent)]" href={mapLinkFor(p)}>{p.name}</a>
+              </span>
+            ))}
+            <span className="text-[var(--ink-500)]"> (opens the map)</span>
+          </p>
+        )}
       </div>
 
       <div className="max-w-[var(--container)] mx-auto px-4 sm:px-8 pb-24 space-y-16">

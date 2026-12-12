@@ -18,6 +18,7 @@ import { weatherLabel } from '@/lib/open-data';
 import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
+import { whatsOnToGeoJSON } from '@/lib/whats-on';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
@@ -52,6 +53,8 @@ export interface OverlayDef {
   clickLayers: string[];
   live?: {
     slug: string;
+    /** Where the data is read from when it is not a dataset at /api/data/<slug>. */
+    url?: string;
     /** Attribution HTML for the map's credit line while this overlay is on. */
     credit: string;
     toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point>;
@@ -73,6 +76,26 @@ function nepalTime(ms: number): string {
   return `${new Date(ms).toLocaleString('en-US', {
     month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kathmandu',
   })} NPT`;
+}
+
+/** A "What's on" pin: the place, then each thing on there with its day and a link to its page. */
+export function whatsOnPopup(p: Props): PopupContent {
+  let items: Array<{ title: string; when: string; href: string }> = [];
+  try {
+    const parsed: unknown = JSON.parse(str(p.items) ?? '[]');
+    if (Array.isArray(parsed)) {
+      items = parsed.filter((x): x is { title: string; when: string; href: string } =>
+        !!x && typeof x.title === 'string' && typeof x.when === 'string' && typeof x.href === 'string'
+        // Our own pages only: the list comes from our API, but a link is still checked before it is drawn.
+        && /^\/(festival|events)\/[A-Za-z0-9_-]+$/.test(x.href));
+    }
+  } catch { /* no list: the pin still names its place */ }
+  return {
+    title: str(p.place) ?? "What's on",
+    ...(p.pin === 'town' ? { subtitle: 'Shown at the town centre; the venue is on the event page' } : {}),
+    rows: items.map((i) => [i.when, i.title]),
+    links: items.map((i) => ({ href: i.href, label: items.length > 1 ? i.title : i.href.startsWith('/festival/') ? 'About the festival' : 'Event page' })),
+  };
 }
 
 // ---- live data → GeoJSON ------------------------------------------------------
@@ -444,6 +467,35 @@ export const OVERLAYS: OverlayDef[] = [
     }),
   },
   ...ESSENTIALS,
+  {
+    key: 'whatson', label: "What's on", group: 'Live data', color: '#b3253a', icon: 'onn-festival', dataPage: '/festivals',
+    legend: 'Festivals at a main place to see them, and events at their town, on now or in the next 90 days',
+    live: {
+      slug: 'whats-on',
+      url: '/api/whats-on',
+      credit: 'Festival places: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0)',
+      toGeoJSON: (e, now) => whatsOnToGeoJSON(e, now),
+    },
+    layers: [
+      {
+        id: 'ov-whatson-icon', type: 'symbol', source: 'live-whatson',
+        layout: {
+          'icon-image': ['match', ['get', 'kind'], 'festival', 'onn-festival', 'onn-event'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.8, 12, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true,
+          // What is on now is drawn above what is still to come.
+          'symbol-sort-key': ['get', 'now'],
+        },
+      },
+      {
+        id: 'ov-whatson-label', type: 'symbol', source: 'live-whatson',
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true },
+        paint: { 'text-color': '#5f0f1d', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-whatson-icon'],
+    popup: (p) => whatsOnPopup(p),
+  },
   {
     key: 'quakes', label: 'Earthquakes', group: 'Live data', color: '#7c2d12', dataPage: '/data/earthquakes',
     legend: 'Magnitude 4+ in the last 90 days (USGS)',

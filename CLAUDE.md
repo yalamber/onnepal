@@ -103,6 +103,12 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - The board (`src/components/city/city-board.tsx`) fetches `/api/city-posts?city=<slug>` in the browser, uncached, so a withdrawn or taken-down post is gone at once even though the city page itself is cached. Do not move the posts into the cached page.
 - Nepal city pages do not take posts (`canPostToCity`).
 
+### What's on (festivals and events with a place)
+
+- `buildWhatsOn` in `src/lib/whats-on.ts` (pure, tested) lists festivals and admin-posted events that are on now or start within N days, each with the places it can be pinned at. `/api/whats-on` serves it; the map's "What's on" layer (`whatson` in `OVERLAYS`, read from `live.url`) draws one pin per place, since several things share a place. Reuse the builder for any page that says what is on.
+- An event is kept or dropped by its dates, never its status (nobody marks events completed). It is pinned at the centre of its town (`nepalTownCoords`), not its venue, and the popup says so; an event whose town we cannot place has no pin.
+- `src/lib/festival-places.ts`: the place a festival is widely known for ("a main place to see it", never "the" place). A festival kept everywhere (Dashain, Tihar, the new year) has none. Coordinates are Wikidata's (CC0) with the item id; `npx --yes tsx scripts/check-festival-places.ts` rereads them, and a test checks each against our own town table. Festival pages name the places, link to the map, and put the first in their Event structured data. When `festivals.ts` is redone each April, redo this table with it.
+
 ### Nepali calendar and date converter
 
 - `/calendar` (today and this month), `/calendar/<year>` and `/calendar/<year>/<month>` (e.g. `/calendar/2083/poush`; a month number redirects to the name), `/date-converter` (two plain GET forms; `?bs=2083-09-01`, `?ad=2026-12-16`) and `/api/calendar`. Pure, tested logic in `src/lib/calendar/` (`bs.ts`: month lengths and day arithmetic on calendar dates, never on the machine's clock; `convert.ts`: the converter's answers and errors). UI in `src/components/calendar/`.
