@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { buildSpotlights, clusterFires, nearestTown, nextSpot, placeInHeadline, timeAgo, cycleStep, type Spotlight, type CycleState } from '@/lib/map/spotlight';
+import { buildSpotlights, clusterFires, nearestTown, nextSpot, placeInHeadline, timeAgo, cycleStep, type Spotlight, type CycleState, type RiverIn } from '@/lib/map/spotlight';
 
 const NOW = Date.UTC(2026, 11, 11, 6, 0, 0);
 const H = 3_600_000;
@@ -326,5 +326,42 @@ describe('air and weather cards', () => {
     const spots = build(many);
     expect(spots.filter((s) => s.kind === 'air')).toHaveLength(2);
     expect(spots.filter((s) => s.kind === 'weather')).toHaveLength(3);
+  });
+});
+
+describe('river cards', () => {
+  const NOW_R = Date.parse('2026-07-14T06:00:00Z');
+  const river = (over: Partial<RiverIn>): RiverIn => ({ id: 'koshi', river: 'Koshi', place: 'Chatara', lat: 26.875, lon: 87.125, date: '2026-07-14', level: 'high', text: 'Forecast to reach about 9,200 m³/s on 16 July: at or above this stretch\'s typical yearly peak (8,820 m³/s).', ...over });
+  const build = (rivers: unknown) => buildSpotlights({ quakes: [], hotspots: [], news: [], voices: [], rivers: rivers as RiverIn[] }, NOW_R);
+
+  test('a river whose forecast reaches its typical yearly peak gets a card that says it is a model, not a warning', () => {
+    const [card] = build([river({})]);
+    expect(card).toMatchObject({
+      kind: 'river', lat: 26.875, lon: 87.125, label: 'River flow, modelled',
+      title: 'Koshi near Chatara: a high flow in the forecast', href: '/data/rivers', linkLabel: 'All rivers', external: false, timeMs: null,
+    });
+    expect(card.detail).toBe('Forecast to reach about 9,200 m³/s on 16 July: at or above this stretch\'s typical yearly peak (8,820 m³/s). A model\'s forecast, not a flood warning.');
+  });
+  test('a rise that is only large for the season, or nothing unusual, is not a card', () => {
+    expect(build([river({ level: 'rise' }), river({ id: 'b', level: 'quiet' }), river({ id: 'c', level: null, text: null })])).toEqual([]);
+  });
+  test('the most serious first, and no more than three', () => {
+    const cards = build([
+      river({ id: 'a', river: 'Arun', level: 'watch' }), river({ id: 'b', river: 'Bagmati', level: 'very-high' }),
+      river({ id: 'k', river: 'Karnali', level: 'high' }), river({ id: 'n', river: 'Narayani', level: 'watch' }),
+    ]);
+    expect(cards.map((c) => c.title.split(' near')[0])).toEqual(['Bagmati', 'Karnali', 'Arun']);
+    expect(cards[0].title).toContain('a very high flow in the forecast');
+    expect(cards[2].title).toContain('a high flow is possible');
+  });
+  test('a flow more than two days old is not "happening now"', () => {
+    expect(build([river({ date: '2026-07-10' })])).toEqual([]);
+    expect(build([river({ date: '2026-07-12' })])).toHaveLength(1);
+  });
+  test('broken river data costs only the river cards', () => {
+    const quake = { id: 'q', mag: 4.5, place: 'x', timeMs: NOW_R - 3_600_000, lat: 28, lon: 84 };
+    expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], rivers: [null, { level: 'high' }, 7] as never }, NOW_R).map((s) => s.kind)).toEqual(['quake']);
+    expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], rivers: 'x' as never }, NOW_R)).toHaveLength(1);
+    expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [] }, NOW_R)).toHaveLength(1);
   });
 });
