@@ -5,6 +5,9 @@ import { fetchKalimatiPrices, fetchNepalQuakes, fetchAirHistory, stapleEnglishNa
 import { fetchForexHistory, fetchGoldHistory, type ForexHistoryPoint, type GoldHistoryPoint } from '@/lib/nepal-data';
 import type { NumbersSnapshot } from './daily';
 import { kathmanduDayIso } from '@/lib/festivals';
+import { fetchRiverFlows } from '@/lib/rivers/fetch';
+import { riverToday, type RiverFlow } from '@/lib/rivers';
+import { spendBudget } from './api-budget';
 import {
   fetchNocFuel, fetchNepalWeather, fetchWorldBank, fetchNepalFires,
   type FuelData, type PlaceWeather, type Indicator, type Hotspot,
@@ -289,6 +292,7 @@ export type FuelSnapshot = FuelData & { fetchedAt: number };
 export type NepalWeatherSnapshot = { places: PlaceWeather[]; fetchedAt: number };
 export type EconomySnapshot = { indicators: Indicator[]; fetchedAt: number };
 export type FiresSnapshot = { hotspots: Hotspot[]; fetchedAt: number };
+export type RiversSnapshot = { flows: RiverFlow[]; fetchedAt: number };
 
 export function getFuelFresh(db: Database, now: Date): Promise<FuelSnapshot | null> {
   return getDatasetFresh(db, 'fuel', 6 * 60 * 60, () => fetchNocFuel(kathmanduDayIso(now)), now);
@@ -336,12 +340,21 @@ export function getFiresFresh(db: Database, now: Date): Promise<FiresSnapshot | 
   }, now);
 }
 
+/** Modelled river flows. The model runs once a day; every six hours is plenty. */
+export function getRiversFresh(db: Database, now: Date): Promise<RiversSnapshot | null> {
+  return getDatasetFresh(db, 'rivers', 6 * 60 * 60, async () => {
+    const flows = await fetchRiverFlows(riverToday(now));
+    return flows ? { flows } : null;
+  }, now);
+}
+
 // Cached-only reads for surfaces that must never wait on an upstream
 // (homepage, catalog): the cron keeps these warm.
 export const getFuelCached = (db: Database) => readSnapshot<FuelData>(db, 'fuel');
 export const getNepalWeatherCached = (db: Database) => readSnapshot<{ places: PlaceWeather[] }>(db, 'nepal-weather');
 export const getEconomyCached = (db: Database) => readSnapshot<{ indicators: Indicator[] }>(db, 'worldbank');
 export const getFiresCached = (db: Database) => readSnapshot<{ hotspots: Hotspot[] }>(db, 'fires');
+export const getRiversCached = (db: Database) => readSnapshot<{ flows: RiverFlow[] }>(db, 'rivers');
 
 /**
  * For slow upstreams (FIRMS ~1.3 MB, World Bank): pages serve whatever is
@@ -350,6 +363,20 @@ export const getFiresCached = (db: Database) => readSnapshot<{ hotspots: Hotspot
  */
 export async function getFiresForPage(db: Database, now: Date): Promise<FiresSnapshot | null> {
   return (await getFiresCached(db)) ?? getFiresFresh(db, now);
+}
+
+/**
+ * The stored flows, however old (the page decides what is too old to show).
+ * Only an empty store asks the service, and then at most twice an hour
+ * across the whole site: the request is twenty rivers' worth of an
+ * allowance shared with the weather, and until the first answer is stored
+ * every visitor would otherwise send one.
+ */
+export async function getRiversForPage(db: Database, now: Date): Promise<RiversSnapshot | null> {
+  const cached = await getRiversCached(db);
+  if (cached) return cached;
+  const hour = now.toISOString().slice(0, 13);
+  return (await spendBudget(db, `rivers-cold:${hour}`, 2, 2 * 3600)) ? getRiversFresh(db, now) : null;
 }
 
 export async function getEconomyForPage(db: Database, now: Date): Promise<EconomySnapshot | null> {
