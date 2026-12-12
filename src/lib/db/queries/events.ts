@@ -87,6 +87,31 @@ export async function getEvents(
  * Events that overlap a span of days (YYYY-MM-DD), for "what's on". Chosen by
  * their dates: an event whose day has passed is left out whatever its status says.
  */
+/**
+ * Events whose last day has passed (the complement of `notOver`), latest first, for the "Past events"
+ * list. Cancelled ones are left out. `category` is the stored category name.
+ */
+export async function getPastEvents(db: Database, now: Date, opts: { category?: string; limit?: number } = {}) {
+  const conditions = [sql`${events.status} != 'cancelled'`, // An event with no end date makes `notOver` NULL rather than false; NULL counts as "not current".
+    sql`NOT COALESCE(${notOver(now)}, 0)`];
+  if (opts.category) conditions.push(eq(events.category, opts.category));
+  return db
+    .select({
+      id: events.id,
+      title: events.title,
+      startDate: events.startDate,
+      endDate: events.endDate,
+      city: events.city,
+      venue: events.venue,
+    })
+    .from(events)
+    .where(and(...conditions))
+    .orderBy(sql`${events.startDate} DESC`)
+    .limit(opts.limit ?? 30);
+}
+
+export type PastEvent = Awaited<ReturnType<typeof getPastEvents>>[number];
+
 export async function getEventsBetween(db: Database, from: string, to: string) {
   return db
     .select({
