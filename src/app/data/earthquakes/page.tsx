@@ -5,10 +5,14 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getBigQuakesForPage, getQuakesFresh, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { BIG_QUAKES_CHANGES, BIG_QUAKES_NOTE, ISC_GEM, quakeDate, quakeTitle } from '@/lib/big-quakes';
 import { SourceLine } from '@/components/data/source-line';
+import { QUAKE_FEED_PATH } from '@/lib/quake-feed';
 
 export const metadata: Metadata = {
   title: 'Earthquakes in Nepal: Recent, and the Large Ones Since 1900 (भूकम्प)',
   description: 'Earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, and the catalogued ones of magnitude 6 or more since 1900, from 1934 to 2015 and after. USGS and ISC-GEM catalogues. Nepal open data.',
+  // The feed, so a feed reader finds it from the page's address.
+  // A plain address: vinext does not render the form with a title.
+  alternates: { canonical: 'https://onnepal.com/data/earthquakes', types: { 'application/atom+xml': QUAKE_FEED_PATH } },
 };
 
 export const revalidate = 300;
@@ -107,6 +111,9 @@ export default async function EarthquakesPage() {
             </>
           )}
           <SourceLine slug="earthquakes" note="Magnitudes are revised as USGS reviews events — each entry links to its event page." />
+          <p className="t-meta mt-2">
+            Follow new ones in a feed reader: <a href={QUAKE_FEED_PATH} className="underline underline-offset-4">{QUAKE_FEED_PATH}</a> (Atom).
+          </p>
         </section>
 
         {big.length > 0 && (
