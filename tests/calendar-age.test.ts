@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { addAdMonths, addBsMonths, ageOn, ageWords, readBirth } from '@/lib/calendar/age';
+import { addAdMonths, addBsMonths, ageOn, ageWords, readAsOf, readBirth } from '@/lib/calendar/age';
 import { bsToAd, daysInBsMonth } from '@/lib/calendar/bs';
 
 describe('moving a date by whole months', () => {
@@ -112,5 +112,33 @@ describe('in words', () => {
     expect(ageWords({ years: 0, months: 7, days: 25 })).toBe('7 months and 25 days');
     expect(ageWords({ years: 0, months: 0, days: 0 })).toBe('0 days');
     expect(ageWords({ years: 2, months: 0, days: 5 })).toBe('2 years and 5 days');
+  });
+});
+
+describe('an age on another day', () => {
+  const today = '2026-12-12';
+  test('nothing given, or blanks: today', () => {
+    expect(readAsOf({}, today)).toEqual({ ok: true, ad: today, isToday: true });
+    expect(readAsOf({ on: '  ', onad: '' }, today)).toEqual({ ok: true, ad: today, isToday: true });
+  });
+  test('a Nepali date, or an English one', () => {
+    expect(readAsOf({ on: '2083-01-01' }, today)).toEqual({ ok: true, ad: '2026-04-14', isToday: false });
+    expect(readAsOf({ onad: '2027-01-01' }, today)).toEqual({ ok: true, ad: '2027-01-01', isToday: false });
+    expect(readAsOf({ onad: today }, today)).toEqual({ ok: true, ad: today, isToday: true });
+  });
+  test('a date that does not exist says which box is wrong', () => {
+    const bad = readAsOf({ on: '2083-13-01' }, today);
+    expect(bad.ok).toBe(false);
+    expect(!bad.ok && bad.error).toMatch(/^The "as of" date: /);
+    expect(readAsOf({ on: 'soon' }, today)).toMatchObject({ ok: false });
+  });
+  test('the age a form asks for: on 1 Baisakh 2083, someone born on 15 Bhadra 2050', () => {
+    const born = bsToAd(2050, 4, 15)!;
+    const on = readAsOf({ on: '2083-01-01' }, today);
+    const r = ageOn(born, on.ok ? on.ad : '');
+    // Bhadra to Baisakh is seven months and the half-month to the 1st: 32 years, 7 months, then the days from 15 Chaitra to 1 Baisakh.
+    expect(r.ok && r.value.bs.years).toBe(32);
+    expect(r.ok && r.value.bs.months).toBe(7);
+    expect(r.ok && r.value.bs.days).toBe(daysInBsMonth(2082, 11)! - 15 + 1);
   });
 });

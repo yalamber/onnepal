@@ -110,6 +110,20 @@ export function readBirth(q: BirthQuery): { ok: true; ad: string } | { ok: false
   return result.ok ? { ok: true, ad: result.value.ad } : { ok: false, error: result.error };
 }
 
+export interface AsOfQuery { on?: string; onad?: string }
+
+/**
+ * The day an age is asked about: a Nepali date ("2083-01-01"), an English
+ * one, or today when the form gives neither. Forms ask for "age on 1 Baisakh".
+ */
+export function readAsOf(q: AsOfQuery, today: string): { ok: true; ad: string; isToday: boolean } | { ok: false; error: string } {
+  const [on, onad] = [q.on?.trim(), q.onad?.trim()];
+  if (!on && !onad) return { ok: true, ad: today, isToday: true };
+  const result = onad ? convertAd(parseAdIso(onad) ?? onad) : convertBsText(on!);
+  if (!result.ok) return { ok: false, error: `The "as of" date: ${result.error.charAt(0).toLowerCase()}${result.error.slice(1)}` };
+  return { ok: true, ad: result.value.ad, isToday: result.value.ad === today };
+}
+
 /** "33 years, 3 months and 12 days"; parts that are nothing are left out. */
 export function ageWords(a: AgeParts): string {
   const count = (n: number, word: string) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`;
