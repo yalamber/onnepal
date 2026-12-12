@@ -41,7 +41,7 @@ export default async function NeighboursPage() {
               <NeighboursTable rows={rows} />
               <p className="t-meta mt-3 max-w-3xl">{NEIGHBOURS_NOTE} {NEIGHBOURS_TABLE_NOTE}</p>
               <p className="t-meta mt-2 max-w-3xl">The countries are {NEIGHBOURS_WHO} The choice is OnNepal&rsquo;s, not a World Bank grouping.</p>
-              <SourceLine slug="neighbours" note="Names and notes are OnNepal's wording; the World Bank's code for each figure is in the list below." />
+              <SourceLine slug="neighbours" note={`Read from the World Bank on ${new Date(snap!.fetchedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kathmandu' })}. Names and notes are OnNepal's wording; the World Bank's code for each figure is in the list below.`} />
             </section>
 
             <section aria-labelledby="nepal-stands" className="max-w-3xl">

@@ -173,3 +173,18 @@ describe('against the World Bank\'s answer of 12 December 2026', () => {
     expect(columnYear(real, 'BX.TRF.PWKR.DT.GD.ZS')).toBe(2025);
   });
 });
+
+describe('the answer kept in the repository', () => {
+  test('is a whole answer, in the page\'s order, with the day it was read', async () => {
+    const seed = (await import('@/lib/neighbours-seed.json')).default as unknown as { fetchedAt: number; rows: ReturnType<typeof parseNeighbours> };
+    expect(isWholeAnswer(seed.rows)).toBe(true);
+    expect(seed.rows.map((r) => r.iso3)).toEqual(NEIGHBOUR_COUNTRIES.map((c) => c.iso3));
+    expect(new Date(seed.fetchedAt).toISOString().slice(0, 10)).toBe('2026-12-12');
+    for (const r of seed.rows) expect(Object.keys(r.cells)).toEqual(NEIGHBOUR_INDICATORS.map((d) => d.id));
+    // Nepal's figures are the ones on the economy and society pages that day.
+    const nepal = seed.rows[0].cells;
+    expect(nepal['SP.POP.TOTL']).toEqual({ value: 29618118, year: 2025 });
+    expect(nepal['NY.GDP.PCAP.CD']!.value).toBeCloseTo(1535.88, 2);
+    expect(nepal['SH.DYN.MORT']).toEqual({ value: 25.1, year: 2024 });
+  });
+});
