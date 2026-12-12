@@ -55,6 +55,7 @@ Every city in our list has a landing page with local voices, Nepal's live number
 All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page=<n>&limit=<n>\` (default 20). City filter is \`?city=<Name>\` (proper-case).
 
 - [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, rivers, economy, society, population, hospitals — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`. The same as a spreadsheet table: \`/api/data/<dataset>.csv\` (some datasets have more than one table: \`?table=<name>\`; the file opens with rows naming the source and licence, then a blank line, then the table)
+- [Earthquake feed](https://onnepal.com/data/earthquakes.atom): Atom feed of earthquakes of magnitude 4 and above in and around Nepal over the last 90 days, newest first, each with its position (georss:point) and USGS event page (USGS, public domain)
 - [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
 - [What's on](https://onnepal.com/api/whats-on): festivals and events on now or in the next 90 days (\`?days=1..180\`), each with dates, its page and, where there is one, a place with coordinates
 - [Calendar](https://onnepal.com/api/calendar): today's BS date; \`?ad=YYYY-MM-DD\` or \`?bs=YYYY-MM-DD\` converts a date; \`?month=2083-09\` lists a BS month. Dates after the last published BS year are marked \`provisional\`
