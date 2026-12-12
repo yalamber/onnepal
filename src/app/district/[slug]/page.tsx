@@ -54,7 +54,7 @@ export default async function DistrictPage({ params }: Props) {
   return (
     <main>
       <div className="page-hero">
-        <div className="t-eyebrow"><span className="dot" /> District · {d.province} Province</div>
+        <div className="t-eyebrow"><span className="dot" /> District · <Link href={`/province/${d.province.toLowerCase()}`} className="underline underline-offset-4">{d.province} Province</Link></div>
         <h1 className="page-hero-title">{d.name} <em>district.</em></h1>
         <p className="page-hero-sub">
           {other ? `Also written ${other.join(' or ')}. ` : ''}{localLevelSummary(d.localLevels).replace(/^./, (c) => c.toUpperCase())}
@@ -164,7 +164,7 @@ export default async function DistrictPage({ params }: Props) {
             {towns.length > 0 && (
               <p className="city-links"><span className="text-[var(--ink-500)]">Towns in {d.name}:</span> {towns.map((t) => <Link key={t.slug} href={`/city/${t.slug}`}>{t.name}</Link>)}</p>
             )}
-            <p className="city-links"><span className="text-[var(--ink-500)]">Also in {d.province}:</span> {neighbours.map((o) => <Link key={o.slug} href={`/district/${o.slug}`}>{o.name}</Link>)}</p>
+            <p className="city-links"><span className="text-[var(--ink-500)]">Also in <Link href={`/province/${d.province.toLowerCase()}`}>{d.province} Province</Link>:</span> {neighbours.map((o) => <Link key={o.slug} href={`/district/${o.slug}`}>{o.name}</Link>)}</p>
             <p className="city-links"><Link href="/districts">All 77 districts</Link></p>
           </section>
         )}

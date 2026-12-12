@@ -29,7 +29,7 @@ export default function DistrictsPage() {
         {groups.map(({ province, districts }) => (
           <section key={province} aria-labelledby={`province-${province.toLowerCase()}`}>
             <h2 id={`province-${province.toLowerCase()}`} className="t-display mb-4" style={{ fontSize: 24 }}>
-              {province} <span className="t-meta ml-2" style={{ fontSize: 12 }}>{districts.length} districts</span>
+              <Link href={`/province/${province.toLowerCase()}`} className="hover:underline underline-offset-4">{province}</Link> <span className="t-meta ml-2" style={{ fontSize: 12 }}>{districts.length} districts</span>
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {districts.map((d) => {

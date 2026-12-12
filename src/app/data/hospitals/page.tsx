@@ -53,7 +53,7 @@ export default function HospitalsPage() {
 
         {groups.map(({ province, districts }) => (
           <section key={province} aria-labelledby={anchor(province)}>
-            <h2 id={anchor(province)} className="t-display mb-5" style={{ fontSize: 26, scrollMarginTop: 90 }}>{province}</h2>
+            <h2 id={anchor(province)} className="t-display mb-5" style={{ fontSize: 26, scrollMarginTop: 90 }}><Link href={`/province/${anchor(province)}`} className="hover:underline underline-offset-4">{province}</Link></h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
               {districts.map((d) => {
                 const list = hospitalsIn(d.name);

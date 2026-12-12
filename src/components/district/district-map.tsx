@@ -11,24 +11,29 @@ import type { LngLat } from '@/lib/map/geo';
  * drawn the same colour as the edge. The edge is a small static
  * file; if it cannot be read the map still shows, without the line.
  */
-export function DistrictMap({ slug, bbox }: { slug: string; bbox: [number, number, number, number] }) {
+export function DistrictMap({ slug, bbox, kind = 'districts' }: {
+  slug: string;
+  bbox: [number, number, number, number];
+  /** Whose outline: a district's, or a province's (drawn with its districts). */
+  kind?: 'districts' | 'provinces';
+}) {
   // null until the outline has been tried: the map takes its lines once, when it starts.
   const [sections, setSections] = useState<LngLat[][] | null>(null);
   useEffect(() => {
     let live = true;
     // Eight seconds at most: a stalled request must not leave the page without its map.
-    fetch(`/map-assets/districts/${slug}.json`, { signal: AbortSignal.timeout(8000) })
+    fetch(`/map-assets/${kind}/${slug}.json`, { signal: AbortSignal.timeout(8000) })
       .then((r) => (r.ok ? (r.json() as Promise<{ sections: string[] }>) : Promise.reject(new Error(String(r.status)))))
       .then((d) => { if (live) setSections(d.sections.map((s) => decodePolyline(s)).filter((s) => s.length >= 3)); })
       .catch(() => { if (live) setSections([]); });
     return () => { live = false; };
-  }, [slug]);
+  }, [slug, kind]);
 
   return (
     <>
       {sections == null
         ? <div className="nmap-placeholder nmap-embed" role="status">Loading the map…</div>
-        : <NepalMapLoader embed={{ sections, bbox, base: 'streets', overlays: ['locallevels', 'health', 'peaks'] }} />}
+        : <NepalMapLoader embed={{ sections, bbox, base: 'streets', overlays: kind === 'provinces' ? ['districts', 'peaks'] : ['locallevels', 'health', 'peaks'] }} />}
       <noscript><p className="city-note">The map needs JavaScript. The rest of this page works without it.</p></noscript>
     </>
   );

@@ -35,3 +35,40 @@ export function districtTreks(name: string): TrekEntry[] {
 export function districtTowns(name: string): Array<{ slug: string; name: string }> {
   return NEPAL_CITIES.filter((c) => cityFacts(c.slug)?.district === name).map((c) => ({ slug: c.slug, name: c.name }));
 }
+
+export interface Province {
+  slug: string;
+  name: string;
+  /** Its seat of government, as designated. */
+  capital: string;
+  districts: DistrictFacts[];
+  /** [west, south, east, north]: its districts' extents together. */
+  bbox: [number, number, number, number];
+}
+
+/** Each province's capital. Lumbini's is Deukhuri in Dang and Sudurpashchim's is Godawari in Kailali, as designated; Butwal and Dhangadhi served before. */
+const CAPITALS: Record<string, string> = {
+  Koshi: 'Biratnagar', Madhesh: 'Janakpur', Bagmati: 'Hetauda', Gandaki: 'Pokhara', Lumbini: 'Deukhuri', Karnali: 'Birendranagar', Sudurpashchim: 'Godawari',
+};
+
+export const PROVINCE_LIST: Province[] = districtsByProvince().map(({ province, districts }) => ({
+  slug: province.toLowerCase(),
+  name: province,
+  capital: CAPITALS[province] ?? '',
+  districts,
+  bbox: [
+    Math.min(...districts.map((d) => d.bbox[0])), Math.min(...districts.map((d) => d.bbox[1])),
+    Math.max(...districts.map((d) => d.bbox[2])), Math.max(...districts.map((d) => d.bbox[3])),
+  ],
+}));
+
+/** By address, in any capitals ("Koshi", "koshi"); null if it is not a province. */
+export function provinceBySlug(slug: string): Province | null {
+  const asked = slug.trim().toLowerCase();
+  return PROVINCE_LIST.find((p) => p.slug === asked) ?? null;
+}
+
+/** The treks whose mapped line passes through the province, longest first. */
+export function provinceTreks(name: string): TrekEntry[] {
+  return TREKS.filter((t) => t.provinces.includes(name)).sort((a, b) => b.lengthKm - a.lengthKm || a.name.localeCompare(b.name));
+}
