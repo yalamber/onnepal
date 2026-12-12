@@ -7,6 +7,8 @@
 export interface TrendPoint {
   label: string; // short display label for the x position (e.g. "Dec 8")
   value: number;
+  /** Where it sits along the line, when the points are not evenly spaced (a year, for a series with gaps). */
+  x?: number;
 }
 
 export function TrendBlock({
@@ -15,12 +17,16 @@ export function TrendBlock({
   points,
   decimals = 2,
   higherIsWorse = false,
+  neutral = false,
+  xLabel = 'Day',
 }: {
   title: string;        // e.g. "USD 1 → NPR · NRB sell"
   unit: string;         // value prefix, e.g. "रू"
   points: TrendPoint[]; // ascending; needs ≥ 2 to render
   decimals?: number;
   higherIsWorse?: boolean; // e.g. AQI: a rise is bad news, so colour it red
+  neutral?: boolean;       // neither direction is good or bad news (births per woman): no green or red
+  xLabel?: string;         // heading of the first column in the table of values
 }) {
   if (points.length < 2) return null;
   const values = points.map((p) => p.value);
@@ -30,13 +36,18 @@ export function TrendBlock({
   const max = Math.max(...values);
   const delta = last - first;
   const deltaPct = first !== 0 ? (delta / first) * 100 : 0;
-  const fmt = (v: number) => v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  // A true minus sign for negative values (net migration).
+  const fmt = (v: number) => v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).replace(/^-/, '−');
 
   const W = 640;
   const H = 140;
   const PAD = 8;
   const span = Math.max(max - min, Math.abs(max) * 0.004, 0.5);
-  const x = (i: number) => PAD + (i / (points.length - 1)) * (W - 2 * PAD);
+  // By position along the line when every point says where it is (years with gaps); evenly otherwise.
+  const placed = points.every((p) => typeof p.x === 'number') && points[points.length - 1].x! > points[0].x!;
+  const x0 = placed ? points[0].x! : 0;
+  const xSpan = placed ? points[points.length - 1].x! - x0 : points.length - 1;
+  const x = (i: number) => PAD + (((placed ? points[i].x! : i) - x0) / xSpan) * (W - 2 * PAD);
   const y = (v: number) => PAD + (1 - (v - min) / span) * (H - 2 * PAD);
   const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ');
 
@@ -49,8 +60,9 @@ export function TrendBlock({
             {unit} {fmt(last)}
           </div>
         </div>
-        <div className={(delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
-          {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))} ({deltaPct >= 0 ? '+' : ''}{deltaPct.toFixed(1)}%) · {points[0].label} → {points[points.length - 1].label}
+        <div className={neutral ? 'text-[var(--ink-500)]' : (delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
+          {/* A percentage of a negative or zero start means nothing: the change alone is given. */}
+          {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))}{first > 0 ? ` (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)` : ''} · {points[0].label} → {points[points.length - 1].label}
         </div>
       </div>
 
@@ -77,7 +89,7 @@ export function TrendBlock({
           <table className="text-sm" style={{ minWidth: 260 }}>
             <thead>
               <tr className="text-left border-b border-[var(--ink-200)]">
-                <th className="t-meta font-normal py-1.5 pr-6">Day</th>
+                <th className="t-meta font-normal py-1.5 pr-6">{xLabel}</th>
                 <th className="t-meta font-normal py-1.5 text-right">{unit}</th>
               </tr>
             </thead>

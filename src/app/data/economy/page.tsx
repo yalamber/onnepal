@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getEconomyForPage, type EconomySnapshot } from '@/lib/db/queries/open-data';
-import { formatIndicator, type Indicator, type IndicatorUnit } from '@/lib/open-data-extra';
+import { INDICATOR_CHART as CHART, formatIndicator, type Indicator } from '@/lib/open-data-extra';
 import { TrendBlock } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
 
@@ -12,15 +12,6 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 3600;
-
-/** How each unit is charted: scale, prefix, title suffix, decimals. */
-const CHART: Record<IndicatorUnit, { scale: number; prefix: string; suffix: string; decimals: number }> = {
-  'usd-bn': { scale: 1e-9, prefix: 'US$', suffix: 'billions', decimals: 1 },
-  usd: { scale: 1, prefix: 'US$', suffix: '', decimals: 0 },
-  pct: { scale: 1, prefix: '', suffix: '%', decimals: 1 },
-  'people-m': { scale: 1e-6, prefix: '', suffix: 'millions', decimals: 2 },
-  years: { scale: 1, prefix: '', suffix: 'years', decimals: 1 },
-};
 
 // A rise is bad news for these, so colour it red.
 const HIGHER_IS_WORSE = new Set(['FP.CPI.TOTL.ZG', 'SL.UEM.TOTL.ZS']);
@@ -33,7 +24,8 @@ function IndicatorCard({ ind }: { ind: Indicator }) {
       <TrendBlock
         title={`${ind.label}${c.suffix ? ` · ${c.suffix}` : ''}`}
         unit={c.prefix}
-        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale }))}
+        points={ind.series.map((p) => ({ label: String(p.year), value: p.value * c.scale, x: p.year }))}
+        xLabel="Year"
         decimals={c.decimals}
         higherIsWorse={HIGHER_IS_WORSE.has(ind.id)}
       />

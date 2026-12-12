@@ -356,7 +356,7 @@ export async function fetchNepalWeather(places: Place[] = WEATHER_PLACES): Promi
 
 // ---- World Bank indicators --------------------------------------------------
 
-export type IndicatorUnit = 'usd-bn' | 'usd' | 'pct' | 'people-m' | 'years';
+export type IndicatorUnit = 'usd-bn' | 'usd' | 'pct' | 'people-m' | 'years' | 'per-1000' | 'per-100k' | 'births' | 'people' | 'tonnes';
 
 export const WB_INDICATORS: Array<{ id: string; label: string; unit: IndicatorUnit; note?: string }> = [
   { id: 'NY.GDP.MKTP.CD', label: 'GDP', unit: 'usd-bn', note: 'Current US dollars' },
@@ -378,10 +378,57 @@ export interface Indicator {
   label: string;
   unit: IndicatorUnit;
   note?: string;
+  /** The heading it is shown under, for sets that have them. */
+  group?: string;
+  /** Which way is good news, where that is not in dispute (fewer deaths, more literacy). Unset: neither, and the page uses no green or red. */
+  better?: 'lower' | 'higher';
   series: Array<{ year: number; value: number }>; // ascending, non-null only
 }
 
-export function parseWorldBank(payload: unknown): Indicator[] {
+export type IndicatorDef = Omit<Indicator, 'series'>;
+
+/**
+ * Health, schooling, work and land: a second set from the same World
+ * Development Indicators (CC BY 4.0), for /data/society. Each was checked
+ * to have a run of years for Nepal; series that are mostly gaps (poverty at
+ * the national line has one year) are left out, and so is one that stops at
+ * a freak year (tourist arrivals end in 2020, at the pandemic's low, which
+ * the page would show as the latest figure). Labels are plain, and the
+ * note says what the World Bank's own definition adds.
+ */
+export const SOCIETY_GROUPS = ['Health', 'Schooling', 'Home', 'Work and movement', 'Land and energy'] as const;
+export const WB_SOCIETY: IndicatorDef[] = [
+  { id: 'SH.DYN.MORT', group: 'Health', label: 'Deaths before age five', unit: 'per-1000', note: 'Per 1,000 live births', better: 'lower' },
+  { id: 'SH.STA.MMRT', group: 'Health', label: 'Women dying in pregnancy or childbirth', unit: 'per-100k', note: 'Per 100,000 live births; while pregnant or within 42 days after; a modelled estimate', better: 'lower' },
+  { id: 'SP.DYN.TFRT.IN', group: 'Health', label: 'Births per woman', unit: 'births' },
+  { id: 'SH.XPD.CHEX.GD.ZS', group: 'Health', label: 'Health spending', unit: 'pct', note: 'Share of GDP; current spending from all sources, not buildings or equipment' },
+  { id: 'SE.ADT.LITR.ZS', group: 'Schooling', label: 'Adults who can read and write', unit: 'pct', note: 'Ages 15 and above; measured in census and survey years only', better: 'higher' },
+  { id: 'SE.SEC.ENRR', group: 'Schooling', label: 'Secondary school enrolment', unit: 'pct', note: 'Gross: all pupils enrolled, of any age, against the population of secondary-school age, so it can pass 100%' },
+  { id: 'SE.XPD.TOTL.GD.ZS', group: 'Schooling', label: 'Government spending on education', unit: 'pct', note: 'Share of GDP' },
+  { id: 'SH.H2O.BASW.ZS', group: 'Home', label: 'People with basic drinking water', unit: 'pct', note: 'An improved source within a 30-minute round trip', better: 'higher' },
+  { id: 'SH.STA.BASS.ZS', group: 'Home', label: 'People with basic sanitation', unit: 'pct', note: 'An improved toilet not shared with other households', better: 'higher' },
+  { id: 'SL.TLF.CACT.FE.ZS', group: 'Work and movement', label: 'Women in the labour force', unit: 'pct', note: 'Share of women aged 15 and above, working or looking for work; a modelled ILO estimate' },
+  { id: 'SM.POP.NETM', group: 'Work and movement', label: 'Net migration', unit: 'people', note: 'People arriving less people leaving, each year; UN estimates, and projections for the latest years' },
+  { id: 'NV.AGR.TOTL.ZS', group: 'Land and energy', label: 'Farming, forestry and fishing', unit: 'pct', note: 'Share of GDP' },
+  { id: 'AG.LND.FRST.ZS', group: 'Land and energy', label: 'Forest', unit: 'pct', note: 'Share of land area' },
+  { id: 'EG.FEC.RNEW.ZS', group: 'Land and energy', label: 'Energy from renewable sources', unit: 'pct', note: 'Share of all energy used; counts firewood and other biomass as well as hydropower' },
+  { id: 'EN.GHG.CO2.PC.CE.AR5', group: 'Land and energy', label: 'Carbon dioxide per person', unit: 'tonnes', note: 'Tonnes a year, leaving out land use and forestry' },
+];
+
+/**
+ * Stored series under today's labels and notes: what is stored keeps the
+ * wording of the day it was fetched, and a correction to a label must not
+ * wait a week for the next fetch. A series no longer listed is dropped.
+ */
+export function withCurrentDefs(stored: Indicator[], defs: IndicatorDef[]): Indicator[] {
+  const byId = new Map(stored.map((i) => [i.id, i]));
+  return defs.flatMap((def) => {
+    const s = byId.get(def.id);
+    return s && Array.isArray(s.series) && s.series.length > 0 ? [{ ...def, series: s.series }] : [];
+  });
+}
+
+export function parseWorldBank(payload: unknown, defs: IndicatorDef[] = WB_INDICATORS): Indicator[] {
   if (!Array.isArray(payload) || !Array.isArray(payload[1])) return [];
   const byId = new Map<string, Array<{ year: number; value: number }>>();
   for (const r of payload[1] as Array<Record<string, unknown>>) {
@@ -391,22 +438,26 @@ export function parseWorldBank(payload: unknown): Indicator[] {
     if (typeof id !== 'string' || !Number.isInteger(year) || value == null) continue;
     byId.set(id, [...(byId.get(id) ?? []), { year, value }]);
   }
-  return WB_INDICATORS.flatMap((def) => {
+  return defs.flatMap((def) => {
     const s = byId.get(def.id);
     if (!s || s.length === 0) return [];
     return [{ ...def, series: [...s].sort((a, b) => a.year - b.year) }];
   });
 }
 
-export async function fetchWorldBank(): Promise<Indicator[]> {
-  const ids = WB_INDICATORS.map((i) => i.id).join(';');
+export async function fetchWorldBank(defs: IndicatorDef[] = WB_INDICATORS): Promise<Indicator[]> {
+  const ids = defs.map((i) => i.id).join(';');
   try {
     const res = await fetch(
       `https://api.worldbank.org/v2/country/NPL/indicator/${ids}?source=2&format=json&date=2000:2030&per_page=1000`,
       { ...withTimeout(20000), headers: UA },
     );
     if (!res.ok) throw new Error(`worldbank ${res.status}`);
-    return parseWorldBank(await res.json());
+    const payload = await res.json();
+    // One retired series code fails the whole request, with status 200 and a message in place of rows.
+    const refused = (Array.isArray(payload) ? (payload[0] as { message?: unknown } | undefined)?.message : null) ?? null;
+    if (refused) console.error('[open-data] world bank refused the request', JSON.stringify(refused).slice(0, 300));
+    return parseWorldBank(payload, defs);
   } catch (err) {
     console.error('[open-data] world bank failed', err instanceof Error ? err.message : err);
     return [];
@@ -420,8 +471,28 @@ export function formatIndicator(unit: IndicatorUnit, v: number): string {
     case 'pct': return `${v.toFixed(1)}%`;
     case 'people-m': return `${(v / 1e6).toFixed(2)} million`;
     case 'years': return `${v.toFixed(1)} years`;
+    case 'per-1000': return `${v.toFixed(1)} per 1,000`;
+    case 'per-100k': return `${Math.round(v).toLocaleString('en-US')} per 100,000`;
+    case 'births': return `${v.toFixed(2)} births`;
+    // A count that can be negative (net migration): a true minus sign, not a hyphen.
+    case 'people': return `${v < 0 ? '−' : ''}${Math.abs(Math.round(v)).toLocaleString('en-US')}`;
+    case 'tonnes': return `${v.toFixed(2)} tonnes`;
   }
 }
+
+/** How each unit is charted: scale, prefix, title suffix, decimals. */
+export const INDICATOR_CHART: Record<IndicatorUnit, { scale: number; prefix: string; suffix: string; decimals: number }> = {
+  'usd-bn': { scale: 1e-9, prefix: 'US$', suffix: 'billions', decimals: 1 },
+  usd: { scale: 1, prefix: 'US$', suffix: '', decimals: 0 },
+  pct: { scale: 1, prefix: '', suffix: '%', decimals: 1 },
+  'people-m': { scale: 1e-6, prefix: '', suffix: 'millions', decimals: 2 },
+  years: { scale: 1, prefix: '', suffix: 'years', decimals: 1 },
+  'per-1000': { scale: 1, prefix: '', suffix: 'per 1,000 live births', decimals: 1 },
+  'per-100k': { scale: 1, prefix: '', suffix: 'per 100,000 live births', decimals: 0 },
+  births: { scale: 1, prefix: '', suffix: 'per woman', decimals: 2 },
+  people: { scale: 1e-3, prefix: '', suffix: 'thousands', decimals: 0 },
+  tonnes: { scale: 1, prefix: '', suffix: 'tonnes', decimals: 2 },
+};
 
 // ---- Fire hotspots (NASA FIRMS, NOAA-20 VIIRS) --------------------------------
 

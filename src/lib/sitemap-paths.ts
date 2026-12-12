@@ -8,7 +8,7 @@ export interface SitemapPath {
   priority: number;
 }
 
-const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'rivers', 'economy', 'population'];
+const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'rivers', 'economy', 'society', 'population'];
 
 /**
  * Every public page whose address is known without the database: the
@@ -22,7 +22,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/map', changeFrequency: 'weekly', priority: 0.9 },
     ...DATASETS.map((slug) => ({
       path: `/data/${slug}`,
-      changeFrequency: (slug === 'economy' || slug === 'population' ? 'monthly' : 'daily') as 'monthly' | 'daily',
+      changeFrequency: (slug === 'economy' || slug === 'society' || slug === 'population' ? 'monthly' : 'daily') as 'monthly' | 'daily',
       priority: 0.9,
     })),
     ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities'].map((section) => ({

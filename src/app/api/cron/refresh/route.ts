@@ -4,7 +4,7 @@ import { getD1Database, getJwtSecret } from '@/lib/cloudflare';
 import { refreshNews, refreshNumbers } from '@/lib/db/queries/daily';
 import {
   refreshKalimati, refreshQuakes, recordNumbersHistory,
-  getFuelFresh, getNepalWeatherFresh, getEconomyFresh, getFiresFresh, getRiversFresh, getBigQuakesFresh,
+  getFuelFresh, getNepalWeatherFresh, getEconomyFresh, getFiresFresh, getRiversFresh, getBigQuakesFresh, getSocietyFresh,
 } from '@/lib/db/queries/open-data';
 
 // Internal refresh endpoint, invoked by the worker's `scheduled` handler
@@ -32,12 +32,12 @@ export async function POST(request: NextRequest) {
 
   // Heavy upstreams run from their own hourly trigger (see worker/index.ts).
   if (request.nextUrl.searchParams.get('group') === 'heavy') {
-    const [economy, fires, rivers, bigQuakes] = await Promise.allSettled([getEconomyFresh(db, now), getFiresFresh(db, now), getRiversFresh(db, now), getBigQuakesFresh(db, now)]);
+    const [economy, fires, rivers, bigQuakes, society] = await Promise.allSettled([getEconomyFresh(db, now), getFiresFresh(db, now), getRiversFresh(db, now), getBigQuakesFresh(db, now), getSocietyFresh(db, now)]);
     const describe = (r: PromiseSettledResult<{ fetchedAt: number } | null>) =>
       r.status === 'fulfilled'
         ? r.value ? `fetched ${Math.round((Date.now() - r.value.fetchedAt) / 60000)} min ago` : 'no data'
         : `error: ${String(r.reason)}`;
-    const summary = { tookMs: Date.now() - startedAt, economy: describe(economy), fires: describe(fires), rivers: describe(rivers), bigQuakes: describe(bigQuakes) };
+    const summary = { tookMs: Date.now() - startedAt, economy: describe(economy), fires: describe(fires), rivers: describe(rivers), bigQuakes: describe(bigQuakes), society: describe(society) };
     console.log('[cron/refresh heavy]', JSON.stringify(summary));
     return NextResponse.json(summary);
   }

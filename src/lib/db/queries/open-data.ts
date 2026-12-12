@@ -10,7 +10,7 @@ import { fetchRiverFlows } from '@/lib/rivers/fetch';
 import { riverToday, type RiverFlow } from '@/lib/rivers';
 import { spendBudget } from './api-budget';
 import {
-  fetchNocFuel, fetchNepalWeather, fetchWorldBank, fetchNepalFires,
+  fetchNocFuel, fetchNepalWeather, fetchWorldBank, fetchNepalFires, WB_SOCIETY,
   type FuelData, type PlaceWeather, type Indicator, type Hotspot,
 } from '@/lib/open-data-extra';
 
@@ -339,6 +339,22 @@ export function getFiresFresh(db: Database, now: Date): Promise<FiresSnapshot | 
     }
     return { hotspots: hotspots.slice(0, MAX_STORED_HOTSPOTS) };
   }, now);
+}
+
+/** Health, schooling, work and land from the World Bank: revised a few times a year, so weekly. */
+export function getSocietyFresh(db: Database, now: Date): Promise<EconomySnapshot | null> {
+  return getDatasetFresh(db, 'worldbank-society', 7 * 24 * 60 * 60, async () => {
+    const indicators = await fetchWorldBank(WB_SOCIETY);
+    // The service now and then answers with nothing: most of the set, or it is not kept.
+    return indicators.length >= WB_SOCIETY.length - 3 ? { indicators } : null;
+  }, now);
+}
+export const getSocietyCached = (db: Database) => readSnapshot<{ indicators: Indicator[] }>(db, 'worldbank-society');
+/** Stored, however old; an empty store asks the World Bank at most twice an hour site-wide. */
+export async function getSocietyForPage(db: Database, now: Date): Promise<EconomySnapshot | null> {
+  const cached = await getSocietyCached(db);
+  if (cached) return cached;
+  return (await spendBudget(db, `society-cold:${now.toISOString().slice(0, 13)}`, 2, 2 * 3600)) ? getSocietyFresh(db, now) : null;
 }
 
 export type BigQuakesSnapshot = { quakes: BigQuake[]; fetchedAt: number };
