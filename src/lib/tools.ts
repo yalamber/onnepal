@@ -8,5 +8,6 @@ export const TOOLS: Tool[] = [
   { href: '/date-converter#age-form', title: 'Age calculator', blurb: 'Age from a date of birth, by the Nepali calendar and the English one.' },
   { href: '/distance', title: 'Road distances', blurb: 'Kilometres by road between towns, with the road drawn on a map.' },
   { href: '/embed', title: 'Widgets for your site', blurb: 'Today’s exchange rates and gold, or the Nepali date, in a small box to paste into any page.' },
+  { href: '/sun', title: 'Sunrise, sunset and full moons', blurb: 'A year of sunrise and sunset for any town, and every new and full moon in Nepal time.' },
   { href: '/land-converter', title: 'Land converter', blurb: 'Ropani, aana, bigha and kattha to square feet and metres.' },
 ];
