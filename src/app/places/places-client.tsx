@@ -138,7 +138,7 @@ export default function PlacesClient({ initialData, initialCategory }: { initial
                     )}
                     <div className="p-3.5">
                       <span className="text-[11px] text-gray-400 mb-1 block">{item.category}</span>
-                      <h3 className="text-sm font-semibold text-gray-950 group-hover:text-gray-700 line-clamp-2">{item.title}</h3>
+                      <h2 className="text-sm font-semibold text-gray-950 group-hover:text-gray-700 line-clamp-2">{item.title}</h2>
                       <div className="flex items-center gap-3 mt-2 text-xs text-gray-400">
                         {item.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{item.location}</span>}
                         {item.city && <span>{item.city}</span>}

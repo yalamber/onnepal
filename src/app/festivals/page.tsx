@@ -56,6 +56,8 @@ export default function FestivalsPage() {
       </div>
 
       <div className="max-w-[var(--container)] mx-auto px-4 sm:px-8 pb-24">
+        {/* A heading for the list, for readers who move by headings: the tiles are h3s, like those under "Earlier this cycle". */}
+        <h2 className="sr-only">Coming up</h2>
         <div className="today-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
           {upcoming.map((f) => {
             const d = daysUntil(f.date);

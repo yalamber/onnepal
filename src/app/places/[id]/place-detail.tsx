@@ -165,7 +165,7 @@ export default function PlaceDetailPage({ initialData }: { initialData?: Place |
 
         {item.description && (
           <div className="mt-6 pt-6 border-t border-gray-100">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">About this place</h3>
+            <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">About this place</h2>
             <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">{item.description}</p>
           </div>
         )}
