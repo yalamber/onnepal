@@ -87,7 +87,7 @@ export default async function NewsPage({ searchParams }: Props) {
                     {it.category && <span className="t-meta">{it.category}</span>}
                     <span className="t-meta">{relativeTime(it.publishedAt)}</span>
                   </div>
-                  <h3 className="news-row-title">{it.title}</h3>
+                  <h2 className="news-row-title">{it.title}</h2>
                   {it.excerpt && <p className="press-excerpt">{it.excerpt}</p>}
                 </a>
               </li>

@@ -65,7 +65,7 @@ export default async function VoicesPage({ searchParams }: { searchParams: Promi
                     )}
                   </div>
                   {v.category && <span className="pill pill-saffron">{v.category}</span>}
-                  <h3 className="t-display mt-3" style={{ fontSize: 22, lineHeight: 1.2 }}>{v.title}</h3>
+                  <h2 className="t-display mt-3" style={{ fontSize: 22, lineHeight: 1.2 }}>{v.title}</h2>
                   {v.excerpt && <p className="text-sm text-[var(--ink-500)] mt-2 line-clamp-2">{v.excerpt}</p>}
                   <div className="t-meta mt-3">
                     {v.authorName || v.authorUsername || 'Anonymous'}

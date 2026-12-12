@@ -148,8 +148,12 @@ describe('the tables each dataset offers', () => {
     expect(air.notes![0][1]).toMatch(/mean of the model's hourly values/);
   });
   test('vegetables: the price table, and the staples\' history', () => {
-    const data = { prices: [{ name: 'गोलभेडा', nameEn: 'Tomato, big (Indian)', unit: 'केजी', min: 60, max: 70, avg: 65 }], history: { 'veg:tomato-big-indian': [{ day: '2026-12-08', payload: { avg: 65, min: 60, max: 70 } }] } };
-    expect(datasetTable('vegetables', null, data)).toMatchObject({ columns: ['item_en', 'item_ne', 'unit', 'min_npr', 'max_npr', 'avg_npr'], rows: [['Tomato, big (Indian)', 'गोलभेडा', 'केजी', 60, 70, 65]] });
+    const data = { namesNote: 'English names are OnNepal\'s.', prices: [{ name: 'गोलभेडा', nameEn: 'Tomato, big (Indian)', en: 'Tomato, big (Indian)', unit: 'केजी', unitEn: 'kg', min: 60, max: 70, avg: 65 }, { name: 'भिण्डी', nameEn: null, en: 'Okra', unit: 'के.जी.', unitEn: 'kg', min: 80, max: 90, avg: 85 }, { name: 'नयाँ', nameEn: null, en: null, unit: 'मुठा', unitEn: null, min: 1, max: 2, avg: 1.5 }], history: { 'veg:tomato-big-indian': [{ day: '2026-12-08', payload: { avg: 65, min: 60, max: 70 } }] } };
+    expect(datasetTable('vegetables', null, data)).toMatchObject({
+      columns: ['item_en', 'item_ne', 'unit_en', 'unit_ne', 'min_npr', 'max_npr', 'avg_npr'],
+      rows: [['Tomato, big (Indian)', 'गोलभेडा', 'kg', 'केजी', 60, 70, 65], ['Okra', 'भिण्डी', 'kg', 'के.जी.', 80, 90, 85], [null, 'नयाँ', null, 'मुठा', 1, 2, 1.5]],
+      notes: [['Names', 'English names are OnNepal\'s.']],
+    });
     expect(datasetTable('vegetables', 'history', data)).toMatchObject({ columns: ['item_key', 'day', 'min_npr', 'max_npr', 'avg_npr'], rows: [['tomato-big-indian', '2026-12-08', 60, 70, 65]] });
   });
   test('fuel: a column for each fuel sold, in one order, each saying what the price is for', () => {
