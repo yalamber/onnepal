@@ -1,0 +1,97 @@
+{
+  "_about": "Hand corrections to the sights list, applied by build-sights.ts. Each is keyed by Wikidata item id and says why. 'drop' leaves a place out. 'lat'/'lon' replace Wikidata's position (name the source). 'name' and 'kind' override what the build would give. 'include' adds a notable place whose Wikidata class is not one of ours.",
+  "include": {
+    "Q5269090": {
+      "kind": "landmark",
+      "why": "Dharahara, the tower in Kathmandu: classed as a tower"
+    },
+    "Q5522383": {
+      "kind": "landmark",
+      "why": "Garden of Dreams, Kathmandu: classed as a garden"
+    },
+    "Q6347940": {
+      "kind": "landmark",
+      "why": "Kailashnath Mahadev Statue, Sanga: classed as a statue"
+    }
+  },
+  "fix": {
+    "Q13187340": {
+      "lat": 28.12103,
+      "lon": 82.67432,
+      "why": "Swargadwari is in Pyuthan; Wikidata's longitude was two degrees east. Position from OpenStreetMap, 12 Dec 2026."
+    },
+    "Q107427354": {
+      "lat": 28.156,
+      "lon": 85.261,
+      "why": "Parvati Kunda is at Gatlang, Rasuwa; Wikidata was 16 km west. Position of the lake in OpenStreetMap, 12 Dec 2026."
+    },
+    "Q110529436": {
+      "lat": 28.19874,
+      "lon": 83.92804,
+      "name": "Pumdikot Shiva Statue",
+      "why": "At Pumdikot, south-west of Phewa Lake; Wikidata was 14 km north. Position of Pumdikot in OpenStreetMap, 12 Dec 2026. The label 'Shiva Temple' names nothing."
+    },
+    "Q5210100": {
+      "lat": 27.60526,
+      "lon": 85.26349,
+      "why": "Dakshinkali Temple, Pharping; Wikidata was given to an arc-minute, 2.8 km off. Position of the temple in OpenStreetMap, 12 Dec 2026."
+    },
+    "Q96371753": {
+      "lat": 29.14074,
+      "lon": 80.46762,
+      "why": "Ali Tal, Dadeldhura; Wikidata was given to two decimals, 6 km off. Position of the lake in OpenStreetMap, 12 Dec 2026."
+    },
+    "Q6122177": {
+      "name": "Kathmandu Durbar Square",
+      "why": "The name its article and most readers use (Hanuman Dhoka, Basantapur)."
+    },
+    "Q66133854": {
+      "name": "Gorkha Palace",
+      "why": "Wikidata's label misspells it."
+    },
+    "Q7699760": {
+      "lat": 27.83615,
+      "lon": 86.76378,
+      "why": "Tengboche Monastery: Wikidata and OpenStreetMap agree; the article's coordinate is 6 km west. Position from OpenStreetMap, 12 Dec 2026."
+    },
+    "Q16172918": {
+      "lat": 28.2074,
+      "lon": 83.9536,
+      "why": "Tal Barahi Temple is on the island in Phewa Lake, where Wikidata has it; the article's coordinate is 37 km south."
+    },
+    "Q6122354": {
+      "lat": 27.62217,
+      "lon": 83.10179,
+      "why": "Jagdishpur Reservoir: Wikidata and OpenStreetMap agree; the article's coordinate is 4 km off. Position of the reservoir in OpenStreetMap, 12 Dec 2026."
+    },
+    "Q13185406": {
+      "lat": 27.92671,
+      "lon": 83.5278,
+      "why": "Ranighat Palace (Rani Mahal), Palpa: Wikidata holds two positions, one 46 km away. Position of the monument in OpenStreetMap, 12 Dec 2026."
+    },
+    "Q13181099": {
+      "lat": 26.45108,
+      "lon": 86.73119,
+      "why": "Chinnamasta Bhagawati Temple, Saptari: the article and OpenStreetMap agree; Wikidata is 24 km north. Position from OpenStreetMap, 12 Dec 2026."
+    },
+    "Q13186981": {
+      "lat": 27.2806,
+      "lon": 85.955,
+      "why": "Sindhuli Gadhi: the article and the Wikidata item for the war museum at the fort agree; Wikidata's own point was 67 km east."
+    },
+    "Q18416909": {
+      "kind": "landmark",
+      "why": "A Catholic cathedral: Wikidata's general 'temple' class takes it in, but it is not a temple."
+    }
+  },
+  "drop": {
+    "Q13182987": "Pachal waterfall: Wikidata's point is about 50 km from Pachaljharana, Kalikot, and no better position was found.",
+    "Q85846344": "Kumari Temple: its point sits on Pashupatinath; the article places it at Samakhusi. Not confirmed.",
+    "Q97279813": "Bhimsen Temple: the article is the one in Pokhara, the coordinate is Patan's.",
+    "Q16736120": "Paleo Kathmandu Lake: a prehistoric lake, not a place.",
+    "Q109941644": "Tribhuvan Sadan: demolished.",
+    "Q3457358": "Singha Durbar: government offices, not open to visitors.",
+    "Q15265453": "Park Gallery: an artist-run gallery, not a museum.",
+    "Q104845865": "Valmiki Ashram: the Wikidata item mixes the one in Chitwan with Bithoor in India (two positions 377 km apart)."
+  }
+}

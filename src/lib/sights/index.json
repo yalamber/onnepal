@@ -28,17 +28,16 @@
    "lat": 27.694,
    "lon": 85.35356,
    "wiki": "Aircraft_Museum_Kathmandu",
-   "near": "Patan",
+   "near": "Kathmandu",
    "km": 4
   },
   {
    "id": "Q96371753",
-   "name": "Ali Taal",
+   "name": "Ali Taal (Dadeldhura)",
    "kind": "lake",
-   "lat": 29.09,
-   "lon": 80.49,
-   "wiki": "Ali_Taal_(Dadeldhura)",
-   "rough": true
+   "lat": 29.14074,
+   "lon": 80.46762,
+   "wiki": "Ali_Taal_(Dadeldhura)"
   },
   {
    "id": "Q4741483",
@@ -71,12 +70,53 @@
    "km": 5
   },
   {
+   "id": "Q21079429",
+   "name": "Ashok Binayak Temple",
+   "kind": "temple",
+   "lat": 26.7286,
+   "lon": 85.9247,
+   "wiki": "Ashok_Binayak_Temple",
+   "rough": true,
+   "near": "Janakpur",
+   "km": 0
+  },
+  {
+   "id": "Q18416909",
+   "name": "Assumption of the Blessed Virgin Mary Cathedral, Kathmandu",
+   "kind": "landmark",
+   "lat": 27.67278,
+   "lon": 85.30653,
+   "wiki": "Assumption_of_the_Blessed_Virgin_Mary_Cathedral,_Kathmandu",
+   "near": "Kathmandu",
+   "km": 5
+  },
+  {
    "id": "Q13183742",
    "name": "Badimalika Temple",
    "kind": "temple",
    "lat": 29.34692,
    "lon": 81.47749,
    "wiki": "Badimalika_Temple"
+  },
+  {
+   "id": "Q13183892",
+   "name": "Bageshwori Temple",
+   "kind": "temple",
+   "lat": 28.0617,
+   "lon": 81.6238,
+   "wiki": "Bageshwori_Temple",
+   "near": "Nepalgunj",
+   "km": 1
+  },
+  {
+   "id": "Q19680989",
+   "name": "Bagh Bhairab Temple",
+   "kind": "temple",
+   "lat": 27.67944,
+   "lon": 85.27646,
+   "wiki": "Bagh_Bhairab_Temple",
+   "near": "Kirtipur",
+   "km": 2
   },
   {
    "id": "Q104848932",
@@ -98,7 +138,7 @@
   },
   {
    "id": "Q106597868",
-   "name": "Balkumari temple",
+   "name": "Balkumari temple, Bhaktapur",
    "kind": "temple",
    "lat": 27.6759,
    "lon": 85.385,
@@ -127,22 +167,11 @@
    "km": 10
   },
   {
-   "id": "Q6122177",
-   "name": "Basantapur Durbar Square",
-   "kind": "square",
-   "lat": 27.70408,
-   "lon": 85.30708,
-   "wiki": "Kathmandu_Durbar_Square",
-   "heritage": "zone",
-   "near": "Kathmandu",
-   "km": 2
-  },
-  {
    "id": "Q31209926",
-   "name": "Bat Cave",
+   "name": "Bat Cave, Nepal",
    "kind": "cave",
-   "lat": 28.26758,
-   "lon": 83.9757,
+   "lat": 28.26746,
+   "lon": 83.97593,
    "wiki": "Bat_Cave,_Nepal",
    "near": "Pokhara",
    "km": 7
@@ -158,16 +187,6 @@
    "km": 4
   },
   {
-   "id": "Q85746836",
-   "name": "Bhadrakali Temple",
-   "kind": "temple",
-   "lat": 27.6993,
-   "lon": 85.3168,
-   "wiki": "Bhadrakali_Temple,_Kathmandu",
-   "near": "Kathmandu",
-   "km": 2
-  },
-  {
    "id": "Q97357162",
    "name": "Bhadrakali Temple",
    "kind": "temple",
@@ -178,8 +197,18 @@
    "km": 2
   },
   {
+   "id": "Q85746836",
+   "name": "Bhadrakali Temple, Kathmandu",
+   "kind": "temple",
+   "lat": 27.6993,
+   "lon": 85.3168,
+   "wiki": "Bhadrakali_Temple,_Kathmandu",
+   "near": "Kathmandu",
+   "km": 2
+  },
+  {
    "id": "Q106506210",
-   "name": "Bhairabi Temple",
+   "name": "Bhairabi Temple, Nuwakot",
    "kind": "temple",
    "lat": 27.91258,
    "lon": 85.16375,
@@ -210,7 +239,7 @@
   },
   {
    "id": "Q30232689",
-   "name": "Bhaleshwor Mahadev Temple",
+   "name": "Bhaleshwor Mahadev",
    "kind": "temple",
    "lat": 27.6661,
    "lon": 85.2054,
@@ -224,19 +253,7 @@
    "kind": "lake",
    "lat": 27.108,
    "lon": 85.472,
-   "wiki": "Bharat_Lake",
-   "near": "Malangwa",
-   "km": 29
-  },
-  {
-   "id": "Q97279813",
-   "name": "Bhimsen Temple",
-   "kind": "temple",
-   "lat": 27.67387,
-   "lon": 85.32523,
-   "wiki": "Bhimsen_Temple",
-   "near": "Patan",
-   "km": 0
+   "wiki": "Bharat_Lake"
   },
   {
    "id": "Q28183939",
@@ -273,12 +290,23 @@
    "lat": 27.70428,
    "lon": 85.30736,
    "wiki": "Birendra_Museum",
+   "rough": true,
    "near": "Kathmandu",
    "km": 2
   },
   {
+   "id": "Q4880120",
+   "name": "Bishazari Tal",
+   "kind": "lake",
+   "lat": 27.61806,
+   "lon": 84.43639,
+   "wiki": "Bishazari_Tal",
+   "near": "Bharatpur",
+   "km": 7
+  },
+  {
    "id": "Q13186165",
-   "name": "Bishnupaduka, Dharan",
+   "name": "Bishnupaduka (shrine)",
    "kind": "temple",
    "lat": 26.82354,
    "lon": 87.24793,
@@ -298,7 +326,7 @@
   },
   {
    "id": "Q889902",
-   "name": "Boudhanath",
+   "name": "Boudha Stupa",
    "kind": "stupa",
    "lat": 27.72139,
    "lon": 85.36194,
@@ -306,6 +334,17 @@
    "heritage": "zone",
    "near": "Kathmandu",
    "km": 4
+  },
+  {
+   "id": "Q4985069",
+   "name": "Budha Subba Temple",
+   "kind": "temple",
+   "lat": 26.82,
+   "lon": 87.3,
+   "wiki": "Budha_Subba_Temple",
+   "rough": true,
+   "near": "Dharan",
+   "km": 2
   },
   {
    "id": "Q1001415",
@@ -316,17 +355,6 @@
    "wiki": "Budhanilkantha_Temple",
    "near": "Kathmandu",
    "km": 8
-  },
-  {
-   "id": "Q4985069",
-   "name": "Budhasubba",
-   "kind": "temple",
-   "lat": 26.82,
-   "lon": 87.3,
-   "wiki": "Budha_Subba_Temple",
-   "rough": true,
-   "near": "Dharan",
-   "km": 2
   },
   {
    "id": "Q19681783",
@@ -350,7 +378,7 @@
   },
   {
    "id": "Q5071024",
-   "name": "Chandeshwari temple",
+   "name": "Chandeshwori Temple",
    "kind": "temple",
    "lat": 27.63583,
    "lon": 85.53222,
@@ -390,6 +418,16 @@
    "km": 1
   },
   {
+   "id": "Q13181099",
+   "name": "Chinnamasta Bhagawati Temple",
+   "kind": "temple",
+   "lat": 26.45108,
+   "lon": 86.73119,
+   "wiki": "Chinnamasta_Bhagawati_Temple",
+   "near": "Rajbiraj",
+   "km": 10
+  },
+  {
    "id": "Q104879211",
    "name": "Chintang Devi temple",
    "kind": "temple",
@@ -416,9 +454,7 @@
    "lat": 27.5,
    "lon": 84.33333,
    "wiki": "Chitwan_National_Park",
-   "heritage": "site",
-   "near": "Bharatpur",
-   "km": 23
+   "heritage": "site"
   },
   {
    "id": "Q60742955",
@@ -435,11 +471,11 @@
    "id": "Q5210100",
    "name": "Dakshinkali Temple",
    "kind": "temple",
-   "lat": 27.58333,
-   "lon": 85.25,
+   "lat": 27.60526,
+   "lon": 85.26349,
    "wiki": "Dakshinkali_Temple",
    "near": "Kirtipur",
-   "km": 10
+   "km": 7
   },
   {
    "id": "Q60786069",
@@ -470,14 +506,25 @@
    "km": 3
   },
   {
-   "id": "Q18351223",
-   "name": "Depang lake",
-   "kind": "lake",
-   "lat": 28.18,
-   "lon": 84.069,
-   "wiki": "Dipang_Lake",
-   "near": "Lekhnath",
-   "km": 3
+   "id": "Q16973680",
+   "name": "Dhaneshwor Temple",
+   "kind": "temple",
+   "lat": 27.62972,
+   "lon": 85.52139,
+   "wiki": "Dhaneshwor_Temple",
+   "near": "Banepa",
+   "km": 0
+  },
+  {
+   "id": "Q5269090",
+   "name": "Dharahara",
+   "kind": "landmark",
+   "lat": 27.7006,
+   "lon": 85.3117,
+   "wiki": "Dharahara",
+   "rough": true,
+   "near": "Kathmandu",
+   "km": 2
   },
   {
    "id": "Q110235975",
@@ -488,6 +535,16 @@
    "wiki": "Dhumba_lake",
    "near": "Jomsom",
    "km": 2
+  },
+  {
+   "id": "Q18351223",
+   "name": "Dipang Lake",
+   "kind": "lake",
+   "lat": 28.18,
+   "lon": 84.069,
+   "wiki": "Dipang_Lake",
+   "near": "Lekhnath",
+   "km": 3
   },
   {
    "id": "Q13182269",
@@ -541,6 +598,17 @@
    "km": 2
   },
   {
+   "id": "Q5516371",
+   "name": "Gadhimai Temple",
+   "kind": "temple",
+   "lat": 26.9932,
+   "lon": 85.0466,
+   "wiki": "Gadhimai_Temple",
+   "rough": true,
+   "near": "Kalaiya",
+   "km": 6
+  },
+  {
    "id": "Q5520885",
    "name": "Ganeshthan Temple",
    "kind": "temple",
@@ -559,14 +627,22 @@
    "wiki": "Gangapurna_Lake"
   },
   {
-   "id": "Q66133854",
-   "name": "Ghorkha Palace",
-   "kind": "palace",
-   "lat": 28.0044,
-   "lon": 84.6289,
-   "wiki": "Gorkha_Palace",
-   "near": "Gorkha",
+   "id": "Q5522383",
+   "name": "Garden of Dreams",
+   "kind": "landmark",
+   "lat": 27.71417,
+   "lon": 85.31472,
+   "wiki": "Garden_of_Dreams",
+   "near": "Kathmandu",
    "km": 1
+  },
+  {
+   "id": "Q5556813",
+   "name": "Ghodaghodi Tal",
+   "kind": "lake",
+   "lat": 28.68417,
+   "lon": 80.94528,
+   "wiki": "Ghodaghodi_Tal"
   },
   {
    "id": "Q25104610",
@@ -589,8 +665,36 @@
    "km": 7
   },
   {
+   "id": "Q135524",
+   "name": "Gokyo Lakes",
+   "kind": "lake",
+   "lat": 27.98028,
+   "lon": 86.66861,
+   "wiki": "Gokyo_Lakes",
+   "near": "Namche Bazaar",
+   "km": 20
+  },
+  {
+   "id": "Q66133854",
+   "name": "Gorkha Palace",
+   "kind": "palace",
+   "lat": 28.0044,
+   "lon": 84.6289,
+   "wiki": "Gorkha_Palace",
+   "near": "Gorkha",
+   "km": 1
+  },
+  {
+   "id": "Q2565308",
+   "name": "Gosaikunda",
+   "kind": "lake",
+   "lat": 28.08275,
+   "lon": 85.41361,
+   "wiki": "Gosaikunda"
+  },
+  {
    "id": "Q18357441",
-   "name": "Gudal lake",
+   "name": "Gude Lake",
    "kind": "lake",
    "lat": 28.19153,
    "lon": 84.04156,
@@ -599,8 +703,18 @@
    "km": 5
   },
   {
+   "id": "Q5615319",
+   "name": "Guhyeshwari Temple",
+   "kind": "temple",
+   "lat": 27.71111,
+   "lon": 85.35333,
+   "wiki": "Guhyeshwari_Temple",
+   "near": "Kathmandu",
+   "km": 3
+  },
+  {
    "id": "Q5619700",
-   "name": "Guphapokhari",
+   "name": "Gupha Pokhari",
    "kind": "lake",
    "lat": 27.28528,
    "lon": 87.50639,
@@ -617,6 +731,14 @@
    "km": 4
   },
   {
+   "id": "Q6755052",
+   "name": "Halesi-Maratika Caves",
+   "kind": "cave",
+   "lat": 27.19006,
+   "lon": 86.62239,
+   "wiki": "Halesi-Maratika_Caves"
+  },
+  {
    "id": "Q12947124",
    "name": "Hanuman Dhoka",
    "kind": "palace",
@@ -628,7 +750,7 @@
   },
   {
    "id": "Q109905441",
-   "name": "Hariharpur Gadhi",
+   "name": "Hariharpur Gadhi (fort)",
    "kind": "fort",
    "lat": 27.31642,
    "lon": 85.48297,
@@ -645,12 +767,23 @@
    "km": 0
   },
   {
+   "id": "Q5769439",
+   "name": "Hiranya Varna Mahavihar",
+   "kind": "temple",
+   "lat": 27.67523,
+   "lon": 85.3246,
+   "wiki": "Hiranya_Varna_Mahavihar",
+   "near": "Patan",
+   "km": 0
+  },
+  {
    "id": "Q11045117",
    "name": "Hyatung Falls",
    "kind": "waterfall",
    "lat": 27.2072,
    "lon": 87.5753,
-   "wiki": "Hyatung_Falls"
+   "wiki": "Hyatung_Falls",
+   "rough": true
   },
   {
    "id": "Q109534058",
@@ -668,9 +801,7 @@
    "kind": "lake",
    "lat": 27.898,
    "lon": 86.928,
-   "wiki": "Imja_Tsho",
-   "near": "Namche Bazaar",
-   "km": 23
+   "wiki": "Imja_Tsho"
   },
   {
    "id": "Q28183979",
@@ -686,11 +817,9 @@
    "id": "Q6122354",
    "name": "Jagdishpur Reservoir",
    "kind": "lake",
-   "lat": 27.62,
-   "lon": 83.10139,
-   "wiki": "Jagdishpur_Reservoir",
-   "near": "Lumbini",
-   "km": 24
+   "lat": 27.62217,
+   "lon": 83.10179,
+   "wiki": "Jagdishpur_Reservoir"
   },
   {
    "id": "Q111915360",
@@ -713,12 +842,23 @@
    "km": 1
   },
   {
+   "id": "Q108824497",
+   "name": "Jaleshwar Mahadev Temple",
+   "kind": "temple",
+   "lat": 26.65111,
+   "lon": 85.79679,
+   "wiki": "Jaleshwar_Mahadev_Temple",
+   "near": "Janakpur",
+   "km": 16
+  },
+  {
    "id": "Q3161830",
    "name": "Janaki Mandir",
    "kind": "temple",
    "lat": 26.7304,
    "lon": 85.9257,
    "wiki": "Janaki_Mandir",
+   "rough": true,
    "near": "Janakpur",
    "km": 0
   },
@@ -763,8 +903,18 @@
    "km": 4
   },
   {
+   "id": "Q6347940",
+   "name": "Kailashnath Mahadev Statue",
+   "kind": "landmark",
+   "lat": 27.64602,
+   "lon": 85.47477,
+   "wiki": "Kailashnath_Mahadev_Statue",
+   "near": "Banepa",
+   "km": 5
+  },
+  {
    "id": "Q67913916",
-   "name": "Kajin Sara",
+   "name": "Kajin Sara Lake",
    "kind": "lake",
    "lat": 28.49686,
    "lon": 84.25617,
@@ -793,7 +943,7 @@
   },
   {
    "id": "Q19683221",
-   "name": "Kamal lake",
+   "name": "Kamal Lake",
    "kind": "lake",
    "lat": 28.61417,
    "lon": 82.62556,
@@ -810,23 +960,23 @@
    "km": 15
   },
   {
-   "id": "Q106238324",
-   "name": "Kapileshwar Temple",
+   "id": "Q19671049",
+   "name": "Kankalini Temple",
    "kind": "temple",
-   "lat": 26.72767,
-   "lon": 85.94528,
-   "wiki": "Kapileshwar_Temple,_Janakpur",
-   "near": "Janakpur",
-   "km": 2
+   "lat": 26.55,
+   "lon": 86.92,
+   "wiki": "Kankalini_Temple",
+   "near": "Rajbiraj",
+   "km": 17
   },
   {
    "id": "Q21129901",
-   "name": "Karya Binayak Temple",
+   "name": "Karyabinayak Temple",
    "kind": "temple",
    "lat": 27.63187,
    "lon": 85.30238,
    "wiki": "Karyabinayak_Temple",
-   "near": "Lalitpur",
+   "near": "Kirtipur",
    "km": 4
   },
   {
@@ -840,6 +990,17 @@
    "km": 2
   },
   {
+   "id": "Q6122177",
+   "name": "Kathmandu Durbar Square",
+   "kind": "square",
+   "lat": 27.70408,
+   "lon": 85.30708,
+   "wiki": "Kathmandu_Durbar_Square",
+   "heritage": "zone",
+   "near": "Kathmandu",
+   "km": 2
+  },
+  {
    "id": "Q970717",
    "name": "Kathmandu Valley",
    "kind": "heritage",
@@ -847,13 +1008,11 @@
    "lon": 85.30858,
    "wiki": "Kathmandu_Valley",
    "heritage": "site",
-   "noPin": true,
-   "near": "Kathmandu",
-   "km": 2
+   "noPin": true
   },
   {
    "id": "Q18342275",
-   "name": "Khaste lake",
+   "name": "Khaste Lake",
    "kind": "lake",
    "lat": 28.19444,
    "lon": 84.05,
@@ -873,7 +1032,7 @@
   },
   {
    "id": "Q13183200",
-   "name": "Krishna Mandir",
+   "name": "Krishna Mandir, Patan",
    "kind": "temple",
    "lat": 27.6736,
    "lon": 85.32492,
@@ -898,22 +1057,13 @@
    "wiki": "Kulpani_Mandir"
   },
   {
-   "id": "Q85846344",
-   "name": "Kumari Temple",
-   "kind": "temple",
-   "lat": 27.70972,
-   "lon": 85.34861,
-   "wiki": "Kumari_Temple",
-   "near": "Kathmandu",
-   "km": 3
-  },
-  {
    "id": "Q18344056",
    "name": "Kumbheshwar Temple",
    "kind": "temple",
    "lat": 27.6767,
    "lon": 85.3258,
    "wiki": "Kumbheshwar_Temple",
+   "rough": true,
    "near": "Patan",
    "km": 0
   },
@@ -934,9 +1084,7 @@
    "lat": 27.4814,
    "lon": 83.27583,
    "wiki": "Lumbini",
-   "heritage": "site",
-   "near": "Lumbini",
-   "km": 1
+   "heritage": "site"
   },
   {
    "id": "Q16977242",
@@ -945,6 +1093,7 @@
    "lat": 28.2714,
    "lon": 83.9797,
    "wiki": "Mahendra_Cave",
+   "rough": true,
    "near": "Pokhara",
    "km": 7
   },
@@ -960,7 +1109,7 @@
   },
   {
    "id": "Q18351706",
-   "name": "Maidi lake",
+   "name": "Maidi Lake",
    "kind": "lake",
    "lat": 28.1765,
    "lon": 84.08104,
@@ -995,24 +1144,17 @@
    "lat": 27.9,
    "lon": 84.58333,
    "wiki": "Manakamana_Temple",
+   "rough": true,
    "near": "Gorkha",
    "km": 12
   },
   {
    "id": "Q6746791",
-   "name": "Manakamana Temple",
+   "name": "Manakamana Temple (Sankhuwasabha)",
    "kind": "temple",
    "lat": 27.3396,
    "lon": 87.1889,
    "wiki": "Manakamana_Temple_(Sankhuwasabha)"
-  },
-  {
-   "id": "Q6755052",
-   "name": "Maratika Cave",
-   "kind": "cave",
-   "lat": 27.19006,
-   "lon": 86.62239,
-   "wiki": "Halesi-Maratika_Caves"
   },
   {
    "id": "Q108861272",
@@ -1031,12 +1173,13 @@
    "lat": 27.7275,
    "lon": 84.4088,
    "wiki": "Maula_Kalika_Temple",
+   "rough": true,
    "near": "Bharatpur",
    "km": 5
   },
   {
    "id": "Q15238480",
-   "name": "Maya Devi Temple",
+   "name": "Maya Devi Temple, Lumbini",
    "kind": "buddhist-temple",
    "lat": 27.46955,
    "lon": 83.27579,
@@ -1063,15 +1206,22 @@
    "km": 5
   },
   {
+   "id": "Q1025465",
+   "name": "Muktinath",
+   "kind": "temple",
+   "lat": 28.81667,
+   "lon": 83.87083,
+   "wiki": "Muktinath",
+   "near": "Jomsom",
+   "km": 15
+  },
+  {
    "id": "Q16935459",
    "name": "Mustang Caves",
    "kind": "cave",
    "lat": 28.93,
    "lon": 83.91,
-   "wiki": "Mustang_Caves",
-   "rough": true,
-   "near": "Jomsom",
-   "km": 25
+   "wiki": "Mustang_Caves"
   },
   {
    "id": "Q19679607",
@@ -1090,7 +1240,7 @@
    "lat": 27.6246,
    "lon": 85.3331,
    "wiki": "Nagdaha",
-   "near": "Lalitpur",
+   "near": "Patan",
    "km": 5
   },
   {
@@ -1115,9 +1265,9 @@
   },
   {
    "id": "Q1050042",
-   "name": "Narayanhiti Palace",
+   "name": "Narayanhiti Palace Museum",
    "kind": "museum",
-   "lat": 27.7156,
+   "lat": 27.71556,
    "lon": 85.32,
    "wiki": "Narayanhiti_Palace_Museum",
    "near": "Kathmandu",
@@ -1150,12 +1300,13 @@
    "lat": 27.7056,
    "lon": 85.289,
    "wiki": "Nepal_Olympic_Museum",
+   "rough": true,
    "near": "Kathmandu",
    "km": 4
   },
   {
    "id": "Q18391865",
-   "name": "Neureni lake",
+   "name": "Neureni Lake",
    "kind": "lake",
    "lat": 28.19167,
    "lon": 84.04861,
@@ -1174,16 +1325,6 @@
    "km": 0
   },
   {
-   "id": "Q13182987",
-   "name": "Pachal waterfall",
-   "kind": "waterfall",
-   "lat": 29.41694,
-   "lon": 82.19861,
-   "wiki": "Pachal_waterfall",
-   "near": "Jumla",
-   "km": 16
-  },
-  {
    "id": "Q7126679",
    "name": "Palanchok Bhagawati Temple",
    "kind": "temple",
@@ -1194,16 +1335,6 @@
    "km": 12
   },
   {
-   "id": "Q16736120",
-   "name": "Paleo Kathmandu Lake",
-   "kind": "lake",
-   "lat": 27.7,
-   "lon": 85.33333,
-   "wiki": "Paleo_Kathmandu_Lake",
-   "near": "Kathmandu",
-   "km": 2
-  },
-  {
    "id": "Q13183162",
    "name": "Panch Pokhari",
    "kind": "lake",
@@ -1212,24 +1343,12 @@
    "wiki": "Panch_Pokhari"
   },
   {
-   "id": "Q15265453",
-   "name": "Park Gallery",
-   "kind": "museum",
-   "lat": 27.67545,
-   "lon": 85.31598,
-   "wiki": "Park_Gallery",
-   "near": "Patan",
-   "km": 1
-  },
-  {
    "id": "Q107427354",
    "name": "Parvati Kunda",
    "kind": "lake",
-   "lat": 28.16979,
-   "lon": 85.09995,
-   "wiki": "Parvati_Kunda",
-   "near": "Bidur",
-   "km": 29
+   "lat": 28.156,
+   "lon": 85.261,
+   "wiki": "Parvati_Kunda"
   },
   {
    "id": "Q380384",
@@ -1292,6 +1411,16 @@
    "wiki": "Phoksundo_Lake"
   },
   {
+   "id": "Q60751045",
+   "name": "Pindeshwor Temple",
+   "kind": "temple",
+   "lat": 26.8133,
+   "lon": 87.2946,
+   "wiki": "Pindeshwor_Temple",
+   "near": "Dharan",
+   "km": 1
+  },
+  {
    "id": "Q19680368",
    "name": "Pokali waterfall",
    "kind": "waterfall",
@@ -1310,14 +1439,22 @@
    "km": 1
   },
   {
+   "id": "Q110529436",
+   "name": "Pumdikot Shiva Statue",
+   "kind": "temple",
+   "lat": 28.19874,
+   "lon": 83.92804,
+   "wiki": "Pumdikot_Shiva_Statue",
+   "near": "Pokhara",
+   "km": 6
+  },
+  {
    "id": "Q104834836",
    "name": "Purandhara waterfall",
    "kind": "waterfall",
    "lat": 28.197,
    "lon": 82.0188,
-   "wiki": "Purandhara_waterfall",
-   "near": "Tulsipur",
-   "km": 28
+   "wiki": "Purandhara_waterfall"
   },
   {
    "id": "Q133465016",
@@ -1330,8 +1467,19 @@
    "km": 0
   },
   {
+   "id": "Q21092001",
+   "name": "Rajdevi Temple",
+   "kind": "temple",
+   "lat": 26.54056,
+   "lon": 86.74861,
+   "wiki": "Rajdevi_Temple",
+   "rough": true,
+   "near": "Rajbiraj",
+   "km": 0
+  },
+  {
    "id": "Q28184004",
-   "name": "Rajdevi mandir",
+   "name": "Rajdevi Temple (Gaur)",
    "kind": "temple",
    "lat": 26.7683,
    "lon": 85.3158,
@@ -1345,9 +1493,7 @@
    "kind": "stupa",
    "lat": 27.49778,
    "lon": 83.68111,
-   "wiki": "Ramagrama_stupa",
-   "near": "Siddharthanagar",
-   "km": 23
+   "wiki": "Ramagrama_stupa"
   },
   {
    "id": "Q104849209",
@@ -1360,18 +1506,8 @@
    "km": 0
   },
   {
-   "id": "Q13185406",
-   "name": "Ranighat Palace",
-   "kind": "palace",
-   "lat": 27.9264,
-   "lon": 83.5278,
-   "wiki": "Ranighat_Palace",
-   "near": "Tansen",
-   "km": 7
-  },
-  {
    "id": "Q5300315",
-   "name": "Ranipokhari",
+   "name": "Rani Pokhari",
    "kind": "lake",
    "lat": 27.70785,
    "lon": 85.31545,
@@ -1380,14 +1516,22 @@
    "km": 1
   },
   {
+   "id": "Q13185406",
+   "name": "Ranighat Palace",
+   "kind": "palace",
+   "lat": 27.92671,
+   "lon": 83.5278,
+   "wiki": "Ranighat_Palace",
+   "near": "Tansen",
+   "km": 7
+  },
+  {
    "id": "Q2120180",
    "name": "Rara Lake",
    "kind": "lake",
    "lat": 29.52572,
    "lon": 82.09021,
-   "wiki": "Rara_Lake",
-   "near": "Jumla",
-   "km": 29
+   "wiki": "Rara_Lake"
   },
   {
    "id": "Q13185283",
@@ -1414,6 +1558,7 @@
    "lat": 28.5555,
    "lon": 83.6361,
    "wiki": "Rupse_Falls",
+   "rough": true,
    "near": "Tatopani",
    "km": 7
   },
@@ -1424,9 +1569,7 @@
    "lat": 27.89107,
    "lon": 86.69303,
    "wiki": "Sagarmatha_National_Park",
-   "heritage": "site",
-   "near": "Namche Bazaar",
-   "km": 10
+   "heritage": "site"
   },
   {
    "id": "Q19712712",
@@ -1458,7 +1601,7 @@
   },
   {
    "id": "Q104868896",
-   "name": "Satyawati temple",
+   "name": "Satyawati Temple",
    "kind": "temple",
    "lat": 27.7598,
    "lon": 83.5357,
@@ -1478,7 +1621,7 @@
   },
   {
    "id": "Q13186128",
-   "name": "Shanti Stupa",
+   "name": "Shanti Stupa, Pokhara",
    "kind": "stupa",
    "lat": 28.20103,
    "lon": 83.94474,
@@ -1492,9 +1635,7 @@
    "kind": "temple",
    "lat": 27.67722,
    "lon": 84.21139,
-   "wiki": "Shashwat_Dham",
-   "near": "Bharatpur",
-   "km": 22
+   "wiki": "Shashwat_Dham"
   },
   {
    "id": "Q7495631",
@@ -1503,19 +1644,16 @@
    "lat": 27.63,
    "lon": 85.27,
    "wiki": "Sheshnarayan_Temple",
-   "rough": true,
    "near": "Kirtipur",
    "km": 4
   },
   {
-   "id": "Q110529436",
-   "name": "Shiva Temple",
+   "id": "Q30592783",
+   "name": "Shree Siddha Baghnath Baba Dham",
    "kind": "temple",
-   "lat": 28.31667,
-   "lon": 83.98333,
-   "wiki": "Pumdikot_Shiva_Statue",
-   "near": "Pokhara",
-   "km": 12
+   "lat": 27.78028,
+   "lon": 82.62639,
+   "wiki": "Shree_Siddha_Baghnath_Baba_Dham"
   },
   {
    "id": "Q19898357",
@@ -1524,12 +1662,13 @@
    "lat": 27.722,
    "lon": 83.4686,
    "wiki": "Siddha_Baba_Temple",
+   "rough": true,
    "near": "Butwal",
    "km": 3
   },
   {
    "id": "Q16920737",
-   "name": "Siddha cave",
+   "name": "Siddha Cave",
    "kind": "cave",
    "lat": 27.94838,
    "lon": 84.41852,
@@ -1544,18 +1683,16 @@
    "lat": 27.567,
    "lon": 85.3031,
    "wiki": "Simba_waterfall",
-   "near": "Lalitpur",
+   "near": "Kirtipur",
    "km": 11
   },
   {
    "id": "Q13186981",
    "name": "Sindhuli Gadhi",
    "kind": "fort",
-   "lat": 27.47333,
-   "lon": 86.60167,
-   "wiki": "Sindhuli_Gadhi",
-   "near": "Lukla",
-   "km": 27
+   "lat": 27.2806,
+   "lon": 85.955,
+   "wiki": "Sindhuli_Gadhi"
   },
   {
    "id": "Q107695172",
@@ -1566,16 +1703,6 @@
    "wiki": "Sindhuligadhi_War_Museum"
   },
   {
-   "id": "Q3457358",
-   "name": "Singha Durbar",
-   "kind": "palace",
-   "lat": 27.69827,
-   "lon": 85.32525,
-   "wiki": "Singha_Durbar",
-   "near": "Kathmandu",
-   "km": 2
-  },
-  {
    "id": "Q19713923",
    "name": "Supa Deurali Temple",
    "kind": "temple",
@@ -1584,14 +1711,22 @@
    "wiki": "Supa_Deurali_Temple"
   },
   {
+   "id": "Q7647436",
+   "name": "Suryavinayak Temple",
+   "kind": "temple",
+   "lat": 27.6563,
+   "lon": 85.4234,
+   "wiki": "Suryavinayak_Temple",
+   "near": "Bhaktapur",
+   "km": 2
+  },
+  {
    "id": "Q13187340",
    "name": "Swargadwari",
    "kind": "temple",
-   "lat": 28.1214,
-   "lon": 84.6744,
-   "wiki": "Swargadwari",
-   "near": "Gorkha",
-   "km": 14
+   "lat": 28.12103,
+   "lon": 82.67432,
+   "wiki": "Swargadwari"
   },
   {
    "id": "Q12946982",
@@ -1634,7 +1769,7 @@
   },
   {
    "id": "Q83776242",
-   "name": "Taleju Temple",
+   "name": "Taleju Temple, Kathmandu",
    "kind": "temple",
    "lat": 27.70487,
    "lon": 85.30801,
@@ -1666,8 +1801,8 @@
    "id": "Q7699760",
    "name": "Tengboche Monastery",
    "kind": "monastery",
-   "lat": 27.836,
-   "lon": 86.76394,
+   "lat": 27.83615,
+   "lon": 86.76378,
    "wiki": "Tengboche_Monastery",
    "near": "Namche Bazaar",
    "km": 6
@@ -1679,12 +1814,13 @@
    "lat": 27.718,
    "lon": 85.2767,
    "wiki": "Tergar_Osel_Ling_Monastery",
+   "rough": true,
    "near": "Kathmandu",
    "km": 5
   },
   {
    "id": "Q7797125",
-   "name": "Thrangu Tashi Yangtse Monastery",
+   "name": "Thrangu Tashi Yangtse Monastery, Nepal",
    "kind": "monastery",
    "lat": 27.57111,
    "lon": 85.5825,
@@ -1731,32 +1867,13 @@
    "km": 15
   },
   {
-   "id": "Q109941644",
-   "name": "Tribhuvan Sadan",
-   "kind": "palace",
-   "lat": 27.71545,
-   "lon": 85.31747,
-   "wiki": "Tribhuvan_Sadan",
-   "near": "Kathmandu",
-   "km": 1
-  },
-  {
    "id": "Q248010",
    "name": "Tsho Rolpa",
    "kind": "lake",
    "lat": 27.8667,
    "lon": 86.4667,
    "wiki": "Tsho_Rolpa",
-   "near": "Namche Bazaar",
-   "km": 25
-  },
-  {
-   "id": "Q104845865",
-   "name": "Valmiki Ashram",
-   "kind": "temple",
-   "lat": 27.44532,
-   "lon": 83.95348,
-   "wiki": "Valmiki_Ashram"
+   "rough": true
   },
   {
    "id": "Q19595680",
@@ -1765,6 +1882,16 @@
    "lat": 27.70608,
    "lon": 85.34324,
    "wiki": "Venkatesh_Mandir,_Kathmandu",
+   "near": "Kathmandu",
+   "km": 2
+  },
+  {
+   "id": "Q25674861",
+   "name": "Vidhyeshvari Vajra Yogini Temple",
+   "kind": "temple",
+   "lat": 27.71394,
+   "lon": 85.30089,
+   "wiki": "Vidhyeshvari_Vajra_Yogini_Temple",
    "near": "Kathmandu",
    "km": 2
   },

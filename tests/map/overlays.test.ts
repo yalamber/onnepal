@@ -245,9 +245,9 @@ describe('sights', () => {
   });
 
   test('a pin says what the place is, where, and links to its article', () => {
-    expect(sights.popup({ name: 'Phewa Lake', what: 'Lake', near: '3 km from Pokhara', wiki: 'Phewa_Lake', rough: 0, heritage: 0 })).toEqual({
+    expect(sights.popup({ name: 'Phewa Lake', what: 'Lake or pond', near: '3 km from Pokhara', wiki: 'Phewa_Lake', rough: 0, heritage: 0 })).toEqual({
       title: 'Phewa Lake',
-      rows: [['What', 'Lake'], ['Where', '3 km from Pokhara']],
+      rows: [['What', 'Lake or pond'], ['Where', '3 km from Pokhara']],
       link: { href: 'https://en.wikipedia.org/wiki/Phewa_Lake', label: 'Wikipedia' },
     });
   });
@@ -257,9 +257,17 @@ describe('sights', () => {
     expect(sights.popup({})).toEqual({ title: 'A place to see', rows: [] });
   });
 
-  test('from afar only the World Heritage sites show', () => {
-    const icon = sights.layers.find((l) => l.id === 'ov-sights-icon')!;
-    expect(JSON.stringify(icon.filter)).toContain('heritage');
-    expect(sights.clickLayers).toEqual(['ov-sights-icon']);
+  test('the World Heritage sites have their own layer: at every zoom, never thinned, drawn above the rest', () => {
+    const ids = sights.layers.map((l) => l.id);
+    expect(ids).toEqual(['ov-sights-icon', 'ov-sights-heritage']); // later is drawn on top
+    const heritage = sights.layers[1] as { minzoom?: number; layout?: Record<string, unknown> };
+    const rest = sights.layers[0] as { minzoom?: number; layout?: Record<string, unknown> };
+    expect(heritage.minzoom).toBeUndefined();
+    expect(heritage.layout!['icon-allow-overlap']).toBe(true);
+    expect(rest.minzoom).toBe(8);
+    // Each layer names its own pins, so a name cannot push its pin out.
+    expect(heritage.layout!['text-optional']).toBe(true);
+    expect(rest.layout!['text-optional']).toBe(true);
+    expect(sights.clickLayers).toEqual(['ov-sights-heritage', 'ov-sights-icon']);
   });
 });

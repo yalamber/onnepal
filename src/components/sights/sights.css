@@ -11,9 +11,10 @@
 .sg-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--ink-900); columns: 2; column-gap: 48px; }
 .sg-list li { break-inside: avoid; padding: 12px 0; border-bottom: 1px solid var(--ink-200); scroll-margin-top: 90px; }
 .sg-list li:target { background: var(--teal-100); box-shadow: -8px 0 0 var(--teal-100), 8px 0 0 var(--teal-100); }
-.sg-name { font-weight: 600; color: var(--ink-900); }
-.sg-what { display: block; margin-top: 2px; font-size: 13.5px; color: var(--ink-500); }
-.sg-row-links { display: block; margin-top: 4px; font-size: 13.5px; }
+.sg-name { font-weight: 600; color: var(--ink-900); display: inline-block; padding: 2px 0; }
+.sg-list a.sg-name, .sg-card a.sg-name { color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-300); text-underline-offset: 4px; }
+.sg-list a.sg-name:hover, .sg-card a.sg-name:hover { text-decoration-color: var(--ink-900); }
+.sg-what { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.9; color: var(--ink-500); }
 .sg-note { margin-top: 56px; font-size: 14px; line-height: 1.6; color: var(--ink-500); max-width: 720px; }
 .sg-note a { color: var(--ink-700); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) { .sg-list { columns: 1; } }

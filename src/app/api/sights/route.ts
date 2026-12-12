@@ -7,7 +7,7 @@ export async function GET() {
   return NextResponse.json({
     built: SIGHTS_BUILT,
     source: { name: 'Wikidata', url: 'https://www.wikidata.org', licence: 'CC0' },
-    note: 'Places in Nepal of these kinds that have coordinates in Wikidata and an article in English Wikipedia: not a complete list of anything. `wiki` is the article title. `heritage` is "site" for a UNESCO World Heritage property and "zone" for one of the seven monument zones of the Kathmandu Valley property. `rough` marks a position given only to about a kilometre. `near` and `km` are the nearest town OnNepal lists within 30 km.',
+    note: 'Places in Nepal that Wikidata classes as one of these kinds, with coordinates there and an article in English Wikipedia: not a complete list of anything. A position that disagrees with the one in the article by more than 2 km is left out until checked by hand. `wiki` is the article title. `heritage` is "site" for a UNESCO World Heritage property and "zone" for one of the seven monument zones of the Kathmandu Valley property. `rough` marks a position given only to about a kilometre. `near` and `km` are the nearest town OnNepal lists within 20 km, in a straight line. `name` is the title of the article.',
     sights: SIGHTS,
   }, {
     headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=86400', 'Access-Control-Allow-Origin': '*' },

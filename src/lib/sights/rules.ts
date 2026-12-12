@@ -1,12 +1,14 @@
 /**
  * Places to see: the kinds, what each is called, and how a place is shown.
- * Pure and small, so the map, the page and the build script share it.
+ * Pure and small, so the map, the page and the build script share it. It does
+ * not import the list itself: the map fetches that, and must not also carry it.
  */
+import type { Feature, FeatureCollection, Point } from 'geojson';
 
 /** In the order that decides a place's kind when Wikidata gives it several. */
 export const KINDS = [
   'heritage', 'park', 'square', 'stupa', 'monastery', 'buddhist-temple', 'temple',
-  'palace', 'fort', 'museum', 'waterfall', 'cave', 'lake',
+  'palace', 'fort', 'museum', 'landmark', 'waterfall', 'cave', 'lake',
 ] as const;
 export type SightKind = (typeof KINDS)[number];
 
@@ -33,14 +35,15 @@ export interface Sight {
 export const KIND_LABEL: Record<SightKind, string> = {
   heritage: 'World Heritage site', park: 'National park', square: 'Durbar square',
   stupa: 'Stupa', monastery: 'Monastery', 'buddhist-temple': 'Buddhist temple', temple: 'Temple',
-  palace: 'Palace', fort: 'Fort', museum: 'Museum', waterfall: 'Waterfall', cave: 'Cave', lake: 'Lake',
+  palace: 'Palace', fort: 'Fort', museum: 'Museum', landmark: 'Landmark', waterfall: 'Waterfall', cave: 'Cave', lake: 'Lake or pond',
 };
 
 /** The sections of the page and the map's four markers. */
 export const GROUPS = [
   { key: 'sacred', title: 'Temples, stupas and monasteries', kinds: ['temple', 'stupa', 'monastery', 'buddhist-temple'] },
-  { key: 'built', title: 'Palaces, squares, forts and museums', kinds: ['square', 'palace', 'fort', 'museum'] },
+  { key: 'built', title: 'Palaces, squares, forts, museums and landmarks', kinds: ['square', 'palace', 'fort', 'museum', 'landmark'] },
   { key: 'water', title: 'Lakes and waterfalls', kinds: ['lake', 'waterfall'] },
+  // 'heritage' (Lumbini, the Kathmandu Valley) has the page's first section to itself; here it only picks a marker.
   { key: 'wild', title: 'Caves and parks', kinds: ['cave', 'park', 'heritage'] },
 ] as const satisfies ReadonlyArray<{ key: string; title: string; kinds: readonly SightKind[] }>;
 export type SightGroup = (typeof GROUPS)[number]['key'];
@@ -56,10 +59,13 @@ export function kindLine(s: Pick<Sight, 'kind' | 'heritage'>): string {
   return KIND_LABEL[s.kind];
 }
 
-/** "3 km from Pokhara", "in Pokhara" when it is within a kilometre. */
+/**
+ * "8 km from Pokhara", or "in Pokhara" within 2 km: a town is not a point, and its centre in our
+ * table is one spot in it.
+ */
 export function nearLine(s: Pick<Sight, 'near' | 'km'>): string | null {
   if (!s.near || s.km == null) return null;
-  return s.km < 1 ? `in ${s.near}` : `${s.km} km from ${s.near}`;
+  return s.km <= 2 ? `in ${s.near}` : `${s.km} km from ${s.near}`;
 }
 
 export function wikipediaUrl(title: string): string {
@@ -71,4 +77,36 @@ export function sightMapHref(s: Pick<Sight, 'lat' | 'lon' | 'kind'>): string {
   // A park or a whole heritage site is seen from further out than a temple.
   const zoom = s.kind === 'park' ? 10 : s.kind === 'lake' || s.kind === 'heritage' ? 13 : 15;
   return `/map#map=${zoom}/${s.lat.toFixed(5)}/${s.lon.toFixed(5)}/0/0&b=streets&o=sights`;
+}
+
+function isSight(v: unknown): v is Sight {
+  if (!v || typeof v !== 'object') return false;
+  const s = v as Record<string, unknown>;
+  return typeof s.id === 'string' && typeof s.name === 'string' && typeof s.wiki === 'string'
+    && typeof s.lat === 'number' && Number.isFinite(s.lat) && typeof s.lon === 'number' && Number.isFinite(s.lon)
+    && (KINDS as readonly string[]).includes(s.kind as string);
+}
+
+/** The map's pins from /api/sights. */
+export function sightsToGeoJSON(envelope: unknown): FeatureCollection<Point> {
+  const list = (envelope as { sights?: unknown } | null)?.sights;
+  const features: Feature<Point>[] = [];
+  for (const s of Array.isArray(list) ? list : []) {
+    if (!isSight(s) || s.noPin) continue;
+    features.push({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [s.lon, s.lat] },
+      properties: {
+        id: s.id,
+        name: s.name,
+        group: groupOf(s.kind),
+        what: kindLine(s),
+        near: nearLine(s) ?? '',
+        wiki: s.wiki,
+        heritage: s.heritage ? 1 : 0,
+        rough: s.rough ? 1 : 0,
+      },
+    });
+  }
+  return { type: 'FeatureCollection', features };
 }

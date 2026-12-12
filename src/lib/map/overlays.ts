@@ -19,7 +19,7 @@ import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
 import { whatsOnToGeoJSON } from '@/lib/whats-on';
-import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights';
+import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights/rules';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { districtSlug } from '@/lib/districts/rules';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
@@ -444,7 +444,7 @@ export const OVERLAYS: OverlayDef[] = [
   },
   {
     key: 'sights', label: 'Sights', group: 'Outdoors', color: '#b45309', icon: 'onn-sight-heritage', dataPage: '/sights',
-    legend: 'Temples, stupas, palaces, museums, lakes, waterfalls and caves that have a Wikipedia article, and the World Heritage sites; not a complete list',
+    legend: 'The World Heritage sites, and temples, stupas, palaces, museums, lakes, waterfalls and caves that have a Wikipedia article; not a complete list. Zoom in for more',
     live: {
       slug: 'sights',
       url: '/api/sights',
@@ -453,27 +453,36 @@ export const OVERLAYS: OverlayDef[] = [
     },
     layers: [
       {
-        id: 'ov-sights-icon', type: 'symbol', source: 'live-sights',
-        // From afar, the World Heritage sites only; then the rest, thinned where they crowd, and all of them from zoom 11.
-        filter: ['any', ['==', ['get', 'heritage'], 1], ['>=', ['zoom'], 7.5]],
+        // Everything but the World Heritage sites: from zoom 8, thinned where pins crowd, all of them
+        // from zoom 11. The name is in the same layer as its pin, so a name can never hide a pin.
+        id: 'ov-sights-icon', type: 'symbol', source: 'live-sights', minzoom: 8,
+        filter: ['!=', ['get', 'heritage'], 1],
         layout: {
-          'icon-image': ['case', ['==', ['get', 'heritage'], 1], 'onn-sight-heritage',
-            ['match', ['get', 'group'], 'sacred', 'onn-sight-sacred', 'built', 'onn-sight-built', 'water', 'onn-sight-water', 'onn-sight-wild']],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 12, 1],
+          'icon-image': ['match', ['get', 'group'], 'sacred', 'onn-sight-sacred', 'built', 'onn-sight-built', 'water', 'onn-sight-water', 'onn-sight-wild'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.8, 12, 1],
           'icon-allow-overlap': ['step', ['zoom'], false, 11, true],
           'icon-ignore-placement': ['step', ['zoom'], false, 11, true],
-          // Placed first, so they are the ones kept where pins crowd.
-          'symbol-sort-key': ['-', 1, ['get', 'heritage']],
+          'text-field': ['step', ['zoom'], '', 11, ['get', 'name']],
+          'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9, 'text-optional': true,
         },
+        paint: { 'text-color': '#431407', ...HALO },
       },
       {
-        id: 'ov-sights-label', type: 'symbol', source: 'live-sights', minzoom: 9,
-        filter: ['any', ['==', ['get', 'heritage'], 1], ['>=', ['zoom'], 11]],
-        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 10.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 9, 'text-optional': true },
+        // The World Heritage sites and the Kathmandu Valley's seven zones: at every zoom, above the
+        // rest, never thinned. Named from zoom 9, where the names do not sit on one another.
+        id: 'ov-sights-heritage', type: 'symbol', source: 'live-sights',
+        filter: ['==', ['get', 'heritage'], 1],
+        layout: {
+          'icon-image': 'onn-sight-heritage',
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.7, 12, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true,
+          'text-field': ['step', ['zoom'], '', 9, ['get', 'name']],
+          'text-font': FONT_MEDIUM, 'text-size': 11, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 9, 'text-optional': true,
+        },
         paint: { 'text-color': '#431407', ...HALO },
       },
     ],
-    clickLayers: ['ov-sights-icon'],
+    clickLayers: ['ov-sights-heritage', 'ov-sights-icon'],
     popup: (p) => {
       const rows: [string, string][] = [];
       if (str(p.what)) rows.push(['What', String(p.what)]);
