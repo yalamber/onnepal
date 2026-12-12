@@ -94,6 +94,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
   ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
   ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
+  ['/data/week', 'This week in numbers', 'How the dollar, gold, vegetables, air and earthquakes moved in seven days', ['this week', 'weekly', 'week', 'changes', 'trend']],
   ['/data', 'All datasets', 'Open data about Nepal, each with its source', ['open data', 'api', 'json']],
   ['/data/sources', 'Sources and licences', 'Where the figures come from, and on what terms', ['source', 'licence', 'license', 'credits', 'attribution']],
   ['/diaspora', 'Diaspora', 'For Nepalis abroad: cities, missions and guides', ['abroad', 'bidesh', 'nrn']],
