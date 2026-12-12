@@ -67,8 +67,8 @@ export function matchEntries(entries: SiteEntry[], query: string, limit = 12): S
 }
 
 const DATASETS: Array<[string, string, string, string[]]> = [
-  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 12 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate']],
-  ['gold', 'Gold and silver prices', 'Fine gold and silver per tola, day by day', ['gold price', 'silver', 'tola', 'sun', 'chandi']],
+  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 12 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate', 'converter', 'currency converter', 'usd to npr']],
+  ['gold', 'Gold and silver prices', 'Fine gold and silver per tola, day by day', ['gold price', 'silver', 'tola', 'sun', 'chandi', 'gold per gram', 'lal', 'gold calculator']],
   ['vegetables', 'Vegetable prices', 'Kalimati wholesale market, daily', ['kalimati', 'tarkari', 'tomato', 'onion', 'potato']],
   ['fuel', 'Fuel prices', 'Petrol, diesel, kerosene and cooking gas from Nepal Oil Corporation', ['petrol price', 'diesel', 'lpg', 'gas', 'noc']],
   ['air', 'Air quality', 'AQI and PM2.5 in 17 towns', ['aqi', 'pollution', 'pm2.5', 'smog']],

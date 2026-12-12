@@ -7,6 +7,7 @@ import { getNumbersFresh, type NumbersSnapshot } from '@/lib/db/queries/daily';
 import { fetchForexHistory } from '@/lib/nepal-data';
 import { TrendBlock, dayLabel } from '@/components/data/trend-svg';
 import { SourceLine } from '@/components/data/source-line';
+import { ForexConverter } from '@/components/data/forex-converter';
 
 export const metadata: Metadata = {
   title: 'Nepal Exchange Rates Today: Dollar, Rupee and More (आजको विनिमय दर)',
@@ -46,6 +47,13 @@ export default async function ForexPage() {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
+        {forex && bySym && (
+          <section id="convert" aria-labelledby="convert-title" className="max-w-2xl">
+            <h2 id="convert-title" className="t-display mb-4" style={{ fontSize: 24 }}>Convert</h2>
+            <ForexConverter rates={TABLE_ORDER.flatMap((sym) => { const r = bySym.get(sym); return r ? [r] : []; })} rateDate={forex.date} />
+          </section>
+        )}
+
         <section className="space-y-6">
           <h2 className="t-eyebrow">30-day trends · NRB sell</h2>
           {TREND_CURRENCIES.map((c, i) => {
