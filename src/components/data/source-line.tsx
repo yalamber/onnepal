@@ -1,9 +1,11 @@
 import { DATASET_SOURCES } from '@/lib/open-data';
+import { DATASET_TABLES, csvHref } from '@/lib/data-csv';
 
-/** Attribution + license + API pointer, one line under every dataset. */
+/** Attribution + license + API pointer + spreadsheet downloads, one line under every dataset. */
 export function SourceLine({ slug, note }: { slug: string; note?: string }) {
   const s = DATASET_SOURCES[slug];
   if (!s) return null;
+  const tables = DATASET_TABLES[slug] ?? [];
   return (
     <p className="t-meta mt-3">
       Source:{' '}
@@ -14,6 +16,17 @@ export function SourceLine({ slug, note }: { slug: string; note?: string }) {
         : s.license}
       {' '}· JSON:{' '}
       <a href={`/api/data/${slug}`} className="underline underline-offset-4">/api/data/{slug}</a>
+      {tables.length > 0 && (
+        <>
+          {' '}· CSV:{' '}
+          {tables.map((t, i) => (
+            <span key={t.key}>
+              {i > 0 ? ', ' : ''}
+              <a href={csvHref(slug, t.key)} download className="underline underline-offset-4">{tables.length === 1 ? 'download' : t.title.toLowerCase()}</a>
+            </span>
+          ))}
+        </>
+      )}
       {note ? <> · {note}</> : null}
     </p>
   );
