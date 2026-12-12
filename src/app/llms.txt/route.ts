@@ -15,6 +15,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 ## Data surfaces
 
 - [Data catalog](https://onnepal.com/data): All live + reference datasets with freshness, source, and license
+- [Road distances](https://onnepal.com/distance): kilometres by road from Kathmandu, Pokhara, Bharatpur, Biratnagar, Butwal and Nepalgunj to every town, each pair at /distance/<town>-to-<town> with the road on a map (OpenStreetMap roads, OSRM routing; no driving times)
 - [Exchange rates](https://onnepal.com/data/forex): NRB reference rates for 17 currencies + 30-day trends; a page per currency at /data/forex/<code> (usd, aed, qar, sar, myr, inr …) with round amounts and the rate day by day
 - [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
 - [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily

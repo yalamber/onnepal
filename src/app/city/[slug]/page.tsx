@@ -25,6 +25,7 @@ import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
 import { treksNearCity } from '@/lib/treks/near';
 import { currencyPath } from '@/lib/forex-pages';
+import { pairPath, roadsFrom, townName } from '@/lib/distances';
 import { NEAR_KM, awayLine, placesInWords, sightsNearTown } from '@/lib/sights/near';
 import { kindLine, sightMapHref, wikipediaUrl } from '@/lib/sights/rules';
 import { SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
@@ -116,6 +117,7 @@ export default async function CityPage({ params }: Props) {
   const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
   const facts = known ? cityFacts(slug) : null;
   const nearbyTreks = known ? treksNearCity(slug) : [];
+  const roads = known ? roadsFrom(slug) : [];
   const nearbySights = known ? sightsNearTown(slug) : { items: [], rest: [] };
   const sightCount = nearbySights.items.length + nearbySights.rest.length;
 
@@ -286,6 +288,24 @@ export default async function CityPage({ params }: Props) {
               Temples, monasteries, palaces, forts, museums, lakes, waterfalls, caves and other places within about {NEAR_KM} km of the centre of {city}, in a straight line: World Heritage sites that are close by first, then the nearest.
               Not a complete list: these are the ones with a position in Wikidata and an article in English Wikipedia. A name opens the map there.{' '}
               <a href={`/map#map=12/${coords.lat.toFixed(4)}/${coords.lon.toFixed(4)}/0/0&b=streets&o=sights`}>See them on the map</a> · <Link href="/sights">All places to see</Link>
+            </p>
+          </section>
+        )}
+
+        {known && roads.length > 0 && (
+          <section className="city-section" aria-labelledby="city-roads-h">
+            <h2 id="city-roads-h">By road from {city}</h2>
+            <ul className="city-treks">
+              {roads.slice(0, 8).map((r) => (
+                <li key={r.slug}>
+                  <Link href={pairPath(slug, r.slug) ?? '/distance'}>{townName(r.slug)}</Link>
+                  <span>about {r.km.toLocaleString('en-US')} km</span>
+                </li>
+              ))}
+            </ul>
+            <p className="city-note">
+              Measured along roads mapped in OpenStreetMap; each links to the road on a map. Not an official figure, and no driving time is given.{' '}
+              <Link href={roads.length > 8 ? `/distance?from=${slug}#table` : '/distance'}>{roads.length > 8 ? `All ${roads.length} distances from ${city}` : 'All road distances'}</Link>
             </p>
           </section>
         )}

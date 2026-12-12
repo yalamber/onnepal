@@ -6,6 +6,7 @@
  * is the list, built once from those tables (server only).
  */
 import { CURRENCY_PAGES } from './forex-pages';
+import { pairPath, parsePairSlug, roadKm, townName } from './distances';
 import { CURRENCY_NE } from './nepali-summary';
 import { DISTRICTS, PROVINCE_LIST, ALSO_WRITTEN } from '@/lib/districts';
 import { TREKS } from '@/lib/treks';
@@ -102,6 +103,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/festivals', 'Festival calendar', 'Dates and countdowns for Nepal\'s festivals', ['chad parva', 'holiday']],
   ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
   ['/date-converter', 'Date converter', 'Nepali dates to English and back, and age from a date of birth', ['bs to ad', 'ad to bs', 'miti', 'age calculator', 'age', 'umer', 'date of birth']],
+  ['/distance', 'Road distances', 'Kilometres by road between towns, with the road on a map', ['distance', 'how far', 'road distance', 'km by road', 'duri', 'kathmandu to pokhara distance']],
   ['/land-converter', 'Land converter', 'Ropani, aana, bigha and kattha to square feet and metres', ['ropani', 'aana', 'anna', 'paisa', 'daam', 'bigha', 'kattha', 'dhur', 'jagga', 'land area', 'square feet']],
   ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
   ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
@@ -157,6 +159,16 @@ export function moneyQuery(query: string): string | null {
   return kept.length > 0 && kept.length < words.length ? kept.join(' ') : null;
 }
 
+/** A question about the road between two towns we hold a distance for ("kathmandu to pokhara", "butwal to pokhara distance km"). */
+export function roadQuery(query: string): SiteEntry | null {
+  const words = searchKey(query).split(' ').filter((w) => !['distance', 'km', 'by', 'road', 'how', 'far', 'is', 'from', 'kilometer', 'kilometre', 'kilometers', 'kilometres'].includes(w));
+  const pair = parsePairSlug(words.join('-'));
+  const path = pair ? pairPath(pair[0], pair[1]) : null;
+  const km = pair ? roadKm(pair[0], pair[1]) : null;
+  if (!pair || !path) return null;
+  return { title: `${townName(pair[0])} to ${townName(pair[1])} by road`, description: km != null ? `About ${km.toLocaleString('en-US')} km, with the road on a map` : 'No road distance: why, and how far in a straight line', type: 'page', href: path };
+}
+
 let cached: SiteEntry[] | null = null;
 export function siteEntries(): SiteEntry[] {
   return (cached ??= build());
@@ -165,6 +177,9 @@ export function siteEntries(): SiteEntry[] {
 /** The pages of the site that match a query, best first. */
 export function searchSite(query: string, limit = 12): SiteEntry[] {
   const hits = matchEntries(siteEntries(), query, limit);
+  // "pokhara to kathmandu distance": the page for that road, first.
+  const road = roadQuery(query);
+  if (road) return [road, ...hits.filter((h) => h.href !== road.href)].slice(0, limit);
   // A question about a rate also finds the currency it names, first.
   const money = moneyQuery(query);
   const currencies = money ? matchEntries(currencyEntries(), money, 3) : [];
