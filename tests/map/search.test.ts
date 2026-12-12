@@ -63,6 +63,8 @@ describe('places to see and towns in the search', () => {
     const [hit] = searchPlaces(index, 'phewa');
     expect(hit).toMatchObject({ name: 'Phewa Lake', kind: 'sight', nameNe: 'फेवा ताल', lon: 83.94722, lat: 28.21417, wiki: 'Phewa_Lake', sight: 'lake' });
     expect(hit.detail).toBe('Lake or pond · 4 km from Pokhara');
+    // A heritage zone says so briefly: the row is one line on a phone.
+    expect(searchPlaces(index, 'boudha')[0].detail).toBe('Stupa · World Heritage · 4 km from Kathmandu');
   });
 
   test('and by another name people use for it, or its Nepali name', () => {
@@ -79,6 +81,37 @@ describe('places to see and towns in the search', () => {
     expect(searchPlaces(idx, 'shanti').map((p) => p.name)).toEqual(['Shanti Stupa', 'Boudha Stupa']);
   });
 
+  test('words in any order, a kind word, and names run together all find it', () => {
+    expect(names(searchPlaces(index, 'boudhanath stupa'))).toEqual(['Boudha Stupa/sight']);
+    expect(names(searchPlaces(index, 'stupa boudha'))).toEqual(['Boudha Stupa/sight']);
+    expect(names(searchPlaces(index, 'fewa tal'))).toEqual(['Phewa Lake/sight']);
+    expect(names(searchPlaces(index, 'phewalake'))).toEqual(['Phewa Lake/sight']);
+    expect(names(searchPlaces(index, 'lake phewa'))).toEqual(['Phewa Lake/sight']);
+    expect(searchPlaces(index, 'boudhanath temple pokhara')).toEqual([]); // every word must match something
+  });
+
+  test('Nepali is matched with or without a space, and across common spellings', () => {
+    const idx = withSights([], [
+      { id: 'Q1', name: 'Rara Lake', kind: 'lake' as const, lat: 29.5, lon: 82.1, wiki: 'Rara_Lake', ne: 'राराताल', altNe: ['रारा ताल'] },
+      { id: 'Q2', name: 'Patan Durbar Square', kind: 'square' as const, lat: 27.67, lon: 85.32, wiki: 'P', ne: 'पाटन दरवार क्षेत्र' },
+      { id: 'Q3', name: 'Sankata Temple', kind: 'temple' as const, lat: 27.7, lon: 85.31, wiki: 'S', ne: 'संकटा मन्दिर' },
+    ]);
+    expect(searchPlaces(idx, 'रारा ताल').map((p) => p.name)).toEqual(['Rara Lake']);
+    expect(searchPlaces(idx, 'राराताल').map((p) => p.name)).toEqual(['Rara Lake']);
+    expect(searchPlaces(idx, 'दरबार').map((p) => p.name)).toEqual(['Patan Durbar Square']); // typed with ब, stored with व
+    expect(searchPlaces(idx, 'सङ्कटा')).toEqual([]); // not every spelling is folded: only ब/व and the two nasal marks
+  });
+
+  test('a rough position is said, and is not zoomed into as if exact', () => {
+    const idx = withSights([], [{ id: 'Q1', name: 'Janaki Mandir', kind: 'temple' as const, lat: 26.73, lon: 85.93, wiki: 'J', rough: true, near: 'Janakpur', km: 1 }]);
+    expect(idx[0]).toMatchObject({ rough: true, detail: 'Temple · in Janakpur · position approximate' });
+  });
+
+  test('anything in the list that is not a sight is skipped, not fatal', () => {
+    const idx = withSights(INDEX, [null, { id: 'Q1' }, { name: 'x' }, sights[1]] as never);
+    expect(idx).toHaveLength(INDEX.length + 1);
+  });
+
   test('a place with no pin is not offered', () => {
     expect(searchPlaces(index, 'kathmandu valley')).toEqual([]);
   });
@@ -90,6 +123,7 @@ describe('places to see and towns in the search', () => {
 
   test('towns the index lacks are added, and one it has is not added twice', () => {
     expect(names(searchPlaces(index, 'tansen'))).toEqual(['Tansen/city']);
+    expect(index.find((p) => p.name === 'Tansen')!.detail).toBeUndefined(); // labelled like the towns already in the index
     expect(index.filter((p) => p.kind === 'city' && p.name === 'Pokhara')).toHaveLength(1);
   });
 
@@ -97,9 +131,13 @@ describe('places to see and towns in the search', () => {
     const { SIGHTS } = await import('@/lib/sights');
     const idx = withSights([], SIGHTS);
     expect(idx).toHaveLength(SIGHTS.filter((s) => !s.noPin).length);
-    for (const q of ['pashupatinath', 'boudhanath', 'swayambhu', 'monkey temple', 'fewa lake', 'phewa', 'tengboche', 'gosaikunda', 'muktinath', 'patan durbar', 'basantapur', 'dharahara', 'rara']) {
+    for (const q of ['pashupatinath', 'pashupati temple', 'boudhanath', 'boudhanath stupa', 'bodhnath', 'swayambhu', 'swayambhunath stupa', 'monkey temple', 'fewa lake', 'phewa', 'tengboche', 'gosaikunda', 'gosainkunda', 'changunarayan', 'mayadevi', "devi's fall", 'muktinath', 'patan durbar', 'basantapur', 'dharahara', 'rara', 'रारा ताल', 'पशुपतिनाथ मन्दिर', 'फेवाताल', 'दरबार']) {
       expect(searchPlaces(idx, q).length, q).toBeGreaterThan(0);
     }
     expect(searchPlaces(idx, 'boudhanath')[0].name).toBe('Boudha Stupa');
+    expect(searchPlaces(idx, 'gosainkunda')[0].name).toBe('Gosaikunda');
+    expect(searchPlaces(idx, 'changunarayan')[0].name).toBe('Changu Narayan Temple');
+    // Generic words must not come from an alias: "park" is not Lumbini, "shiva temple" not one statue.
+    expect(searchPlaces(idx, 'park').map((p) => p.name)).not.toContain('Lumbini');
   });
 });

@@ -1,5 +1,5 @@
 {
-  "_about": "Hand corrections to the sights list, applied by build-sights.ts. Each is keyed by Wikidata item id and says why. 'drop' leaves a place out. 'lat'/'lon' replace Wikidata's position (name the source). 'name' and 'kind' override what the build would give. 'include' adds a notable place whose Wikidata class is not one of ours.",
+  "_about": "Hand corrections to the sights list, applied by build-sights.ts. Each is keyed by Wikidata item id and says why. 'drop' leaves a place out. 'lat'/'lon' replace Wikidata's position (name the source). 'name' and 'kind' override what the build would give. 'include' adds a notable place whose Wikidata class is not one of ours. In 'fix', 'alt' adds names search should find the place by, 'dropAlt' removes names Wikidata gives that are not this place's, and 'ne' sets its Nepali name (null: Wikidata's is wrong and we have no better).",
   "include": {
     "Q5269090": {
       "kind": "landmark",
@@ -82,6 +82,90 @@
     "Q18416909": {
       "kind": "landmark",
       "why": "A Catholic cathedral: Wikidata's general 'temple' class takes it in, but it is not a temple."
+    },
+    "Q21079429": {
+      "lat": 27.70419,
+      "lon": 85.30597,
+      "why": "Ashok Binayak (Maru Ganesh) is at Maru Tole beside Kathmandu Durbar Square; Wikidata and its article both carry a point in Janakpur, 125 km away. Position of Maru Ganesh in OpenStreetMap, 12 Dec 2026. The Nepali alias \"विनायक\" is any Ganesh shrine, not this one.",
+      "dropAlt": [
+        "विनायक"
+      ]
+    },
+    "Q9213": {
+      "dropAlt": [
+        "Lumbini sal park lumbini sal park"
+      ],
+      "why": "Wikidata carries a junk alias, which made Lumbini a result for \"park\"."
+    },
+    "Q16935459": {
+      "dropAlt": [
+        "Grotte celesti del Nepal"
+      ],
+      "why": "Wikidata lists an Italian name among the English aliases."
+    },
+    "Q6746791": {
+      "dropAlt": [
+        "Manakamana temple",
+        "Manakamana Temple"
+      ],
+      "why": "Its aliases are the name of the other Manakamana Temple, in Gorkha."
+    },
+    "Q2565308": {
+      "alt": [
+        "Gosainkunda",
+        "Gosaikund"
+      ],
+      "why": "Spellings people search by."
+    },
+    "Q889902": {
+      "alt": [
+        "Bodhnath",
+        "Baudhanath",
+        "Bouddha"
+      ],
+      "why": "Spellings people search by."
+    },
+    "Q37724": {
+      "alt": [
+        "Devi's Fall",
+        "Devi's Falls",
+        "Patale Chhango"
+      ],
+      "why": "The names it is also known by."
+    },
+    "Q1062150": {
+      "alt": [
+        "Changunarayan"
+      ],
+      "why": "Written as one word as often as two."
+    },
+    "Q5288959": {
+      "ne": null,
+      "why": "Wikidata's Nepali label is malformed."
+    },
+    "Q5070967": {
+      "ne": "चन्दननाथ मन्दिर",
+      "why": "Wikidata's Nepali label is misspelt; this is its own alias."
+    },
+    "Q107695172": {
+      "ne": null,
+      "why": "Wikidata's Nepali label has a spelling mistake."
+    },
+    "Q106808162": {
+      "ne": null,
+      "why": "Wikidata's Nepali label is a nickname, not the name."
+    },
+    "Q19683221": {
+      "ne": null,
+      "why": "Wikidata's Nepali label is the lake's other name."
+    },
+    "Q7126679": {
+      "ne": null,
+      "why": "Wikidata's Nepali label names the place, not the temple."
+    },
+    "Q6347940": {
+      "ne": null,
+      "why": "Wikidata's Nepali label calls the statue a temple."
     }
   },
   "drop": {

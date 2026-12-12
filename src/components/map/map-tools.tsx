@@ -59,7 +59,8 @@ function boundsOf(points: LngLat[]): [[number, number], [number, number]] | null
 function searchZoom(p: Place): number {
   if (p.kind === 'peak') return 12;
   if (p.kind !== 'sight') return 11;
-  return p.sight === 'park' ? 10 : p.sight === 'lake' || p.sight === 'heritage' ? 13 : 15;
+  // A position known only to about a kilometre is not a street corner.
+  return p.sight === 'park' ? 10 : p.sight === 'lake' || p.sight === 'heritage' || p.rough ? 13 : 15;
 }
 
 export function MapTools(props: {
@@ -77,6 +78,8 @@ export function MapTools(props: {
   onLocated?: (at: { lng: number; lat: number }) => void;
   /** Switch a layer on (a place found by search belongs to one). */
   onShowOverlay?: (key: OverlayKey) => void;
+  /** Called before the search opens its card, so a card the map already has open is closed first. */
+  onSearchCard?: () => void;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const locatedRef = useRef(0);
@@ -420,6 +423,7 @@ export function MapTools(props: {
 
   const onSearchPick = (p: Place) => {
     popupRef.current?.remove();
+    props.onSearchCard?.();
     if (p.bbox) map.fitBounds([[p.bbox[0], p.bbox[1]], [p.bbox[2], p.bbox[3]]], { padding: 60, maxZoom: 13, duration: 900 });
     else map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), searchZoom(p)), duration: 900 });
     // A place to see is on the Sights layer: switch it on, so its pin and its neighbours are there.

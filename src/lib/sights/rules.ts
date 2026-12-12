@@ -23,8 +23,10 @@ export interface Sight {
   wiki: string;
   /** Its name in Nepali, from Wikidata, where it has one. */
   ne?: string;
-  /** Other names people look for it by (Wikidata's English label and aliases): for search only. */
+  /** Other names people look for it by (Wikidata's English label and aliases, and a few added by hand): for search only. */
   alt?: string[];
+  /** Other Nepali names and spellings (Wikidata's Nepali aliases): for search only. */
+  altNe?: string[];
   /** 'site': a World Heritage property. 'zone': one of the Kathmandu Valley property's seven monument zones. */
   heritage?: 'site' | 'zone';
   /** Listed, but too large or vague for a pin (the Kathmandu Valley as a whole). */
@@ -83,7 +85,8 @@ export function sightMapHref(s: Pick<Sight, 'lat' | 'lon' | 'kind'>): string {
   return `/map#map=${zoom}/${s.lat.toFixed(5)}/${s.lon.toFixed(5)}/0/0&b=streets&o=sights`;
 }
 
-function isSight(v: unknown): v is Sight {
+/** True for a well-formed entry of the list (it also arrives over the network). */
+export function isSight(v: unknown): v is Sight {
   if (!v || typeof v !== 'object') return false;
   const s = v as Record<string, unknown>;
   return typeof s.id === 'string' && typeof s.name === 'string' && typeof s.wiki === 'string'
