@@ -1,0 +1,80 @@
+/* Nepali calendar: month grid, year overview, date converter. */
+
+.cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.cal-bar-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.cal-span { color: var(--ink-500); font-size: 14px; }
+
+.cal-grid { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--ink-200); background: #fff; }
+.cal-grid th {
+  padding: 10px 4px; text-align: center; font-weight: 500; font-size: 12px; color: var(--ink-500);
+  border-bottom: 1px solid var(--ink-200); background: var(--paper);
+}
+.cal-grid th .t-deva { display: block; font-size: 14px; color: var(--ink-700); }
+.cal-grid th.cal-sat, .cal-grid th.cal-sat .t-deva { color: var(--crimson-600); }
+.cal-grid td { border: 1px solid var(--ink-200); vertical-align: top; height: 96px; padding: 8px 10px; position: relative; }
+.cal-grid td.cal-empty { background: var(--paper); }
+.cal-day { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.cal-bs { font-family: var(--font-onn-deva), serif; font-size: 26px; line-height: 1; color: var(--ink-900); }
+.cal-ad { font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink-500); white-space: nowrap; }
+.cal-sat .cal-bs { color: var(--crimson-600); }
+.cal-today { box-shadow: inset 0 0 0 2px var(--accent); background: var(--teal-100); }
+.cal-today-tag { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--teal-700); }
+.cal-fest { display: block; margin-top: 6px; font-size: 12px; line-height: 1.25; color: var(--crimson-700); text-decoration: none; overflow-wrap: anywhere; }
+.cal-fest:hover { text-decoration: underline; }
+.cal-grid td:target { box-shadow: inset 0 0 0 2px var(--ink-900); }
+
+@media (max-width: 640px) {
+  .cal-grid th { font-size: 0; padding: 8px 0; }
+  .cal-grid th .t-deva { font-size: 12px; }
+  .cal-grid td { height: 58px; padding: 6px 4px; text-align: center; }
+  .cal-day { flex-direction: column; align-items: center; gap: 3px; }
+  .cal-bs { font-size: 20px; }
+  .cal-ad { font-size: 10px; }
+  .cal-ad-month { display: none; }
+  .cal-today-tag { display: none; }
+  /* On a phone a festival is a dot; the names are in the list under the grid. */
+  .cal-fest { font-size: 0; margin: 4px auto 0; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson-600); }
+}
+
+.cal-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink-200); }
+.cal-list li { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--ink-200); flex-wrap: wrap; }
+.cal-list-date { min-width: 150px; color: var(--ink-500); font-size: 14px; }
+.cal-list a { color: var(--ink-900); text-decoration: underline; text-underline-offset: 4px; }
+
+.cal-note { font-size: 14px; color: var(--ink-500); max-width: 720px; line-height: 1.6; }
+.cal-note a { color: var(--ink-700); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Jump form and converter forms */
+.cal-form { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
+.cal-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-500); }
+.cal-field select, .cal-field input {
+  height: 40px; padding: 0 12px; border: 1px solid var(--ink-300); border-radius: var(--r-sm);
+  background: #fff; color: var(--ink-900); font: inherit; font-size: 15px; min-width: 0;
+}
+.cal-field select:focus-visible, .cal-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Year overview */
+.cal-year { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.cal-mini { border: 1px solid var(--ink-200); border-radius: var(--r-md); padding: 16px; background: #fff; }
+.cal-mini-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.cal-mini-head a { font-weight: 600; color: var(--ink-900); text-decoration: none; }
+.cal-mini-head a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cal-mini-span { font-size: 12px; color: var(--ink-500); margin-bottom: 10px; }
+.cal-mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cal-mini th { font-size: 10px; font-weight: 500; color: var(--ink-500); padding: 2px 0; }
+.cal-mini td { text-align: center; font-size: 13px; padding: 3px 0; color: var(--ink-700); font-variant-numeric: tabular-nums; }
+.cal-mini .cal-sat { color: var(--crimson-600); }
+.cal-mini .cal-mini-today { background: var(--accent); color: #fff; border-radius: 50%; font-weight: 600; }
+
+/* Converter */
+.conv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 800px) { .conv { grid-template-columns: 1fr; } }
+.conv-card { border: 1px solid var(--ink-200); border-radius: var(--r-lg); padding: 24px; background: #fff; }
+.conv-card h2 { font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--ink-900); }
+.conv-result { border: 1px solid var(--ink-200); border-left: 3px solid var(--accent); border-radius: var(--r-md); padding: 24px; background: #fff; }
+.conv-big { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+.conv-sub { margin-top: 8px; color: var(--ink-700); font-size: 17px; }
+.conv-meta { margin-top: 12px; color: var(--ink-500); font-size: 14px; line-height: 1.6; }
+.conv-meta a { color: var(--ink-700); text-decoration: underline; text-underline-offset: 4px; }
+.conv-warn { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-sm); background: var(--saffron-100); color: var(--ink-900); font-size: 14px; line-height: 1.5; }
+.conv-error { padding: 14px 16px; border-radius: var(--r-sm); background: var(--crimson-100); color: var(--crimson-700); font-size: 15px; }

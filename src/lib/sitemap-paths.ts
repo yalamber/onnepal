@@ -1,3 +1,4 @@
+import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, monthPath } from './calendar/bs';
 import { FESTIVALS } from './festivals';
 import { ALL_CITIES } from './nepal-cities';
 import { TREKS } from './treks';
@@ -32,6 +33,13 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/places', changeFrequency: 'daily', priority: 0.8 },
     { path: '/treks', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/photos', changeFrequency: 'daily', priority: 0.6 },
+    { path: '/calendar', changeFrequency: 'daily', priority: 0.9 },
+    { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },
+    // The published year and the one before it, month by month; older months are reached from these.
+    ...[LAST_PUBLISHED_BS_YEAR, LAST_PUBLISHED_BS_YEAR - 1].flatMap((year) => [
+      { path: `/calendar/${year}`, changeFrequency: 'monthly' as const, priority: 0.7 },
+      ...BS_MONTHS.map((_, month) => ({ path: monthPath(year, month), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ]),
     ...TREKS.map((t) => ({ path: `/treks/${t.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),

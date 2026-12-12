@@ -102,6 +102,12 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - The board (`src/components/city/city-board.tsx`) fetches `/api/city-posts?city=<slug>` in the browser, uncached, so a withdrawn or taken-down post is gone at once even though the city page itself is cached. Do not move the posts into the cached page.
 - Nepal city pages do not take posts (`canPostToCity`).
 
+### Nepali calendar and date converter
+
+- `/calendar` (today and this month), `/calendar/<year>` and `/calendar/<year>/<month>` (e.g. `/calendar/2083/poush`; a month number redirects to the name), `/date-converter` (two plain GET forms; `?bs=2083-09-01`, `?ad=2026-12-16`) and `/api/calendar`. Pure, tested logic in `src/lib/calendar/` (`bs.ts`: month lengths and day arithmetic on calendar dates, never on the machine's clock; `convert.ts`: the converter's answers and errors). UI in `src/components/calendar/`.
+- Bikram Sambat month lengths are not a formula: each year's are published before it starts. The table is the one in `nepali-date-converter`. Checked in December 2026: three independently kept tables agree for 2000–2083 and 2087–2090, every month start of 2083 was read against the published calendar, and the tables disagree (by one day at most) for 2084–2086, which are not published yet.
+- `LAST_PUBLISHED_BS_YEAR` is the last year checked against its published calendar. Month and year pages stop there (later ones are 404s); the converter and API answer up to 2090 but mark later dates `provisional` and say they can move by a day. **Each April**, when the new year's calendar is out: check its twelve month starts (if the table is wrong, put the year's lengths in `CORRECTIONS` in `bs.ts`), add the anchors to `tests/calendar-bs.test.ts`, then move the constant.
+
 ### Homepage
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. "Show" rows switch map layers through the URL hash.
@@ -144,7 +150,7 @@ Older pages (events, places, account, admin) still use plain Tailwind greys; mov
 - **Browser-only libraries must stay out of the worker bundle**: load them behind `import.meta.env.SSR ? null : lazy(...)`.
 - **Local dev**: a non-GET API request that is answered with 401 shows as a 500 "fetch failed" (the dev tooling cannot relay a 401 for a request with a body; production is fine). Signed-in requests work: sign up a throwaway local account. Sign-in needs `JWT_SECRET` in a git-ignored `.dev.vars`. The in-app browser pane must be visible for the map to render.
 - **MapLibre cannot shape Devanagari** for our own layers: draw Latin `label` properties on the map and show Nepali names in popups.
-- **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; re-verify each April.
+- **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; re-verify each April. The same month, move `LAST_PUBLISHED_BS_YEAR` (see Nepali calendar).
 
 ## Git Workflow
 

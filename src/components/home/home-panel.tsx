@@ -107,7 +107,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
       <header className="hp-head">
         <h1 className="hp-title">
           <span className="sr-only">Nepal today: </span>
-          {bs ? <span className="t-deva" lang="ne">{bs.np}</span> : 'Nepal, in numbers'}
+          {bs ? <Link href="/calendar" className="hp-title-link" title="Nepali calendar"><span className="t-deva" lang="ne">{bs.np}</span></Link> : 'Nepal, in numbers'}
         </h1>
         <p className="hp-date">
           {longDate}

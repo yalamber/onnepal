@@ -1,0 +1,176 @@
+import Link from 'next/link';
+import { FESTIVALS } from '@/lib/festivals';
+import {
+  BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, WEEKDAYS,
+  adLabel, bsLabel, bsToAd, daysInBsMonth, monthFestivals, monthGrid, monthPath, neighbours, toNpDigits,
+} from '@/lib/calendar/bs';
+import './calendar.css';
+
+const AD_MONTH = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** "16 December 2026 to 14 January 2027" for a BS month. */
+export function monthSpan(year: number, month: number): string {
+  const first = bsToAd(year, month, 1)!;
+  const last = bsToAd(year, month, daysInBsMonth(year, month)!)!;
+  return `${adLabel(first)} to ${adLabel(last)}`;
+}
+
+/** The Gregorian months a BS month touches: "December 2026 – January 2027". */
+export function monthSpanShort(year: number, month: number): string {
+  const f = new Date(`${bsToAd(year, month, 1)}T00:00:00Z`);
+  const l = new Date(`${bsToAd(year, month, daysInBsMonth(year, month)!)}T00:00:00Z`);
+  const name = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
+  return f.getUTCFullYear() === l.getUTCFullYear()
+    ? `${name(f)} – ${name(l)} ${l.getUTCFullYear()}`
+    : `${name(f)} ${f.getUTCFullYear()} – ${name(l)} ${l.getUTCFullYear()}`;
+}
+
+/** Year and month pickers that go to a month's page. Works without scripts: an ordinary GET form. */
+export function JumpForm({ year, month }: { year: number; month: number }) {
+  const years = Array.from({ length: LAST_PUBLISHED_BS_YEAR - FIRST_BS_YEAR + 1 }, (_, i) => LAST_PUBLISHED_BS_YEAR - i);
+  return (
+    <form className="cal-form" action="/calendar" method="get">
+      <label className="cal-field">
+        Year (BS)
+        <select name="y" defaultValue={year}>
+          {years.map((y) => <option key={y} value={y}>{y}</option>)}
+        </select>
+      </label>
+      <label className="cal-field">
+        Month
+        <select name="m" defaultValue={month + 1}>
+          {BS_MONTHS.map((m, i) => <option key={m.slug} value={i + 1}>{m.en}</option>)}
+        </select>
+      </label>
+      <button type="submit" className="btn btn-ghost">Go</button>
+    </form>
+  );
+}
+
+export function MonthView({ year, month, today }: { year: number; month: number; today: string }) {
+  const grid = monthGrid(year, month)!;
+  const festivals = monthFestivals(year, month, FESTIVALS);
+  const { prev, next } = neighbours(year, month);
+  const name = (p: { year: number; month: number }) => `${BS_MONTHS[p.month].en} ${p.year}`;
+
+  // Each festival once, at the first day it covers in this month.
+  const listed = new Set<string>();
+  const festivalRows: { ad: string; day: number; slug: string; name: string; nepaliName: string }[] = [];
+  for (const cell of grid.flat()) {
+    if (!cell) continue;
+    for (const f of festivals.get(cell.ad) ?? []) {
+      if (listed.has(f.slug)) continue;
+      listed.add(f.slug);
+      festivalRows.push({ ad: cell.ad, day: cell.day, slug: f.slug, name: f.name, nepaliName: f.nepaliName });
+    }
+  }
+
+  return (
+    <>
+      <div className="cal-bar">
+        <p className="cal-span">{monthSpan(year, month)} · {daysInBsMonth(year, month)} days</p>
+        <nav className="cal-bar-nav" aria-label="Months">
+          {prev && <Link className="btn btn-ghost" href={monthPath(prev.year, prev.month)} rel="prev">← {name(prev)}</Link>}
+          {next && <Link className="btn btn-ghost" href={monthPath(next.year, next.month)} rel="next">{name(next)} →</Link>}
+        </nav>
+      </div>
+
+      <table className="cal-grid">
+        <caption className="sr-only">
+          {BS_MONTHS[month].en} {year} in the Bikram Sambat calendar, with the Gregorian date of each day
+        </caption>
+        <thead>
+          <tr>
+            {WEEKDAYS.map((w, i) => (
+              <th key={w.en} scope="col" className={i === 6 ? 'cal-sat' : undefined} abbr={w.en}>
+                <span className="t-deva" lang="ne" aria-hidden="true">{w.neShort}</span>
+                {w.short}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {grid.map((week, wi) => (
+            <tr key={wi}>
+              {week.map((cell, di) => {
+                if (!cell) return <td key={di} className="cal-empty" />;
+                const [, m, d] = cell.ad.split('-').map(Number);
+                const isToday = cell.ad === today;
+                const fests = festivals.get(cell.ad) ?? [];
+                const cls = [cell.weekday === 6 ? 'cal-sat' : '', isToday ? 'cal-today' : ''].filter(Boolean).join(' ') || undefined;
+                return (
+                  <td key={di} id={`d${cell.day}`} className={cls} aria-current={isToday ? 'date' : undefined}>
+                    <div className="cal-day">
+                      <span className="cal-bs" lang="ne" aria-hidden="true">{toNpDigits(cell.day)}</span>
+                      <span className="sr-only">{bsLabel({ year, month, day: cell.day })}, {WEEKDAYS[cell.weekday].en}, </span>
+                      <time className="cal-ad" dateTime={cell.ad}>
+                        <span className="cal-ad-month">{AD_MONTH[m - 1]} </span>{d}
+                        <span className="sr-only"> {cell.ad.slice(0, 4)}</span>
+                      </time>
+                    </div>
+                    {isToday && <span className="cal-today-tag">Today</span>}
+                    {fests.map((f) => (
+                      <Link key={f.slug} className="cal-fest" href={`/festival/${f.slug}`}>{f.name}</Link>
+                    ))}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="t-meta mt-3">Saturday, in red, is the weekly day off in Nepal. Small numbers are the Gregorian date.</p>
+
+      {festivalRows.length > 0 && (
+        <section className="mt-12">
+          <h2 className="t-eyebrow mb-4">Festivals this month</h2>
+          <ul className="cal-list">
+            {festivalRows.map((f) => (
+              <li key={f.slug}>
+                <span className="cal-list-date">{f.day} {BS_MONTHS[month].en} · {adLabel(f.ad)}</span>
+                <Link href={`/festival/${f.slug}`}>{f.name}</Link>
+                <span className="t-deva text-[var(--ink-500)]" lang="ne">{f.nepaliName}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+/** The twelve months of a year as small grids, each linking to its page. */
+export function YearView({ year, today }: { year: number; today: string }) {
+  return (
+    <div className="cal-year">
+      {BS_MONTHS.map((mo, month) => {
+        const grid = monthGrid(year, month)!;
+        return (
+          <section key={mo.slug} className="cal-mini">
+            <div className="cal-mini-head">
+              <Link href={monthPath(year, month)}>{mo.en}</Link>
+              <span className="t-deva text-[var(--ink-500)]" lang="ne">{mo.ne}</span>
+            </div>
+            <p className="cal-mini-span">{monthSpanShort(year, month)}</p>
+            <table>
+              <thead>
+                <tr>{WEEKDAYS.map((w, i) => <th key={w.en} scope="col" abbr={w.en} className={i === 6 ? 'cal-sat' : undefined}>{w.short[0]}</th>)}</tr>
+              </thead>
+              <tbody>
+                {grid.map((week, wi) => (
+                  <tr key={wi}>
+                    {week.map((cell, di) => (
+                      <td key={di} className={cell ? [cell.weekday === 6 ? 'cal-sat' : '', cell.ad === today ? 'cal-mini-today' : ''].filter(Boolean).join(' ') || undefined : undefined}>
+                        {cell ? cell.day : ''}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

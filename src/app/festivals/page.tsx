@@ -41,6 +41,8 @@ export default function FestivalsPage() {
         <p className="mt-4 text-[var(--ink-700)]">
           <a className="underline underline-offset-4 text-[var(--accent)]" href="/festivals.ics">Add all of them to your calendar</a>
           <span className="text-[var(--ink-500)]"> (a calendar file for your phone or computer)</span>
+          {' · '}
+          <Link className="underline underline-offset-4 text-[var(--accent)]" href="/calendar">Nepali calendar</Link>
         </p>
         {hint && (
           <p className="mt-4 text-[var(--ink-700)]">
