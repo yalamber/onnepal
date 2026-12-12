@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { events, places, voices } from '../schema';
 import type { Database } from '../index';
+import { notOver } from './events';
 import { NEPAL_CITIES } from '@/lib/nepal-cities';
 
 export interface CityCount {
@@ -32,7 +33,7 @@ export async function getCitiesWithCounts(db: Database): Promise<CityCount[]> {
     db
       .select({ city: events.city, c: sql<number>`count(*)` })
       .from(events)
-      .where(sql`${events.status} IN ('upcoming','ongoing')`)
+      .where(sql`${events.status} IN ('upcoming','ongoing') AND ${notOver(new Date())}`)
       .groupBy(events.city),
     db
       .select({ city: places.city, c: sql<number>`count(*)` })

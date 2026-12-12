@@ -1,6 +1,12 @@
 import type { Festival } from './festivals';
 
-export const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+/** A text value: escaped, any kind of line break written as \n, and other control characters made spaces. */
+export const esc = (s: string) => s
+  .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,')
+  .replace(/\r\n|\r|\n/g, '\\n')
+  // eslint-disable-next-line no-control-regex -- control characters are exactly what must not reach the file
+  .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+  .trim();
 export const ymd = (iso: string) => iso.replace(/-/g, '');
 
 /** The day after an ISO date, as YYYYMMDD (an all-day event's end is exclusive). */

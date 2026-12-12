@@ -4,14 +4,14 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getEventById, deleteEvent, updateEvent } from '@/lib/db/queries/events';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/helpers/admin-auth';
-import { requiredCity } from '@/lib/validators/listings';
+import { isoDate, optionalIsoDate, requiredCity } from '@/lib/validators/listings';
 
 const updateSchema = z.object({
   title: z.string().min(3).max(200).optional(),
   description: z.string().max(2000).nullish(),
   category: z.string().optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().nullish(),
+  startDate: isoDate.optional(),
+  endDate: optionalIsoDate,
   startTime: z.string().nullish(),
   endTime: z.string().nullish(),
   venue: z.string().max(200).nullish(),

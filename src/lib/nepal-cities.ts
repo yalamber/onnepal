@@ -247,8 +247,17 @@ export function nepalTownCoords(name: string): { name: string; lat: number; lon:
   return at ? { name: town.name, ...at } : null;
 }
 
-/** The names of the Nepal towns we pin, as stored on an event (it is picked from the same list). */
-export const NEPAL_TOWN_NAMES: string[] = NEPAL_CITIES.filter((c) => !DISTRICTS_NOT_TOWNS.has(c.slug) && cityCoords(c.slug)).map((c) => c.name);
+const dateIn = (tz: string, now: Date) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+
+/**
+ * The cities abroad where, at this moment, the date is still the day before Nepal's. An event there
+ * on "yesterday" is still on. (West of Nepal only, and only until their own midnight: never Sydney.)
+ */
+export function citiesBehindNepal(now: Date): string[] {
+  const nepal = dateIn('Asia/Kathmandu', now);
+  return DIASPORA_CITIES.filter((c) => dateIn(c.tz, now) < nepal).map((c) => c.name);
+}
 
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */
 const COUNTRY_CURRENCY: Record<string, string> = {

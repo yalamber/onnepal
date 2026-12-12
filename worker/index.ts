@@ -70,7 +70,11 @@ export default {
     // Cache public GET API responses at the edge.
     // Only GET requests on public listing endpoints are cached.
     // POST/PATCH/DELETE always bypass cache.
-    if (request.method === 'GET' && CACHEABLE_API.some(p => url.pathname.startsWith(p))) {
+    // Exactly the listing, never /api/events/<id>: an admin who has just edited an event must read it
+    // back fresh. And not when the answer depends on the reader: with no ?city= the route falls back
+    // to the reader's own town cookie, and one reader's list must not be served to everyone.
+    const personal = !url.searchParams.has('city') && /(?:^|;\s*)onnepal-city=/.test(request.headers.get('cookie') ?? '');
+    if (request.method === 'GET' && CACHEABLE_API.includes(url.pathname) && !personal) {
       const cache = caches.default;
       // Cache key uses URL only — exclude request headers (cookies, auth)
       // so all users share the same cached response for the same query.

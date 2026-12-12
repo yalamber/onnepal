@@ -55,7 +55,7 @@ export function addDays(iso: string, days: number): string {
 
 const daysBetween = (from: string, to: string) => Math.round((utc(to) - utc(from)) / DAY_MS);
 
-export function buildWhatsOn({ today, days, festivals, places, events, townCoords }: {
+export function buildWhatsOn({ today, days, festivals, places, events, townCoords, behind }: {
   today: string;
   /** How far ahead to look. */
   days: number;
@@ -64,12 +64,13 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
   events: readonly EventIn[];
   /** A Nepal town's centre and the name we list it under, from its name as stored; null if we cannot place it. */
   townCoords: (name: string) => { name: string; lat: number; lon: number } | null;
+  /** Cities abroad where the date is still the day before `today` (see `citiesBehindNepal`). */
+  behind?: ReadonlySet<string>;
 }): WhatsOnEntry[] {
   if (!isDate(today)) return [];
   const until = addDays(today, days);
   const wanted = (start: string, end: string, from = today) => end >= from && start <= until;
-  // The list goes by Nepal's date. An event abroad (or anywhere we cannot place) may still have its
-  // evening ahead when Nepal's day has turned, so it stays one more day.
+  // The list goes by Nepal's date. An event in a city abroad where it is still yesterday is still on.
   const yesterday = addDays(today, -1);
   const out: WhatsOnEntry[] = [];
 
@@ -91,7 +92,7 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
     const end = isDate(e.endDate) && e.endDate >= e.startDate ? e.endDate : e.startDate;
     const town = e.city?.trim() || null;
     const at = town ? townCoords(town) : null;
-    if (!wanted(e.startDate, end, at ? today : yesterday)) continue;
+    if (!wanted(e.startDate, end, town && behind?.has(town) ? yesterday : today)) continue;
     out.push({
       kind: 'event', id: e.id, title: e.title, start: e.startDate, end, href: `/events/${e.id}`,
       ...(town ? { city: town } : {}),
@@ -103,16 +104,20 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
   return out.sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title));
 }
 
-/** True when an event's last day has passed. One abroad, or with no town we can place, gets one more day. */
+/**
+ * True when an event's last day has passed. `today` is Nepal's date; `behind` names the cities
+ * abroad where it is still the day before (`citiesBehindNepal`), which keeps an event there on
+ * until its own midnight.
+ */
 export function eventIsOver(
   e: { startDate: string; endDate: string | null; city: string | null },
   today: string,
-  townCoords: (name: string) => unknown,
+  behind: ReadonlySet<string>,
 ): boolean {
   if (!isDate(e.startDate) || !isDate(today)) return false;
   const end = isDate(e.endDate) && e.endDate >= e.startDate ? e.endDate : e.startDate;
-  const inNepal = !!e.city?.trim() && !!townCoords(e.city.trim());
-  return end < (inNepal ? today : addDays(today, -1));
+  const town = e.city?.trim();
+  return end < (town && behind.has(town) ? addDays(today, -1) : today);
 }
 
 export interface WhatsOnGroup {
@@ -122,7 +127,7 @@ export interface WhatsOnGroup {
 }
 
 /** The list in the order a reader plans by: on now, the next 7 days, the next 30, then the rest. */
-export function groupWhatsOn(entries: readonly WhatsOnEntry[], today: string): WhatsOnGroup[] {
+export function groupWhatsOn(entries: readonly WhatsOnEntry[], today: string, behind?: ReadonlySet<string>): WhatsOnGroup[] {
   const groups: WhatsOnGroup[] = [
     { key: 'now', title: 'On now', items: [] },
     { key: 'week', title: 'In the next 7 days', items: [] },
@@ -131,8 +136,8 @@ export function groupWhatsOn(entries: readonly WhatsOnEntry[], today: string): W
   ];
   const yesterday = addDays(today, -1);
   for (const e of entries) {
-    // The same rule the list is built by: an event we cannot pin (abroad, mostly) gets one more day.
-    if (e.end < (e.kind === 'event' && !e.places.length ? yesterday : today)) continue;
+    // The same rule the list is built by: an event stays while it is still its last day where it is held.
+    if (e.end < (e.kind === 'event' && e.city && behind?.has(e.city) ? yesterday : today)) continue;
     const n = daysBetween(today, e.start);
     groups[n <= 0 ? 0 : n <= 7 ? 1 : n <= 30 ? 2 : 3].items.push(e);
   }
@@ -149,8 +154,8 @@ function shortDate(iso: string, today: string): string {
 
 /** "30 Dec, in 18 days", "18 to 20 Dec, in 6 days", "On now, until 14 Dec". */
 export function whenLabel(today: string, start: string, end: string): string {
-  // Kept a day past Nepal's date because it is held abroad, where that day may not be over.
-  if (end < today) return `Last day ${shortDate(end, today)}, local time`;
+  // Listed past Nepal's date because it is held abroad, where it is still that day.
+  if (end < today) return `Last day: still ${shortDate(end, today)} there`;
   if (start <= today) {
     if (end === today) return start === today ? 'Today' : 'On now, last day';
     return `${start === today ? 'Starts today' : 'On now'}, until ${shortDate(end, today)}`;
@@ -175,8 +180,8 @@ export function inWhatsOnWindow(today: string, start: string, end: string, days 
   return end >= today && start <= addDays(today, days);
 }
 
-/** Nepal's civil date for an instant. */
-function nepalDay(now: number): string {
+/** Nepal's civil date (YYYY-MM-DD) for an instant. */
+export function nepalDay(now: number | Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
 }
 

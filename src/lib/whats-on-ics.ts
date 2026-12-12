@@ -5,8 +5,9 @@ import type { WhatsOnEntry } from './whats-on';
  * What's on in Nepal as an iCalendar file: festivals and events, one all-day
  * entry each, for a phone or desktop calendar to import or subscribe to.
  *
- * A festival keeps the id it has in /festivals.ics, so a calendar subscribed
- * to both shows it once. An event's times are free text, so it is an all-day
+ * A festival keeps the id it has in /festivals.ics, so importing both files
+ * into one calendar does not double it (two subscriptions stay two
+ * calendars). An event's times are free text, so it is an all-day
  * entry too. A position (GEO) is given only for a festival's own place: an
  * event's pin is its town's centre, which is not where it is held.
  */
@@ -19,7 +20,10 @@ export function whatsOnIcs(entries: readonly WhatsOnEntry[], now: Date): string 
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'X-WR-CALNAME:What’s on in Nepal',
-    'X-WR-CALDESC:Festivals and events in Nepal\\, from onnepal.com/whats-on',
+    'X-WR-CALDESC:Festivals and events in Nepal\\, and events for Nepalis abroad\\, from onnepal.com/whats-on',
+    // Ask subscribed calendars to look again twice a day.
+    'REFRESH-INTERVAL;VALUE=DURATION:PT12H',
+    'X-PUBLISHED-TTL:PT12H',
   ];
   for (const e of entries) {
     const site = e.places.find((p) => p.pin === 'site');

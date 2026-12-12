@@ -35,31 +35,36 @@ describe('groupWhatsOn', () => {
     expect(groupWhatsOn([entry({ id: 'day31', start: '2027-01-12', end: '2027-01-12' })], TODAY).map((g) => g.key)).toEqual(['later']);
   });
 
-  it('keeps an event abroad that ended yesterday, as the list itself does', () => {
+  it('keeps an event abroad that ended yesterday only while it is still yesterday there', () => {
     const abroad = entry({ kind: 'event', id: 'dallas', start: '2026-12-11', end: '2026-12-11', city: 'Dallas', href: '/events/dallas' });
-    expect(groupWhatsOn([abroad], TODAY).map((g) => [g.key, g.items.length])).toEqual([['now', 1]]);
+    expect(groupWhatsOn([abroad], TODAY, new Set(['Dallas'])).map((g) => [g.key, g.items.length])).toEqual([['now', 1]]);
+    expect(groupWhatsOn([abroad], TODAY)).toEqual([]);
+    expect(groupWhatsOn([entry({ id: 'festival', start: '2026-12-11', end: '2026-12-11' })], TODAY, new Set(['Dallas']))).toEqual([]);
   });
 });
 
 describe('eventIsOver', () => {
-  const nepal = (name: string) => (name === 'Pokhara' ? { name, lat: 28.2, lon: 83.98 } : null);
+  const none = new Set<string>();
+  const dallasBehind = new Set(['Dallas']);
 
   it('goes by the last day, in Nepal', () => {
-    expect(eventIsOver({ startDate: '2026-12-10', endDate: '2026-12-12', city: 'Pokhara' }, TODAY, nepal)).toBe(false);
-    expect(eventIsOver({ startDate: '2026-12-10', endDate: '2026-12-11', city: 'Pokhara' }, TODAY, nepal)).toBe(true);
-    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Pokhara' }, TODAY, nepal)).toBe(true);
-    expect(eventIsOver({ startDate: '2026-12-12', endDate: null, city: 'Pokhara' }, TODAY, nepal)).toBe(false);
+    expect(eventIsOver({ startDate: '2026-12-10', endDate: '2026-12-12', city: 'Pokhara' }, TODAY, none)).toBe(false);
+    expect(eventIsOver({ startDate: '2026-12-10', endDate: '2026-12-11', city: 'Pokhara' }, TODAY, none)).toBe(true);
+    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Pokhara' }, TODAY, none)).toBe(true);
+    expect(eventIsOver({ startDate: '2026-12-12', endDate: null, city: 'Pokhara' }, TODAY, none)).toBe(false);
+    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: null }, TODAY, dallasBehind)).toBe(true);
+    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Chitwan' }, TODAY, dallasBehind)).toBe(true);
   });
 
-  it('gives an event abroad, or with no town, one more day', () => {
-    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Dallas' }, TODAY, nepal)).toBe(false);
-    expect(eventIsOver({ startDate: '2026-12-10', endDate: null, city: 'Dallas' }, TODAY, nepal)).toBe(true);
-    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: null }, TODAY, nepal)).toBe(false);
+  it('gives an event one more day in a city where it is still yesterday', () => {
+    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Dallas' }, TODAY, dallasBehind)).toBe(false);
+    expect(eventIsOver({ startDate: '2026-12-10', endDate: null, city: 'Dallas' }, TODAY, dallasBehind)).toBe(true);
+    expect(eventIsOver({ startDate: '2026-12-11', endDate: null, city: 'Dallas' }, TODAY, none)).toBe(true);
   });
 
   it('reads an end typed before the start as a one-day event, and never calls a bad date over', () => {
-    expect(eventIsOver({ startDate: '2026-12-20', endDate: '2026-12-02', city: 'Pokhara' }, TODAY, nepal)).toBe(false);
-    expect(eventIsOver({ startDate: 'soon', endDate: null, city: 'Pokhara' }, TODAY, nepal)).toBe(false);
+    expect(eventIsOver({ startDate: '2026-12-20', endDate: '2026-12-02', city: 'Pokhara' }, TODAY, none)).toBe(false);
+    expect(eventIsOver({ startDate: 'soon', endDate: null, city: 'Pokhara' }, TODAY, none)).toBe(false);
   });
 });
 
@@ -82,7 +87,7 @@ describe('whatsOnIcs', () => {
     expect(lines).toContain('DTSTAMP:20261212T060000Z');
   });
 
-  it('gives a festival the same id as the festivals calendar, so one subscribed to both shows once', () => {
+  it('gives a festival the same id as the festivals calendar, so importing both into one calendar does not double it', () => {
     expect(lines).toContain('UID:tamu-lhosar-2026-12-30@onnepal.com');
     expect(lines).toContain('UID:event-e1@onnepal.com');
   });
@@ -99,6 +104,19 @@ describe('whatsOnIcs', () => {
     expect(lines).toContain('LOCATION:Lakeside\\, Pokhara');
     expect(lines).toContain('LOCATION:Dallas');
     expect(lines.filter((l) => l.startsWith('GEO:'))).toEqual(['GEO:27.702;85.3152']);
+  });
+
+  it('asks calendars to look again twice a day', () => {
+    expect(lines).toContain('REFRESH-INTERVAL;VALUE=DURATION:PT12H');
+    expect(lines).toContain('X-PUBLISHED-TTL:PT12H');
+  });
+
+  it('never lets a line break or control character from a title or venue into the file', () => {
+    const odd = whatsOnIcs([entry({ kind: 'event', id: 'o', title: 'Line one\rLine two\r\nLine three\u0007', href: '/events/o', venue: 'Hall\tA', city: 'Pokhara' })], now);
+    const body = odd.split('\r\n');
+    expect(body).toContain('SUMMARY:Line one\\nLine two\\nLine three');
+    expect(body).toContain('LOCATION:Hall A\\, Pokhara');
+    expect(odd.replace(/\r\n/g, '')).not.toMatch(/[\u0000-\u001f]/);
   });
 
   it('keeps every line within 75 bytes', () => {

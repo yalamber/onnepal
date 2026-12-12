@@ -3,7 +3,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getEventsBetween } from '@/lib/db/queries/events';
 import { FESTIVALS, kathmanduDayIso } from '@/lib/festivals';
 import { FESTIVAL_PLACES } from '@/lib/festival-places';
-import { nepalTownCoords } from '@/lib/nepal-cities';
+import { citiesBehindNepal, nepalTownCoords } from '@/lib/nepal-cities';
 import { addDays, buildWhatsOn, type EventIn } from '@/lib/whats-on';
 import { whatsOnIcs } from '@/lib/whats-on-ics';
 
@@ -23,7 +23,7 @@ export async function GET() {
     console.error('[whats-on.ics] events failed', err);
     loaded = false;
   }
-  const items = buildWhatsOn({ today, days: DAYS, festivals: FESTIVALS, places: FESTIVAL_PLACES, events, townCoords: nepalTownCoords });
+  const items = buildWhatsOn({ today, days: DAYS, festivals: FESTIVALS, places: FESTIVAL_PLACES, events, townCoords: nepalTownCoords, behind: new Set(citiesBehindNepal(now)) });
   return new Response(whatsOnIcs(items, now), {
     headers: {
       'Content-Type': 'text/calendar; charset=utf-8',
