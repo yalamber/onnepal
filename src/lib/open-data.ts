@@ -41,6 +41,7 @@ export const DATASET_SOURCES: Record<string, DatasetSource> = {
   society: { name: 'World Bank, World Development Indicators', url: 'https://data.worldbank.org/country/nepal', license: 'CC BY 4.0, attributed', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
   fires: { name: 'NASA FIRMS (NOAA-20 VIIRS)', url: 'https://firms.modaps.eosdis.nasa.gov', license: 'NASA open data, attributed (LANCE FIRMS / ESDIS)' },
   rivers: { name: 'Open-Meteo Flood API, from the Copernicus Emergency Management Service (GloFAS v4)', url: 'https://open-meteo.com/en/docs/flood-api', license: 'API data CC BY 4.0, attributed; contains modified Copernicus Emergency Management Service information', licenseUrl: 'https://open-meteo.com/en/licence' },
+  hospitals: { name: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL 1.0, attributed; this list is offered under the same licence', licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/' },
   population: { name: 'UNFPA, Common Operational Dataset on Population Statistics (Humanitarian Data Exchange)', url: 'https://data.humdata.org/dataset/cod-ps-npl', license: 'CC BY 3.0 IGO, attributed', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/igo/' },
 };
 

@@ -5,7 +5,8 @@
  *     pumps and police posts OpenStreetMap has inside it (ODbL; not a
  *     complete count of any of them)
  *   - its extent and a simplified outline for the page's map
- * Writes src/lib/districts/index.json (committed; imported by pages) and
+ * Writes src/lib/districts/index.json (committed; imported by pages),
+ * src/lib/hospitals/index.json (the hospitals by name and district) and
  * public/map-assets/districts/<slug>.json (the outline; fetched by the
  * browser, never imported). Population and area are not here: they are in
  * src/lib/population (UNFPA). Treks and towns are joined on the page.
@@ -27,6 +28,7 @@ import { districtSlug, LOCAL_LEVEL_TYPES, type DistrictFacts } from '../../src/l
 const BUILD = new URL('../../map-build/', import.meta.url);
 const OUT = new URL('../../src/lib/districts/index.json', import.meta.url);
 const OUTLINES = new URL('../../public/map-assets/districts/', import.meta.url);
+const HOSPITALS = new URL('../../src/lib/hospitals/index.json', import.meta.url);
 
 type Area = FeatureCollection<Polygon | MultiPolygon>['features'][number];
 const read = <T,>(name: string): T => JSON.parse(readFileSync(new URL(name, BUILD), 'utf8')) as T;
@@ -85,6 +87,7 @@ function main() {
 
   const typeRank = (t: string) => { const i = LOCAL_LEVEL_TYPES.indexOf(t as (typeof LOCAL_LEVEL_TYPES)[number]); return i < 0 ? LOCAL_LEVEL_TYPES.length : i; };
   const out: DistrictFacts[] = [];
+  const hospitals: Array<{ name: string; nameNe?: string; lat: number; lon: number; district: string }> = [];
   for (const d of districts) {
     const { name, province } = d.properties as { name: string; province: string };
     const outer = rings(d).map((poly) => poly[0]);
@@ -109,6 +112,15 @@ function main() {
     const h = here(health);
     const e = here(essentials);
 
+    // The hospitals by name, for the directory (src/lib/hospitals). What makes one a hospital is `healthType`'s rule.
+    for (const x of h) {
+      if (x.p.type !== 'hospital') continue;
+      const called = typeof x.p.name === 'string' && x.p.name.trim() ? x.p.name.trim() : typeof x.p.name_ne === 'string' ? x.p.name_ne.trim() : '';
+      if (!called) continue;
+      const ne = typeof x.p.name_ne === 'string' && x.p.name_ne.trim() && x.p.name_ne.trim() !== called ? x.p.name_ne.trim() : undefined;
+      hospitals.push({ name: called.slice(0, 120), ...(ne ? { nameNe: ne.slice(0, 120) } : {}), lat: Math.round(x.at[1] * 1e5) / 1e5, lon: Math.round(x.at[0] * 1e5) / 1e5, district: name });
+    }
+
     const slug = districtSlug(name);
     out.push({
       slug, name, province,
@@ -125,7 +137,11 @@ function main() {
   if (levels !== 753) throw new Error(`Expected Nepal's 753 local levels, got ${levels}`);
   mkdirSync(new URL('.', OUT), { recursive: true });
   writeFileSync(OUT, `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), districts: out })}\n`);
-  console.log(`77 districts, ${levels} local levels, ${out.reduce((a, d) => a + d.mapped.hospitals, 0)} hospitals placed`);
+  hospitals.sort((a, b) => a.district.localeCompare(b.district) || a.name.localeCompare(b.name));
+  if (hospitals.length < 500) throw new Error(`Only ${hospitals.length} named hospitals: the health file looks wrong, nothing written for them`);
+  mkdirSync(new URL('.', HOSPITALS), { recursive: true });
+  writeFileSync(HOSPITALS, `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), hospitals })}\n`);
+  console.log(`77 districts, ${levels} local levels, ${hospitals.length} named hospitals`);
 }
 
 main();
