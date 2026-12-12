@@ -35,6 +35,7 @@ export const DATASET_SOURCES: Record<string, DatasetSource> = {
   weather: { name: 'Open-Meteo', url: 'https://open-meteo.com', license: 'CC BY 4.0, attributed' },
   economy: { name: 'World Bank, World Development Indicators', url: 'https://data.worldbank.org/country/nepal', license: 'CC BY 4.0, attributed' },
   fires: { name: 'NASA FIRMS (NOAA-20 VIIRS)', url: 'https://firms.modaps.eosdis.nasa.gov', license: 'NASA open data, attributed (LANCE FIRMS / ESDIS)' },
+  population: { name: 'UNFPA, Common Operational Dataset on Population Statistics (Humanitarian Data Exchange)', url: 'https://data.humdata.org/dataset/cod-ps-npl', license: 'CC BY 3.0 IGO, attributed' },
 };
 
 // ---- Devanagari numerals ---------------------------------------------------

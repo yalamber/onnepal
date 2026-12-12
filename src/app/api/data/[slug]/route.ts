@@ -6,6 +6,7 @@ import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGo
   getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
+import { POPULATION, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
 // { dataset, updatedAt, source: {name,url,license}, data }.
@@ -82,6 +83,19 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: snap?.fetchedAt ?? null,
         data: { hotspots: snap?.hotspots ?? [], dailyCounts: history.map((h) => ({ day: h.day, count: h.payload.count })) },
+      };
+    }
+    case 'population': {
+      // A committed table, not a live fetch: it changes only when UNFPA publishes a new year.
+      const all = nationalTotals(POPULATION.districts);
+      return {
+        updatedAt: Date.parse(`${POPULATION.built}T00:00:00Z`),
+        data: {
+          year: POPULATION.year, kind: 'projection', note: POPULATION_NOTE,
+          national: { ...all, perKm2: Math.round(density(all) * 10) / 10 },
+          provinces: provinceTotals(POPULATION.districts).map((p) => ({ ...p, perKm2: Math.round(density(p) * 10) / 10 })),
+          districts: POPULATION.districts.map((d) => ({ ...d, perKm2: Math.round(density(d) * 10) / 10 })),
+        },
       };
     }
     default:
