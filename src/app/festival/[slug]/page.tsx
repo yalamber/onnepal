@@ -5,6 +5,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { FESTIVALS, kathmanduDayIso, type Festival } from '@/lib/festivals';
 import { festivalPlaces, mapLinkFor } from '@/lib/festival-places';
+import { inWhatsOnWindow } from '@/lib/whats-on';
 import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, adToBs, monthPath } from '@/lib/calendar/bs';
 import { getEvents } from '@/lib/db/queries/events';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
@@ -45,10 +46,9 @@ export default async function FestivalPage({ params }: Props) {
   const end = festival.endDate ?? festival.date;
   const isOngoing = start <= today && end >= today;
   const isPast = end < today;
-  const [y, m, d] = start.split('-').map(Number);
-  const daysUntil =
-    Math.floor(Date.UTC(y, m - 1, d) / 86_400_000) -
-    Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86_400_000);
+  // Counted from Nepal's date, like the map and the calendar, not the server's.
+  const dayNumber = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000); };
+  const daysUntil = dayNumber(start) - dayNumber(today);
 
   // Related content: first keyword that yields hits wins for events; voices
   // matched the same way. Both capped small — this is a hub, not a dump.
@@ -83,6 +83,8 @@ export default async function FestivalPage({ params }: Props) {
           : `${daysUntil} days to go`;
 
   const places = festivalPlaces(festival.slug);
+  // The map's "What's on" layer holds this festival only while it is on or coming up.
+  const onTheMap = inWhatsOnWindow(today, start, end);
   const bs = adToBs(festival.date);
 
   const eventJsonLd = {
@@ -139,7 +141,7 @@ export default async function FestivalPage({ params }: Props) {
               <span key={p.wikidata}>
                 {i > 0 && (i === places.length - 1 ? ' and ' : ', ')}
                 {/* The map reads its view from the address: a plain link, so it loads with this place in view. */}
-                <a className="underline underline-offset-4 text-[var(--accent)]" href={mapLinkFor(p)}>{p.name}</a>
+                <a className="underline underline-offset-4 text-[var(--accent)]" href={mapLinkFor(p, onTheMap)}>{p.name}</a>
               </span>
             ))}
             <span className="text-[var(--ink-500)]"> (opens the map)</span>

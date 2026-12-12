@@ -192,22 +192,28 @@ describe("what's on", () => {
     for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson')) expect(o.live!.url, o.key).toBeUndefined();
   });
 
-  test('a pin lists what is on at its place, each with its day and page', () => {
+  test('a pin lists what is on at its place, each a link to its page with its day beside it', () => {
     const out = whatson.popup(items([
       { title: 'Tamu Lhosar', when: '30 Dec, in 18 days', href: '/festival/tamu-lhosar' },
       { title: 'Sonam Lhosar', when: '7 Feb 2027, in 57 days', href: '/festival/sonam-lhosar' },
     ]));
     expect(out.title).toBe('Tundikhel, Kathmandu');
     expect(out.subtitle).toBeUndefined();
-    expect(out.rows).toEqual([['30 Dec, in 18 days', 'Tamu Lhosar'], ['7 Feb 2027, in 57 days', 'Sonam Lhosar']]);
-    expect(out.links).toEqual([{ href: '/festival/tamu-lhosar', label: 'Tamu Lhosar' }, { href: '/festival/sonam-lhosar', label: 'Sonam Lhosar' }]);
+    expect(out.rows).toEqual([]);
+    expect(out.list).toEqual([
+      { label: 'Tamu Lhosar', text: '30 Dec, in 18 days', href: '/festival/tamu-lhosar' },
+      { label: 'Sonam Lhosar', text: '7 Feb 2027, in 57 days', href: '/festival/sonam-lhosar' },
+    ]);
+    expect(out.links).toBeUndefined();
   });
 
-  test('a single thing gets a plain link, and a town pin says it is the town', () => {
-    const out = whatson.popup({ place: 'Pokhara', pin: 'town', items: JSON.stringify([{ title: 'Street festival', when: '18 to 20 Dec, in 6 days', href: '/events/abc_1-2' }]) });
-    expect(out.subtitle).toMatch(/town centre/);
-    expect(out.links).toEqual([{ href: '/events/abc_1-2', label: 'Event page' }]);
-    expect(whatson.popup(items([{ title: 'Holi', when: 'Today', href: '/festival/holi' }])).links).toEqual([{ href: '/festival/holi', label: 'About the festival' }]);
+  test('a town pin says it is the town, and a long list is cut with a way to the rest', () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ title: `Event ${i + 1}`, when: 'Today', href: `/events/e${i + 1}` }));
+    const out = whatson.popup({ place: 'Pokhara', pin: 'town', items: JSON.stringify(many) });
+    expect(out.subtitle).toBe('Shown at the town centre, not at the venue');
+    expect(out.list).toHaveLength(6);
+    expect(out.link).toEqual({ href: '/events', label: '3 more on the events page' });
+    expect(whatson.popup(items(many.slice(0, 6))).link).toBeUndefined();
   });
 
   test('links anywhere but our festival and event pages are dropped, and a broken list still names the place', () => {
@@ -218,8 +224,14 @@ describe("what's on", () => {
       { title: 'Fine', when: 'Today', href: '/festival/holi' },
       { title: 5, when: 'Today', href: '/festival/holi' },
     ]));
-    expect(out.rows).toEqual([['Today', 'Fine']]);
-    expect(whatson.popup({ place: 'Devghat', items: '{not json' })).toEqual({ title: 'Devghat', rows: [], links: [] });
+    expect(out.list).toEqual([{ label: 'Fine', text: 'Today', href: '/festival/holi' }]);
+    expect(whatson.popup({ place: 'Devghat', items: '{not json' })).toEqual({ title: 'Devghat', rows: [], list: [] });
     expect(whatson.popup({}).title).toBe("What's on");
+  });
+
+  test('is drawn above the air and weather dots, which sit on the same town centres', () => {
+    const keys = OVERLAYS.map((o) => o.key);
+    expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('air'));
+    expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('weather'));
   });
 });

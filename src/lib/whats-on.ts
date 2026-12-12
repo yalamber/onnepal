@@ -26,7 +26,8 @@ export interface WhatsOnEntry {
   start: string;
   end: string;
   href: string;
-  /** For an event: the venue as written, shown in lists (the pin is the town). */
+  /** For an event: the town and venue as written, for lists (the pin is the town's centre). */
+  city?: string;
   venue?: string;
   places: WhatsOnPlace[];
 }
@@ -61,11 +62,15 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
   festivals: readonly FestivalIn[];
   places: Record<string, readonly PlaceIn[]>;
   events: readonly EventIn[];
-  /** A Nepal town's centre from its name, or null if we cannot place it. */
-  townCoords: (name: string) => { lat: number; lon: number } | null;
+  /** A Nepal town's centre and the name we list it under, from its name as stored; null if we cannot place it. */
+  townCoords: (name: string) => { name: string; lat: number; lon: number } | null;
 }): WhatsOnEntry[] {
+  if (!isDate(today)) return [];
   const until = addDays(today, days);
-  const wanted = (start: string, end: string) => end >= today && start <= until;
+  const wanted = (start: string, end: string, from = today) => end >= from && start <= until;
+  // The list goes by Nepal's date. An event abroad (or anywhere we cannot place) may still have its
+  // evening ahead when Nepal's day has turned, so it stays one more day.
+  const yesterday = addDays(today, -1);
   const out: WhatsOnEntry[] = [];
 
   for (const f of festivals) {
@@ -84,13 +89,14 @@ export function buildWhatsOn({ today, days, festivals, places, events, townCoord
     if (!isDate(e.startDate)) continue;
     // An end before the start is a typing slip: treat it as a one-day event.
     const end = isDate(e.endDate) && e.endDate >= e.startDate ? e.endDate : e.startDate;
-    if (!wanted(e.startDate, end)) continue;
     const town = e.city?.trim() || null;
     const at = town ? townCoords(town) : null;
+    if (!wanted(e.startDate, end, at ? today : yesterday)) continue;
     out.push({
       kind: 'event', id: e.id, title: e.title, start: e.startDate, end, href: `/events/${e.id}`,
+      ...(town ? { city: town } : {}),
       ...(e.venue?.trim() ? { venue: e.venue.trim() } : {}),
-      places: town && at ? [{ name: town, lat: at.lat, lon: at.lon, pin: 'town' as const }] : [],
+      places: at ? [{ name: at.name, lat: at.lat, lon: at.lon, pin: 'town' as const }] : [],
     });
   }
 
@@ -117,7 +123,18 @@ export function whenLabel(today: string, start: string, end: string): string {
     const sameMonth = start.slice(0, 7) === end.slice(0, 7);
     span = sameMonth ? `${Number(start.slice(8))} to ${shortDate(end, today)}` : `${shortDate(start, today)} to ${shortDate(end, today)}`;
   }
-  return n === 1 && end === start ? `Tomorrow, ${span}` : `${span}, in ${n} days`;
+  return n === 1 ? `Tomorrow, ${span}` : `${span}, in ${n} days`;
+}
+
+/** Text the map's own fonts can draw: Latin letters, digits and common punctuation. */
+const LATIN = /^[\u0020-\u024F\u2010-\u2027]+$/;
+
+/** How far ahead the map layer and its links look. */
+export const WHATS_ON_DAYS = 90;
+
+/** True when something with these dates is on now or starts within the layer's window. */
+export function inWhatsOnWindow(today: string, start: string, end: string, days = WHATS_ON_DAYS): boolean {
+  return end >= today && start <= addDays(today, days);
 }
 
 /** Nepal's civil date for an instant. */
@@ -142,8 +159,9 @@ export function whatsOnToGeoJSON(envelope: unknown, now: number): FeatureCollect
   const today = nepalDay(now);
   const byPlace = new Map<string, { place: WhatsOnPlace; entries: WhatsOnEntry[] }>();
   for (const e of Array.isArray(items) ? items : []) {
-    // The list is cached for a few minutes and the tab may stay open for days: recheck the dates.
-    if (!isEntry(e) || e.end < today) continue;
+    // The list may be a few minutes old (and the map keeps it a while longer): recheck the dates
+    // each time the pins are drawn. An event abroad is given its extra day here too.
+    if (!isEntry(e) || e.end < (e.places.length ? today : addDays(today, -1))) continue;
     for (const p of e.places) {
       if (!p || typeof p.name !== 'string' || !Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
       const key = `${p.lat.toFixed(5)},${p.lon.toFixed(5)}`;
@@ -166,7 +184,8 @@ export function whatsOnToGeoJSON(envelope: unknown, now: number): FeatureCollect
         // A festival's own site outranks a town-centre pin when both land on one spot.
         kind: entries.some((x) => x.kind === 'festival') ? 'festival' : 'event',
         count: entries.length,
-        label: entries.length > 1 ? `${first.title} +${entries.length - 1}` : first.title,
+        // The map cannot shape Devanagari: a title with letters outside Latin is labelled by its place.
+        label: `${LATIN.test(first.title) ? first.title : place.name}${entries.length > 1 ? ` +${entries.length - 1}` : ''}`,
         now: first.start <= today ? 1 : 0,
         // Feature properties must be flat: the list travels as JSON and the popup reads it back.
         items: JSON.stringify(entries.map((x) => ({ title: x.title, when: whenLabel(today, x.start, x.end), href: x.href }))),

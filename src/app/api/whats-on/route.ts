@@ -5,7 +5,7 @@ import { getEventsBetween } from '@/lib/db/queries/events';
 import { FESTIVALS, kathmanduDayIso } from '@/lib/festivals';
 import { FESTIVAL_PLACES } from '@/lib/festival-places';
 import { nepalTownCoords } from '@/lib/nepal-cities';
-import { addDays, buildWhatsOn, type EventIn } from '@/lib/whats-on';
+import { WHATS_ON_DAYS, addDays, buildWhatsOn, type EventIn } from '@/lib/whats-on';
 
 // Public, read-only: festivals and events on now or starting soon, with a place where there is one.
 //   /api/whats-on            the next 90 days
@@ -16,7 +16,7 @@ const HEADERS = {
   'Access-Control-Allow-Origin': '*',
 };
 
-const DEFAULT_DAYS = 90;
+const DEFAULT_DAYS = WHATS_ON_DAYS;
 const MAX_DAYS = 180;
 
 export async function GET(request: NextRequest) {
@@ -28,7 +28,8 @@ export async function GET(request: NextRequest) {
   let events: EventIn[] = [];
   let eventsLoaded = true;
   try {
-    events = await getEventsBetween(getDb(getD1Database()), today, addDays(today, days));
+    // From yesterday: an event abroad keeps one more day (see buildWhatsOn).
+    events = await getEventsBetween(getDb(getD1Database()), addDays(today, -1), addDays(today, days));
   } catch (err) {
     console.error('[api/whats-on] events failed', err);
     eventsLoaded = false;
@@ -39,7 +40,7 @@ export async function GET(request: NextRequest) {
     today,
     days,
     eventsLoaded,
-    note: 'Dates are Nepal dates. A festival place is a main place to see it, not the only one. An event is pinned at the centre of its town, not at its venue. Festival dates follow the lunar calendar and are checked each year.',
+    note: 'Festival dates are Nepal dates, set year by year and checked against the published calendar. An event\'s dates are those of its own town, which may be abroad. A festival place is a main place to see it, not the only one. An event in a Nepal town is pinned at the centre of that town, not at its venue; one abroad, or in a place we cannot pin, has no place.',
     sources: {
       festivals: 'https://onnepal.com/festivals',
       events: 'https://onnepal.com/events',

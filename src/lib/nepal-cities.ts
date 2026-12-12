@@ -228,12 +228,23 @@ export function cityCoords(slug: string): { lat: number; lon: number } | null {
   return Object.prototype.hasOwnProperty.call(CITY_COORDS, slug) ? CITY_COORDS[slug] : null;
 }
 
-/** The centre of a Nepal town from its name as typed ("Pokhara", " patan "), or null if it is not one we place. */
-export function nepalTownCoords(name: string): { lat: number; lon: number } | null {
+/**
+ * Entries in NEPAL_CITIES that are districts, not towns: "in Mustang" may mean Jomsom, Muktinath or
+ * Lo Manthang, so nothing is pinned at one point for them.
+ */
+const DISTRICTS_NOT_TOWNS = new Set(['chitwan', 'manang', 'mustang', 'palpa', 'kapilvastu', 'dang', 'bardiya', 'solukhumbu']);
+
+/**
+ * The centre of a Nepal town, and the name we list it under, from its name as typed
+ * ("Pokhara", " pokhara "); null if it is not a town we place.
+ */
+export function nepalTownCoords(name: string): { name: string; lat: number; lon: number } | null {
   const wanted = name.trim().toLowerCase();
   if (!wanted) return null;
-  const slug = NEPAL_CITIES.find((c) => c.name.toLowerCase() === wanted || c.slug === wanted)?.slug;
-  return slug ? cityCoords(slug) : null;
+  const town = NEPAL_CITIES.find((c) => c.name.toLowerCase() === wanted || c.slug === wanted);
+  if (!town || DISTRICTS_NOT_TOWNS.has(town.slug)) return null;
+  const at = cityCoords(town.slug);
+  return at ? { name: town.name, ...at } : null;
 }
 
 /** Diaspora country → the NRB-published currency Nepalis there remit in. */

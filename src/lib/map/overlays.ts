@@ -27,6 +27,8 @@ export interface PopupContent {
   title: string;
   subtitle?: string;
   rows: [string, string][];
+  /** Things at this place, one per line: a link with a note beside it. */
+  list?: Array<{ label: string; text: string; href: string }>;
   link?: { href: string; label: string };
   /** Further links, shown as given (no arrow); `download` saves the target as a file. */
   links?: Array<{ href: string; label: string; download?: boolean }>;
@@ -79,7 +81,10 @@ function nepalTime(ms: number): string {
   })} NPT`;
 }
 
-/** A "What's on" pin: the place, then each thing on there with its day and a link to its page. */
+/** How many things a "What's on" card lists before it points to the events page for the rest. */
+const WHATS_ON_LIST = 6;
+
+/** A "What's on" pin: the place, then each thing on there as a link to its page with its day beside it. */
 export function whatsOnPopup(p: Props): PopupContent {
   let items: Array<{ title: string; when: string; href: string }> = [];
   try {
@@ -91,11 +96,13 @@ export function whatsOnPopup(p: Props): PopupContent {
         && /^\/(festival|events)\/[A-Za-z0-9_-]+$/.test(x.href));
     }
   } catch { /* no list: the pin still names its place */ }
+  const more = items.length - WHATS_ON_LIST;
   return {
     title: str(p.place) ?? "What's on",
-    ...(p.pin === 'town' ? { subtitle: 'Shown at the town centre; the venue is on the event page' } : {}),
-    rows: items.map((i) => [i.when, i.title]),
-    links: items.map((i) => ({ href: i.href, label: items.length > 1 ? i.title : i.href.startsWith('/festival/') ? 'About the festival' : 'Event page' })),
+    ...(p.pin === 'town' ? { subtitle: 'Shown at the town centre, not at the venue' } : {}),
+    rows: [],
+    list: items.slice(0, WHATS_ON_LIST).map((i) => ({ label: i.title, text: i.when, href: i.href })),
+    ...(more > 0 ? { link: { href: '/events', label: `${more} more on the events page` } } : {}),
   };
 }
 
@@ -470,35 +477,6 @@ export const OVERLAYS: OverlayDef[] = [
   },
   ...ESSENTIALS,
   {
-    key: 'whatson', label: "What's on", group: 'Live data', color: '#b3253a', icon: 'onn-festival', dataPage: '/festivals',
-    legend: 'Festivals at a main place to see them, and events at their town, on now or in the next 90 days',
-    live: {
-      slug: 'whats-on',
-      url: '/api/whats-on',
-      credit: 'Festival places: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0)',
-      toGeoJSON: (e, now) => whatsOnToGeoJSON(e, now),
-    },
-    layers: [
-      {
-        id: 'ov-whatson-icon', type: 'symbol', source: 'live-whatson',
-        layout: {
-          'icon-image': ['match', ['get', 'kind'], 'festival', 'onn-festival', 'onn-event'],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.8, 12, 1],
-          'icon-allow-overlap': true, 'icon-ignore-placement': true,
-          // What is on now is drawn above what is still to come.
-          'symbol-sort-key': ['get', 'now'],
-        },
-      },
-      {
-        id: 'ov-whatson-label', type: 'symbol', source: 'live-whatson',
-        layout: { 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true },
-        paint: { 'text-color': '#5f0f1d', ...HALO },
-      },
-    ],
-    clickLayers: ['ov-whatson-icon'],
-    popup: (p) => whatsOnPopup(p),
-  },
-  {
     key: 'quakes', label: 'Earthquakes', group: 'Live data', color: '#7c2d12', dataPage: '/data/earthquakes',
     legend: 'Magnitude 4+ in the last 90 days (USGS)',
     live: { slug: 'earthquakes', credit: '<a href="https://earthquake.usgs.gov" target="_blank" rel="noopener">USGS</a> (public domain)', toGeoJSON: (e) => quakesToGeoJSON(e) },
@@ -695,6 +673,37 @@ export const OVERLAYS: OverlayDef[] = [
       if (num(p.maxC) != null && num(p.minC) != null) rows.push(['Today', `${p.maxC}° / ${p.minC}°`]);
       return { title: str(p.name) ?? 'Weather', rows, link: { href: '/data/weather', label: '7-day forecast' } };
     },
+  },
+  // Last, so its pins are drawn above (and are clicked before) the air and weather dots, which sit
+  // on the same town centres.
+  {
+    key: 'whatson', label: "What's on", group: 'Live data', color: '#b3253a', icon: 'onn-festival', dataPage: '/festivals',
+    legend: 'Festivals at a main place to see them, and events at their town, on now or in the next 90 days',
+    live: {
+      slug: 'whats-on',
+      url: '/api/whats-on',
+      credit: 'Festival places: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0)',
+      toGeoJSON: (e, now) => whatsOnToGeoJSON(e, now),
+    },
+    layers: [
+      {
+        id: 'ov-whatson-icon', type: 'symbol', source: 'live-whatson',
+        layout: {
+          'icon-image': ['match', ['get', 'kind'], 'festival', 'onn-festival', 'onn-event'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.8, 12, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true,
+          // What is on now is drawn above what is still to come.
+          'symbol-sort-key': ['get', 'now'],
+        },
+      },
+      {
+        id: 'ov-whatson-label', type: 'symbol', source: 'live-whatson',
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11.5, 'text-offset': [0, 1.25], 'text-anchor': 'top', 'text-max-width': 10, 'text-optional': true },
+        paint: { 'text-color': '#5f0f1d', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-whatson-icon'],
+    popup: (p) => whatsOnPopup(p),
   },
 ];
 

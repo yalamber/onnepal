@@ -6,7 +6,7 @@ import { ALL_CITIES } from '@/lib/nepal-cities';
 // Nepal + diaspora hubs — anywhere Nepalis post content from.
 const KNOWN_CITY_NAMES = new Set(ALL_CITIES.map((c) => c.name));
 
-const requiredCity = z
+export const requiredCity = z
   .string()
   .min(1, 'City is required')
   .max(100)

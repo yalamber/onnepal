@@ -22,7 +22,7 @@ const places = {
 const event = (o: Partial<{ id: string; title: string; startDate: string; endDate: string | null; city: string | null; venue: string | null; status: string }>) => ({
   id: 'e1', title: 'Street festival', startDate: '2026-12-18', endDate: '2026-12-20', city: 'Pokhara', venue: 'Lakeside', status: 'upcoming', ...o,
 });
-const town = (name: string) => (name === 'Pokhara' ? { lat: 28.2096, lon: 83.9856 } : name === 'Kathmandu' ? { lat: 27.7172, lon: 85.324 } : null);
+const town = (name: string) => (name.trim().toLowerCase() === 'pokhara' ? { name: 'Pokhara', lat: 28.2096, lon: 83.9856 } : name === 'Kathmandu' ? { name: 'Kathmandu', lat: 27.7172, lon: 85.324 } : null);
 
 const build = (events = [event({})], days = 90) =>
   buildWhatsOn({ today: '2026-12-12', days, festivals, places, events, townCoords: town });
@@ -52,8 +52,23 @@ describe('buildWhatsOn', () => {
 
   it('puts an event at its town, and says the pin is the town', () => {
     const e = build().find((x) => x.id === 'e1')!;
-    expect(e).toMatchObject({ kind: 'event', href: '/events/e1', start: '2026-12-18', end: '2026-12-20' });
+    expect(e).toMatchObject({ kind: 'event', href: '/events/e1', start: '2026-12-18', end: '2026-12-20', city: 'Pokhara', venue: 'Lakeside' });
     expect(e.places).toEqual([{ name: 'Pokhara', lat: 28.2096, lon: 83.9856, pin: 'town' }]);
+  });
+
+  it('names the town the way we list it, however it was stored', () => {
+    const e = build([event({ city: ' pokhara ' })]).find((x) => x.kind === 'event')!;
+    expect(e.places[0].name).toBe('Pokhara');
+    expect(e.city).toBe('pokhara');
+  });
+
+  it('keeps an event abroad, or anywhere we cannot place, one more day: its evening is after Nepal’s midnight', () => {
+    const ids = build([
+      event({ id: 'dallas', city: 'Dallas', startDate: '2026-12-11', endDate: null }),
+      event({ id: 'dallas-old', city: 'Dallas', startDate: '2026-12-10', endDate: null }),
+      event({ id: 'pokhara-old', city: 'Pokhara', startDate: '2026-12-11', endDate: null }),
+    ]).filter((x) => x.kind === 'event').map((x) => x.id);
+    expect(ids).toEqual(['dallas']);
   });
 
   it('goes by the dates, not the status, to drop events that are over', () => {
@@ -97,6 +112,8 @@ describe('whenLabel', () => {
   it('gives the span of a longer one', () => {
     expect(whenLabel('2026-12-12', '2026-12-18', '2026-12-20')).toBe('18 to 20 Dec, in 6 days');
     expect(whenLabel('2026-12-12', '2026-12-30', '2027-01-02')).toBe('30 Dec to 2 Jan 2027, in 18 days');
+    expect(whenLabel('2026-12-12', '2026-12-13', '2026-12-15')).toBe('Tomorrow, 13 to 15 Dec');
+    expect(whenLabel('2026-12-30', '2026-12-31', '2027-01-01')).toBe('Tomorrow, 31 Dec to 1 Jan 2027');
   });
 
   it('says when it is on now and until when', () => {
@@ -126,6 +143,13 @@ describe('whatsOnToGeoJSON', () => {
   it('labels a pin with one thing by its name, and marks an event pin as a town', () => {
     const fc = whatsOnToGeoJSON(envelope(build()), now);
     expect(fc.features.find((f) => f.properties!.place === 'Pokhara')!.properties).toMatchObject({ count: 1, label: 'Street festival', kind: 'event', pin: 'town', now: 0 });
+  });
+
+  it('writes only Latin letters on the map: a title in Devanagari is labelled by its place', () => {
+    const fc = whatsOnToGeoJSON(envelope(build([event({ title: 'सडक महोत्सव' })])), now);
+    const pokhara = fc.features.find((f) => f.properties!.place === 'Pokhara')!;
+    expect(pokhara.properties!.label).toBe('Pokhara');
+    expect(JSON.parse(pokhara.properties!.items)[0].title).toBe('सडक महोत्सव');
   });
 
   it('leaves out what has ended since the list was made, and anything malformed', () => {
@@ -170,15 +194,34 @@ describe('FESTIVAL_PLACES', () => {
     expect(festivalPlaces('dashain')).toEqual([]);
     expect(festivalPlaces('toString')).toEqual([]);
   });
+
+  it('turns the layer on in a map link only when the festival is in it', async () => {
+    const { mapLinkFor } = await import('@/lib/festival-places');
+    const p = { lat: 27.702, lon: 85.3152 };
+    expect(mapLinkFor(p, true)).toBe('/map#map=15/27.70200/85.31520/0/0&b=streets&o=whatson');
+    expect(mapLinkFor(p, false)).toBe('/map#map=15/27.70200/85.31520/0/0&b=streets');
+  });
+
+  it('says whether a festival is within what the layer shows', async () => {
+    const { inWhatsOnWindow } = await import('@/lib/whats-on');
+    expect(inWhatsOnWindow('2026-12-12', '2026-12-30', '2026-12-30')).toBe(true);
+    expect(inWhatsOnWindow('2026-12-12', '2026-12-10', '2026-12-12')).toBe(true);
+    expect(inWhatsOnWindow('2026-12-12', '2027-03-12', '2027-03-12')).toBe(true);  // day 90
+    expect(inWhatsOnWindow('2026-12-12', '2027-03-13', '2027-03-13')).toBe(false);
+    expect(inWhatsOnWindow('2026-12-12', '2026-12-01', '2026-12-11')).toBe(false);
+  });
 });
 
 describe('nepalTownCoords', () => {
   it('finds a town by its name however it is typed', async () => {
     const { nepalTownCoords, cityCoords } = await import('@/lib/nepal-cities');
-    expect(nepalTownCoords('Pokhara')).toEqual(cityCoords('pokhara'));
-    expect(nepalTownCoords('  pokhara ')).toEqual(cityCoords('pokhara'));
-    expect(nepalTownCoords('NAMCHE BAZAAR')).toEqual(cityCoords('namche-bazaar'));
-    expect(nepalTownCoords('namche-bazaar')).toEqual(cityCoords('namche-bazaar'));
+    expect(nepalTownCoords('Pokhara')).toEqual({ name: 'Pokhara', ...cityCoords('pokhara') });
+    expect(nepalTownCoords('  pokhara ')).toEqual({ name: 'Pokhara', ...cityCoords('pokhara') });
+    expect(nepalTownCoords('NAMCHE BAZAAR')).toEqual({ name: 'Namche Bazaar', ...cityCoords('namche-bazaar') });
+    expect(nepalTownCoords('namche-bazaar')?.name).toBe('Namche Bazaar');
+    // A district is not a town: an event "in Mustang" may be in Jomsom, Muktinath or Lo Manthang.
+    for (const district of ['Mustang', 'Chitwan', 'Solukhumbu', 'Manang', 'Palpa', 'Kapilvastu', 'Dang', 'Bardiya']) expect(nepalTownCoords(district), district).toBeNull();
+    expect(nepalTownCoords('Gorkha')?.name).toBe('Gorkha'); // a district and its own town
     expect(nepalTownCoords('Doha')).toBeNull(); // abroad: not on the map of Nepal
     expect(nepalTownCoords('Atlantis')).toBeNull();
     expect(nepalTownCoords('')).toBeNull();
@@ -192,7 +235,7 @@ describe('festival places against our own town table', () => {
     Q7852888: ['kathmandu', 4], Q6122177: ['kathmandu', 4], Q380384: ['kathmandu', 6], Q889902: ['kathmandu', 8],
     Q18344056: ['lalitpur', 3], Q7144236: ['lalitpur', 3],
     Q4900869: ['bhaktapur', 3], Q1513892: ['bhaktapur', 3],
-    Q3161830: ['janakpur', 3], Q3426547: ['bharatpur', 12],
+    Q3161830: ['janakpur', 3], Q3426547: ['bharatpur', 12], Q9213: ['lumbini', 6],
   };
   const km = (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => {
     const rad = Math.PI / 180;
