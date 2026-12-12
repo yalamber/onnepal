@@ -255,7 +255,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
       <footer className="hp-foot">
         <p>
           Every figure links to its source. Free to reuse: <Link href="/data">datasets</Link>,{' '}
-          <a href="/llms.txt">API for developers</a>, <a href="/map-assets/CREDITS.txt">map credits</a>.
+          <a href="/llms.txt">API for developers</a>, <Link href="/data/sources">sources and licences</Link>.
         </p>
         <p>
           <Link href="/festivals">Festivals</Link> · <Link href="/embassies">Embassies</Link> ·{' '}

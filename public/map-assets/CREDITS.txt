@@ -6,8 +6,11 @@ Basemap
   https://www.openstreetmap.org/copyright
   Tiles and style: Protomaps basemaps, https://protomaps.com (BSD-3-Clause)
 
-Trekking routes, peaks, hospitals and clinics
+Trekking routes, peaks, hospitals, clinics and health posts, petrol pumps,
+banks and cash machines, pharmacies, police, bus parks and airports
   (c) OpenStreetMap contributors, ODbL 1.0, extracted via the Overpass API.
+  A few treks OpenStreetMap has no route for were traced by OnNepal along
+  its paths; they say so.
 
 Administrative boundaries and protected areas (provinces, districts, local
 levels; Nepal's official 2020 map)
@@ -28,6 +31,17 @@ Live layers
   Earthquakes: USGS Earthquake Hazards Program (public domain)
   Fire hotspots: NASA FIRMS (LANCE FIRMS, NASA ESDIS), NOAA-20 VIIRS
   Air quality and weather: Open-Meteo, CC BY 4.0, https://open-meteo.com
+  Large earthquakes since 1900: USGS; events before 1973 from the ISC-GEM
+    Earthquake Catalogue, International Seismological Centre and GEM
+    Foundation, https://doi.org/10.31905/d808b825, CC BY-SA 3.0
+  River flow: Open-Meteo flood service (CC BY 4.0). Contains modified
+    Copernicus Emergency Management Service information; neither the
+    European Commission nor ECMWF is responsible for any use made of it.
+  People per km2: UNFPA, Common Operational Dataset on Population Statistics
+    for Nepal, https://data.humdata.org/dataset/cod-ps-npl, CC BY 3.0 IGO.
+    A projection, with areas measured from the map's own district shapes.
+
+Every source and licence the site uses: https://onnepal.com/data/sources
 
 Fonts
   Noto Sans, Noto Sans Devanagari: SIL Open Font License 1.1 (see fonts/OFL.txt)
