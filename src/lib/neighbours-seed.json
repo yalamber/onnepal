@@ -1,0 +1,348 @@
+{
+ "fetchedAt": 1797064954000,
+ "lastUpdated": "2026-11-11",
+ "rows": [
+  {
+   "iso3": "NPL",
+   "name": "Nepal",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 29618118,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 1535.87781246307,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 4.43073194983359,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 32.3122082502615,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 70.636,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 25.1,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 97.9,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 46.32189941,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "IND",
+   "name": "India",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 1463865525,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 2702.47987141553,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 7.56666179284244,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 3.80963193396421,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 72.235,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 26.6,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 99.9,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 70,
+     "year": 2025
+    }
+   }
+  },
+  {
+   "iso3": "CHN",
+   "name": "China",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 1406585000,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 13861.970224368,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 4.95994886240992,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 0.153874750038044,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 78.017,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 5.7,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 100,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 91.6,
+     "year": 2025
+    }
+   }
+  },
+  {
+   "iso3": "AFG",
+   "name": "Afghanistan",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 43844111,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 416.871146273728,
+     "year": 2024
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 1.87319280045979,
+     "year": 2024
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 3.95329685319887,
+     "year": 2020
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 66.289,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 53,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 87.8,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 16.09499931,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "BGD",
+   "name": "Bangladesh",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 175686899,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 2597.34352335275,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 3.48990671836833,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 7.42441824923219,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 74.93,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 30.5,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 99.5,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 53.42171316,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "BTN",
+   "name": "Bhutan",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 796682,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 4492.78400306618,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 8.00502716233098,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 3.27508748747941,
+     "year": 2024
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 73.262,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 17.2,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 100,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 91.27739716,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "MDV",
+   "name": "Maldives",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 529676,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 14614.7208116541,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 6.31092335003081,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 0.0766680119639669,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 81.285,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 5.4,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 100,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 85.23999786,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "PAK",
+   "name": "Pakistan",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 255219554,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 1595.90912252837,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 3.69842668749033,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 9.93795311287398,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 67.799,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 56,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 95.7,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 57.253,
+     "year": 2024
+    }
+   }
+  },
+  {
+   "iso3": "LKA",
+   "name": "Sri Lanka",
+   "cells": {
+    "SP.POP.TOTL": {
+     "value": 21756000,
+     "year": 2025
+    },
+    "NY.GDP.PCAP.CD": {
+     "value": 5002.07904353724,
+     "year": 2025
+    },
+    "NY.GDP.MKTP.KD.ZG": {
+     "value": 4.9534339114043,
+     "year": 2025
+    },
+    "BX.TRF.PWKR.DT.GD.ZS": {
+     "value": 7.63208359426157,
+     "year": 2025
+    },
+    "SP.DYN.LE00.IN": {
+     "value": 77.672,
+     "year": 2024
+    },
+    "SH.DYN.MORT": {
+     "value": 5.9,
+     "year": 2024
+    },
+    "EG.ELC.ACCS.ZS": {
+     "value": 100,
+     "year": 2024
+    },
+    "IT.NET.USER.ZS": {
+     "value": 54.59,
+     "year": 2024
+    }
+   }
+  }
+ ]
+}
