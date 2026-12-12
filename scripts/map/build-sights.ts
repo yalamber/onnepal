@@ -31,7 +31,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { pointInNepal } from '../../src/lib/open-data-extra';
 import { NEPAL_CITIES, nepalTownCoords } from '../../src/lib/nepal-cities';
-import { KINDS, type Sight, type SightKind } from '../../src/lib/sights/rules';
+import { KINDS, KIND_LABEL, type Sight, type SightKind } from '../../src/lib/sights/rules';
+import { normalizeName } from '../../src/lib/map/search';
 
 const UA = 'OnNepalBot/1.0 (+https://onnepal.com)';
 const OUT = new URL('../../src/lib/sights/index.json', import.meta.url);
@@ -69,22 +70,41 @@ const VALLEY_ZONES: Record<string, SightKind> = {
 
 interface Curation {
   include: Record<string, { kind: SightKind; why: string }>;
-  fix: Record<string, { lat?: number; lon?: number; name?: string; kind?: SightKind; why: string }>;
+  /**
+   * `alt`: names to add to what search finds it by. `dropAlt`: names Wikidata gives that are not names
+   * of this place. `ne`: its Nepali name, or null where Wikidata's is wrong and we have no better.
+   */
+  fix: Record<string, { lat?: number; lon?: number; name?: string; kind?: SightKind; alt?: string[]; dropAlt?: string[]; ne?: string | null; why: string }>;
   drop: Record<string, string>;
 }
 const curation = JSON.parse(readFileSync(CURATION, 'utf8')) as Curation;
 
+/** Wikidata's query service has bad minutes: a 5xx or 429 is tried again, three times in all. */
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(90_000) });
-  if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
-  return (await res.json()) as T;
+  let last = '';
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(90_000) });
+      if (res.ok) return (await res.json()) as T; // a cut-off body throws here and is tried again
+      last = `${new URL(url).host} answered ${res.status}`;
+      if (res.status < 500 && res.status !== 429) break;
+    } catch (err) {
+      last = `${new URL(url).host}: ${err instanceof Error ? err.message : String(err)}`;
+    }
+    if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 10_000));
+  }
+  throw new Error(last);
 }
 
 type Row = {
   item: { value: string }; lat: { value: string }; lon: { value: string }; prec?: { value: string };
   kind?: { value: string }; article: { value: string }; whs?: { value: string };
 };
+type NameRow = { item: { value: string }; en?: { value: string }; ne?: { value: string }; alt?: { value: string }; altNe?: { value: string } };
 const qid = (uri: string) => uri.split('/').pop()!;
+
+/** Words that say what a place is, not which: never a name to find one place by. */
+const GENERIC = new Set([...Object.values(KIND_LABEL), 'Hindu temple', 'Shiva Temple', 'Binayak', 'Mandir', 'Pokhari', 'Tal', 'Taal', 'Gumba', 'Gompa', 'Durbar', 'Park', 'Falls'].map(normalizeName));
 
 function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
   const rad = Math.PI / 180;
@@ -166,6 +186,29 @@ async function main() {
 
   const articlePoint = await wikipediaPoints([...found.values()].map((e) => e.wiki));
 
+  // Other names for search ("Boudhanath" for the article "Boudha Stupa"), and the Nepali name.
+  const names = new Map<string, { ne?: string; label?: string; alt: Set<string>; altNe: Set<string> }>();
+  const idList = [...found.keys()];
+  for (let i = 0; i < idList.length; i += 100) {
+    const values = idList.slice(i, i + 100).map((id) => `wd:${id}`).join(' ');
+    const { results: nr } = await getJson<{ results: { bindings: NameRow[] } }>(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(`
+      SELECT ?item ?en ?ne ?alt ?altNe WHERE {
+        VALUES ?item { ${values} }
+        { OPTIONAL { ?item rdfs:label ?en. FILTER(LANG(?en) = "en") } OPTIONAL { ?item rdfs:label ?ne. FILTER(LANG(?ne) = "ne") } }
+        UNION { ?item skos:altLabel ?alt. FILTER(LANG(?alt) = "en") }
+        UNION { ?item skos:altLabel ?altNe. FILTER(LANG(?altNe) = "ne") }
+      }`)}`);
+    for (const r of nr.bindings) {
+      const id = qid(r.item.value);
+      const n = names.get(id) ?? { alt: new Set<string>(), altNe: new Set<string>() };
+      if (r.ne?.value) n.ne = r.ne.value.trim();
+      if (r.en?.value) n.label = r.en.value.trim();
+      if (r.alt?.value) n.alt.add(r.alt.value.trim());
+      if (r.altNe?.value) n.altNe.add(r.altNe.value.trim());
+      names.set(id, n);
+    }
+  }
+
   const sights: Sight[] = [];
   const dropped: string[] = [];
   const ids = [...found.keys()].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
@@ -199,12 +242,39 @@ async function main() {
     if (!pointInNepal(at.lon, at.lat)) { dropped.push(`${id} ${name0}: ${at.lat}, ${at.lon} is outside Nepal's outline`); continue; }
 
     const town = kind === 'park' || kind === 'heritage' ? null : nearestTown(at, fix?.name ?? name0);
+    const name = fix?.name ?? name0;
+    const known = names.get(id);
+    // Other names, for search. Wikidata's label first (it is the one most typed), then its aliases
+    // in a fixed order, then ours. Kept only if it adds something: not the name again in other
+    // case or accents, not a bare kind word ("Temple"), Latin letters only, a handful at most.
+    const dropAlt = new Set((fix?.dropAlt ?? []).map(normalizeName));
+    const seen = new Set([normalizeName(name)]);
+    const alt: string[] = [];
+    for (const a of [known?.label, ...[...(known?.alt ?? [])].sort((x, y) => x.localeCompare(y, 'en')), ...(fix?.alt ?? [])]) {
+      if (!a) continue;
+      const key = normalizeName(a);
+      if (a.length < 3 || a.length > 60 || seen.has(key) || dropAlt.has(key) || GENERIC.has(key) || !/^[\u0020-\u024F]+$/.test(a)) continue;
+      seen.add(key);
+      alt.push(a);
+    }
+    const hand = new Set((fix?.alt ?? []).map(normalizeName));
+    // At most six from Wikidata; ours are always kept.
+    const altKept = [...alt.filter((a) => !hand.has(normalizeName(a))).slice(0, 6), ...alt.filter((a) => hand.has(normalizeName(a)))];
+
+    // The Nepali name: Wikidata's label without an article-title disambiguator ("…, काठमाडौं", "… (दाङ)"),
+    // unless we have said otherwise. Other Nepali names and spellings are kept for search.
+    const neRaw = fix && 'ne' in fix ? fix.ne : known?.ne;
+    const ne = neRaw && /[\u0900-\u097F]/.test(neRaw) ? neRaw.replace(/\s*\(.*\)\s*$/, '').replace(/,\s*[^,]+$/, '').trim() : undefined;
+    const altNe = [...(known?.altNe ?? [])].filter((a) => /[\u0900-\u097F]/.test(a) && a.length <= 60 && a !== ne && !dropAlt.has(normalizeName(a))).sort((x, y) => x.localeCompare(y, 'ne')).slice(0, 4);
     sights.push({
       id,
-      name: fix?.name ?? name0,
+      name,
       kind,
       lat: Math.round(at.lat * 1e5) / 1e5, lon: Math.round(at.lon * 1e5) / 1e5,
       wiki: e.wiki,
+      ...(ne ? { ne } : {}),
+      ...(altKept.length ? { alt: altKept } : {}),
+      ...(altNe.length ? { altNe } : {}),
       ...(site ? { heritage: 'site' as const } : zone ? { heritage: 'zone' as const } : {}),
       ...(site && !site.pin ? { noPin: true } : {}),
       ...(at.rough ? { rough: true } : {}),
@@ -221,6 +291,11 @@ async function main() {
   const added = sights.filter((s) => !was.has(s.id));
   const removed = before.filter((s) => !now.has(s.id));
   const moved = sights.filter((s) => was.has(s.id) && km(s, was.get(s.id)!) > 0.2);
+  // Names are edited on Wikidata too: show what changed, so a bad one is seen before it is committed.
+  const renamed = sights.filter((s) => {
+    const o = was.get(s.id);
+    return o && (o.ne !== s.ne || JSON.stringify(o.alt ?? []) !== JSON.stringify(s.alt ?? []) || JSON.stringify(o.altNe ?? []) !== JSON.stringify(s.altNe ?? []));
+  });
 
   writeFileSync(OUT, `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), sights }, null, 1)}\n`);
   const count: Record<string, number> = {};
@@ -230,6 +305,7 @@ async function main() {
   if (added.length) console.log(`\nNew since the last build (${added.length}):\n  ${added.map((s) => `${s.id} ${s.name} [${s.kind}] ${s.lat},${s.lon}`).join('\n  ')}`);
   if (removed.length) console.log(`\nGone since the last build (${removed.length}):\n  ${removed.map((s) => `${s.id} ${s.name}`).join('\n  ')}`);
   if (moved.length) console.log(`\nMoved more than 200 m (${moved.length}):\n  ${moved.map((s) => `${s.id} ${s.name}: ${km(s, was.get(s.id)!).toFixed(1)} km`).join('\n  ')}`);
+  if (renamed.length) console.log(`\nNames changed (${renamed.length}):\n  ${renamed.map((s) => `${s.id} ${s.name}: ${s.ne ?? '-'} | ${(s.alt ?? []).join('; ') || '-'} | ${(s.altNe ?? []).join('; ') || '-'}`).join('\n  ')}`);
   if (dropped.length) console.log(`\nLeft out (${dropped.length}):\n  ${dropped.join('\n  ')}`);
 }
 

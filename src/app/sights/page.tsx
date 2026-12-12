@@ -114,6 +114,7 @@ export default function SightsPage() {
               {g.sights.map((s) => (
                 <li key={s.id} id={s.id}>
                   <Named s={s} />
+                  {s.ne && <>{' '}<span className="t-deva text-[var(--ink-500)]" lang="ne">{s.ne}</span></>}
                   <span className="sg-what">
                     {kindLine(s)}{nearLine(s) ? `, ${nearLine(s)}` : ''}{s.rough ? ' (position approximate)' : ''}
                     {' · '}<Article s={s} />

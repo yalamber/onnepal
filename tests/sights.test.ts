@@ -40,6 +40,16 @@ describe('the sights file', () => {
     expect(SIGHTS.filter((s) => s.noPin).map((s) => s.name)).toEqual(['Kathmandu Valley']);
   });
 
+  it('carries Nepali names in Devanagari and a few other names, never the name itself again', () => {
+    expect(SIGHTS.filter((s) => s.ne).length).toBeGreaterThan(100);
+    for (const s of SIGHTS) {
+      if (s.ne) expect(s.ne, s.name).toMatch(/[\u0900-\u097F]/);
+      for (const a of s.alt ?? []) expect(a.toLowerCase(), s.name).not.toBe(s.name.toLowerCase());
+      expect((s.alt ?? []).length, s.name).toBeLessThanOrEqual(6);
+    }
+    expect(SIGHTS.find((s) => s.name === 'Boudha Stupa')!.alt).toContain('Boudhanath');
+  });
+
   it('has the places anyone would look for, where they are', () => {
     const at = (name: string) => SIGHTS.find((s) => s.name === name)!;
     expect(at('Phewa Lake')).toMatchObject({ kind: 'lake', near: 'Pokhara' });
@@ -143,7 +153,7 @@ describe('sightsToGeoJSON', () => {
   it('makes a pin for each place that has one, with what the card needs', () => {
     const fc = sightsToGeoJSON({ sights: list });
     expect(fc.features.map((f) => f.properties!.name)).toEqual(['A temple', 'A stupa', 'A cave']);
-    expect(fc.features[0]).toMatchObject({ geometry: { type: 'Point', coordinates: [85.3, 27.7] }, properties: { id: 'Q1', group: 'sacred', what: 'Temple', near: 'in Kathmandu', wiki: 'A_temple', heritage: 0, rough: 0 } });
+    expect(fc.features[0]).toMatchObject({ geometry: { type: 'Point', coordinates: [85.3, 27.7] }, properties: { id: 'Q1', ne: '', group: 'sacred', what: 'Temple', near: 'in Kathmandu', wiki: 'A_temple', heritage: 0, rough: 0 } });
     expect(fc.features[1].properties).toMatchObject({ heritage: 1, what: 'Stupa, part of the Kathmandu Valley World Heritage site' });
     expect(fc.features[2].properties).toMatchObject({ group: 'wild', rough: 1 });
   });

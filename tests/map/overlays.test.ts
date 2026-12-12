@@ -252,6 +252,11 @@ describe('sights', () => {
     });
   });
 
+  test('shows the Nepali name where there is one', () => {
+    expect(sights.popup({ name: 'Phewa Lake', ne: 'फेवा ताल', what: 'Lake or pond', near: '', wiki: 'Phewa_Lake' }).subtitle).toBe('फेवा ताल');
+    expect(sights.popup({ name: 'Phewa Lake', ne: '', what: 'Lake or pond', near: '', wiki: 'Phewa_Lake' }).subtitle).toBeUndefined();
+  });
+
   test('says when the position is only approximate, and copes with a bare pin', () => {
     expect(sights.popup({ name: 'Mustang Caves', what: 'Cave', near: '', wiki: 'Mustang_Caves', rough: 1 }).rows).toEqual([['What', 'Cave'], ['Position', 'Approximate: given only to about a kilometre']]);
     expect(sights.popup({})).toEqual({ title: 'A place to see', rows: [] });

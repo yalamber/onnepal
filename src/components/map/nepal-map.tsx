@@ -526,6 +526,8 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           onTracksChange={onTracksChange}
           notify={notify}
           openSavedId={openSavedId}
+          onShowOverlay={(key) => setOverlays((cur) => (cur.includes(key) ? cur : [...cur, key]))}
+          onSearchCard={() => { popupRef.current?.remove(); popupRef.current = null; }}
           onLocated={(at) => {
             // Only where the card has something to say and can be seen: in Nepal, still in view, and not over a drawing.
             const map = mapRef.current;

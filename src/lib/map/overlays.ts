@@ -491,6 +491,8 @@ export const OVERLAYS: OverlayDef[] = [
       const wiki = str(p.wiki);
       return {
         title: str(p.name) ?? 'A place to see',
+        // The map draws Latin names only; the Nepali one is shown here.
+        ...(str(p.ne) ? { subtitle: String(p.ne) } : {}),
         rows,
         ...(wiki ? { link: { href: wikipediaUrl(wiki), label: 'Wikipedia' } } : {}),
       };

@@ -1,7 +1,7 @@
 /**
  * Places to see in Nepal: the committed list (written by
  * scripts/map/build-sights.ts from Wikidata, CC0) and what the page makes of
- * it. About 25 KB: fine for a page or the JSON route, but the map imports
+ * it. About 45 KB with the names: fine for a page or the JSON route, but the map imports
  * only ./rules and fetches the list.
  */
 import data from './index.json';
