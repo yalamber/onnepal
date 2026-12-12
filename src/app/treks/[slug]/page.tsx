@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { districtSlug } from '@/lib/districts/rules';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProfileChart } from '@/components/treks/profile-chart';
@@ -103,7 +104,19 @@ export default async function TrekPage({ params }: Props) {
                 </dd>
               </>
             )}
-            {trek.districts.length > 0 && (<><dt>{trek.districts.length === 1 ? 'District' : 'Districts'}</dt><dd>{listNames(trek.districts)}</dd></>)}
+            {trek.districts.length > 0 && (
+              <>
+                <dt>{trek.districts.length === 1 ? 'District' : 'Districts'}</dt>
+                <dd>
+                  {trek.districts.map((name, i) => (
+                    <span key={name}>
+                      {i > 0 ? (i === trek.districts.length - 1 ? ' and ' : ', ') : ''}
+                      <Link href={`/district/${districtSlug(name)}`} className="underline underline-offset-4 decoration-[var(--ink-300)]">{name}</Link>
+                    </span>
+                  ))}
+                </dd>
+              </>
+            )}
             {trek.protectedAreas.length > 0 && (<><dt>Passes through</dt><dd>{listNames(trek.protectedAreas)}</dd></>)}
             {ends && (
               <>

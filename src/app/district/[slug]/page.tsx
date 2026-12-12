@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ALSO_WRITTEN, DISTRICTS, DISTRICTS_BUILT, canonicalDistrictSlug, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
+import { EMERGENCY, HOSPITALS_NOTE, hospitalLabel, hospitalMapHref, hospitalsIn } from '@/lib/hospitals';
 import { DistrictMap } from '@/components/district/district-map';
 import '@/components/map/map.css';
 import '../../city/city.css';
@@ -35,6 +36,7 @@ export default async function DistrictPage({ params }: Props) {
   const people = districtPopulation(d.name);
   const treks = districtTreks(d.name);
   const towns = districtTowns(d.name);
+  const hospitals = hospitalsIn(d.name);
   const neighbours = DISTRICTS.filter((o) => o.province === d.province && o.slug !== d.slug);
   const builtOn = new Date(`${DISTRICTS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const m = d.mapped;
@@ -52,7 +54,7 @@ export default async function DistrictPage({ params }: Props) {
   return (
     <main>
       <div className="page-hero">
-        <div className="t-eyebrow"><span className="dot" /> District · {d.province} Province</div>
+        <div className="t-eyebrow"><span className="dot" /> District · <Link href={`/province/${d.province.toLowerCase()}`} className="underline underline-offset-4">{d.province} Province</Link></div>
         <h1 className="page-hero-title">{d.name} <em>district.</em></h1>
         <p className="page-hero-sub">
           {other ? `Also written ${other.join(' or ')}. ` : ''}{localLevelSummary(d.localLevels).replace(/^./, (c) => c.toUpperCase())}
@@ -106,6 +108,22 @@ export default async function DistrictPage({ params }: Props) {
           </section>
         </div>
 
+        {hospitals.length > 0 && (
+          <section className="city-section" aria-labelledby="district-hospitals-h">
+            <h2 id="district-hospitals-h">Hospitals mapped in {d.name}</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-1.5 text-[15px] leading-6">
+              {hospitals.map((h) => (
+                <li key={`${h.name}-${h.lat}-${h.lon}`}>
+                  <Link href={hospitalMapHref(h)} className="text-[var(--ink-900)] underline underline-offset-4 decoration-[var(--ink-300)] hover:decoration-[var(--ink-900)]">{hospitalLabel(h)}</Link>
+                </li>
+              ))}
+            </ul>
+            <p className="city-note">
+              {HOSPITALS_NOTE} In an emergency: {EMERGENCY.map(([what, number]) => `${what.toLowerCase()} ${number}`).join(', ')}. <Link href="/data/hospitals">Hospitals in every district</Link>
+            </p>
+          </section>
+        )}
+
         <section className="city-section" aria-labelledby="district-levels-h">
           <h2 id="district-levels-h">The {d.localLevels.length} local levels</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
@@ -146,7 +164,7 @@ export default async function DistrictPage({ params }: Props) {
             {towns.length > 0 && (
               <p className="city-links"><span className="text-[var(--ink-500)]">Towns in {d.name}:</span> {towns.map((t) => <Link key={t.slug} href={`/city/${t.slug}`}>{t.name}</Link>)}</p>
             )}
-            <p className="city-links"><span className="text-[var(--ink-500)]">Also in {d.province}:</span> {neighbours.map((o) => <Link key={o.slug} href={`/district/${o.slug}`}>{o.name}</Link>)}</p>
+            <p className="city-links"><span className="text-[var(--ink-500)]">Also in <Link href={`/province/${d.province.toLowerCase()}`}>{d.province} Province</Link>:</span> {neighbours.map((o) => <Link key={o.slug} href={`/district/${o.slug}`}>{o.name}</Link>)}</p>
             <p className="city-links"><Link href="/districts">All 77 districts</Link></p>
           </section>
         )}

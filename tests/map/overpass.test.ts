@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, overpassEssentialsToGeoJSON, parseEle, latinLabel } from '@/lib/map/overpass';
+import { overpassRoutesToGeoJSON, overpassPointsToGeoJSON, overpassEssentialsToGeoJSON, healthType, parseEle, latinLabel } from '@/lib/map/overpass';
 
 describe('overpassRoutesToGeoJSON', () => {
   const json = {
@@ -61,6 +61,47 @@ describe('overpassPointsToGeoJSON', () => {
     expect(fc.features[1].properties).toMatchObject({ name: 'Hill', ele: null });
   });
 
+  test('health: a hospital is one that is tagged as a hospital and named as one', () => {
+    const t = (tags: Record<string, string>) => healthType(tags);
+    expect(t({ amenity: 'hospital', name: 'Bir Hospital' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'वीर अस्पताल' })).toBe('hospital');
+    expect(t({ healthcare: 'hospital', name: 'Manipal Teaching Hospital' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'National Trauma Center' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'Nepalgunj Medical College' })).toBe('hospital');
+    // Romanised Nepali, and the big institutions that are hospitals without the word.
+    expect(t({ amenity: 'hospital', name: 'Nepal Aankha Aspatal' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'chisapani aaspatal' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'BP Koirala Institute of Health Science' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'Karnali Academy of Health Sciences' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'Shahid Gangalal National Heart Centre' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'Tilganga Institute of Opthalmology' })).toBe('hospital');
+    expect(t({ amenity: 'hospital', name: 'Manipal College of Medical Sciences' })).toBe('hospital');
+    // An institute of something else is not one.
+    expect(t({ amenity: 'hospital', name: 'school of science' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'Samir Optical Centre' })).toBe('clinic');
+    // Tagged as hospitals in OpenStreetMap, but by their own names they are not.
+    expect(t({ amenity: 'hospital', name: 'Sahare Health Post' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'Ward 1 Deutichour Sub-Health post' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'JanaSewa Medical Hall' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'Hospital Road Clinic' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'साहारे स्वास्थ्य चौकी' })).toBe('clinic');
+    expect(t({ amenity: 'hospital', name: 'Haridwar Urban Health Center' })).toBe('clinic');
+    expect(t({ amenity: 'hospital' })).toBe('clinic'); // no name: nothing says it is a hospital
+    // And a clinic that calls itself a hospital stays what it is tagged.
+    expect(t({ amenity: 'clinic', name: 'City Hospital' })).toBe('clinic');
+  });
+  test('health: a place mapped twice under one name is kept once', () => {
+    const fc = overpassPointsToGeoJSON({
+      elements: [
+        { type: 'node', id: 1, lat: 28.9951, lon: 82.8192, tags: { name: 'Dolpa District Hospital', amenity: 'hospital' } },
+        { type: 'way', id: 2, center: { lat: 28.9953, lon: 82.8195 }, tags: { name: 'Dolpa  District hospital', amenity: 'hospital' } },
+        { type: 'node', id: 3, lat: 27.7, lon: 85.3, tags: { name: 'Dolpa District Hospital', amenity: 'hospital' } }, // the same name far away is another place
+        { type: 'node', id: 4, lat: 28.9951, lon: 82.8192, tags: { amenity: 'clinic' } },
+        { type: 'node', id: 5, lat: 28.9951, lon: 82.8192, tags: { amenity: 'clinic' } }, // unnamed ones cannot be told apart: both kept
+      ],
+    }, 'health');
+    expect(fc.features.map((f) => [f.properties?.name, f.properties?.type])).toEqual([['Dolpa District Hospital', 'hospital'], ['Dolpa District Hospital', 'hospital'], [null, 'clinic'], [null, 'clinic']]);
+  });
   test('health: type from amenity, falling back to healthcare', () => {
     const fc = overpassPointsToGeoJSON({
       elements: [

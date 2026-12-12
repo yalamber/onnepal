@@ -443,7 +443,7 @@ export const OVERLAYS: OverlayDef[] = [
   },
   {
     key: 'health', label: 'Hospitals & clinics', group: 'Outdoors', color: '#be123c', icon: 'onn-hospital',
-    legend: '4,500+ facilities from OpenStreetMap. Not a complete register',
+    legend: '800+ hospitals and 3,700 clinics and health posts from OpenStreetMap. A hospital here is one tagged as a hospital and named as one. Not a complete register',
     layers: [
       {
         // From afar there are too many for icons: dots, then icons from zoom 10.
@@ -472,7 +472,8 @@ export const OVERLAYS: OverlayDef[] = [
     popup: (p) => ({
       title: str(p.name) ?? 'Health facility',
       ...(str(p.name_ne) ? { subtitle: String(p.name_ne) } : {}),
-      rows: str(p.type) ? [['Type', cap(String(p.type))]] : [],
+      // "Clinic" covers health posts and health centres too (`healthType`).
+      rows: str(p.type) ? [['Type', p.type === 'hospital' ? 'Hospital' : 'Clinic or health post']] : [],
     }),
   },
   ...ESSENTIALS,

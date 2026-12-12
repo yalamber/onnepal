@@ -10,18 +10,21 @@ interface SearchResult {
   id: string;
   title: string;
   description: string | null;
-  type: 'voice' | 'event' | 'place';
+  type: string;
   imageUrl: string | null;
   href: string;
 }
 
 interface SearchResults {
+  pages?: SearchResult[];
   voices: SearchResult[];
   events: SearchResult[];
   places: SearchResult[];
 }
 
-const SECTION_CONFIG = [
+const SECTION_CONFIG: Array<{ key: 'pages' | 'voices' | 'events' | 'places'; label: string; seeAllHref?: string }> = [
+  // The site's own pages first: a district, a dataset or a trek is most often what was meant.
+  { key: 'pages', label: 'On OnNepal' },
   { key: 'voices' as const, label: 'Guides and voices', seeAllHref: '/voices' },
   { key: 'events' as const, label: 'Events', seeAllHref: '/events' },
   { key: 'places' as const, label: 'Places', seeAllHref: '/places' },
@@ -31,6 +34,14 @@ const TYPE_BADGES: Record<string, string> = {
   voice: 'Guide',
   event: 'Event',
   place: 'Place',
+  dataset: 'Data',
+  page: 'Page',
+  province: 'Province',
+  district: 'District',
+  city: 'Town',
+  trek: 'Trek',
+  festival: 'Festival',
+  hospital: 'Hospital',
 };
 
 export default function SearchClient({ initialQuery, initialLocation, initialResults }: { initialQuery?: string; initialLocation?: string; initialResults?: SearchResults }) {
@@ -72,7 +83,7 @@ export default function SearchClient({ initialQuery, initialLocation, initialRes
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current); };
   }, [query, location]);
 
-  const hasResults = results && SECTION_CONFIG.some((s) => results[s.key].length > 0);
+  const hasResults = results && SECTION_CONFIG.some((s) => (results[s.key] ?? []).length > 0);
 
   return (
     <div className="min-h-screen">
@@ -85,7 +96,8 @@ export default function SearchClient({ initialQuery, initialLocation, initialRes
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search guides, events and places…"
+              placeholder="Search districts, towns, treks, data, hospitals, guides…"
+              aria-label="Search OnNepal"
               className="h-12 w-full rounded-[var(--r-pill)] border border-[var(--ink-200)] bg-[var(--paper)] pl-12 pr-4 text-base text-[var(--ink-900)] placeholder:text-[var(--ink-400)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20"
             />
           </div>
@@ -113,16 +125,18 @@ export default function SearchClient({ initialQuery, initialLocation, initialRes
         {!loading && hasResults && results && (
           <div className="space-y-8">
             {SECTION_CONFIG.map((section) => {
-              const items = results[section.key];
+              const items = results[section.key] ?? [];
               if (items.length === 0) return null;
-              const seeAllHref = `${section.seeAllHref}?search=${encodeURIComponent(query)}`;
+              const seeAllHref = section.seeAllHref ? `${section.seeAllHref}?search=${encodeURIComponent(query)}` : null;
               return (
                 <div key={section.key}>
                   <div className="flex items-center justify-between mb-3">
                     <h2 className="text-sm font-semibold text-gray-950">{section.label}</h2>
-                    <Link href={seeAllHref} className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-950 transition-colors">
-                      See all <ArrowRight className="h-3 w-3" />
-                    </Link>
+                    {seeAllHref && (
+                      <Link href={seeAllHref} className="flex items-center gap-1 text-xs text-gray-400 hover:text-gray-950 transition-colors">
+                        See all <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    )}
                   </div>
                   <div className="space-y-1">
                     {items.map((item) => (

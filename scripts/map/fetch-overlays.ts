@@ -7,8 +7,8 @@
  *
  * Sources: Open Knowledge Nepal local boundaries (MIT) and OpenStreetMap via
  * Overpass (ODbL). Run: npx --yes tsx scripts/map/fetch-overlays.ts
- * With `--only=essentials` it fetches just the essentials layer and leaves
- * the other files (and the search index) as they are.
+ * With `--only=essentials` or `--only=health` it fetches just that layer and
+ * leaves the other files (and the search index) as they are.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { feature, merge } from 'topojson-client';
@@ -261,11 +261,7 @@ async function main() {
   }
   write('peaks.geojson', peaks);
 
-  console.log('health facilities…');
-  const health = overpassPointsToGeoJSON(
-    await overpass(`[out:json][timeout:240];${AREA}nwr["amenity"~"^(hospital|clinic)$"](area.np);out center tags;`),
-    'health',
-  );
+  const health = await fetchHealth();
   write('health.geojson', health);
 
   const essentials = await fetchEssentials();
@@ -280,6 +276,15 @@ async function main() {
   write('places.json', places, PUBLIC);
   console.log(`  ${treks.features.length} treks, ${peaks.features.length} peaks, ${health.features.length} health facilities, ${essentials.features.length} essentials`);
   console.log(`places index: ${places.length} entries`);
+}
+
+/** Hospitals, clinics and health posts. What counts as a hospital is `healthType`'s to say. */
+async function fetchHealth() {
+  console.log('health facilities…');
+  return overpassPointsToGeoJSON(
+    await overpass(`[out:json][timeout:240];${AREA}nwr["amenity"~"^(hospital|clinic)$"](area.np);out center tags;`),
+    'health',
+  );
 }
 
 /** Petrol pumps, banks and cash machines, pharmacies, police, bus parks and airports. */
@@ -297,4 +302,13 @@ async function onlyEssentials() {
   console.log(`  ${essentials.features.length} essentials`);
 }
 
-(process.argv.includes('--only=essentials') ? onlyEssentials() : main()).catch((e) => { console.error(e); process.exit(1); });
+async function onlyHealth() {
+  mkdirSync(OUT, { recursive: true });
+  const health = await fetchHealth();
+  writeFileSync(new URL('health.geojson', OUT), JSON.stringify(health));
+  const hospitals = health.features.filter((f) => f.properties?.type === 'hospital').length;
+  console.log(`  ${health.features.length} health facilities, ${hospitals} of them hospitals by name`);
+}
+
+const only = process.argv.includes('--only=essentials') ? onlyEssentials() : process.argv.includes('--only=health') ? onlyHealth() : main();
+only.catch((e) => { console.error(e); process.exit(1); });

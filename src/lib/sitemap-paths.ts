@@ -2,7 +2,7 @@ import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, monthPath } from './calendar/bs';
 import { FESTIVALS } from './festivals';
 import { ALL_CITIES } from './nepal-cities';
 import { TREKS } from './treks';
-import { DISTRICTS } from './districts';
+import { DISTRICTS, PROVINCE_LIST } from './districts';
 
 export interface SitemapPath {
   path: string;
@@ -10,7 +10,7 @@ export interface SitemapPath {
   priority: number;
 }
 
-const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'rivers', 'economy', 'society', 'population'];
+const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'rivers', 'economy', 'society', 'population', 'hospitals'];
 
 /**
  * Every public page whose address is known without the database: the
@@ -24,7 +24,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/map', changeFrequency: 'weekly', priority: 0.9 },
     ...DATASETS.map((slug) => ({
       path: `/data/${slug}`,
-      changeFrequency: (slug === 'economy' || slug === 'society' || slug === 'population' ? 'monthly' : 'daily') as 'monthly' | 'daily',
+      changeFrequency: (slug === 'economy' || slug === 'society' || slug === 'population' || slug === 'hospitals' ? 'monthly' : 'daily') as 'monthly' | 'daily',
       priority: 0.9,
     })),
     ...['news', 'festivals', 'voices', 'diaspora', 'embassies', 'cities', 'districts'].map((section) => ({
@@ -45,5 +45,6 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     ...DISTRICTS.map((d) => ({ path: `/district/${d.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...PROVINCE_LIST.map((p) => ({ path: `/province/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   ];
 }

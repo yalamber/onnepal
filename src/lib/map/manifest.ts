@@ -6,12 +6,12 @@
  */
 export const MAP_TILES = {
   basemap: 'nepal-basemap-20261209-b',
-  overlays: 'nepal-overlays-20261209-1834',
+  overlays: 'nepal-overlays-20261212-0633',
   /** Petrol pumps, banks, pharmacies, police, bus parks and airports: read only while one of those layers is on. */
   essentials: 'nepal-essentials-20261211-2122',
   /** Search index, fonts and sprites are static files under this path (public/map-assets). */
   assets: '/map-assets',
-  built: '2026-12-09',
+  built: '2026-12-12',
   /**
    * The bucket's public address. On the live site the browser reads the
    * archives from here by HTTP range request, so tiles never touch the Worker
