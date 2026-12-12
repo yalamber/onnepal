@@ -3,9 +3,10 @@
  * road it was measured along.
  *
  *   npx --yes tsx scripts/map/build-distances.ts
+ *   npx --yes tsx scripts/map/build-distances.ts --via-only   (no requests: works the "on the way" lists out again from the files already written)
  *
  * Worked out by the OSRM routing engine (its public demo server) from roads mapped in
- * OpenStreetMap (ODbL): one route request a second, about 330 pairs. Writes
+ * OpenStreetMap (ODbL): one route request a second, about 310 pairs. Writes
  * src/lib/distances/index.json and public/map-assets/roads/<a>--<b>.json.
  *
  * Three things the engine gets wrong for Nepal, and what is done about each:
@@ -14,13 +15,15 @@
  *    direction are tried; a pair with no route inside Nepal is left out.
  *  - Its driving times assume speeds Nepal's hill roads do not allow (Kathmandu to Pokhara in
  *    under three hours). Only distances are kept.
- *  - A town with no mapped road near its point (Lukla, Namche Bazaar) is snapped to the nearest
- *    road, kilometres away, and given a distance all the same. Those towns get none.
+ *  - A town with no road the engine can drive near its point (Lukla, Namche Bazaar) is snapped to
+ *    the nearest one, kilometres away, and given a distance all the same. Those towns get none.
+ *  - It names nothing. "On the way" is ours: a town near the line counts only if the road distance
+ *    to it agrees with the distance along the line (townsOnTheWay).
  *
  * The build fails unless the distances match highway lengths that are widely published (KNOWN):
  * check a modelled source against something known before building on it.
  */
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { nepalTowns } from '../../src/lib/nepal-cities';
 import { decodePolyline, encodePolyline } from '../../src/lib/map/hash';
@@ -37,8 +40,10 @@ const NOT_SEPARATE = new Set(['thamel', 'patan']);
 const MAX_SNAP_M = 750;
 /** Distances are held from these towns to every other. */
 const HUBS = ['kathmandu', 'pokhara', 'bharatpur', 'biratnagar', 'butwal', 'nepalgunj'];
-/** A town counts as on the way when the road passes this close to its point. */
+/** A town can count as on the way when the road passes this close to its point (and see townsOnTheWay). */
 const VIA_M = 2500;
+/** How far a town's own road distance may differ from the distance along the line to the spot nearest it. */
+const VIA_ALONG_KM = 3.5;
 /** A road may run this far outside our simplified outline of Nepal (it follows the border in places) and still count as inside. */
 const BORDER_SLACK_KM = 2;
 
@@ -48,6 +53,43 @@ const KNOWN: Array<[string, string, number, string]> = [
   ['kathmandu', 'bharatpur', 146, 'Kathmandu to Narayangadh by Mugling'],
   ['pokhara', 'butwal', 160, 'Siddhartha Highway, Pokhara to Butwal'],
 ];
+
+/**
+ * Our towns the road from `a` to `b` goes through, in the order it reaches them. Near the line
+ * is not enough: Bandipur is 1.7 km from the Prithvi Highway and 8 km up a side road from it. So
+ * a town counts only if the road distance we hold from a hub end to the town is the distance
+ * along this line to the spot nearest it, give or take 3.5 km.
+ */
+function townsOnTheWay(
+  line: LngLat[], a: string, b: string, pairKm: number,
+  towns: Array<{ slug: string; lat: number; lon: number }>, hubs: string[], kmOf: (x: string, y: string) => number | null,
+): string[] {
+  const along: number[] = [0];
+  for (let i = 1; i < line.length; i++) along.push(along[i - 1] + haversineMeters(line[i - 1], line[i]));
+  const total = along[along.length - 1] || 1;
+  const passed: Array<[number, string]> = [];
+  for (const t of towns) {
+    if (t.slug === a || t.slug === b) continue;
+    let best = Infinity;
+    let where = 0;
+    for (let p = 0; p < line.length; p++) {
+      const d = haversineMeters(line[p], [t.lon, t.lat]);
+      if (d < best) { best = d; where = p; }
+    }
+    if (best > VIA_M) continue;
+    // The stored line is a little short of the road (bends smoothed away), so go by its share of the whole.
+    const fromA = (along[where] / total) * pairKm;
+    const checks: number[] = [];
+    if (hubs.includes(a)) { const k = kmOf(a, t.slug); if (k != null) checks.push(Math.abs(k - fromA)); }
+    if (hubs.includes(b)) { const k = kmOf(b, t.slug); if (k != null) checks.push(Math.abs(k - (pairKm - fromA))); }
+    // 3.5 km, however long the road: a town's point is its centre, not the junction, and the stored line has its bends smoothed.
+    // Bandipur (5 to 11 km off: it is up a side road from Dumre) and Baglung (4 to 6 km: across the river from the road) fail;
+    // Damauli, Bharatpur and Itahari, beside the road, pass. Leaving a town out costs a name; naming one wrongly misleads.
+    if (checks.length === 0 || Math.max(...checks.map(Math.abs)) > VIA_ALONG_KM) continue;
+    passed.push([where, t.slug]);
+  }
+  return passed.sort((x, y) => x[0] - y[0]).map(([, slug]) => slug);
+}
 
 function insideRing(p: LngLat): boolean {
   let inside = false;
@@ -100,7 +142,29 @@ async function ask<T>(url: string): Promise<T> {
 interface Route { distance: number; geometry: string }
 interface Answer { routes: Route[]; waypoints: Array<{ distance: number }> }
 
+/** No requests: the "on the way" lists again, from the table and the lines already written. */
+function viaOnly() {
+  const file = join('src', 'lib', 'distances', 'index.json');
+  const index = JSON.parse(readFileSync(file, 'utf8')) as { towns: string[]; hubs: string[]; km: Record<string, number>; via: Record<string, string[]> };
+  const towns = nepalTowns().filter((t) => index.towns.includes(t.slug));
+  const order = (x: string) => index.towns.indexOf(x);
+  const kmOf = (x: string, y: string) => { const [p, q] = order(x) < order(y) ? [x, y] : [y, x]; return index.km[`${p}--${q}`] ?? null; };
+  const via: Record<string, string[]> = {};
+  for (const key of Object.keys(index.km)) {
+    const [a, b] = key.split('--');
+    const { line } = JSON.parse(readFileSync(join('public', 'map-assets', 'roads', `${key}.json`), 'utf8')) as { line: string };
+    const list = townsOnTheWay(decodePolyline(line), a, b, index.km[key], towns, index.hubs, kmOf);
+    if (list.length) via[key] = list;
+  }
+  const before = new Set(Object.values(index.via).flat());
+  const after = new Set(Object.values(via).flat());
+  console.log('No longer named as on the way anywhere:', [...before].filter((t) => !after.has(t)).join(', ') || 'none');
+  console.log(`${Object.keys(index.via).length} lists before, ${Object.keys(via).length} after.`);
+  writeFileSync(file, JSON.stringify({ ...index, via }) + '\n');
+}
+
 async function main() {
+  if (process.argv.includes('--via-only')) return viaOnly();
   const towns = nepalTowns().filter((t) => !NOT_SEPARATE.has(t.slug));
   const at = (slug: string) => towns.findIndex((t) => t.slug === slug);
   const pairs: Array<[number, number]> = [];
@@ -158,21 +222,17 @@ async function main() {
     }
     if (got.note) console.log(`  ${key}: the engine's first route left Nepal by ${stray.toFixed(1)} km; used ${got.note}: ${(got.meters / 1000).toFixed(0)} km`);
     km[key] = Math.round(got.meters / 1000);
-    // Towns of ours the road passes, in the order it reaches them.
-    const passed: Array<[number, string]> = [];
-    towns.forEach((t, i) => {
-      if (i === a || i === b || NOT_SEPARATE.has(t.slug)) return;
-      let best = Infinity;
-      let where = 0;
-      for (let p = 0; p < got.line.length; p += 3) {
-        const d = haversineMeters(got.line[p], [t.lon, t.lat]);
-        if (d < best) { best = d; where = p; }
-      }
-      if (best <= VIA_M) passed.push([where, t.slug]);
-    });
-    if (passed.length) via[key] = passed.sort((x, y) => x[0] - y[0]).map(([, s]) => s);
     // About 30 m of tolerance: every bend that shows on a map of the country.
     files.set(`${key}.json`, JSON.stringify({ line: encodePolyline(simplifyLine(got.line, 0.0003)) }));
+  }
+
+  // The towns on the way need every distance, so they come last, from the lines as stored.
+  const kmOf = (x: string, y: string) => { const [p, q] = at(x) < at(y) ? [x, y] : [y, x]; return km[`${p}--${q}`] ?? null; };
+  for (const [f, body] of files) {
+    const key = f.replace(/\.json$/, '');
+    const [a, b] = key.split('--');
+    const list = townsOnTheWay(decodePolyline((JSON.parse(body) as { line: string }).line), a, b, km[key], towns, HUBS, kmOf);
+    if (list.length) via[key] = list;
   }
 
   console.log(`${requests} requests. No mapped road within ${MAX_SNAP_M} m of:`, Object.entries(noRoad).map(([s, m]) => `${s} (${m} m)`).join(', ') || 'none');

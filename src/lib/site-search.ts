@@ -161,11 +161,19 @@ export function moneyQuery(query: string): string | null {
 
 /** A question about the road between two towns we hold a distance for ("kathmandu to pokhara", "butwal to pokhara distance km"). */
 export function roadQuery(query: string): SiteEntry | null {
-  const words = searchKey(query).split(' ').filter((w) => !['distance', 'km', 'by', 'road', 'how', 'far', 'is', 'from', 'kilometer', 'kilometre', 'kilometers', 'kilometres'].includes(w));
+  const all = searchKey(query).split(' ').filter(Boolean);
+  const asked = all.some((w) => ['distance', 'far', 'km', 'kilometer', 'kilometre', 'kilometers', 'kilometres', 'duri'].includes(w));
+  // "distance between X and Y", "how far is X from Y": the two towns either side of the joining word.
+  const words = all
+    .filter((w) => !['distance', 'km', 'by', 'road', 'how', 'far', 'is', 'it', 'between', 'the', 'kilometer', 'kilometre', 'kilometers', 'kilometres', 'duri'].includes(w))
+    .map((w) => (w === 'and' || w === 'from' ? 'to' : w));
   const pair = parsePairSlug(words.join('-'));
   const path = pair ? pairPath(pair[0], pair[1]) : null;
   const km = pair ? roadKm(pair[0], pair[1]) : null;
-  if (!pair || !path) return null;
+  if (!pair || !path) {
+    // Two towns we know and a word that asks how far, but no page for the pair: the page that explains which pairs there are.
+    return pair && asked ? { title: 'Road distances', description: `No figure is held for ${townName(pair[0])} and ${townName(pair[1])}: see which pairs there are`, type: 'page', href: '/distance' } : null;
+  }
   return { title: `${townName(pair[0])} to ${townName(pair[1])} by road`, description: km != null ? `About ${km.toLocaleString('en-US')} km, with the road on a map` : 'No road distance: why, and how far in a straight line', type: 'page', href: path };
 }
 

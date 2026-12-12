@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import cityFacts from '@/lib/city-facts.json';
-import { ROADS, ROADS_NOTE, ROADS_NO_TIME, orderPair, pairKind, pairPath, parsePairSlug, roadKm, roadLineFile, roadsFrom, straightKm, townName, viaTowns } from '@/lib/distances';
+import { ROADS, ROADS_NOTE, ROADS_NO_TIME, orderPair, pairKind, pairPath, parsePairSlug, roadKm, roadLineFile, roadlessOf, roadsFrom, straightKm, townName, viaSample, viaTowns } from '@/lib/distances';
+import { cityCoords } from '@/lib/nepal-cities';
 import { RouteMap } from '@/components/distance/route-map';
 import '../distance.css';
 
@@ -28,11 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   const B = townName(b);
   const road = roadKm(a, b);
   const title = road != null ? `${A} to ${B} distance by road: ${km(road)}` : `${A} to ${B}: no road distance`;
+  const via = viaSample(viaTowns(a, b));
   const description = road != null
-    ? `${A} to ${B} is about ${km(road)} by road${viaTowns(a, b).length ? `, by way of ${viaTowns(a, b).slice(0, 3).map(townName).join(', ')}` : ''}, and ${km(straightKm(a, b) ?? 0)} in a straight line. The road on a map, measured on OpenStreetMap's roads.`
-    : `There is no mapped road to measure between ${A} and ${B}. They are ${km(straightKm(a, b) ?? 0)} apart in a straight line.`;
+    ? `${A} to ${B} is about ${km(road)} by road${via.length ? `, by way of ${via.map(townName).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : ''}, and ${km(straightKm(a, b) ?? 0)} in a straight line. The road on a map, measured on OpenStreetMap's roads.`
+    : `No road distance is given between ${A} and ${B}: the routing engine has no road it can drive near ${townName(roadlessOf(a, b) ?? b)}. They are ${km(straightKm(a, b) ?? 0)} apart in a straight line.`;
   const url = `https://onnepal.com${pairPath(a, b)}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'website' } };
+  // A page with no figure is kept for those who follow a link to it, but not offered to search engines.
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: 'website' }, ...(road == null ? { robots: { index: false } } : {}) };
 }
 
 function TownFacts({ slug }: { slug: string }) {
@@ -47,7 +50,8 @@ function TownFacts({ slug }: { slug: string }) {
 }
 
 function OtherRoads({ from, not }: { from: string; not: string }) {
-  const rows = roadsFrom(from).filter((r) => r.slug !== not);
+  const all = roadsFrom(from);
+  const rows = all.filter((r) => r.slug !== not);
   if (rows.length === 0) return null;
   const shown = rows.slice(0, 8);
   return (
@@ -58,7 +62,7 @@ function OtherRoads({ from, not }: { from: string; not: string }) {
           <li key={r.slug}><Link href={pairPath(from, r.slug) ?? '/distance'}>{townName(r.slug)}</Link><span>{km(r.km)}</span></li>
         ))}
       </ul>
-      {rows.length > shown.length && <p className="dist-note"><Link href={`/distance?from=${from}#table`}>All {rows.length} distances from {townName(from)}</Link></p>}
+      {rows.length > shown.length && <p className="dist-note"><Link href={`/distance?from=${from}#table`}>All {all.length} distances from {townName(from)}</Link></p>}
     </section>
   );
 }
@@ -78,7 +82,13 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
   const straight = straightKm(a, b);
   const via = viaTowns(a, b);
   const file = roadLineFile(a, b);
-  const cut = (Object.hasOwn(ROADS.noRoad, a) ? a : Object.hasOwn(ROADS.noRoad, b) ? b : null);
+  const cut = roadlessOf(a, b);
+  const pa = cityCoords(a);
+  const pb = cityCoords(b);
+  // The full map, framed on the two towns: zoomed so both fit.
+  const span = pa && pb ? Math.max(Math.abs(pa.lon - pb.lon), Math.abs(pa.lat - pb.lat) * 1.3, 0.02) : 1;
+  const zoom = Math.max(6, Math.min(13, Math.floor(Math.log2(360 / span)) - 1));
+  const mapHref = pa && pb ? `/map#map=${zoom}/${((pa.lat + pb.lat) / 2).toFixed(4)}/${((pa.lon + pb.lon) / 2).toFixed(4)}/0/0&b=streets` : '/map';
 
   return (
     <main>
@@ -92,7 +102,7 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
         ) : (
           <p className="page-hero-sub">
             No road distance is given{straight != null && <>: the two are {km(straight)} apart in a straight line</>}.
-            {cut && ` OpenStreetMap has no road mapped within ${Math.round(ROADS.noRoad[cut] / 100) / 10} km of the point we place ${townName(cut)} at, so there is nothing to measure along.`}
+            {cut && ` The nearest road the routing engine can drive is ${(Math.floor(ROADS.noRoad[cut] / 100) / 10).toLocaleString('en-US')} km from the point we place ${townName(cut)} at, and a distance to the end of that road would not be a distance to ${townName(cut)}.`}
           </p>
         )}
       </div>
@@ -108,7 +118,7 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
               ))}
               {' '}before {B}.
             </p>
-            <p className="dist-note">Only towns OnNepal has a page for are named, where the road passes within 2.5 km of them.</p>
+            <p className="dist-note">Only towns OnNepal has a page for are named, and only where the road goes through them or right past them, not where a side road leads up to them.</p>
           </section>
         )}
 
@@ -116,17 +126,17 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
           <section aria-labelledby="dist-map-h">
             <h2 id="dist-map-h" className="t-eyebrow mb-3">The road on the map</h2>
             <RouteMap key={file} file={file} />
-            <p className="dist-note">The line is the route that was measured. <a href={`/map#map=8/${((cityCoordsOf(a).lat + cityCoordsOf(b).lat) / 2).toFixed(3)}/${((cityCoordsOf(a).lon + cityCoordsOf(b).lon) / 2).toFixed(3)}/0/0&b=streets`}>Open the full map</a> for terrain, satellite and measuring tools.</p>
+            <p className="dist-note">The line is the route that was measured. <a href={mapHref}>Open the full map</a> for terrain, satellite and measuring tools.</p>
           </section>
         )}
 
         <section aria-labelledby="dist-about-h" className="max-w-2xl">
-          <h2 id="dist-about-h" className="t-eyebrow mb-3">About this figure</h2>
+          <h2 id="dist-about-h" className="t-eyebrow mb-3">{road != null ? 'About this figure' : 'Sources'}</h2>
           {road != null && <p className="dist-lead">{ROADS_NOTE}</p>}
           {road != null && <p className="dist-lead">{ROADS_NO_TIME}</p>}
           <p className="dist-note">
             Roads: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL 1.0).
-            Routing: <a href="https://project-osrm.org" target="_blank" rel="noopener noreferrer">OSRM</a>. Worked out on {dateWords(ROADS.built)}.
+            Routing: <a href="https://project-osrm.org" target="_blank" rel="noopener noreferrer">OSRM</a>. Worked out on {dateWords(ROADS.built)}. The distance and the line are offered on the same terms as the roads (ODbL).
           </p>
         </section>
 
@@ -145,9 +155,4 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
       </div>
     </main>
   );
-}
-
-import { cityCoords } from '@/lib/nepal-cities';
-function cityCoordsOf(slug: string): { lat: number; lon: number } {
-  return cityCoords(slug) ?? { lat: 28.2, lon: 84 };
 }

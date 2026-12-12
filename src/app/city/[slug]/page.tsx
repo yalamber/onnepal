@@ -25,7 +25,7 @@ import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
 import { treksNearCity } from '@/lib/treks/near';
 import { currencyPath } from '@/lib/forex-pages';
-import { pairPath, roadsFrom, townName } from '@/lib/distances';
+import { ROADS, pairPath, roadsFrom, townName } from '@/lib/distances';
 import { NEAR_KM, awayLine, placesInWords, sightsNearTown } from '@/lib/sights/near';
 import { kindLine, sightMapHref, wikipediaUrl } from '@/lib/sights/rules';
 import { SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
@@ -117,7 +117,11 @@ export default async function CityPage({ params }: Props) {
   const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
   const facts = known ? cityFacts(slug) : null;
   const nearbyTreks = known ? treksNearCity(slug) : [];
-  const roads = known ? roadsFrom(slug) : [];
+  // The nearest by road, and the hubs, so a hub's list does not leave out Kathmandu.
+  const roadsAll = known ? roadsFrom(slug) : [];
+  const roads = roadsAll.filter((r, i) => i < 5 || ROADS.hubs.includes(r.slug)).slice(0, 10);
+  const roadless = known && Object.hasOwn(ROADS.noRoad, slug);
+  const partOf = slug === 'thamel' ? 'kathmandu' : slug === 'patan' ? 'lalitpur' : null;
   const nearbySights = known ? sightsNearTown(slug) : { items: [], rest: [] };
   const sightCount = nearbySights.items.length + nearbySights.rest.length;
 
@@ -296,7 +300,7 @@ export default async function CityPage({ params }: Props) {
           <section className="city-section" aria-labelledby="city-roads-h">
             <h2 id="city-roads-h">By road from {city}</h2>
             <ul className="city-treks">
-              {roads.slice(0, 8).map((r) => (
+              {roads.map((r) => (
                 <li key={r.slug}>
                   <Link href={pairPath(slug, r.slug) ?? '/distance'}>{townName(r.slug)}</Link>
                   <span>about {r.km.toLocaleString('en-US')} km</span>
@@ -305,9 +309,17 @@ export default async function CityPage({ params }: Props) {
             </ul>
             <p className="city-note">
               Measured along roads mapped in OpenStreetMap; each links to the road on a map. Not an official figure, and no driving time is given.{' '}
-              <Link href={roads.length > 8 ? `/distance?from=${slug}#table` : '/distance'}>{roads.length > 8 ? `All ${roads.length} distances from ${city}` : 'All road distances'}</Link>
+              <Link href={roadsAll.length > roads.length ? `/distance?from=${slug}#table` : '/distance'}>{roadsAll.length > roads.length && ROADS.hubs.includes(slug) ? `All ${roadsAll.length} distances from ${city}` : 'All road distances'}</Link>
             </p>
           </section>
+        )}
+
+        {(roadless || partOf) && (
+          <p className="city-note">
+            {roadless
+              ? <>No road the routing engine can drive reaches {city}, so no road distance is given. <Link href={pairPath('kathmandu', slug) ?? '/distance'}>Why, and how far it is in a straight line</Link>.</>
+              : <>Road distances for {city} are those of <Link href={`/city/${partOf}`}>{townName(partOf!)}</Link>, which it is part of.</>}
+          </p>
         )}
 
         {known && nearbyTreks.length > 0 && (

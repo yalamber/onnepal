@@ -44,7 +44,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/holidays', changeFrequency: 'weekly', priority: 0.85 },
     ...CURRENCY_PAGES.map((c) => ({ path: `/data/forex/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.8 })),
     { path: '/distance', changeFrequency: 'monthly', priority: 0.8 },
-    ...allPairPaths().map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...allPairPaths(undefined, { roadOnly: true }).map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { path: '/time', changeFrequency: 'monthly', priority: 0.85 },
     ...DIASPORA_CITIES.map((c) => ({ path: `/time/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },

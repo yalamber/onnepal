@@ -124,3 +124,94 @@ describe('the table as built', () => {
     expect(roadQuery('usd to npr')).toBeNull();
   });
 });
+
+import { readFileSync } from 'node:fs';
+import { decodePolyline } from '@/lib/map/hash';
+import { haversineMeters } from '@/lib/map/geo';
+import { NEPAL_OUTLINE } from '@/lib/map/nepal-outline';
+import { cityCoords } from '@/lib/nepal-cities';
+import { leftOut, roadlessOf, viaSample } from '@/lib/distances';
+
+const inNepal = ([x, y]: [number, number]) => {
+  let inside = false;
+  for (let i = 0, j = NEPAL_OUTLINE.length - 1; i < NEPAL_OUTLINE.length; j = i++) {
+    const [xi, yi] = NEPAL_OUTLINE[i];
+    const [xj, yj] = NEPAL_OUTLINE[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+
+describe('every road line as stored', () => {
+  it('starts and ends at its towns, has about the length its figure says, and stays in Nepal', () => {
+    for (const [key, km] of Object.entries(ROADS.km)) {
+      const [a, b] = key.split('--');
+      const line = decodePolyline((JSON.parse(readFileSync(`public/map-assets/roads/${key}.json`, 'utf8')) as { line: string }).line);
+      const pa = cityCoords(a)!;
+      const pb = cityCoords(b)!;
+      expect(haversineMeters(line[0], [pa.lon, pa.lat]), `${key} start`).toBeLessThan(1000);
+      expect(haversineMeters(line[line.length - 1], [pb.lon, pb.lat]), `${key} end`).toBeLessThan(1000);
+      let m = 0;
+      for (let i = 1; i < line.length; i++) m += haversineMeters(line[i - 1], line[i]);
+      // The line's bends are smoothed a little, so it comes out a few per cent short, never long; the figure is rounded to the kilometre.
+      expect(m / 1000, key).toBeGreaterThan(km * 0.92 - 0.5);
+      expect(m / 1000, key).toBeLessThan(km * 1.02 + 0.5);
+      // The outline is simplified to about 400 m: a road along the border may graze it. Every fourth point is enough to catch a road through India.
+      let out = 0;
+      let seen = 0;
+      for (let i = 0; i < line.length; i += 4) { seen++; if (!inNepal(line[i] as [number, number])) out++; }
+      expect(out / seen, key).toBeLessThan(0.02);
+    }
+  }, 30_000);
+
+  it('names a town as on the way only where its own road distance agrees with the line', () => {
+    for (const [key, list] of Object.entries(ROADS.via)) {
+      const [a, b] = key.split('--');
+      for (const v of list) {
+        const legs = [roadKm(a, v), roadKm(v, b)];
+        if (legs.every((x) => x != null)) expect(legs[0]! + legs[1]! - ROADS.km[key], `${key} by ${v}`).toBeLessThanOrEqual(8);
+      }
+    }
+    // Up a side road, or across a river from the road: never "on the way".
+    const named = new Set(Object.values(ROADS.via).flat());
+    expect(named.has('bandipur')).toBe(false);
+    expect(named.has('baglung')).toBe(false);
+  });
+});
+
+describe('pairs left out or with no road', () => {
+  it('have no figure, and only a pair with a hub and a town no road reaches has a page', () => {
+    for (const key of Object.keys(ROADS.skipped)) {
+      const [a, b] = key.split('--');
+      expect(leftOut(a, b), key).toBe(true);
+      expect(roadKm(a, b), key).toBeNull();
+      expect(pairPath(a, b), key).toBeNull();
+    }
+    expect(roadlessOf('kathmandu', 'lukla')).toBe('lukla');
+    expect(roadlessOf('kathmandu', 'pokhara')).toBeNull();
+  });
+
+  it('round-trips every page address, and keeps pages without a figure out of the sitemap list', () => {
+    for (const path of allPairPaths()) {
+      const pair = parsePairSlug(path.replace('/distance/', ''))!;
+      expect(pairPath(pair[0], pair[1]), path).toBe(path);
+    }
+    const road = allPairPaths(undefined, { roadOnly: true });
+    expect(road.length).toBe(Object.keys(ROADS.km).length);
+    expect(road).not.toContain('/distance/kathmandu-to-lukla');
+  });
+});
+
+describe('words', () => {
+  it('picks towns on the way spread along it', () => {
+    expect(viaSample(['a', 'b'])).toEqual(['a', 'b']);
+    expect(viaSample(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'])).toEqual(['a', 'e', 'h']);
+  });
+
+  it('answers the ways people ask, and not questions that are about something else', () => {
+    expect(roadQuery('distance between kathmandu and pokhara')?.href).toBe('/distance/kathmandu-to-pokhara');
+    expect(roadQuery('how far is pokhara from kathmandu')?.href).toBe('/distance/kathmandu-to-pokhara');
+    expect(roadQuery('gorkha to ilam distance')?.href).toBe('/distance');
+    for (const q of ['kathmandu to pokhara flight', 'pokhara to kathmandu bus', 'tatopani', 'how far is lumbini', 'gorkha to ilam']) expect(roadQuery(q), q).toBeNull();
+  });
+});

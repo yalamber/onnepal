@@ -92,6 +92,17 @@ export function leftOut(a: string, b: string, d: RoadData = ROADS): boolean {
   return !!pair && Object.hasOwn(d.skipped, keyOf(pair));
 }
 
+/** The town of a pair that no mapped road reaches, if one is. */
+export function roadlessOf(a: string, b: string, d: RoadData = ROADS): string | null {
+  return Object.hasOwn(d.noRoad, a) ? a : Object.hasOwn(d.noRoad, b) ? b : null;
+}
+
+/** A few of the towns on the way, spread along it (first, middle, last), for a sentence that cannot hold them all. */
+export function viaSample(list: readonly string[], n = 3): string[] {
+  if (list.length <= n) return [...list];
+  return Array.from({ length: n }, (_, i) => list[Math.round((i * (list.length - 1)) / (n - 1))]);
+}
+
 /** The address of a pair's page, in its own order; null when there is no page. */
 export function pairPath(a: string, b: string, d: RoadData = ROADS): string | null {
   const pair = orderPair(a, b, d);
@@ -118,19 +129,19 @@ export function straightKm(a: string, b: string): number | null {
   return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)));
 }
 
-/** Every pair with a page, for the sitemap. */
-export function allPairPaths(d: RoadData = ROADS): string[] {
+/** Every pair with a page, or (for the sitemap) only those with a road distance. */
+export function allPairPaths(d: RoadData = ROADS, { roadOnly = false } = {}): string[] {
   const out: string[] = [];
   for (let i = 0; i < d.towns.length; i++) {
     for (let j = i + 1; j < d.towns.length; j++) {
       const p = pairPath(d.towns[i], d.towns[j], d);
-      if (p) out.push(p);
+      if (p && (!roadOnly || pairKind(d.towns[i], d.towns[j], d) === 'road')) out.push(p);
     }
   }
   return out;
 }
 
 export const ROADS_NOTE =
-  'Measured along roads mapped in OpenStreetMap by the OSRM routing engine, between the points OnNepal places the two towns at, on the route the engine reckons quickest that stays inside Nepal. It is not an official figure, and the road you take may be longer: roads close for landslides and works, most of all in the monsoon.';
+  'Measured along roads mapped in OpenStreetMap by the OSRM routing engine, between the points OnNepal places the two towns at: on the engine’s own route, or, where that runs through India, the first of its other routes that stays inside Nepal. It is not an official figure. The engine sometimes takes a small hill road that buses and trucks do not, so the road you travel may be longer; the map shows the road that was measured. Roads also close for landslides and works, most of all in the monsoon.';
 export const ROADS_NO_TIME =
   'No driving time is given. The engine’s times assume speeds these roads do not allow (it puts Kathmandu to Pokhara at under three hours), so they would mislead.';

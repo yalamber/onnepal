@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { ROADS, ROADS_NOTE, ROADS_NO_TIME, leftOut, pairKind, pairPath, roadsFrom, townName } from '@/lib/distances';
+import { ROADS, ROADS_NOTE, ROADS_NO_TIME, leftOut, pairKind, pairPath, roadlessOf, roadsFrom, townName } from '@/lib/distances';
+import '@/components/ui/combobox.css';
 import './distance.css';
 
 export const metadata: Metadata = {
   title: 'Road distances between towns in Nepal',
-  description: 'How far it is by road from Kathmandu, Pokhara, Bharatpur, Biratnagar, Butwal and Nepalgunj to every town, in kilometres, each with the road drawn on a map. Measured on OpenStreetMap\'s roads.',
+  description: 'How far it is by road from Kathmandu, Pokhara, Bharatpur, Biratnagar, Butwal and Nepalgunj to the other towns, in kilometres, each with the road drawn on a map. Measured on OpenStreetMap\'s roads.',
   alternates: { canonical: 'https://onnepal.com/distance' },
-  openGraph: { title: 'Road distances between towns in Nepal', description: 'Kilometres by road from six towns to every other, each with the road on a map.', url: 'https://onnepal.com/distance', type: 'website' },
+  openGraph: { title: 'Road distances between towns in Nepal', description: 'Kilometres by road from six towns to the others, each with the road on a map.', url: 'https://onnepal.com/distance', type: 'website' },
 };
 
 // The form's answer depends on the address: `?from=` and `?to=`.
@@ -30,6 +31,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
     if (path) redirect(path);
     if (!known(from) || !known(to)) problem = 'Choose two towns from the lists.';
     else if (from === to) problem = 'Choose two different towns.';
+    else if (roadlessOf(from, to) && !pairKind(from, to)) problem = `No road distance is given to ${townName(roadlessOf(from, to)!)}: the routing engine has no road it can drive near it.`;
     else if (leftOut(from, to)) problem = `No figure is given for ${townName(from)} and ${townName(to)}: every route the routing engine offered between them runs through India.`;
     else if (!pairKind(from, to)) problem = `No road distance is held between ${townName(from)} and ${townName(to)}: one of the two has to be ${ROADS.hubs.map(townName).join(', ').replace(/, ([^,]*)$/, ' or $1')}.`;
   }
@@ -46,7 +48,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
         <div className="t-eyebrow"><span className="dot" /> Map · Road distances</div>
         <h1 className="page-hero-title">How far, <em>by road.</em></h1>
         <p className="page-hero-sub">
-          Kilometres by road from {ROADS.hubs.map(townName).join(', ').replace(/, ([^,]*)$/, ' and $1')} to every town OnNepal has a page for,
+          Kilometres by road from {ROADS.hubs.map(townName).join(', ').replace(/, ([^,]*)$/, ' and $1')} to the other towns OnNepal has a page for,
           each with the road drawn on a map.
         </p>
       </div>
@@ -90,7 +92,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
           )}
           {cutOff.length > 0 && (
             <p className="dist-note">
-              No road distance for {cutOff.map(townName).join(', ').replace(/, ([^,]*)$/, ' or $1')}: OpenStreetMap has no road mapped near the point we place {cutOff.length === 1 ? 'it' : 'them'} at.
+              No road distance for {cutOff.map(townName).join(', ').replace(/, ([^,]*)$/, ' or $1')}: the routing engine has no road it can drive near the point we place {cutOff.length === 1 ? 'it' : 'them'} at.
             </p>
           )}
         </section>
@@ -100,11 +102,11 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
           <p className="dist-lead">{ROADS_NOTE}</p>
           <p className="dist-lead">{ROADS_NO_TIME}</p>
           <p className="dist-lead">
-            Checked against published highway lengths before anything was kept: the routes for Kathmandu to Pokhara, Kathmandu to Bharatpur and
-            Pokhara to Butwal each came within a few kilometres of the figures on the highways&rsquo; own records.
+            Checked against widely published road lengths before anything was kept: Kathmandu to Pokhara came out at 200 km (200 published),
+            Kathmandu to Bharatpur at 146 km (146) and Pokhara to Butwal at 159 km (160). A rebuild that strays more than 5% from those is not kept.
           </p>
           <p className="dist-note">
-            Roads: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL 1.0); the table of distances is offered on the same terms.
+            Roads: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL 1.0); the distances and the route lines are offered on the same terms.
             Routing: <a href="https://project-osrm.org" target="_blank" rel="noopener noreferrer">OSRM</a>. Worked out on {new Date(`${ROADS.built}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.
           </p>
         </section>
