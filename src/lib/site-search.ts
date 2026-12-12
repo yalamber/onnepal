@@ -93,6 +93,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
   ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
   ['/data', 'All datasets', 'Open data about Nepal, each with its source', ['open data', 'api', 'json']],
+  ['/data/sources', 'Sources and licences', 'Where the figures come from, and on what terms', ['source', 'licence', 'license', 'credits', 'attribution']],
   ['/diaspora', 'Diaspora', 'For Nepalis abroad: cities, missions and guides', ['abroad', 'bidesh', 'nrn']],
 ];
 

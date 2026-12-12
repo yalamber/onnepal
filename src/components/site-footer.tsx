@@ -22,6 +22,7 @@ const COLS = [
       { label: 'Health, schools, land', href: '/data/society' },
       { label: 'Population', href: '/data/population' },
       { label: 'Hospitals', href: '/data/hospitals' },
+      { label: 'Sources and licences', href: '/data/sources' },
       { label: 'For agents (llms.txt)', href: '/llms.txt' },
     ],
   },
