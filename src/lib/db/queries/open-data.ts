@@ -1,3 +1,5 @@
+import { fetchNeighbours } from '@/lib/neighbours-fetch';
+import type { NeighbourRow } from '@/lib/neighbours';
 import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
@@ -356,6 +358,19 @@ export async function getSocietyForPage(db: Database, now: Date): Promise<Econom
   if (cached) return cached;
   return (await spendBudget(db, `society-cold:${now.toISOString().slice(0, 13)}`, 2, 2 * 3600)) ? getSocietyFresh(db, now) : null;
 }
+
+export type NeighboursSnapshot = { rows: NeighbourRow[]; fetchedAt: number };
+
+/** Nepal beside its neighbours, from the World Bank: weekly, like the other indicators. A thin answer is not kept. */
+export function getNeighboursFresh(db: Database, now: Date): Promise<NeighboursSnapshot | null> {
+  return getDatasetFresh(db, 'worldbank-neighbours', 7 * 24 * 60 * 60, async () => {
+    const rows = await fetchNeighbours(now);
+    return rows ? { rows } : null;
+  }, now);
+}
+export const getNeighboursCached = (db: Database) => readSnapshot<{ rows: NeighbourRow[] }>(db, 'worldbank-neighbours');
+/** Stored, however old. A page never asks the World Bank itself: an answer it has not given lately can take over a minute. */
+export const getNeighboursForPage = (db: Database): Promise<NeighboursSnapshot | null> => getNeighboursCached(db);
 
 export type BigQuakesSnapshot = { quakes: BigQuake[]; fetchedAt: number };
 

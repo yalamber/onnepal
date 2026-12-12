@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
-  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage, getSocietyForPage } from '@/lib/db/queries/open-data';
+  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage, getSocietyForPage, getNeighboursForPage } from '@/lib/db/queries/open-data';
 import { BIG_QUAKES_CHANGES, BIG_QUAKES_MIN_MAG, BIG_QUAKES_NOTE, BIG_QUAKES_SINCE, ISC_GEM } from '@/lib/big-quakes';
 import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/lib/rivers';
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
@@ -11,6 +11,7 @@ import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
+import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE } from '@/lib/neighbours';
 import { DATASET_TABLES, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
@@ -122,6 +123,17 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
             vsUsual: summary.usual, trend: summary.trend, outlook: summary.outlook,
             days: flow.days, forecast: flow.forecast, normal,
           })),
+        },
+      };
+    }
+    case 'neighbours': {
+      const snap = await getNeighboursForPage(db);
+      return {
+        updatedAt: snap?.fetchedAt ?? null,
+        data: {
+          note: NEIGHBOURS_NOTE,
+          indicators: NEIGHBOUR_INDICATORS.map((d) => ({ id: d.id, label: d.label, unit: d.unit, note: d.note ?? null })),
+          countries: (snap?.rows ?? []).map((r) => ({ iso3: r.iso3, name: r.name, figures: r.cells })),
         },
       };
     }

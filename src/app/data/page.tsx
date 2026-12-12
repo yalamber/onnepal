@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbers } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, getFuelCached, getNepalWeatherCached, getEconomyCached, getFiresCached, getRiversCached, getSocietyCached } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getNepalWeatherCached, getEconomyCached, getFiresCached, getRiversCached, getSocietyCached, getNeighboursCached } from '@/lib/db/queries/open-data';
 import { DATASET_SOURCES } from '@/lib/open-data';
 import { TOOLS } from '@/lib/tools';
 
@@ -28,7 +28,7 @@ function freshness(fetchedAt: number | undefined | null): string {
 
 export default async function DataCatalogPage() {
   const db = getDb(getD1Database());
-  const [numbers, kalimati, quakes, fuel, weather, economy, fires, rivers, society] = await Promise.all([
+  const [numbers, kalimati, quakes, fuel, weather, economy, fires, rivers, society, neighbours] = await Promise.all([
     getNumbers(db).catch(() => null),
     getKalimati(db).catch(() => null),
     getQuakes(db).catch(() => null),
@@ -38,6 +38,7 @@ export default async function DataCatalogPage() {
     getFiresCached(db).catch(() => null),
     getRiversCached(db).catch(() => null),
     getSocietyCached(db).catch(() => null),
+    getNeighboursCached(db).catch(() => null),
   ]);
 
   const live = [
@@ -52,6 +53,7 @@ export default async function DataCatalogPage() {
     { slug: 'rivers', title: 'River flow', blurb: 'Modelled flow on 20 rivers, against the usual for the time of year, and the week ahead.', fetchedAt: rivers?.fetchedAt },
     { slug: 'society', title: 'Health, schools, land', blurb: 'Child deaths, literacy, water, women in work, forest and more since 2000.', fetchedAt: society?.fetchedAt },
     { slug: 'economy', title: 'Economy', blurb: 'GDP, inflation, remittances, population and more since 2000.', fetchedAt: economy?.fetchedAt },
+    { slug: 'neighbours', title: 'Nepal and its neighbours', blurb: 'Nepal beside India, China and the rest of South Asia on eight World Bank figures.', fetchedAt: neighbours?.fetchedAt },
   ];
 
   const reference = [

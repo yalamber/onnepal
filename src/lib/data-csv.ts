@@ -37,6 +37,7 @@ export const DATASET_TABLES: Record<string, Array<{ key: string; title: string }
   rivers: [{ key: 'rivers', title: 'Today by river' }, { key: 'daily', title: 'Each day by river' }],
   economy: [{ key: 'series', title: 'Indicators by year' }],
   society: [{ key: 'series', title: 'Indicators by year' }],
+  neighbours: [{ key: 'figures', title: 'Latest figure by country' }],
   population: [{ key: 'districts', title: 'Districts' }, { key: 'provinces', title: 'Provinces' }],
   hospitals: [{ key: 'hospitals', title: 'Hospitals' }],
 };
@@ -246,6 +247,20 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
   },
   economy: { series: indicators },
   society: { series: indicators },
+  neighbours: {
+    figures: (d) => {
+      const defs = list(d.indicators);
+      return {
+        columns: ['country', 'iso3', 'code', 'indicator', 'unit', 'definition', 'year', 'value'],
+        rows: list(d.countries).flatMap((c) => defs.map((i) => {
+          const cell = obj(obj(c.figures)[str(i.id) ?? '']);
+          const unit = str(i.unit);
+          return [str(c.name), str(c.iso3), str(i.id), str(i.label), unit && Object.hasOwn(INDICATOR_UNITS, unit) ? INDICATOR_UNITS[unit] : unit, str(i.note), num(cell.year), num(cell.value)];
+        })),
+        notes: [...notes([['Note', d.note]]), ['Changes', 'Indicator names and definitions are in OnNepal\'s words; the code is the World Bank\'s, and its own definition is the one that holds. Each row is the latest year with a figure for that country.']],
+      };
+    },
+  },
   population: { districts: population('district'), provinces: population('province') },
   hospitals: {
     hospitals: (d) => ({ columns: ['name', 'name_ne', 'district', 'lat', 'lon'], rows: list(d.hospitals).map((h) => [str(h.name), str(h.nameNe), str(h.district), num(h.lat), num(h.lon)]), notes: notes([['Note', d.note]]) }),
