@@ -19,6 +19,7 @@ const COLS = [
       { label: 'Fire hotspots', href: '/data/fires' },
       { label: 'River flow', href: '/data/rivers' },
       { label: 'Economy', href: '/data/economy' },
+      { label: 'Health, schools, land', href: '/data/society' },
       { label: 'Population', href: '/data/population' },
       { label: 'For agents (llms.txt)', href: '/llms.txt' },
     ],

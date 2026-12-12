@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest';
 import {
   pointInNepal, nearestPlace, parseNocFuel, parseNepalWeather, parseWorldBank,
-  parseFirmsCsv, formatIndicator, WEATHER_PLACES,
+  parseFirmsCsv, formatIndicator, WEATHER_PLACES, WB_SOCIETY, SOCIETY_GROUPS, INDICATOR_CHART,
 } from '@/lib/open-data-extra';
 
 describe('pointInNepal', () => {
@@ -168,5 +168,34 @@ describe('parseFirmsCsv', () => {
 
   test('[] for an unexpected body', () => {
     expect(parseFirmsCsv('<html>error</html>')).toEqual([]);
+  });
+});
+
+describe('the second World Bank set: health, schools, land', () => {
+  const row = (id: string, date: string, value: number | null) => ({ indicator: { id }, date, value });
+  test('parsed against its own list, in its order, with groups', () => {
+    const payload = [{}, [row('SH.STA.MMRT', '2023', 142), row('SH.DYN.MORT', '2024', 25.1), row('SH.DYN.MORT', '2000', 78.7), row('NY.GDP.MKTP.CD', '2024', 1), row('SM.POP.NETM', '2025', -364699), row('SE.ADT.LITR.ZS', '2019', null)]];
+    const got = parseWorldBank(payload, WB_SOCIETY);
+    expect(got.map((i) => i.id)).toEqual(['SH.DYN.MORT', 'SH.STA.MMRT', 'SM.POP.NETM']); // not the economy's GDP, nor a series with no values
+    expect(got[0]).toMatchObject({ group: 'Health', better: 'lower', series: [{ year: 2000, value: 78.7 }, { year: 2024, value: 25.1 }] });
+    expect(parseWorldBank(payload).map((i) => i.id)).toEqual(['NY.GDP.MKTP.CD']); // the economy page is unchanged
+  });
+  test('every indicator has a group the page shows, a unit it can chart, and an id like the World Bank\'s', () => {
+    expect(new Set(WB_SOCIETY.map((i) => i.id)).size).toBe(WB_SOCIETY.length);
+    for (const i of WB_SOCIETY) {
+      expect(SOCIETY_GROUPS as readonly string[], i.id).toContain(i.group);
+      expect(INDICATOR_CHART[i.unit], i.id).toBeDefined();
+      expect(i.id).toMatch(/^[A-Z0-9.]+$/);
+    }
+    // Good and bad are marked only where not in dispute.
+    expect(WB_SOCIETY.filter((i) => i.better).map((i) => i.id).sort()).toEqual(['SE.ADT.LITR.ZS', 'SH.DYN.MORT', 'SH.H2O.BASW.ZS', 'SH.STA.BASS.ZS', 'SH.STA.MMRT']);
+  });
+  test('the new units read naturally, a net outflow with a true minus', () => {
+    expect(formatIndicator('per-1000', 25.1)).toBe('25.1 per 1,000');
+    expect(formatIndicator('per-100k', 142.4)).toBe('142 per 100,000');
+    expect(formatIndicator('births', 1.961)).toBe('1.96 births');
+    expect(formatIndicator('people', -364699)).toBe('−364,699');
+    expect(formatIndicator('people', 1197191)).toBe('1,197,191');
+    expect(formatIndicator('tonnes', 0.536)).toBe('0.54 tonnes');
   });
 });

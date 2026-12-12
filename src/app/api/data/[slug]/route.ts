@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
-  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage } from '@/lib/db/queries/open-data';
+  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage, getSocietyForPage } from '@/lib/db/queries/open-data';
 import { BIG_QUAKES_CHANGES, BIG_QUAKES_MIN_MAG, BIG_QUAKES_NOTE, BIG_QUAKES_SINCE, ISC_GEM } from '@/lib/big-quakes';
 import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/lib/rivers';
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
@@ -87,6 +87,10 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
     }
     case 'economy': {
       const snap = await getEconomyForPage(db, now);
+      return { updatedAt: snap?.fetchedAt ?? null, data: { country: 'NPL', indicators: snap?.indicators ?? [] } };
+    }
+    case 'society': {
+      const snap = await getSocietyForPage(db, now);
       return { updatedAt: snap?.fetchedAt ?? null, data: { country: 'NPL', indicators: snap?.indicators ?? [] } };
     }
     case 'fires': {

@@ -25,6 +25,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 - [Fire hotspots](https://onnepal.com/data/fires): satellite fire detections inside Nepal, last 7 days (NASA FIRMS)
 - [River flow](https://onnepal.com/data/rivers): modelled flow today and the week ahead on 20 of Nepal's rivers, against what is usual for the time of year; a model (Copernicus GloFAS through Open-Meteo; API data CC BY 4.0), not gauge readings or flood warnings
 - [Economy](https://onnepal.com/data/economy): GDP, growth, inflation, remittances, population, electricity, internet since 2000 (World Bank WDI)
+- [Health, schools, land](https://onnepal.com/data/society): child and maternal deaths, births per woman, literacy, school enrolment, water and sanitation, women in work, migration, forest, energy and carbon dioxide since 2000 (World Bank WDI, CC BY 4.0)
 - [Population](https://onnepal.com/data/population): people, density, age groups and women per 100 men in each of the 77 districts and 7 provinces; a projection for 2023, not census counts (UNFPA COD-PS, CC BY 3.0 IGO)
 - [Treks of Nepal](https://onnepal.com/treks): a page per trekking route (from OpenStreetMap route relations, plus a few traced by OnNepal along OpenStreetMap paths and marked as such) — length, highest point, elevation profile, districts — with GPX and KML files at https://onnepal.com/treks/<slug>.gpx and .kml (ODbL; for planning, not navigation)
 - [Map of Nepal](https://onnepal.com/map): interactive open-source map — provinces, districts, 753 local levels, trekking routes, peaks, health facilities, live earthquakes/fires/air; measure, draw routes with elevation profiles, import/export GPX/KML
@@ -48,7 +49,7 @@ Every city in our list has a landing page with local voices, Nepal's live number
 
 All GET endpoints below return JSON and are safe to crawl. Pagination is \`?page=<n>&limit=<n>\` (default 20). City filter is \`?city=<Name>\` (proper-case).
 
-- [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, rivers, economy, population — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
+- [Datasets](https://onnepal.com/api/data/forex): \`/api/data/<dataset>\` for forex, gold, vegetables, earthquakes, air, fuel, weather, fires, rivers, economy, society, population — envelope \`{ dataset, updatedAt, source: {name,url,license}, data }\`
 - [Nepal Now](https://onnepal.com/api/nepal-now): Today's BS date, festival countdown, NRB forex, gold/silver, Kathmandu AQI + temperature in one call
 - [Events](https://onnepal.com/api/events): \`?search&category&city&page&limit\`
 - [Places](https://onnepal.com/api/places): \`?search&category&city&page&limit\`

@@ -204,11 +204,14 @@ export function HomePanel({ data }: { data: HomePanelData }) {
             label="Earthquakes"
             note={quakes?.latest ? `M${quakes.latest.mag.toFixed(1)} ${daysAgo(quakes.latest.timeMs, now.getTime())}` : quakes ? `${quakes.count} in 90 days` : undefined}
           />
+          <MapRow layers="bigquakes" label="Large earthquakes" note="since 1900" />
           <MapRow layers="fires" label="Fire hotspots" note={fires24h != null ? `${fires24h} in 24 hours` : undefined} />
+          <MapRow layers="rivers" label="River flow" note="20 rivers, modelled" />
           <MapRow layers="air" label="Air quality" note="17 cities" />
           <MapRow layers="weather" label="Weather" note="17 cities" />
           <MapRow layers="treks,peaks" label="Treks and peaks" />
           <MapRow layers="districts,locallevels" label="Districts and local levels" />
+          <MapRow layers="density" label="People per km²" note="by district" />
           <MapRow layers="health" label="Hospitals and clinics" />
         </ul>
         <p className="hp-more"><Link href="/treks">All {TREKS.length} treks, with maps and GPX downloads</Link></p>

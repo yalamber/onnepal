@@ -15,12 +15,14 @@ export function TrendBlock({
   points,
   decimals = 2,
   higherIsWorse = false,
+  neutral = false,
 }: {
   title: string;        // e.g. "USD 1 → NPR · NRB sell"
   unit: string;         // value prefix, e.g. "रू"
   points: TrendPoint[]; // ascending; needs ≥ 2 to render
   decimals?: number;
   higherIsWorse?: boolean; // e.g. AQI: a rise is bad news, so colour it red
+  neutral?: boolean;       // neither direction is good or bad news (births per woman): no green or red
 }) {
   if (points.length < 2) return null;
   const values = points.map((p) => p.value);
@@ -49,8 +51,9 @@ export function TrendBlock({
             {unit} {fmt(last)}
           </div>
         </div>
-        <div className={(delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
-          {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))} ({deltaPct >= 0 ? '+' : ''}{deltaPct.toFixed(1)}%) · {points[0].label} → {points[points.length - 1].label}
+        <div className={neutral ? 'text-[var(--ink-500)]' : (delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
+          {/* A percentage of a negative or zero start means nothing: the change alone is given. */}
+          {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))}{first > 0 ? ` (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)` : ''} · {points[0].label} → {points[points.length - 1].label}
         </div>
       </div>
 
