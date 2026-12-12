@@ -128,6 +128,8 @@
 .hp-row:focus-visible, .hp-news a:focus-visible, .hp-foot a:focus-visible, .hp-section-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .hp-label { color: var(--ink-700); min-width: 0; }
 .hp-note { margin-left: 8px; font-size: 13px; color: var(--ink-400); white-space: nowrap; }
+/* A second line under a label: how the figure moved in a week. */
+.hp-sub { display: block; margin-top: 1px; font-size: 12.5px; color: var(--ink-500); white-space: nowrap; }
 .hp-value { flex-shrink: 0; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hp-show {
   flex-shrink: 0; font-size: 13px; color: var(--accent);

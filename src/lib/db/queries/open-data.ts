@@ -192,6 +192,11 @@ const FOREX_HIST_STALE_SECONDS = 60 * 60; // NRB publishes one rate per day
  * proxies 1:1 to nrb.org.np (the page uses ISR; the API would otherwise be
  * an ungated upstream fetch per request).
  */
+/** The stored dollar history, however old: for the homepage, which never waits on an outside service. */
+export async function getUsdHistoryCached(db: Database): Promise<ForexHistoryPoint[]> {
+  return (await readSnapshot<{ points: ForexHistoryPoint[] }>(db, FOREX_HIST_KEY))?.points ?? [];
+}
+
 export async function getUsdHistoryFresh(db: Database, now: Date): Promise<ForexHistoryPoint[]> {
   const snap = await readSnapshot<{ points: ForexHistoryPoint[] }>(db, FOREX_HIST_KEY);
   if (snap && !isStale(snap.fetchedAt, FOREX_HIST_STALE_SECONDS)) return snap.points;
@@ -252,6 +257,11 @@ const GOLD_HIST_KEY = 'gold-history';
 const GOLD_HIST_STALE_SECONDS = 6 * 60 * 60; // the federation sets one rate per day
 
 /** ~3 months of daily per-tola gold/silver, from the upstream's history API. */
+/** The stored gold and silver history, however old: for the homepage. */
+export async function getGoldHistoryCached(db: Database): Promise<GoldHistoryPoint[]> {
+  return (await readSnapshot<{ points: GoldHistoryPoint[] }>(db, GOLD_HIST_KEY))?.points ?? [];
+}
+
 export async function getGoldHistoryFresh(db: Database, now: Date): Promise<GoldHistoryPoint[]> {
   const snap = await readSnapshot<{ points: GoldHistoryPoint[] }>(db, GOLD_HIST_KEY);
   if (snap && !isStale(snap.fetchedAt, GOLD_HIST_STALE_SECONDS)) return snap.points;

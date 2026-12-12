@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getPublishedVoices, type VoiceListItem } from '@/lib/db/queries/voices';
 import { getNews, getNumbers, type NewsItem, type NumbersSnapshot } from '@/lib/db/queries/daily';
-import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, getRiversCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
+import { getKalimati, getQuakes, getFuelCached, getFiresCached, getNepalWeatherCached, getRiversCached, getUsdHistoryCached, getGoldHistoryCached, type KalimatiSnapshot, type QuakesSnapshot } from '@/lib/db/queries/open-data';
 import { riverToday } from '@/lib/rivers';
 import { riverRows } from '@/lib/rivers/rows';
 import { bsToday } from '@/lib/bs-date';
@@ -11,6 +11,8 @@ import { getFestivalHint } from '@/lib/festivals';
 import { HEADLINE_STAPLES } from '@/lib/open-data';
 import { HomeShell } from '@/components/home/home-shell';
 import { HomePanel, type HomePanelData } from '@/components/home/home-panel';
+import { shortChange, weekChange } from '@/lib/week';
+import { kathmanduToday } from '@/lib/calendar/bs';
 import { buildSpotlights, type Spotlight } from '@/lib/map/spotlight';
 
 export const metadata: Metadata = { alternates: { canonical: 'https://onnepal.com' } };
@@ -39,8 +41,9 @@ function interleaveByLang(items: NewsItem[], take: number): NewsItem[] {
 export default async function HomePage() {
   const db = getDb(getD1Database());
   const now = new Date();
+  const today = kathmanduToday(now);
 
-  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather, rivers] = await Promise.all([
+  const [numbersSnap, kalimati, quakes, newsItems, guides, fuel, fires, recentVoices, nepalWeather, rivers, usdDays, goldDays] = await Promise.all([
     getNumbers(db).catch((e) => { console.error('[home] numbers failed', e); return null as NumbersSnapshot | null; }),
     getKalimati(db).catch((e) => { console.error('[home] kalimati failed', e); return null as KalimatiSnapshot | null; }),
     getQuakes(db).catch((e) => { console.error('[home] quakes failed', e); return null as QuakesSnapshot | null; }),
@@ -51,6 +54,8 @@ export default async function HomePage() {
     getPublishedVoices(db, { limit: 20 }).catch((e) => { console.error('[home] voices failed', e); return [] as VoiceListItem[]; }),
     getNepalWeatherCached(db).catch((e) => { console.error('[home] weather failed', e); return null; }),
     getRiversCached(db).catch((e) => { console.error('[home] rivers failed', e); return null; }),
+    getUsdHistoryCached(db).catch((e) => { console.error('[home] usd history failed', e); return []; }),
+    getGoldHistoryCached(db).catch((e) => { console.error('[home] gold history failed', e); return []; }),
   ]);
 
   const ktmFuel = fuel?.depots.find((d) => d.depot === 'Kathmandu')?.prices;
@@ -72,6 +77,12 @@ export default async function HomePage() {
       ? { count: quakes.quakes.length, latest: latestQuake ? { mag: latestQuake.mag, place: latestQuake.place, timeMs: latestQuake.timeMs } : null }
       : null,
     fires24h: fires ? fires.hotspots.filter((h) => now.getTime() - h.timeMs < 86_400_000).length : null,
+    // How the dollar and the metals moved in a week, from the stored histories; nothing when they are stale.
+    week: {
+      usd: shortChange(weekChange(usdDays.map((p) => ({ day: p.date, value: p.sell })), today)),
+      gold: shortChange(weekChange(goldDays.map((p) => ({ day: p.day, value: p.tola })), today)),
+      silver: shortChange(weekChange(goldDays.flatMap((p) => (p.silver == null ? [] : [{ day: p.day, value: p.silver }])), today)),
+    },
     news: interleaveByLang(newsItems, 6),
     guides,
   };

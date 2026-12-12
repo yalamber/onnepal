@@ -49,6 +49,19 @@ export function meanOver(points: readonly DayPoint[], from: string, to: string):
   return { mean: round2(inside.reduce((sum, p) => sum + p.value, 0) / inside.length), days: inside.length };
 }
 
+/** "5 Dec". */
+export function dayShort(day: string): string {
+  return new Date(at(day)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+/** For a narrow place: "down 0.6% since 5 Dec", "up 2.9% since 4 Dec", "unchanged since 5 Dec". Null when there is no percentage to give. */
+export function shortChange(c: WeekChange | null): string | null {
+  if (!c || c.pct == null) return null;
+  const since = `since ${dayShort(c.earlier.day)}`;
+  if (Math.abs(c.pct) < 0.05) return `unchanged ${since}`;
+  return `${c.pct > 0 ? 'up' : 'down'} ${Math.abs(c.pct).toFixed(1)}% ${since}`;
+}
+
 /** "down रू 2.03 (1.4%)", "up रू 7,300 (2.9%)", "unchanged". `amount` writes a positive figure in its unit. */
 export function changeWords(c: Pick<WeekChange, 'change' | 'pct'>, amount: (n: number) => string): string {
   if (Math.abs(c.change) < 0.005) return 'unchanged';

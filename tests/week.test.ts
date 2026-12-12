@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { addDays, changeWords, dayWords, meanOver, weekChange } from '@/lib/week';
+import { addDays, changeWords, dayShort, dayWords, meanOver, shortChange, weekChange } from '@/lib/week';
 
 const series = (start: string, values: Array<number | null>) => values.flatMap((v, i) => (v == null ? [] : [{ day: addDays(start, i), value: v }]));
 
@@ -70,5 +70,22 @@ describe('in words', () => {
   });
   test('a change too small to show is "unchanged", not "up 0"', () => {
     expect(changeWords({ change: 0.001, pct: 0 }, money)).toBe('unchanged');
+  });
+});
+
+describe('for a narrow place', () => {
+  const c = (change: number, pct: number | null) => ({ latest: { day: '2026-12-12', value: 148.18 }, earlier: { day: '2026-12-05', value: 149.06 }, change, pct });
+  test('a short day', () => {
+    expect(dayShort('2026-12-05')).toBe('5 Dec');
+  });
+  test('which way, by how much, and since when', () => {
+    expect(shortChange(c(-0.88, -0.59))).toBe('down 0.6% since 5 Dec');
+    expect(shortChange(c(7300, 2.94))).toBe('up 2.9% since 5 Dec');
+    expect(shortChange(c(0, 0))).toBe('unchanged since 5 Dec');
+    expect(shortChange(c(0.01, 0.01))).toBe('unchanged since 5 Dec');
+  });
+  test('nothing to say without a change or a percentage', () => {
+    expect(shortChange(null)).toBeNull();
+    expect(shortChange(c(4, null))).toBeNull();
   });
 });
