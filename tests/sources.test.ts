@@ -24,6 +24,16 @@ describe('the list of sources', () => {
     const paths = new Set(staticSitemapPaths().map((p) => p.path));
     for (const r of [...DATA_SOURCES, ...OTHER_SOURCES]) expect(paths.has(r.href), `${r.what}: ${r.href}`).toBe(true);
   });
+  test('what is not open data says so', () => {
+    const row = (what: string) => OTHER_SOURCES.find((r) => r.what === what)!;
+    expect(row('Headlines').licence).toMatch(/^Not open data/);
+    expect(row('Headlines').mind).toMatch(/short excerpt/);
+    expect(row('Cover photos on voices').licence).toMatch(/not an open licence/);
+  });
+  test('no two rows share a name', () => {
+    const names = [...DATA_SOURCES, ...OTHER_SOURCES].map((r) => r.what);
+    expect(new Set(names).size).toBe(names.length);
+  });
   test('models and projections are called what they are', () => {
     const mind = (slug: string) => DATA_SOURCES.find((r) => r.href === `/data/${slug}`)!.mind;
     expect(mind('rivers')).toMatch(/not gauge readings or flood warnings/);

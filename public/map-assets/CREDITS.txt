@@ -38,10 +38,12 @@ Live layers
     Copernicus Emergency Management Service information; neither the
     European Commission nor ECMWF is responsible for any use made of it.
   People per km2: UNFPA, Common Operational Dataset on Population Statistics
-    for Nepal, https://data.humdata.org/dataset/cod-ps-npl, CC BY 3.0 IGO.
+    for Nepal, https://data.humdata.org/dataset/cod-ps-npl, CC BY 3.0 IGO,
+    https://creativecommons.org/licenses/by/3.0/igo/
     A projection, with areas measured from the map's own district shapes.
+  What's on: festival places from Wikidata (CC0), https://www.wikidata.org
 
-Every source and licence the site uses: https://onnepal.com/data/sources
+The site's sources and licences in one table: https://onnepal.com/data/sources
 
 Fonts
   Noto Sans, Noto Sans Devanagari: SIL Open Font License 1.1 (see fonts/OFL.txt)

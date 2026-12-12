@@ -122,7 +122,7 @@ export default async function DataCatalogPage() {
             Every live dataset is served as JSON at <code className="text-sm">/api/data/&lt;dataset&gt;</code> with
             its source and license in the envelope, and <code className="text-sm">/api/nepal-now</code> bundles
             today&rsquo;s headline numbers in one call. Crawl-friendly docs live at{' '}
-            <a href="/llms.txt" className="text-[var(--accent)] underline underline-offset-4">/llms.txt</a>. Every source and licence is listed in{' '}
+            <a href="/llms.txt" className="text-[var(--accent)] underline underline-offset-4">/llms.txt</a>. The sources and licences are listed in{' '}
             <Link href="/data/sources" className="text-[var(--accent)] underline underline-offset-4">one table</Link>.
           </p>
         </section>

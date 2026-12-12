@@ -4,7 +4,7 @@ import { DATA_SOURCES, OTHER_SOURCES, type SourceRow } from '@/lib/sources';
 
 export const metadata: Metadata = {
   title: 'Sources and Licences: Where OnNepal\'s Data Comes From',
-  description: 'Every source OnNepal uses, in one place: who publishes it, the licence it is used under, how often it is refreshed, and what to bear in mind when reading it.',
+  description: 'The sources OnNepal rests on, in one place: who publishes each, the terms it is used on, how often it is refreshed, and what to bear in mind when reading it.',
   alternates: { canonical: 'https://onnepal.com/data/sources' },
 };
 
@@ -57,7 +57,7 @@ export default function SourcesPage() {
         <div className="t-eyebrow"><span className="dot" /> Open data · Sources</div>
         <h1 className="page-hero-title">Where it all <em>comes from.</em></h1>
         <p className="page-hero-sub">
-          Every figure, line and place on OnNepal has a source. Here they are in one list, with the licence each is used under and what to bear in mind when reading it.
+          The sources OnNepal rests on, in one list: who publishes each, the terms it is used on, and what to bear in mind when reading it.
         </p>
       </div>
 
@@ -81,10 +81,13 @@ export default function SourcesPage() {
         <section className="max-w-3xl space-y-3 text-[var(--ink-700)]">
           <h2 className="t-display" style={{ fontSize: 24 }}>How sources are chosen</h2>
           <p>
-            Only factual data that its publisher lets others reuse, shown with its source and licence. Where the best-known figures carry no licence, they are not copied: the 2021 census is one, and the district numbers here are a United Nations projection instead, which says so wherever it appears.
+            Datasets are factual figures, each shown with its source and the terms it is used on. Where a publisher sets a licence, it is named and linked. Where a public body simply publishes its rates or prices (the central bank, the oil corporation, Kalimati market, the gold dealers&rsquo; federation), the figures are shown as facts and credited. Headlines and the cover photos on voices are not open data, and the table says so.
           </p>
           <p>
-            A model is checked against something known before it is used, and labelled as a model. River flow passed that check. A month-by-month climate table did not, and was left out.
+            Where well-known figures are published with all rights reserved, they are not copied. The 2021 census tables are one: the district numbers here are a projection published by UNFPA instead, and say so wherever they appear.
+          </p>
+          <p>
+            A model is labelled as a model. River flow was checked against the rivers&rsquo; published long-run means before it was used, and passed. A month-by-month climate table from a weather reanalysis failed the same kind of check and was left out. Air quality and the weather forecast are model output too; they have not been checked here against stations.
           </p>
           <p>
             Each dataset&rsquo;s page links to where its figures came from, so any of them can be checked against the original.
