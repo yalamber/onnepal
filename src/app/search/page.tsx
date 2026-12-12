@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
-import { searchAll, type SearchResults } from '@/lib/db/queries/search';
+import { searchAll, sitePages, type SearchResults } from '@/lib/db/queries/search';
 import { resolveCity } from '@/lib/helpers/city';
 import SearchClient from './search-client';
 
 export const metadata: Metadata = {
   title: 'Search — OnNepal',
-  description: 'Search guides, events and places on OnNepal.',
+  description: 'Search OnNepal: districts, towns, treks, datasets, hospitals, festivals, guides, events and places.',
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; loc?: string }> }) {
@@ -23,6 +23,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       initialResults = await searchAll(db, q.trim(), effectiveLoc || undefined);
     } catch (e) {
       console.error('Search SSR error:', e);
+      // The database failing must not hide the pages, which need none.
+      initialResults = { pages: sitePages(q.trim()), voices: [], events: [], places: [] };
     }
   }
 

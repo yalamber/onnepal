@@ -1,0 +1,123 @@
+/**
+ * Search over the pages the site is made of, not only what members have
+ * written: datasets, districts, provinces, towns, treks, festivals and
+ * hospitals. Everything is already in the worker as tables, so this is a
+ * match in memory, no database. `matchEntries` is the pure rule; `SITE_ENTRIES`
+ * is the list, built once from those tables (server only).
+ */
+import { DISTRICTS, PROVINCE_LIST, ALSO_WRITTEN } from '@/lib/districts';
+import { TREKS } from '@/lib/treks';
+import { FESTIVALS } from '@/lib/festivals';
+import { NEPAL_CITIES, DIASPORA_CITIES } from '@/lib/nepal-cities';
+import { HOSPITALS, hospitalLabel, hospitalMapHref } from '@/lib/hospitals';
+
+export type SiteEntryType = 'dataset' | 'page' | 'province' | 'district' | 'city' | 'trek' | 'festival' | 'hospital';
+
+export interface SiteEntry {
+  title: string;
+  /** One line under the title. */
+  description: string;
+  type: SiteEntryType;
+  href: string;
+  /** Other names and words it should be found by (other spellings, a Nepali name, a topic). */
+  also?: string[];
+}
+
+/** Lowercased, accents folded, punctuation to spaces: "Kabhrepalanchok" and "kabhre-palanchok" meet. */
+export function searchKey(s: string): string {
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+/** Which kinds come first when two match equally well: what someone typing a short word most likely wants. */
+const ORDER: SiteEntryType[] = ['dataset', 'page', 'province', 'district', 'city', 'trek', 'festival', 'hospital'];
+
+function score(q: string, text: string): number {
+  if (!text) return 0;
+  if (text === q) return 100;
+  if (text.startsWith(q)) return 80;
+  if (text.split(' ').some((w) => w.startsWith(q))) return 60;
+  // Short queries inside a word ("ski" in Kaski) are noise.
+  return q.length >= 4 && text.includes(q) ? 40 : 0;
+}
+
+/**
+ * The entries that match, best first. A title beats another name for the
+ * same thing by a little; a query of several words must find every word.
+ */
+export function matchEntries(entries: SiteEntry[], query: string, limit = 12): SiteEntry[] {
+  const q = searchKey(query);
+  if (q.length < 2) return [];
+  const words = q.split(' ');
+  const hits: Array<{ entry: SiteEntry; score: number }> = [];
+  for (const entry of entries) {
+    const title = searchKey(entry.title);
+    const others = (entry.also ?? []).map(searchKey);
+    let best = score(q, title);
+    for (const o of others) best = Math.max(best, score(q, o) - 5);
+    if (best === 0 && words.length > 1) {
+      const all = [title, ...others].join(' ');
+      if (words.every((w) => all.split(' ').some((x) => x.startsWith(w)))) best = 50;
+    }
+    if (best > 0) hits.push({ entry, score: best });
+  }
+  return hits
+    .sort((a, b) => b.score - a.score || ORDER.indexOf(a.entry.type) - ORDER.indexOf(b.entry.type) || a.entry.title.length - b.entry.title.length || a.entry.title.localeCompare(b.entry.title))
+    .slice(0, limit)
+    .map((h) => h.entry);
+}
+
+const DATASETS: Array<[string, string, string, string[]]> = [
+  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 12 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate']],
+  ['gold', 'Gold and silver prices', 'Fine gold and silver per tola, day by day', ['gold price', 'silver', 'tola', 'sun', 'chandi']],
+  ['vegetables', 'Vegetable prices', 'Kalimati wholesale market, daily', ['kalimati', 'tarkari', 'tomato', 'onion', 'potato']],
+  ['fuel', 'Fuel prices', 'Petrol, diesel, kerosene and cooking gas from Nepal Oil Corporation', ['petrol price', 'diesel', 'lpg', 'gas', 'noc']],
+  ['air', 'Air quality', 'AQI and PM2.5 in 17 towns', ['aqi', 'pollution', 'pm2.5', 'smog']],
+  ['weather', 'Weather', 'Now and a seven-day forecast for 17 towns', ['forecast', 'rain', 'temperature', 'mausam']],
+  ['earthquakes', 'Earthquakes', 'Recent ones, and the large ones since 1900', ['quake', 'bhukampa', 'seismic', 'gorkha earthquake']],
+  ['fires', 'Fire hotspots', 'Fires seen by satellite in the last seven days', ['forest fire', 'wildfire', 'dadelo']],
+  ['rivers', 'River flow', 'Modelled flow on 20 rivers, and the week ahead', ['flood', 'koshi', 'narayani', 'karnali', 'bagmati', 'river level', 'badhi']],
+  ['economy', 'Economy', 'GDP, inflation and remittances since 2000', ['gdp', 'inflation', 'remittance', 'world bank']],
+  ['society', 'Health, schools, land', 'Child deaths, literacy, water, forest and more since 2000', ['literacy', 'mortality', 'education', 'forest', 'sanitation', 'migration']],
+  ['population', 'Population by district', 'People, density and age in all 77 districts', ['census', 'people', 'density', 'jansankhya']],
+  ['hospitals', 'Hospitals', '811 hospitals by district, with map links', ['hospital', 'aspatal', 'ambulance', 'emergency']],
+];
+
+const PAGES: Array<[string, string, string, string[]]> = [
+  ['/map', 'Map of Nepal', 'Terrain, satellite, treks, hospitals, live data and tools', ['naksa', 'satellite', 'gpx']],
+  ['/treks', 'Treks of Nepal', 'Every trekking route, with maps and GPX downloads', ['trekking', 'hiking', 'trail']],
+  ['/districts', 'Districts', 'All 77 districts by province', ['jilla', 'district list']],
+  ['/festivals', 'Festival calendar', 'Dates and countdowns for Nepal\'s festivals', ['chad parva', 'holiday']],
+  ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
+  ['/date-converter', 'Date converter', 'Nepali dates to English and back', ['bs to ad', 'ad to bs', 'miti']],
+  ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
+  ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
+  ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
+  ['/data', 'All datasets', 'Open data about Nepal, each with its source', ['open data', 'api', 'json']],
+  ['/diaspora', 'Diaspora', 'For Nepalis abroad: cities, missions and guides', ['abroad', 'bidesh', 'nrn']],
+];
+
+function build(): SiteEntry[] {
+  const out: SiteEntry[] = [];
+  for (const [slug, title, description, also] of DATASETS) out.push({ title, description, type: 'dataset', href: `/data/${slug}`, also });
+  for (const [href, title, description, also] of PAGES) out.push({ title, description, type: 'page', href, also });
+  for (const p of PROVINCE_LIST) out.push({ title: `${p.name} Province`, description: `${p.districts.length} districts; capital ${p.capital}`, type: 'province', href: `/province/${p.slug}`, also: [p.name, p.capital] });
+  for (const d of DISTRICTS) {
+    out.push({ title: `${d.name} district`, description: `${d.province} Province, ${d.localLevels.length} local levels`, type: 'district', href: `/district/${d.slug}`, also: [d.name, ...(ALSO_WRITTEN[d.slug] ?? []), ...d.localLevels.map((l) => l.name)] });
+  }
+  for (const c of NEPAL_CITIES) out.push({ title: c.name, description: 'Weather, map and nearby treks', type: 'city', href: `/city/${c.slug}` });
+  for (const c of DIASPORA_CITIES) out.push({ title: c.name, description: `For Nepalis in ${c.name}, ${c.country}`, type: 'city', href: `/city/${c.slug}`, also: [c.country] });
+  for (const t of TREKS) out.push({ title: t.name, description: `Trek, ${t.lengthKm} km${t.districts.length ? `, in ${t.districts.slice(0, 3).join(', ')}` : ''}`, type: 'trek', href: `/treks/${t.slug}` });
+  for (const f of FESTIVALS) out.push({ title: f.name, description: f.blurb, type: 'festival', href: `/festival/${f.slug}`, also: [f.nepaliName, ...f.keywords] });
+  for (const h of HOSPITALS) out.push({ title: hospitalLabel(h), description: `Hospital in ${h.district} district, on the map`, type: 'hospital', href: hospitalMapHref(h), also: h.nameNe ? [h.nameNe] : undefined });
+  return out;
+}
+
+let cached: SiteEntry[] | null = null;
+export function siteEntries(): SiteEntry[] {
+  return (cached ??= build());
+}
+
+/** The pages of the site that match a query, best first. */
+export function searchSite(query: string, limit = 12): SiteEntry[] {
+  return matchEntries(siteEntries(), query, limit);
+}
