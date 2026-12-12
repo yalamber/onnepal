@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LiveClock } from '@/components/time/live-clock';
-import { NEPAL_TZ, clockParts, diffFromNepal, diffLabel, longDate, offsetLabel, offsetMinutes } from '@/lib/nepal-time';
+import { LiveClock, RefreshWhenStale } from '@/components/time/live-clock';
+import { NEPAL_TZ, clockParts, diffFromNepal, diffShort, longDate, offsetLabel, offsetMinutes } from '@/lib/nepal-time';
 import { timeCitiesByRegion, timePath } from '@/lib/time-cities';
 import { adToBs, bsLabelNe } from '@/lib/calendar/bs';
 import '@/components/time/time.css';
 
-const URL = 'https://onnepal.com/time';
+const PAGE = 'https://onnepal.com/time';
 const TITLE = 'Nepal Time Now, and the time difference with the Gulf, Malaysia, Japan, the UK, the US and Australia';
 const DESCRIPTION =
   'The time in Nepal right now (Nepal Standard Time, UTC+5:45, with no daylight saving), and how far ahead or behind Doha, Dubai, Kuala Lumpur, Tokyo, Seoul, London, New York, Sydney and other cities are.';
@@ -14,8 +14,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: 'OnNepal', type: 'website' },
+  alternates: { canonical: PAGE },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: PAGE, siteName: 'OnNepal', type: 'website' },
 };
 
 // A clock: rendered per request, then kept by the browser.
@@ -29,6 +29,7 @@ export default function TimePage() {
 
   return (
     <main>
+      <RefreshWhenStale />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Nepal time · <span className="t-deva" lang="ne">नेपालको समय</span></div>
         <h1 className="page-hero-title">The time <em>in Nepal.</em></h1>
@@ -62,7 +63,7 @@ export default function TimePage() {
                       <span className="tm-sub">{c.country}</span>
                     </th>
                     <td><LiveClock tz={c.tz} initial={now.getTime()} day /></td>
-                    <td>{cap(diffLabel(diffFromNepal(c.tz, now)).replace(' Nepal', ''))}</td>
+                    <td>{diffShort(diffFromNepal(c.tz, now))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -71,15 +72,14 @@ export default function TimePage() {
         ))}
 
         <p className="tm-small">
-          Choose a city for the hours that suit a call, and the dates its clocks change. Britain, Portugal, the United
-          States, Canada and south-east Australia move their clocks twice a year and Nepal does not, so the difference
-          with them changes by an hour on their dates. Times come from the time-zone rules your device and our server
-          carry (the IANA time zone database), not from a list kept here. Cities are the ones with the largest Nepali
-          communities; each has a <Link href="/diaspora">page of its own</Link>.
+          Choose a city for the hours that suit a call, and the dates its clocks change. Britain, Portugal, most of
+          the United States and Canada, and Sydney and Melbourne (not Brisbane) move their clocks twice a year and
+          Nepal does not, so the difference with them changes by an hour on their dates. The clocks on this page
+          follow your device&rsquo;s own clock, and the time-zone rules are the ones your device and our server carry
+          (the IANA time zone database), not a list kept here. The cities are ones with large Nepali communities;
+          each has a <Link href="/diaspora">page of its own</Link>.
         </p>
       </div>
     </main>
   );
 }
-
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

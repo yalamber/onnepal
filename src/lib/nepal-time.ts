@@ -86,6 +86,12 @@ export function diffLabel(minutes: number): string {
   return `${durationLabel(minutes)} ${minutes > 0 ? 'ahead of' : 'behind'} Nepal`;
 }
 
+/** For a column headed "against Nepal": "2 hours 45 minutes behind", "3 hours 15 minutes ahead", "Same time". */
+export function diffShort(minutes: number): string {
+  if (minutes === 0) return 'Same time';
+  return `${durationLabel(minutes)} ${minutes > 0 ? 'ahead' : 'behind'}`;
+}
+
 /** A time on a 12-hour clock: "11:45 am", "12:00 noon", "12:00 midnight". */
 export function timeLabel(hour: number, minute: number): string {
   const h12 = hour % 12 === 0 ? 12 : hour % 12;
@@ -124,10 +130,13 @@ export function nextChange(tz: string, from: Date): ClockChange | null {
     const mid = lo + Math.floor((hi - lo) / 2 / MIN) * MIN;
     if (offsetMinutes(tz, new Date(mid)) === before) lo = mid; else hi = mid;
   }
-  // Clock changes fall on a whole minute: settle on it.
-  const at = new Date(Math.ceil(hi / MIN) * MIN);
+  // The change lies in (lo, hi], a minute wide, and clock changes fall on a whole minute: the one in it.
+  const at = new Date(Math.floor(hi / MIN) * MIN);
   return { at, before, after: offsetMinutes(tz, at) };
 }
+
+/** Waking hours, for "a good time to call": 7 in the morning to 10 at night. */
+const AWAKE: [number, number] = [7 * 60, 22 * 60];
 
 export interface HourRow {
   nepalHour: number;
@@ -136,6 +145,8 @@ export interface HourRow {
   there: string;
   /** −1 the day before there, 0 the same day, 1 the day after. */
   day: -1 | 0 | 1;
+  /** Between 7 am and 10 pm in both places. */
+  awake: boolean;
 }
 
 /** Every hour of the day in Nepal with the time it is in another zone, as things stand at `at`. */
@@ -145,14 +156,16 @@ export function hourTable(tz: string, at: Date): HourRow[] {
     const total = nepalHour * 60 + diff;
     const day = total < 0 ? -1 : total >= 1440 ? 1 : 0;
     const t = ((total % 1440) + 1440) % 1440;
-    return { nepalHour, nepal: timeLabel(nepalHour, 0), there: timeLabel(Math.floor(t / 60), t % 60), day: day as -1 | 0 | 1 };
+    const awake = nepalHour * 60 >= AWAKE[0] && nepalHour * 60 < AWAKE[1] && t >= AWAKE[0] && t < AWAKE[1];
+    return { nepalHour, nepal: timeLabel(nepalHour, 0), there: timeLabel(Math.floor(t / 60), t % 60), day: day as -1 | 0 | 1, awake };
   });
 }
 
-export interface CallWindow { nepalFrom: string; nepalTo: string; thereFrom: string; thereTo: string }
-
-/** Waking hours, for "a good time to call": 7 in the morning to 10 at night. */
-const AWAKE: [number, number] = [7 * 60, 22 * 60];
+export interface CallWindow {
+  nepalFrom: string; nepalTo: string; thereFrom: string; thereTo: string;
+  /** The day there when the window opens: −1 the day before Nepal's, 0 the same, 1 the next. */
+  thereDay: -1 | 0 | 1;
+}
 
 /**
  * When it is between 7 am and 10 pm in both places, by Nepal's clock and by
@@ -167,7 +180,7 @@ export function callingHours(tz: string, at: Date): CallWindow[] {
   for (const shift of [-1440, 0, 1440]) {
     const from = Math.max(AWAKE[0], AWAKE[0] - diff + shift);
     const to = Math.min(AWAKE[1], AWAKE[1] - diff + shift);
-    if (to - from >= 30) out.push({ nepalFrom: label(from), nepalTo: label(to), thereFrom: label(from + diff), thereTo: label(to + diff) });
+    if (to - from >= 30) out.push({ nepalFrom: label(from), nepalTo: label(to), thereFrom: label(from + diff), thereTo: label(to + diff), thereDay: Math.floor((from + diff) / 1440) as -1 | 0 | 1 });
   }
   return out;
 }

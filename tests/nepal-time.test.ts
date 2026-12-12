@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  NEPAL_TZ, callingHours, clockParts, diffFromNepal, diffLabel, hourTable, nextChange, offsetLabel, offsetMinutes, timeLabel,
+  NEPAL_TZ, callingHours, clockParts, diffFromNepal, diffLabel, diffShort, hourTable, nextChange, offsetLabel, offsetMinutes, timeLabel,
 } from '@/lib/nepal-time';
 import { DIASPORA_CITIES } from '@/lib/nepal-cities';
 
@@ -50,6 +50,12 @@ describe('diffFromNepal and diffLabel', () => {
     expect(diffLabel(-75)).toBe('1 hour 15 minutes behind Nepal');
     expect(diffLabel(0)).toBe('the same time as Nepal');
   });
+
+  it('has a short form for a column headed "against Nepal"', () => {
+    expect(diffShort(-165)).toBe('2 hours 45 minutes behind');
+    expect(diffShort(195)).toBe('3 hours 15 minutes ahead');
+    expect(diffShort(0)).toBe('Same time');
+  });
 });
 
 describe('clockParts and timeLabel', () => {
@@ -83,6 +89,14 @@ describe('nextChange', () => {
     expect(sydney).toMatchObject({ before: 660, after: 600 });
   });
 
+  it('gives the minute of the change whatever second it is asked from', () => {
+    for (const from of ['2026-01-03T21:36:07.777Z', '2027-03-28T00:59:59.999Z', '2027-03-27T01:00:00.001Z']) {
+      expect(nextChange('Europe/London', at(from))!.at.toISOString(), from).toBe(from.startsWith('2026') ? '2026-03-29T01:00:00.000Z' : '2027-03-28T01:00:00.000Z');
+    }
+    // Asked at the very minute of a change, it is the one after.
+    expect(nextChange('Europe/London', at('2027-03-28T01:00:00.000Z'))!.at.toISOString()).toBe('2027-10-31T01:00:00.000Z');
+  });
+
   it('finds none where the clocks never move', () => {
     for (const tz of [NEPAL_TZ, 'Asia/Qatar', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Brisbane']) expect(nextChange(tz, WINTER), tz).toBeNull();
   });
@@ -92,28 +106,29 @@ describe('hourTable', () => {
   it('gives every hour of the day in Nepal with the time there, and the day when it differs', () => {
     const rows = hourTable('Asia/Qatar', WINTER);
     expect(rows).toHaveLength(24);
-    expect(rows[0]).toEqual({ nepal: '12:00 midnight', there: '9:15 pm', day: -1, nepalHour: 0 });
-    expect(rows[9]).toEqual({ nepal: '9:00 am', there: '6:15 am', day: 0, nepalHour: 9 });
+    expect(rows[0]).toEqual({ nepal: '12:00 midnight', there: '9:15 pm', day: -1, nepalHour: 0, awake: false });
+    expect(rows[9]).toEqual({ nepal: '9:00 am', there: '6:15 am', day: 0, nepalHour: 9, awake: false }); // too early there
+    expect(rows[10]).toMatchObject({ there: '7:15 am', awake: true });
     const tokyo = hourTable('Asia/Tokyo', WINTER);
-    expect(tokyo[21]).toEqual({ nepal: '9:00 pm', there: '12:15 am', day: 1, nepalHour: 21 });
+    expect(tokyo[21]).toEqual({ nepal: '9:00 pm', there: '12:15 am', day: 1, nepalHour: 21, awake: false });
     const chicago = hourTable('America/Chicago', WINTER);
-    expect(chicago[8]).toEqual({ nepal: '8:00 am', there: '8:15 pm', day: -1, nepalHour: 8 });
+    expect(chicago[8]).toEqual({ nepal: '8:00 am', there: '8:15 pm', day: -1, nepalHour: 8, awake: true });
   });
 });
 
 describe('callingHours', () => {
   it('finds when both places are awake: 7 am to 10 pm in each', () => {
     // Qatar is 2 h 45 behind: 7 am there is 9:45 am in Nepal; Nepal's 10 pm is 7:15 pm there.
-    expect(callingHours('Asia/Qatar', WINTER)).toEqual([{ nepalFrom: '9:45 am', nepalTo: '10:00 pm', thereFrom: '7:00 am', thereTo: '7:15 pm' }]);
+    expect(callingHours('Asia/Qatar', WINTER)).toEqual([{ nepalFrom: '9:45 am', nepalTo: '10:00 pm', thereFrom: '7:00 am', thereTo: '7:15 pm', thereDay: 0 }]);
     // Tokyo is 3 h 15 ahead: their 10 pm is 6:45 pm in Nepal.
-    expect(callingHours('Asia/Tokyo', WINTER)).toEqual([{ nepalFrom: '7:00 am', nepalTo: '6:45 pm', thereFrom: '10:15 am', thereTo: '10:00 pm' }]);
+    expect(callingHours('Asia/Tokyo', WINTER)).toEqual([{ nepalFrom: '7:00 am', nepalTo: '6:45 pm', thereFrom: '10:15 am', thereTo: '10:00 pm', thereDay: 0 }]);
   });
 
   it('gives two windows where the day wraps round, morning and evening', () => {
     // Chicago is 11 h 45 behind: Nepal's morning is their evening before, Nepal's evening their morning.
     expect(callingHours('America/Chicago', WINTER)).toEqual([
-      { nepalFrom: '7:00 am', nepalTo: '9:45 am', thereFrom: '7:15 pm', thereTo: '10:00 pm' },
-      { nepalFrom: '6:45 pm', nepalTo: '10:00 pm', thereFrom: '7:00 am', thereTo: '10:15 am' },
+      { nepalFrom: '7:00 am', nepalTo: '9:45 am', thereFrom: '7:15 pm', thereTo: '10:00 pm', thereDay: -1 }, // their evening before
+      { nepalFrom: '6:45 pm', nepalTo: '10:00 pm', thereFrom: '7:00 am', thereTo: '10:15 am', thereDay: 0 },
     ]);
   });
 

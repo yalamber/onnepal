@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { diffFromNepal } from '@/lib/nepal-time';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { getDb } from '@/lib/db';
@@ -371,17 +372,10 @@ export default async function CityPage({ params }: Props) {
   );
 }
 
-/** Minutes a timezone is offset from UTC at `d` (locale-string round-trip). */
-function tzOffsetMinutes(tz: string, d: Date): number {
-  const asTz = new Date(d.toLocaleString('en-US', { timeZone: tz }));
-  return Math.round((asTz.getTime() - d.getTime()) / 60000);
-}
-
-/** "3h 45m behind Nepal" / "same time as Nepal" for a diaspora timezone. */
+/** "2h 45m behind Nepal" / "same time as Nepal" for a city abroad: the short form for a chip. */
 function tzDiffLabel(tz: string): string {
   try {
-    const d = new Date();
-    const diff = tzOffsetMinutes(tz, d) - tzOffsetMinutes('Asia/Kathmandu', d);
+    const diff = diffFromNepal(tz, new Date());
     if (diff === 0) return 'same time as Nepal';
     const abs = Math.abs(diff);
     const h = Math.floor(abs / 60);

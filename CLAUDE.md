@@ -133,7 +133,7 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 - `/time` (the time in Nepal now, and each city abroad against it) and `/time/<slug>` for every city in `DIASPORA_CITIES` (both clocks, the date the difference next changes, good hours to call, an hour-by-hour table). Pure, tested logic in `src/lib/nepal-time.ts`; the regions are in `src/lib/time-cities.ts` (a new country in the diaspora list must be given one: a test says so).
 - Nothing is kept here but the list of cities and their IANA zones: offsets and clock changes come from the runtime's own time-zone database (`Intl`), the same in the worker and the browser. Nepal is UTC+5:45 with no daylight saving; a test holds that for every month.
-- The pages are rendered per request (a clock, and a difference that changes on some days) and `LiveClock` keeps time in the browser from the server's instant. Do not cache them.
+- The pages are rendered per request (a clock, and a difference that changes on some days): do not cache them. `LiveClock` shows the server's instant until scripts run and the device's own clock after that (it survives sleep; the page says the clocks follow the device). The words around the clocks are server text, so `RefreshWhenStale` reloads the page when the day turns in Nepal or a place moves its clocks. Within a day of a clock change, the calling hours and hour table are given for after it. Where the difference changes during the year, the page title carries no figure (a search result outlives it).
 - "A good time to call" is 7 am to 10 pm in both places: our rule of thumb, said as such on the page.
 
 ### Public holidays
