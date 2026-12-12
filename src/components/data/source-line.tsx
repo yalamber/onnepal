@@ -1,13 +1,20 @@
 import { DATASET_SOURCES } from '@/lib/open-data';
 import { DATASET_TABLES, csvHref } from '@/lib/data-csv';
+import { datasetJsonLd, jsonLdScript } from '@/lib/dataset-jsonld';
 
-/** Attribution + license + API pointer + spreadsheet downloads, one line under every dataset. */
+/**
+ * Attribution + license + API pointer + spreadsheet downloads, one line under every dataset.
+ * It also carries the dataset's description for dataset search engines (schema.org Dataset),
+ * so a dataset page describes itself exactly once: render one SourceLine a page.
+ */
 export function SourceLine({ slug, note }: { slug: string; note?: string }) {
   const s = DATASET_SOURCES[slug];
   if (!s) return null;
   const tables = DATASET_TABLES[slug] ?? [];
+  const described = datasetJsonLd(slug);
   return (
     <p className="t-meta mt-3">
+      {described && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(described) }} />}
       Source:{' '}
       <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.name}</a>
       {' '}·{' '}
