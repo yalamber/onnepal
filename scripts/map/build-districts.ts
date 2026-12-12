@@ -6,7 +6,8 @@
  *     complete count of any of them)
  *   - its extent and a simplified outline for the page's map
  * Writes src/lib/districts/index.json (committed; imported by pages),
- * src/lib/hospitals/index.json (the hospitals by name and district) and
+ * src/lib/hospitals/index.json (the hospitals by name and district),
+ * public/map-assets/provinces/<slug>.json (province outlines) and
  * public/map-assets/districts/<slug>.json (the outline; fetched by the
  * browser, never imported). Population and area are not here: they are in
  * src/lib/population (UNFPA). Treks and towns are joined on the page.
@@ -29,6 +30,7 @@ const BUILD = new URL('../../map-build/', import.meta.url);
 const OUT = new URL('../../src/lib/districts/index.json', import.meta.url);
 const OUTLINES = new URL('../../public/map-assets/districts/', import.meta.url);
 const HOSPITALS = new URL('../../src/lib/hospitals/index.json', import.meta.url);
+const PROVINCE_OUTLINES = new URL('../../public/map-assets/provinces/', import.meta.url);
 
 type Area = FeatureCollection<Polygon | MultiPolygon>['features'][number];
 const read = <T,>(name: string): T => JSON.parse(readFileSync(new URL(name, BUILD), 'utf8')) as T;
@@ -137,6 +139,16 @@ function main() {
   if (levels !== 753) throw new Error(`Expected Nepal's 753 local levels, got ${levels}`);
   mkdirSync(new URL('.', OUT), { recursive: true });
   writeFileSync(OUT, `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), districts: out })}\n`);
+  // The provinces' outlines, for their pages' maps (about 300 m: a province is drawn smaller than a district).
+  mkdirSync(PROVINCE_OUTLINES, { recursive: true });
+  const provinces = read<FeatureCollection<Polygon | MultiPolygon>>('provinces.geojson').features;
+  if (provinces.length !== 7) throw new Error(`Expected 7 provinces, got ${provinces.length}`);
+  for (const p of provinces) {
+    const name = (p.properties as { name: string }).name;
+    if (!out.some((d) => d.province === name)) throw new Error(`No district says it is in ${name}: the province names in the two files do not match`);
+    writeFileSync(new URL(`${districtSlug(name)}.json`, PROVINCE_OUTLINES), JSON.stringify({ sections: rings(p).map((poly) => encodePolyline(simplifyRing(poly[0], 0.003))) }));
+  }
+
   hospitals.sort((a, b) => a.district.localeCompare(b.district) || a.name.localeCompare(b.name));
   if (hospitals.length < 500) throw new Error(`Only ${hospitals.length} named hospitals: the health file looks wrong, nothing written for them`);
   mkdirSync(new URL('.', HOSPITALS), { recursive: true });

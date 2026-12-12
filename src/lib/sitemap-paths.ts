@@ -2,7 +2,7 @@ import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, monthPath } from './calendar/bs';
 import { FESTIVALS } from './festivals';
 import { ALL_CITIES } from './nepal-cities';
 import { TREKS } from './treks';
-import { DISTRICTS } from './districts';
+import { DISTRICTS, PROVINCE_LIST } from './districts';
 
 export interface SitemapPath {
   path: string;
@@ -45,5 +45,6 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     ...DISTRICTS.map((d) => ({ path: `/district/${d.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...PROVINCE_LIST.map((p) => ({ path: `/province/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   ];
 }

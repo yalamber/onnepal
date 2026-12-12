@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ALSO_WRITTEN, DISTRICTS, LOCAL_LEVEL_TYPES, canonicalDistrictSlug, districtBySlug, districtMapHref, districtSlug, districtTowns, districtTreks, districtsByProvince, localLevelSummary } from '@/lib/districts';
+import { ALSO_WRITTEN, DISTRICTS, LOCAL_LEVEL_TYPES, PROVINCE_LIST, provinceBySlug, provinceTreks, canonicalDistrictSlug, districtBySlug, districtMapHref, districtSlug, districtTowns, districtTreks, districtsByProvince, localLevelSummary } from '@/lib/districts';
 import { NEPAL_CITIES } from '@/lib/nepal-cities';
 import { cityFacts } from '@/lib/city-facts';
 import { districtPopulation } from '@/lib/population';
@@ -120,5 +120,40 @@ describe('links into and out of district pages', () => {
         expect(state.zoom, href).toBeLessThanOrEqual(12);
       }
     }
+  });
+});
+
+describe('the seven provinces', () => {
+  test('each has its districts, a capital and an extent that holds them', () => {
+    expect(PROVINCE_LIST.map((p) => [p.slug, p.districts.length, p.capital])).toEqual([
+      ['koshi', 14, 'Biratnagar'], ['madhesh', 8, 'Janakpur'], ['bagmati', 13, 'Hetauda'], ['gandaki', 11, 'Pokhara'],
+      ['lumbini', 12, 'Deukhuri'], ['karnali', 10, 'Birendranagar'], ['sudurpashchim', 9, 'Godawari'],
+    ]);
+    for (const p of PROVINCE_LIST) {
+      for (const d of p.districts) {
+        expect(d.bbox[0], d.name).toBeGreaterThanOrEqual(p.bbox[0]);
+        expect(d.bbox[3], d.name).toBeLessThanOrEqual(p.bbox[3]);
+      }
+    }
+  });
+  test('found by address in any capitals; nothing else is a province', () => {
+    expect(provinceBySlug('Koshi')?.slug).toBe('koshi');
+    expect(provinceBySlug('gandaki')?.name).toBe('Gandaki');
+    expect(provinceBySlug('kaski')).toBeNull();
+    expect(provinceBySlug('')).toBeNull();
+  });
+  test('treks are listed under every province they cross, longest first', () => {
+    const gandaki = provinceTreks('Gandaki');
+    expect(gandaki.length).toBeGreaterThan(10);
+    expect(gandaki[0].lengthKm).toBeGreaterThanOrEqual(gandaki[1].lengthKm);
+    expect(gandaki.every((t) => t.provinces.includes('Gandaki'))).toBe(true);
+    expect(TREKS.every((t) => t.provinces.every((p) => PROVINCE_LIST.some((x) => x.name === p)))).toBe(true);
+  });
+  test('the link to the full map frames the whole province', () => {
+    const href = districtMapHref(provinceBySlug('karnali')!, ['provinces', 'districts']);
+    const state = decodeState(href.slice(href.indexOf('#')));
+    expect(state.overlays).toEqual(['provinces', 'districts']);
+    expect(state.zoom).toBeGreaterThanOrEqual(7);
+    expect(state.zoom).toBeLessThan(9);
   });
 });
