@@ -49,6 +49,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...DIASPORA_CITIES.map((c) => ({ path: `/time/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },
     { path: '/land-converter', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/embed', changeFrequency: 'monthly', priority: 0.5 },
     // The published year and the one before it, month by month; older months are reached from these.
     ...[LAST_PUBLISHED_BS_YEAR, LAST_PUBLISHED_BS_YEAR - 1].flatMap((year) => [
       { path: `/calendar/${year}`, changeFrequency: 'monthly' as const, priority: 0.7 },

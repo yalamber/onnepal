@@ -162,6 +162,10 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 
 `/land-converter` converts Nepal's land units (ropani, aana, paisa, daam in the hills; bigha, kattha, dhur in the Tarai) to square feet, square metres, acres and hectares and back, and reads an area as a land paper writes it (`?r=1&a=2&p=3&d=0`, `?b=0&k=5&dh=10`). Plain GET forms like the date converter, so every result has an address. Rules in `src/lib/land-units.ts` (pure, tested): the units are fixed in square feet (a ropani is 74 feet by 74 feet, 5,476; a bigha 72,900) and everything is worked out from those, because the metric figures in common use are rounded copies that disagree in the last digit (a ropani is quoted as both 508.72 and 508.74 m²; it is 508.737). The note says so, and that for a sale the land ownership certificate is what counts: keep both. A land paper's figures are rounded at the smallest unit first and the whole units taken from that (`hillParts`, `teraiParts`), so a hair under an aana never reads "3 paisa 4 daam".
 
+### Widget for other sites
+
+`/embed/today` is a small page for another site's frame: the day's exchange rates (up to four, `?currency=USD,AED`), gold and silver, light or dark (`?theme=dark`). `src/lib/embed.ts` (pure, tested) writes the whole page: no script, nothing loaded from elsewhere, every value from the feed escaped, every link opening outside the frame, and always the credit line (whose rates, for which day, "not an offer", a link back). The route reads stored figures only, sends a content policy that forbids everything but its own inline style, allows framing anywhere, and asks search engines not to list it. `/embed` hands out the code to paste, with a preview; it is a plain GET form. Keep the widget script-free: a site owner pastes it on trust.
+
 ### Homepage
 
 `src/app/page.tsx` renders `HomeShell` (client: layout, collapse, phone sheet) with `HomePanel` (server-rendered almanac) as its child. The panel's "Tools" rows and the data page's "Tools" cards both come from `src/lib/tools.ts`: add a new converter or calculator there. "Show" rows switch map layers through the URL hash.
