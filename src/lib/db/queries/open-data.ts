@@ -1,5 +1,9 @@
 import { fetchNeighbours } from '@/lib/neighbours-fetch';
-import type { NeighbourRow } from '@/lib/neighbours';
+import { isWholeAnswer, type NeighbourRow } from '@/lib/neighbours';
+import seed from '@/lib/neighbours-seed.json';
+
+/** The World Bank's answer of 12 December 2026, for the days before the cron's first one arrives. */
+const NEIGHBOURS_SEED = seed as unknown as { fetchedAt: number; rows: NeighbourRow[] };
 import { eq, and, gte, asc, sql } from 'drizzle-orm';
 import { dataSnapshots, dataHistory } from '../schema';
 import type { Database } from '../index';
@@ -369,8 +373,17 @@ export function getNeighboursFresh(db: Database, now: Date): Promise<NeighboursS
   }, now);
 }
 export const getNeighboursCached = (db: Database) => readSnapshot<{ rows: NeighbourRow[] }>(db, 'worldbank-neighbours');
-/** Stored, however old. A page never asks the World Bank itself: an answer it has not given lately can take over a minute. */
-export const getNeighboursForPage = (db: Database): Promise<NeighboursSnapshot | null> => getNeighboursCached(db);
+/**
+ * Stored, however old. A page never asks the World Bank itself: an answer it
+ * has not given lately can take over a minute, and on some days it does not
+ * come at all. Until the cron has stored one, the page shows the answer of
+ * the day the page was built, kept in the repository with its own date.
+ */
+export async function getNeighboursForPage(db: Database): Promise<NeighboursSnapshot | null> {
+  const cached = await getNeighboursCached(db).catch(() => null);
+  if (cached && isWholeAnswer(cached.rows)) return cached;
+  return isWholeAnswer(NEIGHBOURS_SEED.rows) ? { rows: NEIGHBOURS_SEED.rows, fetchedAt: NEIGHBOURS_SEED.fetchedAt } : null;
+}
 
 export type BigQuakesSnapshot = { quakes: BigQuake[]; fetchedAt: number };
 
