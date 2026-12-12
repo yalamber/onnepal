@@ -109,7 +109,8 @@ describe('the density layer on the map', () => {
     expect(p.title).toBe('Kaski District');
     expect(p.subtitle).toBe('Gandaki Province · a projection for 2023 (UNFPA), not a census count');
     expect(p.rows).toEqual([['People', 'about 650,000'], ['Per km²', '309'], ['Under 15', '21%'], ['65 and over', '7%'], ['Women per 100 men', '104']]);
-    expect(p.link).toEqual({ href: '/data/population', label: 'All 77 districts' });
+    expect(p.link).toEqual({ href: '/district/kaski', label: 'Kaski district page' });
+    expect(p.links).toEqual([{ href: '/data/population', label: 'All 77 districts' }]);
   });
   test('a district it has no numbers for still gets its name', () => {
     expect(o.popup({ name: 'Nowhere' })).toEqual({ title: 'Nowhere District', rows: [] });

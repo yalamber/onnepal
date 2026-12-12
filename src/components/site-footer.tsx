@@ -35,6 +35,7 @@ const COLS = [
       { label: 'Diaspora', href: '/diaspora' },
       { label: 'Embassies', href: '/embassies' },
       { label: 'Cities', href: '/cities' },
+      { label: 'Districts', href: '/districts' },
     ],
   },
   {
