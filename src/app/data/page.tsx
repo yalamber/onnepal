@@ -77,6 +77,10 @@ export default async function DataCatalogPage() {
       </div>
 
       <div className="page-shell pb-24 space-y-14">
+        <p>
+          <Link href="/data/week" className="t-meta underline underline-offset-4 text-[var(--accent)]">The week in numbers: how the dollar, gold, air and the rest moved in seven days →</Link>
+        </p>
+
         <section>
           <h2 className="t-eyebrow mb-4">Live datasets</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
