@@ -32,6 +32,7 @@ const COLS = [
       { label: 'News', href: '/news' },
       { label: 'Treks', href: '/treks' },
       { label: 'Photos', href: '/photos' },
+      { label: "What's on", href: '/whats-on' },
       { label: 'Festivals', href: '/festivals' },
       { label: 'Nepali calendar', href: '/calendar' },
       { label: 'Date converter', href: '/date-converter' },

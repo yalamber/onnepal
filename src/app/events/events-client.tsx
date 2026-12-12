@@ -87,8 +87,8 @@ export default function EventsClient({ initialData, initialCategory }: { initial
       <div className="max-w-[var(--container)] mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="page-hero-title">What&apos;s <em>on</em></h1>
-            <p className="text-sm text-gray-500 mt-0.5">Discover events happening in Nepal</p>
+            <h1 className="page-hero-title">Events</h1>
+            <p className="text-sm text-gray-500 mt-0.5">Events in Nepal and for Nepalis abroad. With festivals: <Link href="/whats-on" className="underline underline-offset-4">what&rsquo;s on</Link>.</p>
           </div>
           {isAdmin && (
             <Link href="/events/post/new"

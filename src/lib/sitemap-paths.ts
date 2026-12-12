@@ -35,6 +35,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/places', changeFrequency: 'daily', priority: 0.8 },
     { path: '/treks', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/photos', changeFrequency: 'daily', priority: 0.6 },
+    { path: '/whats-on', changeFrequency: 'daily', priority: 0.9 },
     { path: '/calendar', changeFrequency: 'daily', priority: 0.9 },
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },
     // The published year and the one before it, month by month; older months are reached from these.

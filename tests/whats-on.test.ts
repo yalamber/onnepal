@@ -24,8 +24,8 @@ const event = (o: Partial<{ id: string; title: string; startDate: string; endDat
 });
 const town = (name: string) => (name.trim().toLowerCase() === 'pokhara' ? { name: 'Pokhara', lat: 28.2096, lon: 83.9856 } : name === 'Kathmandu' ? { name: 'Kathmandu', lat: 27.7172, lon: 85.324 } : null);
 
-const build = (events = [event({})], days = 90) =>
-  buildWhatsOn({ today: '2026-12-12', days, festivals, places, events, townCoords: town });
+const build = (events = [event({})], days = 90, behind: string[] = []) =>
+  buildWhatsOn({ today: '2026-12-12', days, festivals, places, events, townCoords: town, behind: new Set(behind) });
 
 describe('addDays', () => {
   it('steps over month and year ends', () => {
@@ -62,13 +62,18 @@ describe('buildWhatsOn', () => {
     expect(e.city).toBe('pokhara');
   });
 
-  it('keeps an event abroad, or anywhere we cannot place, one more day: its evening is after Nepal’s midnight', () => {
-    const ids = build([
+  it('keeps an event one more day only in a city where it is still yesterday', () => {
+    const list = [
       event({ id: 'dallas', city: 'Dallas', startDate: '2026-12-11', endDate: null }),
       event({ id: 'dallas-old', city: 'Dallas', startDate: '2026-12-10', endDate: null }),
+      event({ id: 'sydney', city: 'Sydney', startDate: '2026-12-11', endDate: null }),   // ahead of Nepal: over
+      event({ id: 'chitwan', city: 'Chitwan', startDate: '2026-12-11', endDate: null }), // a district in Nepal: over
+      event({ id: 'nowhere', city: null, startDate: '2026-12-11', endDate: null }),
       event({ id: 'pokhara-old', city: 'Pokhara', startDate: '2026-12-11', endDate: null }),
-    ]).filter((x) => x.kind === 'event').map((x) => x.id);
-    expect(ids).toEqual(['dallas']);
+    ];
+    const ids = (behind: string[]) => build(list, 90, behind).filter((x) => x.kind === 'event').map((x) => x.id);
+    expect(ids(['Dallas'])).toEqual(['dallas']);
+    expect(ids([])).toEqual([]); // Dallas's own midnight has passed too
   });
 
   it('goes by the dates, not the status, to drop events that are over', () => {
@@ -120,6 +125,9 @@ describe('whenLabel', () => {
     expect(whenLabel('2026-12-12', '2026-12-10', '2026-12-14')).toBe('On now, until 14 Dec');
     expect(whenLabel('2026-12-12', '2026-12-10', '2026-12-12')).toBe('On now, last day');
     expect(whenLabel('2026-12-12', '2026-12-12', '2026-12-14')).toBe('Starts today, until 14 Dec');
+    // An event abroad is listed while it is still its last day there, though Nepal's date has moved on.
+    expect(whenLabel('2026-12-12', '2026-12-11', '2026-12-11')).toBe('Last day: still 11 Dec there');
+    expect(whenLabel('2027-01-01', '2026-12-30', '2026-12-31')).toBe('Last day: still 31 Dec 2026 there');
   });
 });
 
@@ -259,5 +267,25 @@ describe('festival places against our own town table', () => {
       const at = cityCoords(town)!;
       expect(km(p, at), `${p.name} from ${town}`).toBeLessThan(limit);
     }
+  });
+});
+
+describe('citiesBehindNepal', () => {
+  it('names the cities abroad where the date is still the day before Nepal’s', async () => {
+    const { citiesBehindNepal } = await import('@/lib/nepal-cities');
+    // 00:30 on 12 Dec in Nepal is 18:45 UTC on the 11th: still the 11th everywhere west of Nepal.
+    const justAfterMidnight = citiesBehindNepal(new Date('2026-12-11T18:45:00Z'));
+    expect(justAfterMidnight).toEqual(expect.arrayContaining(['Dallas', 'London', 'Doha', 'Dubai']));
+    expect(justAfterMidnight).not.toContain('Sydney');
+    expect(justAfterMidnight).not.toContain('Tokyo');
+    // 10:45 in Nepal (05:00 UTC): the Gulf and Europe have caught up; in Dallas it is 11 pm on the 11th.
+    const morning = citiesBehindNepal(new Date('2026-12-12T05:00:00Z'));
+    expect(morning).toContain('Dallas');
+    expect(morning).not.toContain('London');
+    expect(morning).not.toContain('Doha');
+    // 12:15 in Nepal (06:30 UTC): Dallas has passed its own midnight.
+    expect(citiesBehindNepal(new Date('2026-12-12T06:30:00Z'))).not.toContain('Dallas');
+    // 23:00 in Nepal (17:15 UTC): every city we list is on Nepal's date.
+    expect(citiesBehindNepal(new Date('2026-12-12T17:15:00Z'))).toEqual([]);
   });
 });

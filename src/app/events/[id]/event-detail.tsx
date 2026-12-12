@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { citiesBehindNepal } from '@/lib/nepal-cities';
+import { eventIsOver, nepalDay } from '@/lib/whats-on';
 import { ArrowLeft, MapPin, Calendar, Clock, Loader2, ExternalLink } from 'lucide-react';
 import { ShareButtons } from '@/components/share-buttons';
 import { imageUrl, ImageUpload } from '@/components/image-upload';
@@ -22,6 +24,17 @@ interface Event {
   venue: string | null; location: string | null; city: string | null; ticketPrice: string | null; ticketUrl: string | null;
   contactPhone: string | null; contactWhatsapp: string | null; imageUrls: string | null;
   status: string; createdAt: string; userName: string | null;
+}
+
+/**
+ * A line for an event that is not ahead any more. Worked out here, from the item on screen, so it
+ * is right when the item was loaded in the browser and after an admin changes its dates.
+ */
+function eventNote(item: { startDate: string; endDate: string | null; city?: string | null; status: string }): string | null {
+  if (item.status === 'cancelled') return 'This event was cancelled.';
+  const now = new Date();
+  const over = eventIsOver({ startDate: item.startDate, endDate: item.endDate, city: item.city ?? null }, nepalDay(now), new Set(citiesBehindNepal(now)));
+  return over || item.status === 'completed' ? 'This event has ended.' : null;
 }
 
 export default function EventDetailPage({ initialData }: { initialData?: Event | null }) {
@@ -144,6 +157,11 @@ export default function EventDetailPage({ initialData }: { initialData?: Event |
             )}
 
             <div className="space-y-2 text-sm text-gray-600">
+              {eventNote(item) && (
+                <p className="rounded-lg bg-gray-100 px-3 py-2 text-gray-700">
+                  {eventNote(item)} <Link href="/whats-on" className="underline underline-offset-4">See what&rsquo;s on now</Link>
+                </p>
+              )}
               <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-gray-400" /> {fmtDate(item.startDate)}{item.endDate && item.endDate !== item.startDate ? ` – ${fmtDate(item.endDate)}` : ''}</p>
               {item.startTime && <p className="flex items-center gap-2"><Clock className="h-4 w-4 text-gray-400" /> {item.startTime}{item.endTime ? ` – ${item.endTime}` : ''}</p>}
               {item.venue && <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-gray-400" /> {item.venue}{item.location ? `, ${item.location}` : ''}</p>}

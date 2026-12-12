@@ -12,12 +12,17 @@ export const requiredCity = z
   .max(100)
   .refine((v) => KNOWN_CITY_NAMES.has(v), { message: 'Pick a city from the list' });
 
+/** A calendar date as the date picker sends it. */
+export const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Pick a date');
+/** An optional one: the form sends '' or null when it is left empty. */
+export const optionalIsoDate = z.union([z.literal(''), isoDate]).nullish();
+
 export const createEventSchema = z.object({
   title: z.string().min(3).max(200),
   description: z.string().max(2000).nullish(),
   category: z.string().min(1),
-  startDate: z.string().min(1),
-  endDate: z.string().nullish(),
+  startDate: isoDate,
+  endDate: optionalIsoDate,
   startTime: z.string().nullish(),
   endTime: z.string().nullish(),
   venue: z.string().max(200).nullish(),

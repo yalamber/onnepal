@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <>
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />}
       <EventDetail initialData={initialData} />
     </>
   );

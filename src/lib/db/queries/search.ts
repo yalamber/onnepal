@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import { events, places, voices } from '../schema';
 import type { Database } from '../index';
+import { notOver } from './events';
 import { searchSite, type SiteEntryType } from '@/lib/site-search';
 
 export interface SearchResult {
@@ -56,8 +57,8 @@ export async function searchAll(db: Database, query: string, location?: string):
       .from(events)
       .where(
         loc
-          ? sql`${events.status} IN ('upcoming', 'ongoing') AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE) AND (${events.city} LIKE ${loc} COLLATE NOCASE OR ${events.location} LIKE ${loc} COLLATE NOCASE OR ${events.venue} LIKE ${loc} COLLATE NOCASE)`
-          : sql`${events.status} IN ('upcoming', 'ongoing') AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE)`,
+          ? sql`${events.status} IN ('upcoming', 'ongoing') AND ${notOver(new Date())} AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE) AND (${events.city} LIKE ${loc} COLLATE NOCASE OR ${events.location} LIKE ${loc} COLLATE NOCASE OR ${events.venue} LIKE ${loc} COLLATE NOCASE)`
+          : sql`${events.status} IN ('upcoming', 'ongoing') AND ${notOver(new Date())} AND (${events.title} LIKE ${pattern} COLLATE NOCASE OR ${events.description} LIKE ${pattern} COLLATE NOCASE)`,
       )
       .limit(5),
     db

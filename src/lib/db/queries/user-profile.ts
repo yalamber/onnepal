@@ -1,6 +1,7 @@
 import { eq, and, desc, sql } from 'drizzle-orm';
 import { users, events, places, voices } from '../schema';
 import type { Database } from '../index';
+import { notOver } from './events';
 
 export async function getUserPublicProfileByUsername(db: Database, username: string) {
   const result = await db
@@ -42,7 +43,8 @@ export async function getUserListings(db: Database, userId: string) {
       .where(
         and(
           eq(events.userId, userId),
-          sql`${events.status} IN ('upcoming', 'ongoing')`
+          sql`${events.status} IN ('upcoming', 'ongoing')`,
+          notOver(new Date()),
         )
       )
       .orderBy(events.startDate)
