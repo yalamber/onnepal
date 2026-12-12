@@ -9,6 +9,7 @@ import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/l
 import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
+import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
@@ -116,6 +117,13 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
             days: flow.days, forecast: flow.forecast, normal,
           })),
         },
+      };
+    }
+    case 'hospitals': {
+      // A committed list built from OpenStreetMap, so offered under its licence (ODbL).
+      return {
+        updatedAt: Date.parse(`${HOSPITALS_BUILT}T00:00:00Z`),
+        data: { note: HOSPITALS_NOTE, emergency: Object.fromEntries(EMERGENCY.map(([what, number]) => [what.toLowerCase(), number])), count: HOSPITALS.length, hospitals: HOSPITALS },
       };
     }
     case 'population': {
