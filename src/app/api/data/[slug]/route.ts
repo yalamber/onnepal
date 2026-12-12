@@ -3,7 +3,10 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
 import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
-  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage } from '@/lib/db/queries/open-data';
+  getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage } from '@/lib/db/queries/open-data';
+import { kathmanduDayIso } from '@/lib/festivals';
+import { OFFICIAL_FLOODS, RIVERS_NOTE } from '@/lib/rivers';
+import { RIVER_NORMALS, riverRows } from '@/lib/rivers/rows';
 import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
@@ -83,6 +86,22 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: snap?.fetchedAt ?? null,
         data: { hotspots: snap?.hotspots ?? [], dailyCounts: history.map((h) => ({ day: h.day, count: h.payload.count })) },
+      };
+    }
+    case 'rivers': {
+      const snap = await getRiversForPage(db, now);
+      const rows = riverRows(snap?.flows, kathmanduDayIso(now));
+      return {
+        updatedAt: snap?.fetchedAt ?? null,
+        data: {
+          kind: 'model', note: RIVERS_NOTE, official: OFFICIAL_FLOODS,
+          usual: `"Usual" and "typical year" are the model's own flows at the same spot, ${RIVER_NORMALS.from} to ${RIVER_NORMALS.to}.`,
+          rivers: rows.map(({ point, flow, summary, normal }) => ({
+            ...point, date: summary.date, flow: summary.flow, unit: 'm³/s', line: summary.line,
+            vsUsual: summary.usual, trend: summary.trend, outlook: summary.outlook,
+            days: flow.days, forecast: flow.forecast, normal,
+          })),
+        },
       };
     }
     case 'population': {

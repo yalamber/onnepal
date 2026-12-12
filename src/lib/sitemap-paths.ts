@@ -8,7 +8,7 @@ export interface SitemapPath {
   priority: number;
 }
 
-const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'economy', 'population'];
+const DATASETS = ['forex', 'gold', 'vegetables', 'fuel', 'air', 'weather', 'earthquakes', 'fires', 'rivers', 'economy', 'population'];
 
 /**
  * Every public page whose address is known without the database: the

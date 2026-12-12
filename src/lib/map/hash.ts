@@ -12,7 +12,7 @@ export type BaseKey = (typeof BASE_KEYS)[number];
 export const OVERLAY_KEYS = [
   'provinces', 'districts', 'density', 'locallevels', 'protected', 'treks', 'peaks', 'health',
   'fuel', 'money', 'pharmacy', 'police', 'transport',
-  'quakes', 'fires', 'air', 'weather',
+  'quakes', 'fires', 'rivers', 'air', 'weather',
 ] as const;
 export type OverlayKey = (typeof OVERLAY_KEYS)[number];
 
