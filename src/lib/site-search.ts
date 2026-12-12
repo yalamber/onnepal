@@ -109,6 +109,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
   ['/photos', 'Photos', 'Nepal in photos, with their photographers', ['gallery', 'pictures']],
   ['/news', 'News', 'Headlines from Nepali newsrooms', ['samachar', 'headlines']],
+  ['/data/earthquakes/2015', 'The 2015 Gorkha earthquake', 'The 7.8 of 25 April 2015 and the year of shocks after it', ['2015 earthquake', 'gorkha earthquake', 'aftershocks', '2072 bhukampa', 'barpak']],
   ['/data/week', 'This week in numbers', 'How the dollar, gold, vegetables, air and earthquakes moved in seven days', ['this week', 'weekly', 'week', 'changes', 'trend']],
   ['/data', 'All datasets', 'Open data about Nepal, each with its source', ['open data', 'api', 'json']],
   ['/embed', 'Rates widget for your site', 'Today’s exchange rates and gold in a small box to paste into any page', ['embed', 'widget', 'iframe', 'for my website', 'blog', 'nepali date widget']],
