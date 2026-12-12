@@ -48,6 +48,7 @@ export async function getEvents(
       endTime: events.endTime,
       venue: events.venue,
       location: events.location,
+      city: events.city,
       ticketPrice: events.ticketPrice,
       imageUrls: events.imageUrls,
       status: events.status,
@@ -60,6 +61,33 @@ export async function getEvents(
     .orderBy(events.startDate)
     .limit(limit)
     .offset(offset);
+}
+
+/**
+ * Events that overlap a span of days (YYYY-MM-DD), for "what's on". Chosen by
+ * their dates: an event whose day has passed is left out whatever its status says.
+ */
+export async function getEventsBetween(db: Database, from: string, to: string) {
+  return db
+    .select({
+      id: events.id,
+      title: events.title,
+      startDate: events.startDate,
+      endDate: events.endDate,
+      city: events.city,
+      venue: events.venue,
+      status: events.status,
+    })
+    .from(events)
+    .where(and(
+      sql`${events.status} IN ('upcoming', 'ongoing')`,
+      // Either date on or after `from`: an end typed before its start (or left as '') must not hide
+      // an event the builder would still show on its start day.
+      sql`(${events.startDate} >= ${from} OR ${events.endDate} >= ${from})`,
+      sql`${events.startDate} <= ${to}`,
+    ))
+    .orderBy(events.startDate)
+    .limit(200);
 }
 
 export async function getEventsCount(
@@ -95,6 +123,7 @@ export async function getEventById(db: Database, id: string) {
       endTime: events.endTime,
       venue: events.venue,
       location: events.location,
+      city: events.city,
       ticketPrice: events.ticketPrice,
       ticketUrl: events.ticketUrl,
       contactPhone: events.contactPhone,
@@ -124,6 +153,7 @@ export async function createEvent(
     endTime?: string;
     venue?: string;
     location?: string;
+    city?: string;
     ticketPrice?: string;
     ticketUrl?: string;
     contactPhone?: string;
@@ -146,6 +176,7 @@ export async function createEvent(
     endTime: data.endTime || null,
     venue: data.venue || null,
     location: data.location || null,
+    city: data.city || null,
     ticketPrice: data.ticketPrice || null,
     ticketUrl: data.ticketUrl || null,
     contactPhone: data.contactPhone || null,
@@ -172,6 +203,7 @@ interface UpdateEventData {
   endTime?: string | null;
   venue?: string | null;
   location?: string | null;
+  city?: string;
   ticketPrice?: string | null;
   ticketUrl?: string | null;
   contactPhone?: string | null;
@@ -194,6 +226,7 @@ export async function updateEvent(
   if (data.endTime !== undefined) updates.endTime = data.endTime;
   if (data.venue !== undefined) updates.venue = data.venue;
   if (data.location !== undefined) updates.location = data.location;
+  if (data.city !== undefined) updates.city = data.city;
   if (data.ticketPrice !== undefined) updates.ticketPrice = data.ticketPrice;
   if (data.ticketUrl !== undefined) updates.ticketUrl = data.ticketUrl;
   if (data.contactPhone !== undefined) updates.contactPhone = data.contactPhone;

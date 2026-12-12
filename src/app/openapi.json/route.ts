@@ -157,6 +157,15 @@ const SPEC = {
         responses: { '200': { description: 'Daily numbers snapshot. Fields are null when an upstream is unavailable.' } },
       },
     },
+    '/api/whats-on': {
+      get: {
+        summary: "What's on in Nepal: festivals and events that are on now or start soon, with a place where there is one",
+        parameters: [
+          { name: 'days', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 180, default: 90 }, description: 'How many days ahead to look' },
+        ],
+        responses: { '200': { description: 'Items soonest first: kind (festival or event), title, start and end (Nepal dates), page address, and places with coordinates. A festival place is a main place to see it; an event is pinned at the centre of its town.' } },
+      },
+    },
     '/api/calendar': {
       get: {
         summary: 'Bikram Sambat (Nepali) calendar: today, a date converted either way, or every day of a month',

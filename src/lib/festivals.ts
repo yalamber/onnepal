@@ -1,16 +1,21 @@
 /**
  * Nepali festival calendar — drives the festival countdown in the "Today in
- * Nepal" homepage card and (later) /festival/<slug> hub pages.
+ * Nepal" homepage card, the /festival/<slug> pages, the Nepali calendar and
+ * the map's "What's on" layer.
  *
- * IMPORTANT: Nepali festivals follow the lunar Bikram Sambat calendar, so the
- * Gregorian dates below shift every year and MUST be verified against a proper
- * panchang before each year rolls over. The dates here are best-effort for the
- * 2026 and 2027 cycles. Treat them as data, not gospel — correcting a date is
- * a one-line edit. A future improvement is to source these from an API or a
- * yearly-reviewed JSON file rather than inlining.
+ * Festival days are set year by year (most by the lunar calendar, a few by the
+ * solar one), so the Gregorian dates below are for ONE Bikram Sambat year and
+ * must be redone each April from that year's published calendar.
  *
- * `date` is the primary/headline day in ISO (YYYY-MM-DD). `endDate` marks
- * multi-day festivals so the card can say "on now" across the span.
+ * Checked on 12 December 2026 against the published calendar for 2083 BS
+ * (Hamro Patro's month pages, read day by day): every date below is the day
+ * that calendar prints the festival on. That check moved Sithi Nakha, Ubhauli,
+ * Gyalpo Lhosar and Ghode Jatra, and set Dashain, Tihar and Holi to the days
+ * it names. Where the calendar prints only the main day of a longer festival
+ * (Indra Jatra, Bisket Jatra), only the days we could confirm are given.
+ *
+ * `date` is the first day in ISO (YYYY-MM-DD); `endDate` the last, for
+ * festivals of several days, so pages can say "on now" across the span.
  */
 
 export interface Festival {
@@ -28,22 +33,31 @@ export interface Festival {
 // Ordered ascending by date. Keep it that way — helpers assume sorted input.
 export const FESTIVALS: Festival[] = [
   {
-    slug: 'sithi-nakha',
-    name: 'Sithi Nakha',
-    nepaliName: 'सिथि नखः',
-    emoji: '💧',
-    date: '2026-05-26',
-    blurb: 'Newar festival honoring Kumar and cleaning the valley’s wells and ponds.',
-    keywords: ['sithi', 'nakha', 'kumar', 'well'],
+    slug: 'buddha-jayanti',
+    name: 'Buddha Jayanti',
+    nepaliName: 'बुद्ध जयन्ती',
+    emoji: '🪷',
+    date: '2026-05-01',
+    blurb: 'The Buddha’s birth, enlightenment and passing, marked at Lumbini, Swayambhu and Boudha.',
+    keywords: ['buddha jayanti', 'buddha purnima', 'lumbini'],
   },
   {
     slug: 'ubhauli',
     name: 'Ubhauli',
     nepaliName: 'उभौली',
     emoji: '🌾',
-    date: '2026-05-31',
+    date: '2026-05-01',
     blurb: 'Kirat festival welcoming the planting season with the Sakela dance.',
     keywords: ['ubhauli', 'sakela', 'kirat'],
+  },
+  {
+    slug: 'sithi-nakha',
+    name: 'Sithi Nakha',
+    nepaliName: 'सिथि नखः',
+    emoji: '💧',
+    date: '2026-06-20',
+    blurb: 'Newar festival honoring Kumar and cleaning the valley’s wells and ponds.',
+    keywords: ['sithi', 'nakha', 'kumar', 'well'],
   },
   {
     slug: 'janai-purnima',
@@ -86,8 +100,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Indra Jatra',
     nepaliName: 'इन्द्र जात्रा',
     emoji: '🎭',
-    date: '2026-09-25',
-    endDate: '2026-10-02',
+    date: '2026-09-25',          // the Kumari chariot day; the pole-raising days around it are not in the calendar we check
     blurb: 'The living goddess Kumari rides, masked dances fill the old city.',
     keywords: ['indra jatra', 'kumari', 'lakhe', 'pulukisi'],
   },
@@ -96,8 +109,8 @@ export const FESTIVALS: Festival[] = [
     name: 'Dashain',
     nepaliName: 'दशैं',
     emoji: '🌺',
-    date: '2026-10-20',          // Vijaya Dashami (the big tika day)
-    endDate: '2026-10-22',
+    date: '2026-10-17',          // Fulpati
+    endDate: '2026-10-21',       // Vijaya Dashami (Ghatasthapana was 11 Oct)
     blurb: 'Nepal’s biggest festival — tika, jamara, kites, and homecomings.',
     keywords: ['dashain', 'vijaya dashami', 'tika', 'jamara'],
   },
@@ -106,7 +119,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Tihar',
     nepaliName: 'तिहार',
     emoji: '🪔',
-    date: '2026-11-08',          // Laxmi Puja
+    date: '2026-11-07',          // Kag Tihar; Laxmi Puja on the 8th
     endDate: '2026-11-11',       // Bhai Tika
     blurb: 'The festival of lights — diyas, rangoli, dogs, crows, and Bhai Tika.',
     keywords: ['tihar', 'deepawali', 'laxmi puja', 'bhai tika', 'deusi bhailo'],
@@ -119,6 +132,15 @@ export const FESTIVALS: Festival[] = [
     date: '2026-11-15',
     blurb: 'Sun worship on the riverbanks of the Tarai — offerings at dawn and dusk.',
     keywords: ['chhath', 'surya', 'tarai', 'mithila'],
+  },
+  {
+    slug: 'udhauli',
+    name: 'Udhauli',
+    nepaliName: 'उधौली',
+    emoji: '🌾',
+    date: '2026-12-24',
+    blurb: 'Kirat festival of thanks after the harvest, with the Sakela dance.',
+    keywords: ['udhauli', 'sakela', 'kirat'],
   },
   {
     slug: 'tamu-lhosar',
@@ -148,11 +170,20 @@ export const FESTIVALS: Festival[] = [
     keywords: ['sonam lhosar', 'tamang'],
   },
   {
+    slug: 'maha-shivaratri',
+    name: 'Maha Shivaratri',
+    nepaliName: 'महाशिवरात्रि',
+    emoji: '🔱',
+    date: '2027-03-06',
+    blurb: 'The great night of Shiva — pilgrims and sadhus gather at Pashupatinath.',
+    keywords: ['shivaratri', 'shiva', 'pashupatinath'],
+  },
+  {
     slug: 'gyalpo-lhosar',
     name: 'Gyalpo Lhosar',
     nepaliName: 'ग्याल्पो ल्होसार',
     emoji: '🏔️',
-    date: '2027-02-19',
+    date: '2027-03-09',
     blurb: 'Sherpa & Tibetan new year — celebrated in the high Himalaya and Boudha.',
     keywords: ['gyalpo lhosar', 'sherpa', 'tibetan new year'],
   },
@@ -161,8 +192,9 @@ export const FESTIVALS: Festival[] = [
     name: 'Holi',
     nepaliName: 'होली',
     emoji: '🎨',
-    date: '2027-03-22',
-    blurb: 'Festival of colors — water balloons, powder, and music in the streets.',
+    date: '2027-03-21',          // the hill districts
+    endDate: '2027-03-22',       // the Tarai
+    blurb: 'Festival of colors — water balloons, powder, and music in the streets. The hills play on the first day, the Tarai on the second.',
     keywords: ['holi', 'fagu purnima', 'colors'],
   },
   {
@@ -170,7 +202,7 @@ export const FESTIVALS: Festival[] = [
     name: 'Ghode Jatra',
     nepaliName: 'घोडे जात्रा',
     emoji: '🐎',
-    date: '2027-03-28',
+    date: '2027-04-06',
     blurb: 'The horse festival — cavalry parade on Tundikhel, Kathmandu.',
     keywords: ['ghode jatra', 'horse', 'tundikhel'],
   },
@@ -179,8 +211,8 @@ export const FESTIVALS: Festival[] = [
     name: 'Bisket Jatra',
     nepaliName: 'बिस्केट जात्रा',
     emoji: '🛕',
-    date: '2027-04-13',
-    endDate: '2027-04-21',
+    date: '2027-04-13',          // the pole is raised on the last day of the year
+    endDate: '2027-04-14',       // and felled on new year’s day; the chariot pulling runs some days either side
     blurb: 'Bhaktapur’s new-year chariot pull and the great pole raising.',
     keywords: ['bisket jatra', 'bhaktapur', 'chariot', 'new year'],
   },

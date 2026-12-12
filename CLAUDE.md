@@ -107,6 +107,12 @@ bash scripts/map/build-tiles.sh      # rebuild map tiles (needs: brew install pm
 - The board (`src/components/city/city-board.tsx`) fetches `/api/city-posts?city=<slug>` in the browser, uncached, so a withdrawn or taken-down post is gone at once even though the city page itself is cached. Do not move the posts into the cached page.
 - Nepal city pages do not take posts (`canPostToCity`).
 
+### What's on (festivals and events with a place)
+
+- `buildWhatsOn` in `src/lib/whats-on.ts` (pure, tested) lists festivals and admin-posted events that are on now or start within N days, each with the places it can be pinned at. `/api/whats-on` serves it; the map's "What's on" layer (`whatson` in `OVERLAYS`, read from `live.url`) draws one pin per place, since several things share a place. Reuse the builder for any page that says what is on.
+- An event is kept or dropped by its dates, never its status (nobody marks events completed). One in a Nepal town is pinned at the centre of that town (`nepalTownCoords`), not its venue, and the popup says so. One abroad, in a district rather than a town (`DISTRICTS_NOT_TOWNS`), or in a place we cannot pin has no pin and stays listed one day longer (its evening can be after Nepal's midnight). Map labels are Latin only: a Devanagari title is labelled by its place.
+- `src/lib/festival-places.ts`: the place a festival is widely known for ("a main place to see it", never "the" place). A festival kept everywhere (Dashain, Tihar, the new year) has none. Coordinates are Wikidata's (CC0) with the item id; `npx --yes tsx scripts/check-festival-places.ts` rereads them, and a test checks each against our own town table. Festival pages name the places, link to the map, and put the first in their Event structured data. When `festivals.ts` is redone each April, redo this table with it.
+
 ### Nepali calendar and date converter
 
 - `/calendar` (today and this month), `/calendar/<year>` and `/calendar/<year>/<month>` (e.g. `/calendar/2083/poush`; a month number redirects to the name), `/date-converter` (two plain GET forms; `?bs=2083-09-01`, `?ad=2026-12-16`) and `/api/calendar`. Pure, tested logic in `src/lib/calendar/` (`bs.ts`: month lengths and day arithmetic on calendar dates, never on the machine's clock; `convert.ts`: the converter's answers and errors). UI in `src/components/calendar/`.
@@ -159,7 +165,7 @@ Older pages (events, places, account, admin) still use plain Tailwind greys; mov
 - **Browser-only libraries must stay out of the worker bundle**: load them behind `import.meta.env.SSR ? null : lazy(...)`.
 - **Local dev**: a non-GET API request that is answered with 401 shows as a 500 "fetch failed" (the dev tooling cannot relay a 401 for a request with a body; production is fine). Signed-in requests work: sign up a throwaway local account. Sign-in needs `JWT_SECRET` in a git-ignored `.dev.vars`. The in-app browser pane must be visible for the map to render.
 - **MapLibre cannot shape Devanagari** for our own layers: draw Latin `label` properties on the map and show Nepali names in popups.
-- **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; re-verify each April. The same month, move `LAST_PUBLISHED_BS_YEAR` (see Nepali calendar).
+- **`src/lib/festivals.ts`** is a hand-curated table for one Bikram Sambat year; redo it each April from that year's published calendar, reading each festival's day off the month pages (the December 2026 check moved four dates). Give only days the calendar confirms; redo `festival-places.ts` with it. The same month, move `LAST_PUBLISHED_BS_YEAR` (see Nepali calendar).
 
 ## Git Workflow
 

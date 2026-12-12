@@ -168,7 +168,7 @@ describe('quick layer buttons', () => {
     const keys = new Set(OVERLAYS.map((o) => o.key));
     for (const q of QUICK_LAYERS) expect(keys.has(q.key), q.key).toBe(true);
     expect(new Set(QUICK_LAYERS.map((q) => q.key)).size).toBe(QUICK_LAYERS.length);
-    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(['Treks', 'Peaks', 'Hospitals', 'Petrol', 'Banks & ATMs', 'Pharmacies', 'Earthquakes', 'Fires', 'Air', 'Weather']);
+    expect(QUICK_LAYERS.map((q) => q.label)).toEqual(["What's on", 'Treks', 'Peaks', 'Hospitals', 'Petrol', 'Banks & ATMs', 'Pharmacies', 'Earthquakes', 'Fires', 'Air', 'Weather']);
   });
 });
 

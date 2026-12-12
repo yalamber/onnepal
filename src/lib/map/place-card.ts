@@ -106,6 +106,7 @@ export function nearestEssentials(from: { lat: number; lng: number }, features: 
 
 /** The layers that get a one-tap button on the map, in the order shown. */
 export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
+  { key: 'whatson', label: "What's on" },
   { key: 'treks', label: 'Treks' },
   { key: 'peaks', label: 'Peaks' },
   { key: 'health', label: 'Hospitals' },

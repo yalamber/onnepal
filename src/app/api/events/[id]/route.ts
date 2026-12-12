@@ -4,6 +4,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { getEventById, deleteEvent, updateEvent } from '@/lib/db/queries/events';
 import { z } from 'zod';
 import { requireAdmin } from '@/lib/helpers/admin-auth';
+import { requiredCity } from '@/lib/validators/listings';
 
 const updateSchema = z.object({
   title: z.string().min(3).max(200).optional(),
@@ -15,6 +16,7 @@ const updateSchema = z.object({
   endTime: z.string().nullish(),
   venue: z.string().max(200).nullish(),
   location: z.string().max(200).nullish(),
+  city: requiredCity.optional(),
   ticketPrice: z.string().max(100).nullish(),
   ticketUrl: z.string().max(500).nullish(),
   contactPhone: z.string().max(20).nullish(),

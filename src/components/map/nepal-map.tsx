@@ -390,7 +390,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       }
       setLoadingKeys((k) => [...new Set([...k, o.key])]);
       setFailedKeys((k) => k.filter((x) => x !== o.key));
-      fetch(`/api/data/${live.slug}`)
+      fetch(live.url ?? `/api/data/${live.slug}`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
         .then((json) => {
           liveCache.current.set(live.slug, { at: Date.now(), json });

@@ -32,6 +32,23 @@ export function popupNode(content: PopupContent, actions: Array<{ label: string;
     root.appendChild(dl);
   }
 
+  if (content.list?.length) {
+    const ul = document.createElement('ul');
+    ul.className = 'list';
+    for (const item of content.list) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = item.href;
+      a.textContent = item.label;
+      const note = document.createElement('span');
+      note.textContent = item.text;
+      li.appendChild(a);
+      li.appendChild(note);
+      ul.appendChild(li);
+    }
+    root.appendChild(ul);
+  }
+
   if (content.link || content.links?.length || actions.length) {
     const row = document.createElement('div');
     row.className = 'actions';

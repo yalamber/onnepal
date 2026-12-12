@@ -182,3 +182,56 @@ describe('trek popups', () => {
     expect(treks.popup!({ osm_id: 1, name: 'Somewhere' }).links).toBeUndefined();
   });
 });
+
+describe("what's on", () => {
+  const whatson = OVERLAYS.find((o) => o.key === 'whatson')!;
+  const items = (list: unknown) => ({ place: 'Tundikhel, Kathmandu', pin: 'site', items: JSON.stringify(list) });
+
+  test('reads its own endpoint, not a dataset', () => {
+    expect(whatson.live).toMatchObject({ slug: 'whats-on', url: '/api/whats-on' });
+    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson')) expect(o.live!.url, o.key).toBeUndefined();
+  });
+
+  test('a pin lists what is on at its place, each a link to its page with its day beside it', () => {
+    const out = whatson.popup(items([
+      { title: 'Tamu Lhosar', when: '30 Dec, in 18 days', href: '/festival/tamu-lhosar' },
+      { title: 'Sonam Lhosar', when: '7 Feb 2027, in 57 days', href: '/festival/sonam-lhosar' },
+    ]));
+    expect(out.title).toBe('Tundikhel, Kathmandu');
+    expect(out.subtitle).toBeUndefined();
+    expect(out.rows).toEqual([]);
+    expect(out.list).toEqual([
+      { label: 'Tamu Lhosar', text: '30 Dec, in 18 days', href: '/festival/tamu-lhosar' },
+      { label: 'Sonam Lhosar', text: '7 Feb 2027, in 57 days', href: '/festival/sonam-lhosar' },
+    ]);
+    expect(out.links).toBeUndefined();
+  });
+
+  test('a town pin says it is the town, and a long list is cut with a way to the rest', () => {
+    const many = Array.from({ length: 9 }, (_, i) => ({ title: `Event ${i + 1}`, when: 'Today', href: `/events/e${i + 1}` }));
+    const out = whatson.popup({ place: 'Pokhara', pin: 'town', items: JSON.stringify(many) });
+    expect(out.subtitle).toBe('Shown at the town centre, not at the venue');
+    expect(out.list).toHaveLength(6);
+    expect(out.link).toEqual({ href: '/events', label: '3 more on the events page' });
+    expect(whatson.popup(items(many.slice(0, 6))).link).toBeUndefined();
+  });
+
+  test('links anywhere but our festival and event pages are dropped, and a broken list still names the place', () => {
+    const out = whatson.popup(items([
+      { title: 'Bad', when: 'Today', href: 'https://example.com/x' },
+      { title: 'Worse', when: 'Today', href: 'javascript:alert(1)' },
+      { title: 'Odd', when: 'Today', href: '/festival/../admin' },
+      { title: 'Fine', when: 'Today', href: '/festival/holi' },
+      { title: 5, when: 'Today', href: '/festival/holi' },
+    ]));
+    expect(out.list).toEqual([{ label: 'Fine', text: 'Today', href: '/festival/holi' }]);
+    expect(whatson.popup({ place: 'Devghat', items: '{not json' })).toEqual({ title: 'Devghat', rows: [], list: [] });
+    expect(whatson.popup({}).title).toBe("What's on");
+  });
+
+  test('is drawn above the air and weather dots, which sit on the same town centres', () => {
+    const keys = OVERLAYS.map((o) => o.key);
+    expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('air'));
+    expect(keys.indexOf('whatson')).toBeGreaterThan(keys.indexOf('weather'));
+  });
+});
