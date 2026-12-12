@@ -153,8 +153,9 @@ export default function HolidaysPage() {
           Source: <a href={HOLIDAYS_SOURCE.url}>{HOLIDAYS_SOURCE.title}</a>{' '}
           (<span className="t-deva" lang="ne">{HOLIDAYS_SOURCE.titleNe}</span>), read on {adLabel(HOLIDAYS_SOURCE.read)}. It
           sets the holidays for government offices and public bodies; a private employer&rsquo;s days off can differ, and
-          a holiday can be added or moved by a later notice. Nepali missions abroad arrange their own, up to 18 days,
-          taking the host country&rsquo;s holidays into account. English dates are worked out from the Nepali ones with
+          a holiday can be added or moved by a later notice. A province can declare up to six more of its own in a year,
+          which are not listed here. Nepali missions abroad arrange their own, up to 18 days, taking the host
+          country&rsquo;s holidays into account. English dates are worked out from the Nepali ones with
           the <Link href="/calendar">calendar</Link>; every weekday the notice prints was checked against it. English
           names are OnNepal&rsquo;s. The list is free as JSON at <a href={API}>{API}</a>.
         </p>

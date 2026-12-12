@@ -19,6 +19,8 @@
  *    those days are fixed nearer the time (by the moon, or by the chariot).
  *  - A holiday "for" a group is a day off for that group, not a festival only
  *    they keep. Say it the notice's way.
+ *  - Not in this table, from the notice's closing notes: a province may declare up to six more
+ *    public holidays a year of its own (the page says so), and the notice also sets office hours.
  *  - Redo this file each year from the new notice (it comes out in Falgun),
  *    and move HOLIDAYS_YEAR.
  */
