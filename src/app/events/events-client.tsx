@@ -145,7 +145,7 @@ export default function EventsClient({ initialData, initialCategory }: { initial
                         <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{formatDate(item.startDate)}</span>
                         {item.startTime && <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{item.startTime}</span>}
                       </div>
-                      <h3 className="text-sm font-semibold text-gray-950 group-hover:text-gray-700 line-clamp-2">{item.title}</h3>
+                      <h2 className="text-sm font-semibold text-gray-950 group-hover:text-gray-700 line-clamp-2">{item.title}</h2>
                       <div className="flex items-center gap-3 mt-2 text-xs text-gray-400">
                         {item.venue && <span className="truncate">{item.venue}</span>}
                         {item.location && <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{item.location}</span>}

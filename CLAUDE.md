@@ -195,6 +195,8 @@ The public site uses the editorial tokens in `globals.css`: paper background, Fr
 
 Older pages (events, places, account, admin) still use plain Tailwind greys; move them toward the tokens when you touch them.
 
+Headings go down one level at a time: a list's item titles under the page's `h1` are `h2`s, or `h3`s under an `h2` (a visually hidden one, `sr-only`, where the list has no visible heading). An icon-only button has an `aria-label`, and a search box is named by an `aria-label` or a label, not by its placeholder. A scan of the live site in December 2026 found these three faults on eleven pages and nothing else.
+
 ## Common Gotchas
 
 - **Metadata in the root layout is inherited whole by every page that sets none of its own.** Until December 2026 the layout set the homepage as the canonical address and gave shared links the homepage's title and address, so most dataset pages, festivals, news, voices and embassies told search engines they were the homepage. The layout now sets no canonical, and no title, description or address for shared links; every page with `metadata` or `generateMetadata` names its own canonical address, or sets `robots: { index: false }` (`tests/canonical.test.ts` fails otherwise). A page's own `alternates` or `openGraph` replaces the layout's object, it does not merge with it. `alternates.types` takes a plain address: vinext does not render the form with a title. The layout's title template adds "| OnNepal" to every page title, so a page's own title must not end with the site's name; and every public page with a fixed address belongs in the sitemap (`tests/page-metadata.test.ts` checks both, and that signed-in pages are not listed).
