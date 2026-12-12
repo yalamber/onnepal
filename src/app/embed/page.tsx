@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { EMBED_CURRENCIES, EMBED_DEFAULT_CURRENCIES, embedCurrencies, embedHeight, embedSnippet } from '@/lib/embed';
+import { EMBED_CURRENCIES, EMBED_DATE_HEIGHT, EMBED_DEFAULT_CURRENCIES, embedCurrencies, embedDateSnippet, embedHeight, embedSnippet } from '@/lib/embed';
 import '@/components/calendar/calendar.css';
 
 export const metadata: Metadata = {
-  title: 'Put Nepal’s Rates on Your Site: an Embeddable Exchange-Rate and Gold Widget',
-  description: 'A small free widget with today’s Nepal Rastra Bank exchange rates and the gold and silver price, for any website or blog. Pick the currencies, copy one line of code.',
+  title: 'Put Nepal’s Rates and the Nepali Date on Your Site: Free Widgets',
+  description: 'Two small free widgets for any website or blog: today’s Nepal Rastra Bank exchange rates with the gold and silver price, and today’s Nepali date. Pick the currencies, copy one line of code.',
   // One address for search engines, whatever currencies are chosen.
   alternates: { canonical: 'https://onnepal.com/embed' },
 };
@@ -21,6 +21,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
   const currencies = embedCurrencies(picked);
   const theme = (Array.isArray(raw.theme) ? raw.theme[0] : raw.theme) === 'dark' ? 'dark' : 'light';
   const code = embedSnippet(currencies, theme);
+  const dateCode = embedDateSnippet(theme);
   const src = /src="https:\/\/onnepal\.com([^"]*)"/.exec(code)?.[1] ?? '/embed/today';
 
   return (
@@ -68,13 +69,21 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
             </p>
           </section>
 
+          <section className="conv-card" id="date">
+            <h2>Or today&rsquo;s Nepali date</h2>
+            <pre className="overflow-x-auto rounded-[var(--r-sm)] border border-[var(--ink-200)] bg-[var(--paper-2)] p-3 text-[13px] leading-relaxed" tabIndex={0}><code>{dateCode}</code></pre>
+            <p className="conv-meta">
+              The date in Nepal&rsquo;s calendar in Nepali and English, the weekday, the English date, and the next festival when one is near. It follows Nepal&rsquo;s day, whatever the reader&rsquo;s clock, and uses the background chosen above.
+            </p>
+          </section>
+
           <section className="space-y-3 text-[var(--ink-700)] max-w-2xl">
             <h2 className="t-eyebrow">What it is</h2>
             <p>
               The rates are Nepal Rastra Bank&rsquo;s reference rates for the day (the selling rate); gold and silver are the dealers&rsquo; federation&rsquo;s price per tola. The widget says so, names the day, and links back to <Link href="/data/forex" className="underline underline-offset-4">the figures</Link>. It shows the latest figures each time the page it is on is opened, and nothing at all if the figures are more than two days old.
             </p>
             <p>
-              It is a plain page in a frame: it runs no script, sets no cookies, loads nothing else, and cannot read or change the page around it. It is free to use; please leave the credit line in place.
+              Each is a plain page in a frame: it runs no script, sets no cookies, loads nothing else, and cannot read or change the page around it. It is free to use; please leave the credit line in place.
             </p>
             <p>
               Want the numbers themselves? Every dataset is also JSON and CSV: see <Link href="/data" className="underline underline-offset-4">the data page</Link>.
@@ -85,6 +94,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
         <aside aria-label="Preview">
           <p className="t-eyebrow mb-3">Preview</p>
           <iframe src={src} title="Nepal: exchange rates and gold" width={320} height={embedHeight(currencies.length, true)} style={{ border: '1px solid var(--ink-200)', borderRadius: 8, maxWidth: '100%' }} loading="lazy" />
+          <iframe src={`/embed/date${theme === 'dark' ? '?theme=dark' : ''}`} title="Nepali date today" width={320} height={EMBED_DATE_HEIGHT} style={{ border: '1px solid var(--ink-200)', borderRadius: 8, maxWidth: '100%', marginTop: 16 }} loading="lazy" />
           {currencies.join(',') !== EMBED_DEFAULT_CURRENCIES.join(',') || theme === 'dark' ? (
             <p className="t-meta mt-3"><Link href="/embed" className="underline underline-offset-4">Back to the usual one</Link></p>
           ) : null}
