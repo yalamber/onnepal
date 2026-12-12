@@ -1,0 +1,2935 @@
+{
+ "built": "2026-12-12",
+ "quakes": [
+  {
+   "id": "us20002926",
+   "mag": 7.8,
+   "magType": "mww",
+   "timeMs": 1429942285950,
+   "lat": 28.2305,
+   "lon": 84.7314,
+   "depthKm": 8.2,
+   "place": "67 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bi4",
+   "mag": 6.1,
+   "magType": "mb",
+   "timeMs": 1429942522910,
+   "lat": 27.6285,
+   "lon": 85.5398,
+   "depthKm": 10,
+   "place": "0 km NNW of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002bi0",
+   "mag": 5.6,
+   "magType": "mb",
+   "timeMs": 1429942690870,
+   "lat": 27.6857,
+   "lon": 86.0213,
+   "depthKm": 10,
+   "place": "31 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bi6",
+   "mag": 5.4,
+   "magType": "mb",
+   "timeMs": 1429942840340,
+   "lat": 28.2046,
+   "lon": 84.492,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us20002bhs",
+   "mag": 5.1,
+   "magType": "mb",
+   "timeMs": 1429942922750,
+   "lat": 27.8006,
+   "lon": 85.1141,
+   "depthKm": 10,
+   "place": "21 km NW of Kirtipur, Nepal"
+  },
+  {
+   "id": "iscgem607260025",
+   "mag": 5.3,
+   "magType": "mw",
+   "timeMs": 1429942943350,
+   "lat": 27.813,
+   "lon": 85.448,
+   "depthKm": 18,
+   "place": "12 km NNW of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bfk",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1429943155260,
+   "lat": 27.687,
+   "lon": 85.5854,
+   "depthKm": 10,
+   "place": "7 km ESE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bf2",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1429943285780,
+   "lat": 27.7006,
+   "lon": 85.5043,
+   "depthKm": 10,
+   "place": "2 km SW of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bfi",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1429943386130,
+   "lat": 27.8478,
+   "lon": 85.0717,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us20002bfx",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429943568870,
+   "lat": 27.7244,
+   "lon": 85.9479,
+   "depthKm": 10,
+   "place": "26 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us2000292w",
+   "mag": 5.1,
+   "magType": "mb",
+   "timeMs": 1429943878690,
+   "lat": 27.7435,
+   "lon": 85.8302,
+   "depthKm": 10,
+   "place": "27 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bim",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429944279040,
+   "lat": 27.5862,
+   "lon": 85.5012,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us2000292y",
+   "mag": 6.6,
+   "magType": "mww",
+   "timeMs": 1429944321320,
+   "lat": 28.2244,
+   "lon": 84.8216,
+   "depthKm": 10,
+   "place": "71 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bf3",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1429944822750,
+   "lat": 27.672,
+   "lon": 85.2009,
+   "depthKm": 10,
+   "place": "7 km W of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002934",
+   "mag": 5.5,
+   "magType": "mb",
+   "timeMs": 1429944993860,
+   "lat": 27.8822,
+   "lon": 85.7505,
+   "depthKm": 10,
+   "place": "22 km WSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bfz",
+   "mag": 5.1,
+   "magType": "mb",
+   "timeMs": 1429945107570,
+   "lat": 27.7219,
+   "lon": 86.0061,
+   "depthKm": 10,
+   "place": "26 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bhp",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429945389350,
+   "lat": 27.4173,
+   "lon": 86.0237,
+   "depthKm": 10,
+   "place": "52 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002bg3",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429945429750,
+   "lat": 27.964,
+   "lon": 84.6843,
+   "depthKm": 10,
+   "place": "40 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bhk",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429945500930,
+   "lat": 28.029,
+   "lon": 85.3682,
+   "depthKm": 10,
+   "place": "36 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002bg2",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1429945528010,
+   "lat": 27.9482,
+   "lon": 85.5837,
+   "depthKm": 10,
+   "place": "26 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002939",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1429945679920,
+   "lat": 27.7879,
+   "lon": 85.914,
+   "depthKm": 10,
+   "place": "19 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000293i",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1429946024150,
+   "lat": 27.615,
+   "lon": 85.7307,
+   "depthKm": 10,
+   "place": "18 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us2000293d",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1429946215060,
+   "lat": 27.8818,
+   "lon": 85.6791,
+   "depthKm": 10,
+   "place": "24 km NE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bf6",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1429946424230,
+   "lat": 27.7574,
+   "lon": 85.3405,
+   "depthKm": 10,
+   "place": "6 km NNE of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002bf5",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429946575740,
+   "lat": 27.8854,
+   "lon": 85.8478,
+   "depthKm": 10,
+   "place": "13 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bg5",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429946618520,
+   "lat": 27.8053,
+   "lon": 85.8924,
+   "depthKm": 10,
+   "place": "18 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bf8",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1429947227410,
+   "lat": 27.6891,
+   "lon": 84.9918,
+   "depthKm": 10,
+   "place": "28 km W of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002bic",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1429947295190,
+   "lat": 27.9633,
+   "lon": 85.6099,
+   "depthKm": 10,
+   "place": "28 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us2000293l",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1429947573970,
+   "lat": 27.6821,
+   "lon": 85.7383,
+   "depthKm": 10,
+   "place": "20 km ENE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us2000293p",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1429948021480,
+   "lat": 27.8172,
+   "lon": 85.5955,
+   "depthKm": 10,
+   "place": "13 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bg8",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429948544070,
+   "lat": 27.846,
+   "lon": 85.4875,
+   "depthKm": 10,
+   "place": "14 km NNW of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bfc",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429948754660,
+   "lat": 27.8426,
+   "lon": 85.7676,
+   "depthKm": 10,
+   "place": "22 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000293v",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429949137950,
+   "lat": 27.8132,
+   "lon": 85.7943,
+   "depthKm": 10,
+   "place": "22 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002942",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1429949819230,
+   "lat": 27.7014,
+   "lon": 85.7563,
+   "depthKm": 10,
+   "place": "22 km ENE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002944",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1429950011160,
+   "lat": 27.8549,
+   "lon": 85.7931,
+   "depthKm": 10,
+   "place": "19 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bfd",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1429950048800,
+   "lat": 27.6429,
+   "lon": 85.16,
+   "depthKm": 10,
+   "place": "12 km WSW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002bik",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429950167620,
+   "lat": 27.8166,
+   "lon": 85.5666,
+   "depthKm": 10,
+   "place": "12 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002946",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1429950564560,
+   "lat": 27.9351,
+   "lon": 84.6218,
+   "depthKm": 10,
+   "place": "33 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bgc",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429950692430,
+   "lat": 27.6708,
+   "lon": 85.9539,
+   "depthKm": 10,
+   "place": "32 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bgd",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429950965260,
+   "lat": 27.7292,
+   "lon": 85.1727,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us2000294a",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429951749080,
+   "lat": 27.7404,
+   "lon": 84.8893,
+   "depthKm": 10,
+   "place": "37 km NNW of Hetauda, Nepal"
+  },
+  {
+   "id": "us2000294d",
+   "mag": 5.3,
+   "magType": "mb",
+   "timeMs": 1429952155960,
+   "lat": 27.5866,
+   "lon": 85.5058,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us20002bfy",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429952511540,
+   "lat": 27.8084,
+   "lon": 85.0718,
+   "depthKm": 10,
+   "place": "24 km NW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us2000294e",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1429952594960,
+   "lat": 27.8743,
+   "lon": 85.3426,
+   "depthKm": 10,
+   "place": "19 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002bg6",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1429953756900,
+   "lat": 27.7192,
+   "lon": 85.7503,
+   "depthKm": 10,
+   "place": "22 km E of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bfh",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429954080080,
+   "lat": 28.0061,
+   "lon": 85.3104,
+   "depthKm": 10,
+   "place": "33 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us2000294i",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1429954229690,
+   "lat": 27.9945,
+   "lon": 85.5209,
+   "depthKm": 10,
+   "place": "30 km N of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bfj",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429954980840,
+   "lat": 28.0668,
+   "lon": 84.8842,
+   "depthKm": 10,
+   "place": "57 km NW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002bfn",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1429955612600,
+   "lat": 27.5326,
+   "lon": 85.7255,
+   "depthKm": 10,
+   "place": "20 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002bfp",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429956632840,
+   "lat": 28.2838,
+   "lon": 84.7255,
+   "depthKm": 10,
+   "place": "73 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us2000294u",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429957397670,
+   "lat": 27.7999,
+   "lon": 85.8035,
+   "depthKm": 10,
+   "place": "23 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bgn",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1429958413500,
+   "lat": 27.7704,
+   "lon": 85.8322,
+   "depthKm": 10,
+   "place": "24 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000294x",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1429958435550,
+   "lat": 27.6033,
+   "lon": 85.9565,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us20002bft",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429959045880,
+   "lat": 28.1447,
+   "lon": 84.6237,
+   "depthKm": 10,
+   "place": "55 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bfs",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1429959120490,
+   "lat": 27.5075,
+   "lon": 85.6304,
+   "depthKm": 10,
+   "place": "13 km SE of Panauti, Nepal"
+  },
+  {
+   "id": "us2000294y",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429959223530,
+   "lat": 27.8061,
+   "lon": 85.8842,
+   "depthKm": 10,
+   "place": "18 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000299g",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429959901240,
+   "lat": 27.933,
+   "lon": 85.5471,
+   "depthKm": 10,
+   "place": "24 km N of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bgq",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1429960518020,
+   "lat": 27.6021,
+   "lon": 86.0505,
+   "depthKm": 10,
+   "place": "40 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bgp",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429960710100,
+   "lat": 27.4923,
+   "lon": 86.0058,
+   "depthKm": 10,
+   "place": "47 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002bgs",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1429961027560,
+   "lat": 27.6483,
+   "lon": 85.4309,
+   "depthKm": 10,
+   "place": "3 km NW of Hari Bdr Tamang House, Nepal"
+  },
+  {
+   "id": "us2000299i",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429962107700,
+   "lat": 28.0596,
+   "lon": 85.0566,
+   "depthKm": 10,
+   "place": "47 km NNW of Kathmandu, Nepal"
+  },
+  {
+   "id": "us2000295a",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429963270730,
+   "lat": 27.8638,
+   "lon": 85.9255,
+   "depthKm": 10,
+   "place": "11 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000295c",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1429963934790,
+   "lat": 27.6645,
+   "lon": 85.8954,
+   "depthKm": 10,
+   "place": "33 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us2000295f",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1429964274790,
+   "lat": 27.9261,
+   "lon": 85.449,
+   "depthKm": 10,
+   "place": "24 km NNW of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002bg4",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1429965592630,
+   "lat": 27.4844,
+   "lon": 86.0952,
+   "depthKm": 10,
+   "place": "54 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us2000295i",
+   "mag": 5.2,
+   "magType": "mb",
+   "timeMs": 1429965845170,
+   "lat": 28.0979,
+   "lon": 84.5594,
+   "depthKm": 10,
+   "place": "48 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us2000298a",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1429968571610,
+   "lat": 27.8055,
+   "lon": 85.7909,
+   "depthKm": 10,
+   "place": "23 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us2000295v",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429968628030,
+   "lat": 28.0768,
+   "lon": 85.0378,
+   "depthKm": 10,
+   "place": "50 km NNW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us2000295x",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1429968974620,
+   "lat": 27.7266,
+   "lon": 85.9826,
+   "depthKm": 10,
+   "place": "26 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002965",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429971003730,
+   "lat": 27.7109,
+   "lon": 85.8748,
+   "depthKm": 10,
+   "place": "28 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002970",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1429979241660,
+   "lat": 27.8695,
+   "lon": 85.6359,
+   "depthKm": 10,
+   "place": "20 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us2000297g",
+   "mag": 5.1,
+   "magType": "mwr",
+   "timeMs": 1429983770910,
+   "lat": 28.238,
+   "lon": 85.829,
+   "depthKm": 10,
+   "place": "33 km NNW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bir",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1429983977590,
+   "lat": 28.2139,
+   "lon": 86.1072,
+   "depthKm": 35.3,
+   "place": "31 km NNE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002984",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1429988314530,
+   "lat": 27.6376,
+   "lon": 85.3501,
+   "depthKm": 14.2,
+   "place": null
+  },
+  {
+   "id": "us20002bh2",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429992421970,
+   "lat": 27.9754,
+   "lon": 84.5282,
+   "depthKm": 10,
+   "place": "34 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us2000298x",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1429993968240,
+   "lat": 27.6437,
+   "lon": 85.9241,
+   "depthKm": 10,
+   "place": "35 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002993",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1429996040000,
+   "lat": 27.7657,
+   "lon": 85.8114,
+   "depthKm": 23.9,
+   "place": "25 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029bb",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430003572060,
+   "lat": 27.6038,
+   "lon": 86.0873,
+   "depthKm": 9.2,
+   "place": "41 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us2000299v",
+   "mag": 5.1,
+   "magType": "mww",
+   "timeMs": 1430003775450,
+   "lat": 27.7993,
+   "lon": 84.8715,
+   "depthKm": 13.6,
+   "place": "42 km WNW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us2000299x",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430005313750,
+   "lat": 27.6678,
+   "lon": 86.0726,
+   "depthKm": 15.7,
+   "place": "34 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bhg",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430006146070,
+   "lat": 27.6098,
+   "lon": 85.8354,
+   "depthKm": 6.6,
+   "place": "28 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002brx",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430013727850,
+   "lat": 27.5936,
+   "lon": 85.4424,
+   "depthKm": 10,
+   "place": "4 km SSW of Hari Bdr Tamang House, Nepal"
+  },
+  {
+   "id": "us20002bs0",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430015606940,
+   "lat": 27.6257,
+   "lon": 86.0531,
+   "depthKm": 10,
+   "place": "38 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us200029b1",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430016519070,
+   "lat": 28.2272,
+   "lon": 84.5858,
+   "depthKm": 10,
+   "place": "60 km E of Pokhara, Nepal"
+  },
+  {
+   "id": "us200029b9",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430018496160,
+   "lat": 27.469,
+   "lon": 85.5624,
+   "depthKm": 10,
+   "place": "13 km SSE of Panauti, Nepal"
+  },
+  {
+   "id": "us20002bs4",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430023216330,
+   "lat": 28.1724,
+   "lon": 84.6699,
+   "depthKm": 10,
+   "place": "59 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bsp",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430023829550,
+   "lat": 28.0281,
+   "lon": 85.3595,
+   "depthKm": 10,
+   "place": "36 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us200029bl",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430024320040,
+   "lat": 27.9966,
+   "lon": 84.7082,
+   "depthKm": 10,
+   "place": "44 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us200029bt",
+   "mag": 6.7,
+   "magType": "mww",
+   "timeMs": 1430032150670,
+   "lat": 27.7711,
+   "lon": 86.0173,
+   "depthKm": 22.9,
+   "place": "21 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us200029bx",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1430033164190,
+   "lat": 27.7004,
+   "lon": 85.9136,
+   "depthKm": 10,
+   "place": "29 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us200029by",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1430033786570,
+   "lat": 27.7555,
+   "lon": 85.9822,
+   "depthKm": 10,
+   "place": "22 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bsg",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430034626020,
+   "lat": 27.7325,
+   "lon": 86.0078,
+   "depthKm": 10,
+   "place": "25 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bsh",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430035837340,
+   "lat": 27.8072,
+   "lon": 85.781,
+   "depthKm": 10,
+   "place": "24 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bty",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1430036532350,
+   "lat": 28.0119,
+   "lon": 85.8449,
+   "depthKm": 10,
+   "place": "12 km WNW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029c4",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1430037655820,
+   "lat": 27.7307,
+   "lon": 85.854,
+   "depthKm": 10,
+   "place": "27 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029c5",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1430037977050,
+   "lat": 27.9232,
+   "lon": 85.8032,
+   "depthKm": 10,
+   "place": "15 km WSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bsn",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430041323630,
+   "lat": 27.4422,
+   "lon": 85.9371,
+   "depthKm": 10,
+   "place": "43 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002bt2",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430051681310,
+   "lat": 27.5683,
+   "lon": 85.7179,
+   "depthKm": 8.4,
+   "place": "18 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us200029dc",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430053875170,
+   "lat": 27.8112,
+   "lon": 85.4088,
+   "depthKm": 10,
+   "place": "14 km N of Madhyapur Thimi, Nepal"
+  },
+  {
+   "id": "us200029dv",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430059490510,
+   "lat": 27.686,
+   "lon": 85.9657,
+   "depthKm": 10,
+   "place": "30 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us200029dx",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430060224380,
+   "lat": 28.1223,
+   "lon": 84.6464,
+   "depthKm": 10,
+   "place": "53 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us200029ea",
+   "mag": 5,
+   "magType": "mwb",
+   "timeMs": 1430065566730,
+   "lat": 27.8297,
+   "lon": 85.865,
+   "depthKm": 14,
+   "place": "17 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002btb",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430071591490,
+   "lat": 27.7579,
+   "lon": 85.3686,
+   "depthKm": 10,
+   "place": "7 km NE of Kathmandu, Nepal"
+  },
+  {
+   "id": "us200029ev",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1430074489080,
+   "lat": 27.9888,
+   "lon": 84.7645,
+   "depthKm": 10,
+   "place": "47 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us200029fa",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430080760030,
+   "lat": 27.8804,
+   "lon": 85.7813,
+   "depthKm": 10,
+   "place": "19 km WSW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029gc",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1430087554720,
+   "lat": 27.5298,
+   "lon": 85.6751,
+   "depthKm": 10,
+   "place": "16 km ESE of Panauti, Nepal"
+  },
+  {
+   "id": "us200029h7",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430095156330,
+   "lat": 27.6794,
+   "lon": 84.9579,
+   "depthKm": 10,
+   "place": "28 km NNW of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002bvj",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430097351060,
+   "lat": 27.4565,
+   "lon": 85.7818,
+   "depthKm": 10,
+   "place": "29 km ESE of Panauti, Nepal"
+  },
+  {
+   "id": "us20002bvt",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430108084840,
+   "lat": 27.9352,
+   "lon": 84.7251,
+   "depthKm": 10,
+   "place": "40 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bvi",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430114400390,
+   "lat": 27.8347,
+   "lon": 86.1373,
+   "depthKm": 10,
+   "place": "22 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002bw0",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430140667600,
+   "lat": 28.0231,
+   "lon": 84.5829,
+   "depthKm": 19.5,
+   "place": "41 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002bw5",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430145759210,
+   "lat": 27.6802,
+   "lon": 85.6085,
+   "depthKm": 10,
+   "place": "9 km NE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us200029la",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430146620080,
+   "lat": 27.8065,
+   "lon": 85.8855,
+   "depthKm": 10,
+   "place": "18 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029lc",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430149906110,
+   "lat": 27.6728,
+   "lon": 85.1212,
+   "depthKm": 10,
+   "place": "15 km W of Kirtipur, Nepal"
+  },
+  {
+   "id": "us200029ma",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1430161197010,
+   "lat": 28.0066,
+   "lon": 84.682,
+   "depthKm": 21.4,
+   "place": "43 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us200029p0",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430170061790,
+   "lat": 27.841,
+   "lon": 85.7877,
+   "depthKm": 10,
+   "place": "21 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us200029qa",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430176828520,
+   "lat": 27.9641,
+   "lon": 85.2821,
+   "depthKm": 10,
+   "place": "29 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002c6a",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430257463980,
+   "lat": 27.9577,
+   "lon": 85.8817,
+   "depthKm": 10,
+   "place": "7 km W of Kodari, Nepal"
+  },
+  {
+   "id": "us20002c9g",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430300354120,
+   "lat": 27.7449,
+   "lon": 84.564,
+   "depthKm": 10,
+   "place": "14 km ENE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002a59",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1430306865310,
+   "lat": 27.864,
+   "lon": 85.4086,
+   "depthKm": 10,
+   "place": "19 km NW of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002c9q",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430327774460,
+   "lat": 28.0838,
+   "lon": 84.676,
+   "depthKm": 18.8,
+   "place": "50 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002a8d",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1430327793470,
+   "lat": 27.8677,
+   "lon": 85.7031,
+   "depthKm": 10,
+   "place": "24 km NE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002acq",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430354230880,
+   "lat": 27.9057,
+   "lon": 84.6664,
+   "depthKm": 10,
+   "place": "34 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002dh3",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430455159300,
+   "lat": 28.5301,
+   "lon": 86.2397,
+   "depthKm": 10,
+   "place": "68 km NNE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002dhi",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430506036520,
+   "lat": 27.7249,
+   "lon": 84.6329,
+   "depthKm": 10,
+   "place": "20 km ENE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002arr",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430518209980,
+   "lat": 27.6072,
+   "lon": 85.5759,
+   "depthKm": 10,
+   "place": "3 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002auq",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430525449450,
+   "lat": 27.3802,
+   "lon": 85.1775,
+   "depthKm": 10,
+   "place": "15 km ESE of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002dti",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430528590740,
+   "lat": 27.7751,
+   "lon": 85.9042,
+   "depthKm": 10,
+   "place": "21 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002dsh",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430538423740,
+   "lat": 27.7972,
+   "lon": 85.3532,
+   "depthKm": 10,
+   "place": "11 km NNE of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002atq",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1430544946930,
+   "lat": 28.3143,
+   "lon": 84.6576,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us20002dsz",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430559676290,
+   "lat": 27.9171,
+   "lon": 85.369,
+   "depthKm": 10,
+   "place": "24 km NNE of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002avd",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430579778050,
+   "lat": 27.6545,
+   "lon": 85.9494,
+   "depthKm": 10,
+   "place": "33 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002awm",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430603049970,
+   "lat": 27.6395,
+   "lon": 85.9324,
+   "depthKm": 10,
+   "place": "35 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002du3",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430619326910,
+   "lat": 27.7665,
+   "lon": 84.6005,
+   "depthKm": 10,
+   "place": "19 km ENE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002az8",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1430652911090,
+   "lat": 27.6999,
+   "lon": 84.9331,
+   "depthKm": 10,
+   "place": "31 km NNW of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002b2a",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430694855460,
+   "lat": 27.7349,
+   "lon": 85.8791,
+   "depthKm": 10,
+   "place": "26 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002b2y",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1430702107070,
+   "lat": 27.6326,
+   "lon": 85.9746,
+   "depthKm": 10,
+   "place": "36 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002el6",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1430729400820,
+   "lat": 27.926,
+   "lon": 86.1704,
+   "depthKm": 10,
+   "place": "21 km E of Kodari, Nepal"
+  },
+  {
+   "id": "us20002b68",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430741833450,
+   "lat": 27.7864,
+   "lon": 86.0097,
+   "depthKm": 10,
+   "place": "19 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002elh",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1430749143470,
+   "lat": 27.8147,
+   "lon": 85.9036,
+   "depthKm": 10,
+   "place": "16 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ey5",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430822327120,
+   "lat": 27.7226,
+   "lon": 85.9867,
+   "depthKm": 10,
+   "place": "26 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ey0",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1430824540410,
+   "lat": 27.6962,
+   "lon": 85.9535,
+   "depthKm": 10,
+   "place": "29 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002dn5",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431045153960,
+   "lat": 27.6418,
+   "lon": 85.979,
+   "depthKm": 11.6,
+   "place": "35 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002dq9",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431071274460,
+   "lat": 27.8668,
+   "lon": 85.9591,
+   "depthKm": 10,
+   "place": "10 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002e9g",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431120207700,
+   "lat": 27.9634,
+   "lon": 85.0259,
+   "depthKm": 10,
+   "place": "40 km NW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002e9z",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431218992770,
+   "lat": 27.7776,
+   "lon": 86.001,
+   "depthKm": 10,
+   "place": "20 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ea5",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431250712750,
+   "lat": 27.4485,
+   "lon": 85.5858,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us10002b51",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431314436900,
+   "lat": 28.0071,
+   "lon": 85.827,
+   "depthKm": 10,
+   "place": "13 km WNW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ecq",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431355859760,
+   "lat": 27.9326,
+   "lon": 85.9366,
+   "depthKm": 10,
+   "place": "3 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us10002b61",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431355960550,
+   "lat": 27.7589,
+   "lon": 85.789,
+   "depthKm": 10,
+   "place": "26 km E of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002ejl",
+   "mag": 7.3,
+   "magType": "mww",
+   "timeMs": 1431414319730,
+   "lat": 27.8087,
+   "lon": 86.0655,
+   "depthKm": 15,
+   "place": null
+  },
+  {
+   "id": "us20002ek0",
+   "mag": 5.5,
+   "magType": "mb",
+   "timeMs": 1431415040640,
+   "lat": 27.7141,
+   "lon": 86.2177,
+   "depthKm": 13,
+   "place": "37 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfy",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431415247170,
+   "lat": 27.3073,
+   "lon": 86.2369,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us10002bg0",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1431415335290,
+   "lat": 27.5796,
+   "lon": 86.2338,
+   "depthKm": 10,
+   "place": "50 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgy",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1431415412670,
+   "lat": 27.5589,
+   "lon": 86.2566,
+   "depthKm": 10,
+   "place": "52 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10002bf6",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431415989760,
+   "lat": 27.7477,
+   "lon": 86.0099,
+   "depthKm": 10,
+   "place": "24 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ek3",
+   "mag": 5.4,
+   "magType": "mb",
+   "timeMs": 1431416062630,
+   "lat": 27.7458,
+   "lon": 86.2449,
+   "depthKm": 10,
+   "place": "37 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ek5",
+   "mag": 6.3,
+   "magType": "mww",
+   "timeMs": 1431416214490,
+   "lat": 27.625,
+   "lon": 86.1617,
+   "depthKm": 15,
+   "place": "42 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us100029fi",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431416597310,
+   "lat": 27.6521,
+   "lon": 86.2387,
+   "depthKm": 11.8,
+   "place": "44 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bg4",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431416866350,
+   "lat": 27.5579,
+   "lon": 86.039,
+   "depthKm": 10,
+   "place": "45 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bh3",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431416931490,
+   "lat": 27.7224,
+   "lon": 86.2576,
+   "depthKm": 10,
+   "place": "39 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bf9",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431417437360,
+   "lat": 27.7351,
+   "lon": 86.5554,
+   "depthKm": 10,
+   "place": "17 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10002bfb",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431417925540,
+   "lat": 27.9198,
+   "lon": 86.1387,
+   "depthKm": 10,
+   "place": "18 km ESE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ekk",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1431417965530,
+   "lat": 27.7221,
+   "lon": 86.0161,
+   "depthKm": 15,
+   "place": "27 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bf8",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431418282590,
+   "lat": 27.4654,
+   "lon": 85.7306,
+   "depthKm": 10,
+   "place": "24 km ESE of Panauti, Nepal"
+  },
+  {
+   "id": "us20002ekq",
+   "mag": 5.1,
+   "magType": "mb",
+   "timeMs": 1431418434600,
+   "lat": 27.7629,
+   "lon": 85.7574,
+   "depthKm": 15,
+   "place": "23 km ENE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002ekr",
+   "mag": 5.2,
+   "magType": "mb",
+   "timeMs": 1431418870760,
+   "lat": 27.7298,
+   "lon": 86.1316,
+   "depthKm": 15,
+   "place": "30 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us100029fv",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1431419064340,
+   "lat": 27.7486,
+   "lon": 86.0692,
+   "depthKm": 10,
+   "place": "25 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ekw",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431419664130,
+   "lat": 28.1877,
+   "lon": 86.0143,
+   "depthKm": 16.3,
+   "place": "25 km NNE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bg9",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431419736710,
+   "lat": 27.7042,
+   "lon": 86.2108,
+   "depthKm": 10,
+   "place": "37 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bga",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431419947940,
+   "lat": 27.7431,
+   "lon": 86.01,
+   "depthKm": 10,
+   "place": "24 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfg",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431420692500,
+   "lat": 27.6469,
+   "lon": 86.2138,
+   "depthKm": 10,
+   "place": "43 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfh",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431420750290,
+   "lat": 28.0084,
+   "lon": 86.3358,
+   "depthKm": 10,
+   "place": "37 km E of Kodari, Nepal"
+  },
+  {
+   "id": "us20002emb",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431421179740,
+   "lat": 27.7729,
+   "lon": 86.195,
+   "depthKm": 10,
+   "place": "31 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfi",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1431421329780,
+   "lat": 27.7318,
+   "lon": 86.0672,
+   "depthKm": 10,
+   "place": "27 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfm",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431423499460,
+   "lat": 27.6658,
+   "lon": 86.2505,
+   "depthKm": 10,
+   "place": "43 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgd",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431423878980,
+   "lat": 27.7617,
+   "lon": 85.9301,
+   "depthKm": 10,
+   "place": "22 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002emm",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431425707680,
+   "lat": 27.7172,
+   "lon": 86.1734,
+   "depthKm": 10,
+   "place": "34 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bh8",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431426660570,
+   "lat": 27.6896,
+   "lon": 85.9158,
+   "depthKm": 10,
+   "place": "30 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ems",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431426939950,
+   "lat": 27.6606,
+   "lon": 86.0849,
+   "depthKm": 10,
+   "place": "35 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bh9",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1431427207870,
+   "lat": 27.7987,
+   "lon": 86.4044,
+   "depthKm": 10,
+   "place": "30 km W of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10002bg8",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431427292260,
+   "lat": 27.716,
+   "lon": 86.2746,
+   "depthKm": 10,
+   "place": "41 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfs",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431427342330,
+   "lat": 27.4765,
+   "lon": 86.3405,
+   "depthKm": 10,
+   "place": "51 km SW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10002bfu",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431428002920,
+   "lat": 27.7305,
+   "lon": 86.199,
+   "depthKm": 10,
+   "place": "34 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ep8",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431428794600,
+   "lat": 27.6414,
+   "lon": 86.2033,
+   "depthKm": 10,
+   "place": "42 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bfv",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431429201490,
+   "lat": 27.8202,
+   "lon": 85.982,
+   "depthKm": 10,
+   "place": "15 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002en0",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431429690590,
+   "lat": 27.6838,
+   "lon": 86.1369,
+   "depthKm": 10,
+   "place": "35 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002en6",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431431892150,
+   "lat": 27.6936,
+   "lon": 85.9018,
+   "depthKm": 10,
+   "place": "30 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ena",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431433702930,
+   "lat": 27.6751,
+   "lon": 85.9931,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us10002bhg",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431435737180,
+   "lat": 27.6406,
+   "lon": 85.8062,
+   "depthKm": 10,
+   "place": "26 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us10002bg2",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431436090140,
+   "lat": 27.6132,
+   "lon": 85.9896,
+   "depthKm": 10,
+   "place": "38 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bg3",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431436240840,
+   "lat": 27.8728,
+   "lon": 85.9511,
+   "depthKm": 10.6,
+   "place": "9 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bg6",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431437125120,
+   "lat": 27.6516,
+   "lon": 86.1632,
+   "depthKm": 7.9,
+   "place": "39 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002enh",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431438197520,
+   "lat": 27.7461,
+   "lon": 85.9016,
+   "depthKm": 10,
+   "place": "24 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bg7",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431438425250,
+   "lat": 27.7321,
+   "lon": 85.8975,
+   "depthKm": 10,
+   "place": "25 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgb",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431439137540,
+   "lat": 27.6013,
+   "lon": 86.2659,
+   "depthKm": 10,
+   "place": "49 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us20002epr",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431444499810,
+   "lat": 27.721,
+   "lon": 86.2602,
+   "depthKm": 10,
+   "place": "39 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgf",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431444745690,
+   "lat": 27.7866,
+   "lon": 86.0808,
+   "depthKm": 10,
+   "place": "22 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgi",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431446386930,
+   "lat": 27.6485,
+   "lon": 86.2971,
+   "depthKm": 10,
+   "place": "44 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10002bgj",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431447314100,
+   "lat": 27.7411,
+   "lon": 86.2211,
+   "depthKm": 10,
+   "place": "35 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgk",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431448329050,
+   "lat": 27.617,
+   "lon": 86.2307,
+   "depthKm": 10,
+   "place": "46 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002eqh",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431449722990,
+   "lat": 27.712,
+   "lon": 85.9418,
+   "depthKm": 6.5,
+   "place": "27 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us20002eqs",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1431451719250,
+   "lat": 27.4989,
+   "lon": 86.1266,
+   "depthKm": 10,
+   "place": "53 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bgp",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431456545090,
+   "lat": 27.717,
+   "lon": 86.2514,
+   "depthKm": 15.7,
+   "place": "39 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002erg",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431456704210,
+   "lat": 27.6456,
+   "lon": 86.294,
+   "depthKm": 11.2,
+   "place": "44 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us20002es6",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431459299090,
+   "lat": 27.6432,
+   "lon": 86.1584,
+   "depthKm": 10.9,
+   "place": "40 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ert",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431459460910,
+   "lat": 27.6868,
+   "lon": 86.1308,
+   "depthKm": 8.5,
+   "place": "34 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002esf",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431462136260,
+   "lat": 27.5858,
+   "lon": 85.1413,
+   "depthKm": 13.4,
+   "place": "16 km SW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002esx",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431463468940,
+   "lat": 27.9152,
+   "lon": 86.2389,
+   "depthKm": 5.4,
+   "place": "28 km E of Kodari, Nepal"
+  },
+  {
+   "id": "us20002etn",
+   "mag": 5.2,
+   "magType": "mb",
+   "timeMs": 1431465911930,
+   "lat": 27.783,
+   "lon": 84.6384,
+   "depthKm": 10,
+   "place": "23 km ENE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10002bgv",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1431467834320,
+   "lat": 27.8032,
+   "lon": 86.0034,
+   "depthKm": 10,
+   "place": "18 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ev6",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431483790920,
+   "lat": 27.6695,
+   "lon": 86.2315,
+   "depthKm": 10,
+   "place": "42 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bhx",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431485027590,
+   "lat": 27.6248,
+   "lon": 86.3299,
+   "depthKm": 10,
+   "place": "42 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us20002evz",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1431498367550,
+   "lat": 27.6539,
+   "lon": 86.1557,
+   "depthKm": 10,
+   "place": "39 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ew1",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1431499050290,
+   "lat": 27.7582,
+   "lon": 86.1379,
+   "depthKm": 10,
+   "place": "28 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002ew5",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1431499980780,
+   "lat": 27.7201,
+   "lon": 86.1891,
+   "depthKm": 10,
+   "place": "35 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002bi5",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431510747990,
+   "lat": 27.7666,
+   "lon": 86.3084,
+   "depthKm": 10,
+   "place": "39 km W of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us20002eza",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431514781150,
+   "lat": 27.8014,
+   "lon": 86.038,
+   "depthKm": 10,
+   "place": "19 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us100028tz",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1431553086390,
+   "lat": 27.7199,
+   "lon": 86.0503,
+   "depthKm": 8.4,
+   "place": "28 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us100028wa",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431572858770,
+   "lat": 27.6713,
+   "lon": 86.1515,
+   "depthKm": 10,
+   "place": "37 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us1000295r",
+   "mag": 4.9,
+   "magType": "mb",
+   "timeMs": 1431654162800,
+   "lat": 27.9719,
+   "lon": 84.7499,
+   "depthKm": 10,
+   "place": "45 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10002ch0",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431737166830,
+   "lat": 28.0074,
+   "lon": 84.5187,
+   "depthKm": 10,
+   "place": "37 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us100029pb",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1431747566920,
+   "lat": 27.6386,
+   "lon": 85.713,
+   "depthKm": 10,
+   "place": "16 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us100029pj",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1431748221210,
+   "lat": 27.4751,
+   "lon": 85.1653,
+   "depthKm": 10,
+   "place": "14 km ENE of Hetauda, Nepal"
+  },
+  {
+   "id": "us100029rn",
+   "mag": 5.5,
+   "magType": "mww",
+   "timeMs": 1431776049980,
+   "lat": 27.5603,
+   "lon": 86.0734,
+   "depthKm": 7,
+   "place": "45 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002cht",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431806573740,
+   "lat": 28.0094,
+   "lon": 84.6978,
+   "depthKm": 10,
+   "place": "44 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us100029vn",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431818126060,
+   "lat": 27.6804,
+   "lon": 85.9514,
+   "depthKm": 10,
+   "place": "31 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us100029x0",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1431841538500,
+   "lat": 27.5777,
+   "lon": 85.8239,
+   "depthKm": 10,
+   "place": "28 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20002k1p",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1431952929240,
+   "lat": 27.9438,
+   "lon": 84.6997,
+   "depthKm": 10,
+   "place": "39 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10002adq",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1431989390890,
+   "lat": 27.5867,
+   "lon": 85.8925,
+   "depthKm": 10,
+   "place": "34 km E of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us10002ahe",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1432033170690,
+   "lat": 27.7722,
+   "lon": 85.868,
+   "depthKm": 10,
+   "place": "22 km SSW of Kodari, Nepal"
+  },
+  {
+   "id": "us10002ar2",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1432112552260,
+   "lat": 27.3231,
+   "lon": 85.0483,
+   "depthKm": 10,
+   "place": "11 km S of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002kyi",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1432199515640,
+   "lat": 27.8173,
+   "lon": 85.209,
+   "depthKm": 10,
+   "place": "16 km NNW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us10002bcr",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1432292373780,
+   "lat": 27.9555,
+   "lon": 84.9671,
+   "depthKm": 10,
+   "place": "43 km NW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us10002bd0",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1432295147370,
+   "lat": 27.5438,
+   "lon": 86.0511,
+   "depthKm": 10,
+   "place": "47 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002la2",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1432299845930,
+   "lat": 27.6635,
+   "lon": 85.6936,
+   "depthKm": 10,
+   "place": null
+  },
+  {
+   "id": "us10002bye",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1432503520840,
+   "lat": 28.0271,
+   "lon": 84.6734,
+   "depthKm": 10,
+   "place": "45 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10002c8p",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1432660034360,
+   "lat": 28.2338,
+   "lon": 85.1005,
+   "depthKm": 10,
+   "place": "62 km NNW of Kathmandu, Nepal"
+  },
+  {
+   "id": "us10002cpp",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1432711841910,
+   "lat": 27.3256,
+   "lon": 84.6635,
+   "depthKm": 10,
+   "place": "India"
+  },
+  {
+   "id": "us10002cg5",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1432711858810,
+   "lat": 27.4029,
+   "lon": 84.716,
+   "depthKm": 10,
+   "place": "31 km W of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002mcv",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1432745100460,
+   "lat": 28.2528,
+   "lon": 84.9717,
+   "depthKm": 10,
+   "place": "70 km NNW of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002mzl",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1432856152170,
+   "lat": 28.0923,
+   "lon": 84.6435,
+   "depthKm": 10,
+   "place": "50 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002kau",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1432893600270,
+   "lat": 27.9798,
+   "lon": 84.7819,
+   "depthKm": 10,
+   "place": "47 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us20002knv",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1433003299320,
+   "lat": 27.8802,
+   "lon": 84.9263,
+   "depthKm": 10,
+   "place": "41 km WNW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us20002pdj",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1433317957640,
+   "lat": 28.011,
+   "lon": 86.0953,
+   "depthKm": 10,
+   "place": "14 km ENE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002qpy",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1433654265900,
+   "lat": 27.9734,
+   "lon": 85.5328,
+   "depthKm": 10,
+   "place": "28 km N of Nagarkot, Nepal"
+  },
+  {
+   "id": "us10002l5z",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1433996266340,
+   "lat": 27.8955,
+   "lon": 85.7959,
+   "depthKm": 10,
+   "place": "17 km WSW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002p1y",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1434039140290,
+   "lat": 27.8321,
+   "lon": 85.5836,
+   "depthKm": 24.5,
+   "place": "14 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002p53",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1434051426220,
+   "lat": 28.115,
+   "lon": 84.6937,
+   "depthKm": 10.3,
+   "place": "54 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10002ld5",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1434083650000,
+   "lat": 27.7705,
+   "lon": 86.0379,
+   "depthKm": 10,
+   "place": "22 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002pk4",
+   "mag": 4.8,
+   "magType": "mb",
+   "timeMs": 1434158310200,
+   "lat": 27.6326,
+   "lon": 86.0709,
+   "depthKm": 10,
+   "place": "38 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002lx6",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1434268066830,
+   "lat": 28.1763,
+   "lon": 85.7529,
+   "depthKm": 10,
+   "place": "31 km NW of Kodari, Nepal"
+  },
+  {
+   "id": "us20002qj3",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1434500000190,
+   "lat": 27.7381,
+   "lon": 85.2944,
+   "depthKm": 5.7,
+   "place": "4 km NNW of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20002qj4",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1434500999050,
+   "lat": 27.9426,
+   "lon": 85.4981,
+   "depthKm": 10,
+   "place": "25 km N of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20002qjl",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1434507314610,
+   "lat": 28.2774,
+   "lon": 85.8766,
+   "depthKm": 10,
+   "place": "35 km NNW of Kodari, Nepal"
+  },
+  {
+   "id": "us10002np2",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1434894107330,
+   "lat": 27.8059,
+   "lon": 86.0295,
+   "depthKm": 10,
+   "place": "18 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20002w0e",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1434958471780,
+   "lat": 27.5413,
+   "lon": 85.9898,
+   "depthKm": 10,
+   "place": "45 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us10002m90",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1435535835530,
+   "lat": 28.0316,
+   "lon": 86.056,
+   "depthKm": 10,
+   "place": "12 km NE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002mfa",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1435599763450,
+   "lat": 28.003,
+   "lon": 85.6279,
+   "depthKm": 10,
+   "place": "32 km W of Kodari, Nepal"
+  },
+  {
+   "id": "us10002mfm",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1435614383940,
+   "lat": 27.4724,
+   "lon": 85.7525,
+   "depthKm": 10,
+   "place": "26 km ESE of Panauti, Nepal"
+  },
+  {
+   "id": "us10002mxq",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1435802171700,
+   "lat": 27.9835,
+   "lon": 85.5714,
+   "depthKm": 10,
+   "place": "30 km N of Nagarkot, Nepal"
+  },
+  {
+   "id": "us10002nbj",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1435953847080,
+   "lat": 27.7236,
+   "lon": 84.9064,
+   "depthKm": 3.4,
+   "place": "34 km NNW of Hetauda, Nepal"
+  },
+  {
+   "id": "us20002vji",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1436196547940,
+   "lat": 27.9368,
+   "lon": 85.6886,
+   "depthKm": 10,
+   "place": "26 km W of Kodari, Nepal"
+  },
+  {
+   "id": "us20002wnl",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1436562781030,
+   "lat": 27.7297,
+   "lon": 86.0836,
+   "depthKm": 10,
+   "place": "28 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10002x1k",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1438393062690,
+   "lat": 28.532,
+   "lon": 85.6808,
+   "depthKm": 10,
+   "place": "68 km NNW of Kodari, Nepal"
+  },
+  {
+   "id": "us100030nd",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1439159426860,
+   "lat": 28.2257,
+   "lon": 84.8043,
+   "depthKm": 10,
+   "place": "70 km NNE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us100036bf",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1439557346290,
+   "lat": 27.5691,
+   "lon": 86.086,
+   "depthKm": 10,
+   "place": "45 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us100032lr",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1439662299530,
+   "lat": 27.7023,
+   "lon": 85.9473,
+   "depthKm": 10,
+   "place": "28 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us1000330x",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1439850237910,
+   "lat": 27.9066,
+   "lon": 86.1322,
+   "depthKm": 10.4,
+   "place": "18 km ESE of Kodari, Nepal"
+  },
+  {
+   "id": "us100034be",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1440320525080,
+   "lat": 27.8355,
+   "lon": 86.0795,
+   "depthKm": 10,
+   "place": "18 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us1000365l",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1440940654680,
+   "lat": 27.6519,
+   "lon": 85.6673,
+   "depthKm": 10,
+   "place": "12 km ENE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20003fjs",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1441148800640,
+   "lat": 27.6836,
+   "lon": 86.2819,
+   "depthKm": 16,
+   "place": "44 km WSW of Namche Bazar, Nepal"
+  },
+  {
+   "id": "us10003isb",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1442415132070,
+   "lat": 27.5875,
+   "lon": 86.1894,
+   "depthKm": 7.5,
+   "place": "47 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us20003ms7",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1442903565680,
+   "lat": 27.6915,
+   "lon": 85.0633,
+   "depthKm": 10,
+   "place": "21 km W of Kirtipur, Nepal"
+  },
+  {
+   "id": "us10003ir8",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1443524082010,
+   "lat": 27.7769,
+   "lon": 85.8162,
+   "depthKm": 10,
+   "place": "24 km SW of Kodari, Nepal"
+  },
+  {
+   "id": "us10003kcl",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1444030401920,
+   "lat": 27.6395,
+   "lon": 86.0343,
+   "depthKm": 10,
+   "place": "36 km SSE of Kodari, Nepal"
+  },
+  {
+   "id": "us10003nky",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1444030585480,
+   "lat": 27.7703,
+   "lon": 86.1587,
+   "depthKm": 10,
+   "place": "28 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10003ntk",
+   "mag": 4,
+   "magType": "mb",
+   "timeMs": 1444132960700,
+   "lat": 27.7479,
+   "lon": 86.1479,
+   "depthKm": 10,
+   "place": "30 km SE of Kodari, Nepal"
+  },
+  {
+   "id": "us10003ntw",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1444174229260,
+   "lat": 27.6712,
+   "lon": 85.9838,
+   "depthKm": 14,
+   "place": "32 km S of Kodari, Nepal"
+  },
+  {
+   "id": "us10003nv4",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1444193900550,
+   "lat": 27.8771,
+   "lon": 84.8817,
+   "depthKm": 34.7,
+   "place": "44 km WNW of Kirtipur, Nepal"
+  },
+  {
+   "id": "us10003zfw",
+   "mag": 5,
+   "magType": "mb",
+   "timeMs": 1447906552600,
+   "lat": 27.8525,
+   "lon": 85.6776,
+   "depthKm": 16.5,
+   "place": "21 km NE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us100040q1",
+   "mag": 4.6,
+   "magType": "mb",
+   "timeMs": 1448367855590,
+   "lat": 28.1552,
+   "lon": 84.7587,
+   "depthKm": 8.2,
+   "place": null
+  },
+  {
+   "id": "us10004g5f",
+   "mag": 4.5,
+   "magType": "mb",
+   "timeMs": 1453404163590,
+   "lat": 28.0269,
+   "lon": 85.0515,
+   "depthKm": 19,
+   "place": "Xizang-Nepal border region"
+  },
+  {
+   "id": "us20004y4t",
+   "mag": 5.2,
+   "magType": "mb",
+   "timeMs": 1454689211740,
+   "lat": 27.8782,
+   "lon": 85.3377,
+   "depthKm": 23.5,
+   "place": "19 km N of Kathmandu, Nepal"
+  },
+  {
+   "id": "us20004zdq",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1455121661910,
+   "lat": 27.7118,
+   "lon": 85.6292,
+   "depthKm": 21.2,
+   "place": "10 km E of Nagarkot, Nepal"
+  },
+  {
+   "id": "us10004rjm",
+   "mag": 5.1,
+   "magType": "mb",
+   "timeMs": 1456078200970,
+   "lat": 27.9633,
+   "lon": 84.6943,
+   "depthKm": 16.7,
+   "place": "40 km NE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10004sb7",
+   "mag": 4.7,
+   "magType": "mb",
+   "timeMs": 1456305736670,
+   "lat": 27.8322,
+   "lon": 85.7365,
+   "depthKm": 10,
+   "place": "24 km ENE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20005af9",
+   "mag": 4.4,
+   "magType": "mb",
+   "timeMs": 1457846133690,
+   "lat": 27.8303,
+   "lon": 84.8208,
+   "depthKm": 10,
+   "place": "41 km ENE of Bharatpur, Nepal"
+  },
+  {
+   "id": "us10004xlm",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1457990855270,
+   "lat": 27.7234,
+   "lon": 85.534,
+   "depthKm": 27.1,
+   "place": "1 km NE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20005flx",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1459340800280,
+   "lat": 27.8164,
+   "lon": 85.5483,
+   "depthKm": 10,
+   "place": "11 km NNE of Nagarkot, Nepal"
+  },
+  {
+   "id": "us20005eeq",
+   "mag": 4.2,
+   "magType": "mb",
+   "timeMs": 1459744286640,
+   "lat": 27.5381,
+   "lon": 85.8383,
+   "depthKm": 23.7,
+   "place": "30 km ESE of Dhulikhel, Nepal"
+  },
+  {
+   "id": "us20005gv0",
+   "mag": 4.1,
+   "magType": "mb",
+   "timeMs": 1460208013820,
+   "lat": 27.6354,
+   "lon": 85.3002,
+   "depthKm": 10.2,
+   "place": null
+  },
+  {
+   "id": "us20005heg",
+   "mag": 4.3,
+   "magType": "mb",
+   "timeMs": 1460472112170,
+   "lat": 27.6062,
+   "lon": 86.0621,
+   "depthKm": 10,
+   "place": "40 km SSE of Kodari, Nepal"
+  }
+ ]
+}

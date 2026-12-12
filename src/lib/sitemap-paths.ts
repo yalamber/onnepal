@@ -25,6 +25,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/data', changeFrequency: 'daily', priority: 0.95 },
     { path: '/data/sources', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/data/week', changeFrequency: 'daily', priority: 0.8 },
+    { path: '/data/earthquakes/2015', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/map', changeFrequency: 'weekly', priority: 0.9 },
     ...DATASETS.map((slug) => ({
       path: `/data/${slug}`,

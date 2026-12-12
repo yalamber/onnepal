@@ -154,7 +154,7 @@ export default async function EarthquakesPage() {
               <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">USGS earthquake catalogue</a> (public domain); events before 1973 are from the{' '}
               <a href="https://doi.org/10.31905/d808b825" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">ISC-GEM Earthquake Catalogue</a> of the {ISC_GEM.by},{' '}
               <a href={ISC_GEM.licenseUrl} target="_blank" rel="license noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.license}</a>, and this list is offered on the same terms.
-              {' '}{BIG_QUAKES_CHANGES} JSON: <a href={JSON_ADDRESS} className="underline underline-offset-4">{JSON_ADDRESS}</a> (<code>largest</code>).
+              {' '}<Link href="/data/earthquakes/2015" className="underline underline-offset-4">The 2015 Gorkha earthquake and the year after</Link>.{' '}{BIG_QUAKES_CHANGES} JSON: <a href={JSON_ADDRESS} className="underline underline-offset-4">{JSON_ADDRESS}</a> (<code>largest</code>).
             </p>
           </section>
         )}
