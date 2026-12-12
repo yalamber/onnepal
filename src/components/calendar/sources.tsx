@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { LAST_PUBLISHED_BS_YEAR } from '@/lib/calendar/bs';
 
+// A JSON endpoint, not a page: a plain link, so the browser loads it directly.
+const API = '/api/calendar';
+
 /** Where the dates come from and how far they can be trusted; under every calendar page. */
 export function CalendarNote() {
   return (
@@ -10,7 +13,7 @@ export function CalendarNote() {
       published month lengths, checked for every year from 2000 to {LAST_PUBLISHED_BS_YEAR} BS. Festival days are from
       our <Link href="/festivals">festival calendar</Link>. To convert any date, use
       the <Link href="/date-converter">date converter</Link>; the same data is free as JSON
-      at <a href="/api/calendar">/api/calendar</a>.
+      at <a href={API}>{API}</a>.
     </p>
   );
 }
