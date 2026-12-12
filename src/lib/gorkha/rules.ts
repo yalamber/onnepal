@@ -20,14 +20,14 @@ export const GORKHA_MIN_MAG = 4;
 
 export interface GorkhaQuake { id: string; mag: number; magType: string | null; timeMs: number; lat: number; lon: number; depthKm: number | null; place: string | null }
 
-export const GORKHA_NOTE = 'Every earthquake of magnitude 4 and above that the USGS catalogue lists inside the box 27.2–28.8°N, 84.0–86.8°E, from the main shock on 25 April 2015 to a year later. The catalogue does not say which of them were aftershocks, and small ones in the first hours, when shocks overlapped, may be missing. Magnitudes are as the catalogue gives them, and are of different kinds: most of the small ones are body-wave magnitudes, the large ones moment magnitudes. A depth of exactly 10 km is often the catalogue\'s stand-in where the depth could not be worked out.';
+export const GORKHA_NOTE = 'Every earthquake of magnitude 4 and above that the USGS catalogue lists inside the box 27.2–28.8°N, 84.0–86.8°E, from the main shock on 25 April 2015 to a year later. The catalogue does not say which of them were aftershocks, and small ones in the first hours, when shocks overlapped, may be missing. Magnitudes are as the catalogue gives them, and are of different kinds: most are body-wave magnitudes, and the five largest are moment magnitudes. A depth of exactly 10 km is often the catalogue\'s stand-in where the depth could not be worked out.';
 
 export function gorkhaUrl(): string {
   const q = new URLSearchParams({
     format: 'geojson', starttime: GORKHA_START, endtime: GORKHA_END,
     minlatitude: String(GORKHA_BOX.south), maxlatitude: String(GORKHA_BOX.north),
     minlongitude: String(GORKHA_BOX.west), maxlongitude: String(GORKHA_BOX.east),
-    minmagnitude: String(GORKHA_MIN_MAG), orderby: 'time-asc',
+    minmagnitude: String(GORKHA_MIN_MAG), eventtype: 'earthquake', orderby: 'time-asc',
   });
   return `https://earthquake.usgs.gov/fdsnws/event/1/query?${q}`;
 }
@@ -45,6 +45,7 @@ export function parseGorkha(payload: unknown): GorkhaQuake[] {
     const [lon, lat, depth] = (f?.geometry?.coordinates ?? []) as unknown[];
     if (typeof f?.id !== 'string' || !EVENT_ID.test(f.id) || !finite(p.mag) || !finite(p.time) || !finite(lat) || !finite(lon)) continue;
     if (p.mag < GORKHA_MIN_MAG || p.time < from || p.time >= to) continue;
+    if (typeof p.type === 'string' && p.type !== 'earthquake') continue;
     if (lat < GORKHA_BOX.south || lat > GORKHA_BOX.north || lon < GORKHA_BOX.west || lon > GORKHA_BOX.east) continue;
     const place = cleanPlace(typeof p.place === 'string' ? p.place : null);
     out.push({
@@ -76,10 +77,15 @@ export function byMonth(quakes: readonly GorkhaQuake[]): Array<{ month: string; 
   return out;
 }
 
-/** How many came within so many days of the main shock. */
+/** How many came within so many days of the main shock (the main shock included). */
 export function within(quakes: readonly GorkhaQuake[], days: number): number {
-  const start = Date.parse(GORKHA_START);
+  const start = quakes.find((q) => q.id === GORKHA_MAIN)?.timeMs ?? Date.parse(GORKHA_START);
   return quakes.filter((q) => q.timeMs < start + days * 86_400_000).length;
+}
+
+/** The largest event after the main shock. */
+export function largestAfter(quakes: readonly GorkhaQuake[]): GorkhaQuake | undefined {
+  return quakes.filter((q) => q.id !== GORKHA_MAIN).reduce<GorkhaQuake | undefined>((best, q) => (!best || q.mag > best.mag ? q : best), undefined);
 }
 
 /** The time in Nepal: "25 April 2015, 11:56". */

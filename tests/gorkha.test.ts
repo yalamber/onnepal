@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { GORKHA_BUILT, GORKHA_MAIN, GORKHA_NOTE, GORKHA_QUAKES, byMagnitude, byMonth, gorkhaUrl, nepalTime, parseGorkha, within } from '@/lib/gorkha';
+import { GORKHA_BUILT, GORKHA_MAIN, GORKHA_NOTE, GORKHA_QUAKES, byMagnitude, byMonth, gorkhaUrl, largestAfter, nepalTime, parseGorkha, within, type GorkhaQuake } from '@/lib/gorkha';
 
 const feature = (over: Record<string, unknown> = {}, props: Record<string, unknown> = {}, coords: unknown[] = [85.5, 27.7, 10]) => ({
   id: 'us2000abcd', properties: { mag: 4.6, magType: 'mb', time: Date.parse('2015-04-26T00:00:00Z'), place: '20 km E of Kodári, Nepal', ...props }, geometry: { coordinates: coords }, ...over,
@@ -61,5 +61,28 @@ describe('the committed table', () => {
     expect(GORKHA_NOTE).toMatch(/does not say which of them were aftershocks/);
     expect(GORKHA_NOTE).toMatch(/may be missing/);
     expect(GORKHA_NOTE).toMatch(/different kinds/);
+  });
+});
+
+describe('the rules, on made-up events', () => {
+  const q = (id: string, iso: string, mag = 4.5): GorkhaQuake => ({ id, mag, magType: 'mb', timeMs: Date.parse(iso), lat: 27.7, lon: 85.5, depthKm: 10, place: null });
+  const main = q(GORKHA_MAIN, '2015-04-25T06:11:25.950Z', 7.8);
+  test('a month is Nepal\'s: 30 April 18:30 UTC is already May in Nepal', () => {
+    const months = byMonth([main, q('a', '2015-04-30T18:30:00Z'), q('b', '2015-04-30T18:00:00Z')]);
+    expect(months.find((m) => m.month === '2015-04')!.count).toBe(2);
+    expect(months.find((m) => m.month === '2015-05')!.count).toBe(1);
+  });
+  test('"within a day" counts from the main shock itself, to the second', () => {
+    const list = [main, q('a', '2015-04-26T06:11:25.000Z'), q('b', '2015-04-26T06:11:26.000Z')];
+    expect(within(list, 1)).toBe(2);
+  });
+  test('the largest after the main shock is not the main shock', () => {
+    expect(largestAfter([main, q('a', '2015-05-12T07:05:00Z', 7.3), q('b', '2015-04-25T06:45:00Z', 6.6)])!.id).toBe('a');
+    expect(largestAfter([main])).toBeUndefined();
+    expect(largestAfter(GORKHA_QUAKES)!.id).toBe('us20002ejl');
+  });
+  test('only earthquakes', () => {
+    expect(parseGorkha({ features: [feature({}, { type: 'explosion' })] })).toEqual([]);
+    expect(gorkhaUrl()).toContain('eventtype=earthquake');
   });
 });

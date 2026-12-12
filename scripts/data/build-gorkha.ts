@@ -15,6 +15,7 @@ async function main() {
   if (!res.ok) throw new Error(`usgs ${res.status}`);
   const quakes = parseGorkha(await res.json());
   if (!quakes.some((q) => q.id === GORKHA_MAIN)) throw new Error('the main shock is not in the answer');
+  if (!quakes.some((q) => q.id === 'us20002ejl')) throw new Error('the 12 May 2015 shock is not in the answer');
   if (quakes.length < 200) throw new Error(`only ${quakes.length} events: the catalogue changed, or the answer is partial`);
   writeFileSync(new URL('../../src/lib/gorkha/index.json', import.meta.url), `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), quakes }, null, 1)}\n`);
   console.log(`${quakes.length} events; largest ${Math.max(...quakes.map((q) => q.mag))}`);
