@@ -121,6 +121,8 @@
   font-size: 15px; line-height: 1.4; color: inherit; text-decoration: none;
 }
 .hp-row:hover { background: var(--paper-2); }
+.hp-row-plain:hover { background: none; }
+.hp-fine { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-400); }
 .hp-row:focus-visible, .hp-news a:focus-visible, .hp-foot a:focus-visible, .hp-section-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .hp-label { color: var(--ink-700); min-width: 0; }
 .hp-note { margin-left: 8px; font-size: 13px; color: var(--ink-400); white-space: nowrap; }

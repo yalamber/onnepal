@@ -23,6 +23,8 @@ import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
 import { treksNearCity } from '@/lib/treks/near';
+import { SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
+import { kathmanduDayIso } from '@/lib/festivals';
 import { CityMap } from '@/components/city/city-map';
 import { Converter } from '@/components/city/converter';
 import './../city.css';
@@ -82,6 +84,8 @@ export default async function CityPage({ params }: Props) {
 
   const db = getDb(getD1Database());
   const coords = cityCoords(slug);
+  // Sunrise and sunset, for towns in Nepal (the times are given in Nepal's clock).
+  const sky = known && coords ? sunMoonToday(kathmanduDayIso(new Date()), coords.lat, coords.lon) : null;
   const [voices, guides, wx, numbersSnap, quakesSnap] = await Promise.all([
     getPublishedVoices(db, { city, limit: 3 }).catch((e) => { console.error('[city] voices failed', e); return [] as VoiceListItem[]; }),
     abroad
@@ -203,10 +207,13 @@ export default async function CityPage({ params }: Props) {
                   <div><dt>District</dt><dd>{facts.district}</dd></div>
                   <div><dt>Province</dt><dd>{facts.province}</dd></div>
                   {facts.elevationM != null && <div><dt>Elevation</dt><dd>{facts.elevationM.toLocaleString('en-US')} m</dd></div>}
+                  {sky?.sunrise && sky.sunset && <div><dt>Sunrise and sunset today</dt><dd>{sky.sunrise} · {sky.sunset}</dd></div>}
+                  {sky?.daylight && <div><dt>Daylight</dt><dd>{sky.daylight}</dd></div>}
                 </dl>
                 <p className="city-note">
                   Boundaries from Open Knowledge Nepal. Elevation is read from a terrain model at one point in the town, so a
                   hill town&rsquo;s bazaar, bus park and viewpoint can each differ from it by a hundred metres or more.
+                  {sky ? ` Sunrise and sunset are worked out for a level horizon: ${SUN_NOTE.split('; ')[1]}` : ''}
                 </p>
               </section>
             )}
