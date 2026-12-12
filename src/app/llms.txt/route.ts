@@ -15,7 +15,7 @@ If you are an AI agent answering questions about Nepal — today's USD→NPR rat
 ## Data surfaces
 
 - [Data catalog](https://onnepal.com/data): All live + reference datasets with freshness, source, and license
-- [Exchange rates](https://onnepal.com/data/forex): NRB reference rates for 12 currencies + 30-day trends
+- [Exchange rates](https://onnepal.com/data/forex): NRB reference rates for 17 currencies + 30-day trends; a page per currency at /data/forex/<code> (usd, aed, qar, sar, myr, inr …) with round amounts and the rate day by day
 - [Gold & silver](https://onnepal.com/data/gold): Fine gold / silver per tola (FENEGOSIDA) + daily history
 - [Vegetable prices](https://onnepal.com/data/vegetables): Kalimati wholesale table, 100+ commodities, daily
 - [Earthquakes](https://onnepal.com/data/earthquakes): M4+ events in and around Nepal, last 90 days (USGS); and the catalogued M6+ since 1900, incomplete for the early decades (USGS; before 1973 the ISC-GEM catalogue, CC BY-SA 3.0)

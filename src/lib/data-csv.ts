@@ -26,7 +26,7 @@ export interface CsvTable {
 
 /** The tables of each dataset; the first is what a plain `.csv` gives, the others are `?table=<key>`. */
 export const DATASET_TABLES: Record<string, Array<{ key: string; title: string }>> = {
-  forex: [{ key: 'rates', title: 'Today\'s rates' }, { key: 'usd-history', title: 'US dollar day by day' }],
+  forex: [{ key: 'rates', title: 'Today\'s rates' }, { key: 'usd-history', title: 'US dollar day by day' }, { key: 'days', title: 'Every currency day by day' }],
   gold: [{ key: 'history', title: 'Gold and silver day by day' }],
   vegetables: [{ key: 'prices', title: 'Today\'s prices' }, { key: 'history', title: 'Staples day by day' }],
   fuel: [{ key: 'depots', title: 'Prices by depot' }, { key: 'revisions', title: 'Kathmandu price revisions' }],
@@ -169,6 +169,14 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
       return { columns: ['date', 'currency', 'name', 'units', 'buy_npr', 'sell_npr'], rows: list(today.rates).map((r) => [str(today.date), str(r.iso3), str(r.name), num(r.unit), num(r.buy), num(r.sell)]) };
     },
     'usd-history': (d) => ({ columns: ['date', 'buy_npr', 'sell_npr'], rows: list(d.usdHistory).map((p) => [str(p.date), num(p.buy), num(p.sell)]) }),
+    // One row for each currency on each day. A rate is for `units` of the currency (10 yen, 100 won), as today's table gives it.
+    days: (d) => {
+      const units = new Map(list(obj(d.rates).rates).map((r) => [str(r.iso3), num(r.unit)]));
+      return {
+        columns: ['date', 'currency', 'units', 'buy_npr', 'sell_npr'],
+        rows: list(d.days).flatMap((day) => Object.entries(obj(day.rates)).map(([iso, r]) => [str(day.date), iso, units.get(iso) ?? null, num(obj(r).buy), num(obj(r).sell)])),
+      };
+    },
   },
   gold: {
     history: (d) => ({ columns: ['day', 'fine_gold_npr_per_tola', 'silver_npr_per_tola'], rows: list(d.history).map((p) => [str(p.day), num(p.tola), num(p.silver)]) }),

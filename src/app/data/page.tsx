@@ -42,7 +42,7 @@ export default async function DataCatalogPage() {
   ]);
 
   const live = [
-    { slug: 'forex', title: 'Exchange rates', blurb: 'NRB reference rates for 12 currencies, with 30-day trends.', fetchedAt: numbers?.fetchedAt },
+    { slug: 'forex', title: 'Exchange rates', blurb: 'NRB reference rates for 17 currencies, a page for each, with trends.', fetchedAt: numbers?.fetchedAt },
     { slug: 'gold', title: 'Gold & silver', blurb: 'Fine gold and silver per tola, as the bazaar prices from it.', fetchedAt: numbers?.fetchedAt },
     { slug: 'vegetables', title: 'Vegetable prices', blurb: `Kalimati wholesale table — ${kalimati?.rows.length ?? '100+'} commodities, daily.`, fetchedAt: kalimati?.fetchedAt },
     { slug: 'earthquakes', title: 'Earthquakes', blurb: 'M4+ events in and around Nepal, last 90 days.', fetchedAt: quakes?.fetchedAt },

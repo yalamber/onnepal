@@ -1,6 +1,7 @@
 import { BS_MONTHS, LAST_PUBLISHED_BS_YEAR, monthPath } from './calendar/bs';
 import { FESTIVALS } from './festivals';
 import { ALL_CITIES, DIASPORA_CITIES } from './nepal-cities';
+import { CURRENCY_PAGES } from './forex-pages';
 import { TREKS } from './treks';
 import { DISTRICTS, PROVINCE_LIST } from './districts';
 
@@ -39,6 +40,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/sights', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/calendar', changeFrequency: 'daily', priority: 0.9 },
     { path: '/holidays', changeFrequency: 'weekly', priority: 0.85 },
+    ...CURRENCY_PAGES.map((c) => ({ path: `/data/forex/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.8 })),
     { path: '/time', changeFrequency: 'monthly', priority: 0.85 },
     ...DIASPORA_CITIES.map((c) => ({ path: `/time/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },

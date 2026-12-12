@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { getNumbersFresh } from '@/lib/db/queries/daily';
-import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
+import { withToday } from '@/lib/forex-pages';
+import { getKalimatiFresh, getQuakesFresh, getHistory, getUsdHistoryFresh, getForexDays, getGoldHistoryFresh, getAirHistoryFresh, historyKeyForStaple,
   getFuelFresh, getNepalWeatherFresh, getEconomyForPage, getFiresForPage, getRiversForPage, getBigQuakesForPage, getSocietyForPage, getNeighboursForPage } from '@/lib/db/queries/open-data';
 import { BIG_QUAKES_CHANGES, BIG_QUAKES_MIN_MAG, BIG_QUAKES_NOTE, BIG_QUAKES_SINCE, ISC_GEM } from '@/lib/big-quakes';
 import { COPERNICUS_NOTICE, OFFICIAL_FLOODS, RIVERS_NOTE, riverToday } from '@/lib/rivers';
@@ -32,13 +33,19 @@ type DatasetResult = { updatedAt: number | null; data: unknown } | null;
 async function loadDataset(slug: string, db: Database, now: Date): Promise<DatasetResult> {
   switch (slug) {
     case 'forex': {
-      const [snap, history] = await Promise.all([
+      const [snap, history, stored] = await Promise.all([
         getNumbersFresh(db, now),
         getUsdHistoryFresh(db, now),
+        getForexDays(db),
       ]);
+      // Every currency for the last 90 published days, oldest first, from the days the site keeps.
+      const days = withToday(stored, snap?.numbers.forex).slice(-90).map((d) => ({
+        date: d.date,
+        rates: Object.fromEntries(Object.entries(d.rates).map(([iso, [buy, sell]]) => [iso, { buy, sell }])),
+      }));
       return {
         updatedAt: snap?.fetchedAt ?? null,
-        data: { rates: snap?.numbers.forex ?? null, usdHistory: history },
+        data: { rates: snap?.numbers.forex ?? null, usdHistory: history, days },
       };
     }
     case 'gold': {

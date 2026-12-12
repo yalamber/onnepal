@@ -3,7 +3,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database, getJwtSecret } from '@/lib/cloudflare';
 import { refreshNews, refreshNumbers } from '@/lib/db/queries/daily';
 import {
-  refreshKalimati, refreshQuakes, recordNumbersHistory,
+  refreshKalimati, refreshQuakes, recordNumbersHistory, syncForexDays,
   getFuelFresh, getNepalWeatherFresh, getEconomyFresh, getFiresFresh, getRiversFresh, getBigQuakesFresh, getSocietyFresh, getNeighboursFresh,
 } from '@/lib/db/queries/open-data';
 
@@ -63,8 +63,20 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  // Every currency's rates, day by day, ride on it too (the currency pages read them).
+  let forexDays: number | string = 'skipped';
+  if (numbersResult.status === 'fulfilled') {
+    try {
+      forexDays = await syncForexDays(db, numbersResult.value.numbers.forex, now);
+    } catch (err) {
+      forexDays = `error: ${String(err)}`;
+      console.error('[cron/refresh] forex days failed', err);
+    }
+  }
+
   const summary = {
     tookMs: Date.now() - startedAt,
+    forexDays,
     news: newsResult.status === 'fulfilled' ? newsResult.value : `error: ${String(newsResult.reason)}`,
     numbers:
       numbersResult.status === 'fulfilled'

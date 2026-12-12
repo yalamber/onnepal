@@ -1,3 +1,4 @@
+import { currencyPath } from '@/lib/forex-pages';
 import Link from 'next/link';
 import { TOOLS } from '@/lib/tools';
 import { TREKS } from '@/lib/treks';
@@ -144,7 +145,7 @@ export function HomePanel({ data }: { data: HomePanelData }) {
             {CURRENCIES.map(([iso, name]) => {
               const r = rates.get(iso);
               if (!r) return null;
-              return <Row key={iso} href="/data/forex" label={name} note={r.unit > 1 ? `per ${r.unit}` : undefined} value={rs(r.sell, 2)} />;
+              return <Row key={iso} href={currencyPath(iso) ?? '/data/forex'} label={name} note={r.unit > 1 ? `per ${r.unit}` : undefined} value={rs(r.sell, 2)} />;
             })}
             {numbers?.gold && <Row href="/data/gold" label="Gold" note="per tola" value={rs(numbers.gold.fineGoldTola)} />}
             {numbers?.gold?.silverTola ? <Row href="/data/gold" label="Silver" note="per tola" value={rs(numbers.gold.silverTola)} /> : null}

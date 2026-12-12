@@ -5,6 +5,8 @@
  * match in memory, no database. `matchEntries` is the pure rule; `SITE_ENTRIES`
  * is the list, built once from those tables (server only).
  */
+import { CURRENCY_PAGES } from './forex-pages';
+import { CURRENCY_NE } from './nepali-summary';
 import { DISTRICTS, PROVINCE_LIST, ALSO_WRITTEN } from '@/lib/districts';
 import { TREKS } from '@/lib/treks';
 import { FESTIVALS } from '@/lib/festivals';
@@ -67,7 +69,7 @@ export function matchEntries(entries: SiteEntry[], query: string, limit = 12): S
 }
 
 const DATASETS: Array<[string, string, string, string[]]> = [
-  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 12 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate', 'converter', 'currency converter', 'usd to npr']],
+  ['forex', 'Exchange rates', 'Nepal Rastra Bank reference rates for 17 currencies', ['dollar', 'rupee', 'forex', 'currency', 'usd', 'remittance rate', 'converter', 'currency converter', 'usd to npr']],
   ['gold', 'Gold and silver prices', 'Fine gold and silver per tola, day by day', ['gold price', 'silver', 'tola', 'sun', 'chandi', 'gold per gram', 'lal', 'gold calculator']],
   ['vegetables', 'Vegetable prices', 'Kalimati wholesale market, daily', ['kalimati', 'tarkari', 'tomato', 'onion', 'potato']],
   ['fuel', 'Fuel prices', 'Petrol, diesel, kerosene and cooking gas from Nepal Oil Corporation', ['petrol price', 'diesel', 'lpg', 'gas', 'noc']],
@@ -82,6 +84,14 @@ const DATASETS: Array<[string, string, string, string[]]> = [
   ['population', 'Population by district', 'People, density and age in all 77 districts', ['census', 'people', 'density', 'jansankhya']],
   ['hospitals', 'Hospitals', '811 hospitals by district, with map links', ['hospital', 'aspatal', 'ambulance', 'emergency']],
 ];
+
+/** What people type for a currency besides its name and code. */
+const CURRENCY_ALSO: Record<string, string[]> = {
+  USD: ['dollar rate', 'dollar to npr', 'american dollar', 'dollar ko bhau'], GBP: ['pound', 'pound sterling', 'uk pound'], EUR: ['euro rate'],
+  AED: ['dirham', 'dubai', 'dirham rate'], SAR: ['riyal', 'saudi riyal rate'], QAR: ['riyal', 'qatar riyal', 'qatar riyal rate'], KWD: ['dinar', 'kuwait dinar'],
+  OMR: ['rial', 'oman rial'], BHD: ['dinar', 'bahrain dinar'], MYR: ['ringgit', 'malaysia ringgit'], JPY: ['yen'], KRW: ['won', 'korean won'],
+  INR: ['ic', 'bharu', 'indian currency'], SGD: ['singapore'], HKD: ['hong kong'], AUD: ['aud rate'], CAD: ['cad rate'],
+};
 
 const PAGES: Array<[string, string, string, string[]]> = [
   ['/map', 'Map of Nepal', 'Terrain, satellite, treks, hospitals, live data and tools', ['naksa', 'satellite', 'gpx']],
@@ -103,6 +113,10 @@ function build(): SiteEntry[] {
   const out: SiteEntry[] = [];
   for (const [slug, title, description, also] of DATASETS) out.push({ title, description, type: 'dataset', href: `/data/${slug}`, also });
   for (const [href, title, description, also] of PAGES) out.push({ title, description, type: 'page', href, also });
+  for (const c of CURRENCY_PAGES) {
+    const name = c.name[0].toUpperCase() + c.name.slice(1);
+    out.push({ title: `${name} to Nepali rupee`, description: `Today's ${c.iso3} rate, round amounts and the rate day by day`, type: 'dataset', href: `/data/forex/${c.slug}`, also: [c.iso3, `${c.iso3} to npr`, `${c.name} rate`, c.plural, CURRENCY_NE[c.iso3] ?? c.name, ...(CURRENCY_ALSO[c.iso3] ?? [])] });
+  }
   for (const p of PROVINCE_LIST) out.push({ title: `${p.name} Province`, description: `${p.districts.length} districts; capital ${p.capital}`, type: 'province', href: `/province/${p.slug}`, also: [p.name, p.capital] });
   for (const d of DISTRICTS) {
     out.push({ title: `${d.name} district`, description: `${d.province} Province, ${d.localLevels.length} local levels`, type: 'district', href: `/district/${d.slug}`, also: [d.name, ...(ALSO_WRITTEN[d.slug] ?? []), ...d.localLevels.map((l) => l.name)] });
