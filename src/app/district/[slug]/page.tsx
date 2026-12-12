@@ -165,7 +165,7 @@ export default async function DistrictPage({ params }: Props) {
               <p className="city-links"><span className="text-[var(--ink-500)]">Towns in {d.name}:</span> {towns.map((t) => <Link key={t.slug} href={`/city/${t.slug}`}>{t.name}</Link>)}</p>
             )}
             <p className="city-links"><span className="text-[var(--ink-500)]">Also in <Link href={`/province/${d.province.toLowerCase()}`}>{d.province} Province</Link>:</span> {neighbours.map((o) => <Link key={o.slug} href={`/district/${o.slug}`}>{o.name}</Link>)}</p>
-            <p className="city-links"><Link href="/districts">All 77 districts</Link></p>
+            <p className="city-links"><Link href={`/districts/compare?a=${d.slug}`}>Compare {d.name} with another district</Link> <Link href="/districts">All 77 districts</Link></p>
           </section>
         )}
       </div>

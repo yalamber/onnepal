@@ -22,6 +22,7 @@ export default function DistrictsPage() {
         <p className="mt-4">
           <Link href="/map#o=provinces,districts" className="t-meta underline underline-offset-4 text-[var(--accent)]">See them on the map →</Link>
           <Link href="/data/population" className="t-meta underline underline-offset-4 text-[var(--accent)] ml-5">Compare their numbers →</Link>
+          <Link href="/districts/compare" className="t-meta underline underline-offset-4 text-[var(--accent)] ml-5">Compare any two →</Link>
         </p>
       </div>
 
