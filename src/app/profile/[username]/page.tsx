@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ username:
     if (!user) return { title: 'User Not Found' };
     const name = user.displayName || username;
     return {
-      title: `${name} (@${username}) on OnNepal`,
+      title: `${name} (@${username})`,
       description: user.bio || `${name} on OnNepal: guides and posts.`,
       alternates: { canonical: `https://onnepal.com/profile/${encodeURIComponent(username)}` },
       openGraph: {
