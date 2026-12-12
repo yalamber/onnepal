@@ -234,6 +234,14 @@ export function cityCoords(slug: string): { lat: number; lon: number } | null {
  */
 const DISTRICTS_NOT_TOWNS = new Set(['chitwan', 'manang', 'mustang', 'palpa', 'kapilvastu', 'dang', 'bardiya', 'solukhumbu']);
 
+/** The Nepal entries that are towns placed at a point (not the district-named ones), in list order. */
+export function nepalTowns(): Array<{ name: string; slug: string; lat: number; lon: number }> {
+  return NEPAL_CITIES.flatMap((c) => {
+    const at = DISTRICTS_NOT_TOWNS.has(c.slug) ? null : cityCoords(c.slug);
+    return at ? [{ name: c.name, slug: c.slug, ...at }] : [];
+  });
+}
+
 /**
  * The centre of a Nepal town, and the name we list it under, from its name as typed
  * ("Pokhara", " pokhara "); null if it is not a town we place.

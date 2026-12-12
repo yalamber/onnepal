@@ -1,0 +1,28 @@
+/* Road distances (/distance, /distance/<a>-to-<b>). */
+.dist-lead { color: var(--ink-700); max-width: 62ch; line-height: 1.6; }
+.dist-lead + .dist-lead { margin-top: 12px; }
+.dist-lead a, .dist-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.dist-note { font-size: 13px; color: var(--ink-500); margin-top: 10px; max-width: 70ch; line-height: 1.55; }
+
+.dist-list { border-top: 1px solid var(--ink-200); }
+.dist-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--ink-100); }
+.dist-list a { color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-200); text-underline-offset: 4px; }
+.dist-list a:hover { text-decoration-color: var(--accent); }
+.dist-list span { color: var(--ink-700); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dist-list .dist-off { color: var(--ink-500); font-size: 13px; white-space: normal; text-align: right; }
+
+.dist-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 48px; }
+.dist-table { columns: 3 220px; column-gap: 48px; border-top: 0; }
+.dist-table li { break-inside: avoid; }
+
+.dist-towns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.dist-towns li { border: 1px solid var(--ink-200); border-radius: var(--r-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.dist-towns a { font-size: 18px; color: var(--ink-900); text-decoration: underline; text-decoration-color: var(--ink-200); text-underline-offset: 4px; }
+.dist-towns span { font-size: 13px; color: var(--ink-500); }
+
+.dist-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.dist-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-500); }
+.dist-form select { min-width: 200px; }
+.dist-hubs { display: flex; flex-wrap: wrap; gap: 8px; }
+.dist-hubs a { border: 1px solid var(--ink-200); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--ink-900); min-height: 44px; display: inline-flex; align-items: center; }
+.dist-hubs a[aria-current='true'] { background: var(--ink-900); color: var(--paper, #fff); border-color: var(--ink-900); }

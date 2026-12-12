@@ -6,5 +6,6 @@ export const TOOLS: Tool[] = [
   { href: '/data/gold#by-weight', title: 'Gold and silver by weight', blurb: 'The price of any weight in grams, tola or lal, at the day’s rate.' },
   { href: '/date-converter', title: 'Date converter', blurb: 'Nepali dates (BS) to English dates (AD) and back.' },
   { href: '/date-converter#age-form', title: 'Age calculator', blurb: 'Age from a date of birth, by the Nepali calendar and the English one.' },
+  { href: '/distance', title: 'Road distances', blurb: 'Kilometres by road between towns, with the road drawn on a map.' },
   { href: '/land-converter', title: 'Land converter', blurb: 'Ropani, aana, bigha and kattha to square feet and metres.' },
 ];
