@@ -40,7 +40,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
             <h2>1. Choose</h2>
             <form method="get" action="/embed">
               <fieldset>
-                <legend className="t-meta mb-2">Currencies (up to four)</legend>
+                <legend className="t-meta mb-2">Currencies (up to four: of more, the first four in this list are used)</legend>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-x-4 gap-y-2 text-sm">
                   {EMBED_CURRENCIES.map((c) => (
                     <label key={c} className="inline-flex items-center gap-1.5">
@@ -64,14 +64,14 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
             <h2>2. Copy this into your page</h2>
             <pre className="overflow-x-auto rounded-[var(--r-sm)] border border-[var(--ink-200)] bg-[var(--paper-2)] p-3 text-[13px] leading-relaxed" tabIndex={0}><code>{code}</code></pre>
             <p className="conv-meta">
-              It shows {currencies.join(', ')} and gold and silver. Change <code>width</code> to fit your page; it never grows wider than its place.
+              It shows {currencies.join(', ')} and gold and silver. It is sized for a place 280 pixels wide or more and never grows wider than its place; if yours is narrower, raise <code>height</code> until the scroll bar goes.
             </p>
           </section>
 
           <section className="space-y-3 text-[var(--ink-700)] max-w-2xl">
             <h2 className="t-eyebrow">What it is</h2>
             <p>
-              The rates are Nepal Rastra Bank&rsquo;s reference rates for the day (the selling rate); gold and silver are the dealers&rsquo; federation&rsquo;s price per tola. The widget says so, names the day, and links back to <Link href="/data/forex" className="underline underline-offset-4">the figures</Link>. It refreshes itself through the day.
+              The rates are Nepal Rastra Bank&rsquo;s reference rates for the day (the selling rate); gold and silver are the dealers&rsquo; federation&rsquo;s price per tola. The widget says so, names the day, and links back to <Link href="/data/forex" className="underline underline-offset-4">the figures</Link>. It shows the latest figures each time the page it is on is opened, and nothing at all if the figures are more than two days old.
             </p>
             <p>
               It is a plain page in a frame: it runs no script, sets no cookies, loads nothing else, and cannot read or change the page around it. It is free to use; please leave the credit line in place.
@@ -84,7 +84,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
 
         <aside aria-label="Preview">
           <p className="t-eyebrow mb-3">Preview</p>
-          <iframe src={src} title="Nepal today: exchange rates and gold" width={320} height={embedHeight(currencies.length, true)} style={{ border: '1px solid var(--ink-200)', borderRadius: 8, maxWidth: '100%' }} loading="lazy" />
+          <iframe src={src} title="Nepal: exchange rates and gold" width={320} height={embedHeight(currencies.length, true)} style={{ border: '1px solid var(--ink-200)', borderRadius: 8, maxWidth: '100%' }} loading="lazy" />
           {currencies.join(',') !== EMBED_DEFAULT_CURRENCIES.join(',') || theme === 'dark' ? (
             <p className="t-meta mt-3"><Link href="/embed" className="underline underline-offset-4">Back to the usual one</Link></p>
           ) : null}
