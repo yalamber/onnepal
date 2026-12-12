@@ -18,6 +18,13 @@
 .city-treks { list-style: none; margin: 0; padding: 0; }
 .city-treks li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; padding: 11px 0; border-bottom: 1px solid var(--ink-100); font-size: 15px; }
 .city-treks a { font-weight: 500; }
+.city-treks .city-sight-name { font-size: 15px; color: var(--ink-900); }
+.city-treks .city-sight-name .t-deva { font-size: 14px; color: var(--ink-500); }
+.city-treks li > span:not(.city-sight-name) a { font-weight: 400; }
+.city-more { margin-top: 12px; font-size: 14px; }
+.city-more summary { cursor: pointer; color: var(--ink-700); }
+.city-more p { margin-top: 8px; line-height: 1.9; color: var(--ink-500); }
+.city-more a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .city-treks span { font-size: 13px; color: var(--ink-500); font-variant-numeric: tabular-nums; }
 .city-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin-top: 12px; }
 

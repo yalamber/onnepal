@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {
   KIND_LABEL, SIGHTS, SIGHTS_BUILT, heritageSites, kindLine, nearLine, sightMapHref, sightsByGroup, valleyZones, wikipediaUrl, type Sight,
 } from '@/lib/sights';
+import { townPathOf } from '@/lib/sights/near';
 import '@/components/sights/sights.css';
 
 const URL = 'https://onnepal.com/sights';
@@ -116,7 +117,11 @@ export default function SightsPage() {
                   <Named s={s} />
                   {s.ne && <>{' '}<span className="t-deva text-[var(--ink-500)]" lang="ne">{s.ne}</span></>}
                   <span className="sg-what">
-                    {kindLine(s)}{nearLine(s) ? `, ${nearLine(s)}` : ''}{s.rough ? ' (position approximate)' : ''}
+                    {kindLine(s)}
+                    {nearLine(s) && (townPathOf(s)
+                      ? <>, {nearLine(s)!.replace(s.near!, '')}<Link href={townPathOf(s)!}>{s.near}</Link></>
+                      : `, ${nearLine(s)}`)}
+                    {s.rough ? ' (position approximate)' : ''}
                     {' · '}<Article s={s} />
                   </span>
                 </li>

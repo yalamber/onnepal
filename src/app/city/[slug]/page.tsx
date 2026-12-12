@@ -24,6 +24,8 @@ import { aqiLabel } from '@/lib/nepal-data';
 import { fetchNepalWeather, type ForecastDay } from '@/lib/open-data-extra';
 import { cityFacts } from '@/lib/city-facts';
 import { treksNearCity } from '@/lib/treks/near';
+import { NEAR_KM, awayLine, placesInWords, sightsNearTown } from '@/lib/sights/near';
+import { kindLine, sightMapHref, wikipediaUrl } from '@/lib/sights/rules';
 import { SUN_NOTE, sunMoonToday } from '@/lib/sun-moon';
 import { districtSlug } from '@/lib/districts/rules';
 import { kathmanduDayIso } from '@/lib/festivals';
@@ -54,8 +56,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : {});
   if (inNepal) {
     const f = cityFacts(slug);
-    const title = `${city}: weather, map and nearby treks`;
-    const description = `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`;
+    // Said only where the page has them, and as "places" only where there are several.
+    const sights = sightsNearTown(slug);
+    const count = sights.items.length + sights.rest.length;
+    const named = placesInWords(sights.items.slice(0, 3).map((x) => x.sight.name));
+    const title = count > 1 ? `${city}: places to see, weather, map and treks` : `${city}: weather, map and nearby treks`;
+    const description = `${city}${f ? `, ${f.district} district, ${f.province} Province` : ', Nepal'}: ${count > 1 ? `places to see nearby (${named}${count > 3 ? ' and more' : ''}), ` : ''}today's weather and air quality, a five-day forecast, a map with clinics and trekking routes, and treks nearby.`;
     return {
       title,
       description,
@@ -109,6 +115,8 @@ export default async function CityPage({ params }: Props) {
   const forecast: ForecastDay[] = wx && 'forecast' in wx ? wx.forecast.slice(0, 5) : [];
   const facts = known ? cityFacts(slug) : null;
   const nearbyTreks = known ? treksNearCity(slug) : [];
+  const nearbySights = known ? sightsNearTown(slug) : { items: [], rest: [] };
+  const sightCount = nearbySights.items.length + nearbySights.rest.length;
 
   // Diaspora: the corridor currency's NRB rate ("what your earnings are worth today").
   const currency = abroad ? countryCurrency(abroad.country) : null;
@@ -136,7 +144,7 @@ export default async function CityPage({ params }: Props) {
         <p className="page-hero-sub">
           {abroad
             ? <>The thread back home from {city}: today&rsquo;s rupee rate, festival countdowns, your embassy, and the paperwork guides.</>
-            : <>{facts ? `${facts.district} district, ${facts.province} Province${facts.elevationM != null ? `, ${facts.elevationM.toLocaleString('en-US')} m above sea level` : ''}. ` : ''}Weather, air, a map and the treks nearby.</>}
+            : <>{facts ? `${facts.district} district, ${facts.province} Province${facts.elevationM != null ? `, ${facts.elevationM.toLocaleString('en-US')} m above sea level` : ''}. ` : ''}{sightCount > 1 ? 'Places to see, weather, air, a map and the treks nearby.' : 'Weather, air, a map and the treks nearby.'}</>}
         </p>
         {(conditions || rate || vsNepal || nearbyQuakes.length > 0) && (
           <div className="nn-strip mt-5" role="list" aria-label={`Live numbers for ${city}`}>
@@ -192,8 +200,9 @@ export default async function CityPage({ params }: Props) {
             <h2 id="city-map-h">{city} on the map</h2>
             <CityMap lat={coords.lat} lon={coords.lon} />
             <p className="city-note">
-              Municipality boundaries, hospitals and clinics, trekking routes and peaks. Click one for details.{' '}
-              <Link href={`/map#map=12/${coords.lat.toFixed(4)}/${coords.lon.toFixed(4)}/0/0&o=provinces,locallevels,health,treks,peaks`}>Open the full map here</Link> for
+              Municipality boundaries, places to see, hospitals and clinics, trekking routes and peaks. Click one for details.{' '}
+              {/* The map reads its view from the address: a plain link, so it opens here. */}
+              <a href={`/map#map=12/${coords.lat.toFixed(4)}/${coords.lon.toFixed(4)}/0/0&o=provinces,locallevels,sights,health,treks,peaks`}>Open the full map here</a> for
               satellite, terrain, measuring and route drawing.
             </p>
           </section>
@@ -241,6 +250,43 @@ export default async function CityPage({ params }: Props) {
               </section>
             )}
           </div>
+        )}
+
+        {known && coords && nearbySights.items.length > 0 && (
+          <section className="city-section" aria-labelledby="city-sights-h">
+            <h2 id="city-sights-h">{sightCount > 1 ? `Places to see near ${city}` : `A place to see near ${city}`}</h2>
+            <ul className="city-treks">
+              {nearbySights.items.map(({ sight, exact }) => (
+                <li key={sight.id}>
+                  <span className="city-sight-name">
+                    <a href={sightMapHref(sight)} title="Show on the map">{sight.name}</a>
+                    {sight.ne && <>{' '}<span className="t-deva" lang="ne">{sight.ne}</span></>}
+                  </span>
+                  <span>
+                    {kindLine(sight)}
+                    {awayLine(sight, exact) ? `, ${awayLine(sight, exact)}` : ''}
+                    {sight.rough ? ' (position approximate)' : ''}
+                    {' · '}<a href={wikipediaUrl(sight.wiki)} aria-label={`${sight.name} on Wikipedia`}>Wikipedia</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            {nearbySights.rest.length > 0 && (
+              <details className="city-more">
+                <summary>{nearbySights.rest.length} more within {NEAR_KM} km</summary>
+                <p>
+                  {nearbySights.rest.map(({ sight }, i) => (
+                    <span key={sight.id}>{i > 0 && ' · '}<a href={sightMapHref(sight)}>{sight.name}</a></span>
+                  ))}
+                </p>
+              </details>
+            )}
+            <p className="city-note">
+              Temples, monasteries, palaces, forts, museums, lakes, waterfalls, caves and other places within about {NEAR_KM} km of the centre of {city}, in a straight line: World Heritage sites that are close by first, then the nearest.
+              Not a complete list: these are the ones with a position in Wikidata and an article in English Wikipedia. A name opens the map there.{' '}
+              <a href={`/map#map=12/${coords.lat.toFixed(4)}/${coords.lon.toFixed(4)}/0/0&b=streets&o=sights`}>See them on the map</a> · <Link href="/sights">All places to see</Link>
+            </p>
+          </section>
         )}
 
         {known && nearbyTreks.length > 0 && (
