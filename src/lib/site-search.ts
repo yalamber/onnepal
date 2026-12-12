@@ -77,7 +77,7 @@ const DATASETS: Array<[string, string, string, string[]]> = [
   ['fires', 'Fire hotspots', 'Fires seen by satellite in the last seven days', ['forest fire', 'wildfire', 'dadelo']],
   ['rivers', 'River flow', 'Modelled flow on 20 rivers, and the week ahead', ['flood', 'koshi', 'narayani', 'karnali', 'bagmati', 'river level', 'badhi']],
   ['economy', 'Economy', 'GDP, inflation and remittances since 2000', ['gdp', 'inflation', 'remittance', 'world bank']],
-  ['neighbours', 'Nepal and its neighbours', 'Nepal beside India, China and South Asia on eight figures', ['compare', 'india', 'china', 'south asia', 'saarc', 'bangladesh', 'bhutan', 'gdp per capita']],
+  ['neighbours', 'Nepal and its neighbours', 'Nepal beside India, China and the other SAARC countries on eight figures', ['compare', 'india', 'china', 'south asia', 'saarc', 'bangladesh', 'bhutan', 'gdp per capita']],
   ['society', 'Health, schools, land', 'Child deaths, literacy, water, forest and more since 2000', ['literacy', 'mortality', 'education', 'forest', 'sanitation', 'migration']],
   ['population', 'Population by district', 'People, density and age in all 77 districts', ['census', 'people', 'density', 'jansankhya']],
   ['hospitals', 'Hospitals', '811 hospitals by district, with map links', ['hospital', 'aspatal', 'ambulance', 'emergency']],

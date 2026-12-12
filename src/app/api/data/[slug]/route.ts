@@ -11,8 +11,8 @@ import { DATASET_SOURCES, HEADLINE_STAPLES } from '@/lib/open-data';
 import type { Database } from '@/lib/db';
 import { EMERGENCY, HOSPITALS, HOSPITALS_BUILT, HOSPITALS_NOTE } from '@/lib/hospitals';
 import { WB_SOCIETY, withCurrentDefs } from '@/lib/open-data-extra';
-import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE } from '@/lib/neighbours';
-import { DATASET_TABLES, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
+import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE, NEIGHBOURS_WHO } from '@/lib/neighbours';
+import { DATASET_TABLES, INDICATOR_UNITS, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
@@ -131,8 +131,10 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: snap?.fetchedAt ?? null,
         data: {
-          note: NEIGHBOURS_NOTE,
-          indicators: NEIGHBOUR_INDICATORS.map((d) => ({ id: d.id, label: d.label, unit: d.unit, note: d.note ?? null })),
+          note: NEIGHBOURS_NOTE, countriesAre: NEIGHBOURS_WHO,
+          changes: 'Indicator names and notes are in OnNepal\'s words; the id is the World Bank\'s code, and its own definition is the one that holds. Each figure is the latest year with a value for that country.',
+          // `unit` says how the site shows a figure; `countedIn` says what the number is.
+          indicators: NEIGHBOUR_INDICATORS.map((d) => ({ id: d.id, label: d.label, unit: d.unit, countedIn: INDICATOR_UNITS[d.unit] ?? d.unit, note: d.note ?? null })),
           countries: (snap?.rows ?? []).map((r) => ({ iso3: r.iso3, name: r.name, figures: r.cells })),
         },
       };

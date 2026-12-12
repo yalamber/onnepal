@@ -15,8 +15,16 @@ export async function fetchNeighbours(now: Date): Promise<NeighbourRow[] | null>
       signal: AbortSignal.timeout(60_000),
     });
     if (!res.ok) throw new Error(`worldbank ${res.status}`);
-    const rows = parseNeighbours(await res.json());
-    return isWholeAnswer(rows) ? rows : null;
+    const payload = await res.json();
+    // A refusal comes with status 200 and a message in place of rows.
+    const refused = (Array.isArray(payload) ? (payload[0] as { message?: unknown } | undefined)?.message : null) ?? null;
+    if (refused) console.error('[open-data] world bank refused the neighbours request', JSON.stringify(refused).slice(0, 300));
+    const rows = parseNeighbours(payload);
+    if (!isWholeAnswer(rows)) {
+      console.error('[open-data] world bank neighbours answer too thin to keep');
+      return null;
+    }
+    return rows;
   } catch (err) {
     console.error('[open-data] world bank neighbours failed', err instanceof Error ? err.message : err);
     return null;

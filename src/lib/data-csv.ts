@@ -130,7 +130,7 @@ function fuelColumns(rows: Obj[]): Array<[string, string]> {
 }
 
 /** What a World Bank figure is counted in. The site's own unit codes say how a figure is shown ("usd-bn"), not what the number is. */
-const INDICATOR_UNITS: Record<string, string> = {
+export const INDICATOR_UNITS: Record<string, string> = {
   'usd-bn': 'US dollars', usd: 'US dollars', pct: 'percent', 'people-m': 'people', people: 'people', years: 'years',
   'per-1000': 'per 1,000', 'per-100k': 'per 100,000', births: 'births per woman', tonnes: 'tonnes',
 };
@@ -257,7 +257,7 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
           const unit = str(i.unit);
           return [str(c.name), str(c.iso3), str(i.id), str(i.label), unit && Object.hasOwn(INDICATOR_UNITS, unit) ? INDICATOR_UNITS[unit] : unit, str(i.note), num(cell.year), num(cell.value)];
         })),
-        notes: [...notes([['Note', d.note]]), ['Changes', 'Indicator names and definitions are in OnNepal\'s words; the code is the World Bank\'s, and its own definition is the one that holds. Each row is the latest year with a figure for that country.']],
+        notes: [...notes([['Note', d.note], ['Countries', d.countriesAre]]), ['Changes', 'Indicator names and definitions are in OnNepal\'s words; the code is the World Bank\'s, and its own definition is the one that holds. Each row is the latest year with a figure for that country.']],
       };
     },
   },

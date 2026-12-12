@@ -24,7 +24,7 @@ export function NeighboursTable({ rows }: { rows: NeighbourRow[] }) {
         <thead>
           <tr className="text-left border-b border-[var(--ink-200)] bg-[var(--paper-2)] align-bottom">
             <th scope="col" aria-sort="none" className="font-normal px-3 py-2">
-              <button type="button" className="t-meta py-1 hover:text-[var(--ink-900)]" onClick={() => sortBy(null)}>Country</button>
+              <button type="button" className="t-meta py-1 hover:text-[var(--ink-900)]" onClick={() => sortBy(null)} aria-label="Country: back to the page's own order" title="Back to the page's own order">Country</button>
             </th>
             {NEIGHBOUR_INDICATORS.map((d) => (
               <th key={d.id} scope="col" aria-sort={by === d.id ? (descending ? 'descending' : 'ascending') : 'none'} className="font-normal px-3 py-2 text-right">

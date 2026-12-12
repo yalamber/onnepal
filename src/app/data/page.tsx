@@ -53,7 +53,7 @@ export default async function DataCatalogPage() {
     { slug: 'rivers', title: 'River flow', blurb: 'Modelled flow on 20 rivers, against the usual for the time of year, and the week ahead.', fetchedAt: rivers?.fetchedAt },
     { slug: 'society', title: 'Health, schools, land', blurb: 'Child deaths, literacy, water, women in work, forest and more since 2000.', fetchedAt: society?.fetchedAt },
     { slug: 'economy', title: 'Economy', blurb: 'GDP, inflation, remittances, population and more since 2000.', fetchedAt: economy?.fetchedAt },
-    { slug: 'neighbours', title: 'Nepal and its neighbours', blurb: 'Nepal beside India, China and the rest of South Asia on eight World Bank figures.', fetchedAt: neighbours?.fetchedAt },
+    { slug: 'neighbours', title: 'Nepal and its neighbours', blurb: 'Nepal beside India, China and the other SAARC countries on eight World Bank figures.', fetchedAt: neighbours?.fetchedAt },
   ];
 
   const reference = [
