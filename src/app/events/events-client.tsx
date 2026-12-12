@@ -38,7 +38,7 @@ export interface EventsInitialData {
   total: number;
 }
 
-export default function EventsClient({ initialData, initialCategory }: { initialData: EventsInitialData; initialCategory?: string }) {
+export default function EventsClient({ initialData, initialCategory, past = [] }: { initialData: EventsInitialData; initialCategory?: string; past?: PastEventItem[] }) {
   const { isAdmin } = useCurrentUser();
   const [items, setItems] = useState<Event[]>(initialData.items);
   const [loading, setLoading] = useState(false);
@@ -161,9 +161,39 @@ export default function EventsClient({ initialData, initialCategory }: { initial
             </div>
           </>
         )}
+
+        {past.length > 0 && (
+          <section className="mt-12" aria-labelledby="past-events">
+            <h2 id="past-events" className="text-base font-semibold text-gray-950">Past events</h2>
+            <p className="text-xs text-gray-400 mt-0.5 mb-3">Already held, latest first. Each keeps its own page.</p>
+            <ul className="divide-y divide-gray-100 border-y border-gray-100">
+              {past.map((e) => (
+                <li key={e.id}>
+                  <Link href={`/events/${e.id}`} className="flex items-baseline gap-4 py-2.5 group">
+                    <span className="w-28 shrink-0 text-xs text-gray-400 tabular-nums">{pastDate(e.startDate)}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm text-gray-900 group-hover:underline underline-offset-4">{e.title}</span>
+                      {(e.venue || e.city) && <span className="block text-xs text-gray-400 truncate">{[e.venue, e.city].filter(Boolean).join(' · ')}</span>}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
           </div>
         </div>
       </div>
     </div>
   );
+}
+
+export interface PastEventItem { id: string; title: string; startDate: string; city: string | null; venue: string | null }
+
+/** "23 May 2026" from a calendar date, read as written (no time zone shift). */
+function pastDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+  if (!m) return iso;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[1]}`;
 }
