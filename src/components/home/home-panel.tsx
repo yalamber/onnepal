@@ -29,6 +29,8 @@ export interface HomePanelData {
   veg: Array<{ label: string; avg: number }>;
   quakes: { count: number; latest: { mag: number; place: string; timeMs: number } | null } | null;
   fires24h: number | null;
+  /** "down 0.6% since 5 Dec" for the dollar, gold and silver; null where there is no week of figures. */
+  week?: { usd: string | null; gold: string | null; silver: string | null };
   news: NewsItem[];
   guides: VoiceListItem[];
 }
@@ -43,13 +45,13 @@ const AQI_INK = { good: 'var(--evergreen-600)', moderate: 'var(--saffron-600)', 
 const rs = (v: number, decimals = 0) =>
   `रू ${v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
 
-function Row({ href, label, note, value, valueStyle }: {
-  href: string; label: string; note?: string; value: string; valueStyle?: React.CSSProperties;
+function Row({ href, label, note, sub, value, valueStyle }: {
+  href: string; label: string; note?: string; sub?: string | null; value: string; valueStyle?: React.CSSProperties;
 }) {
   return (
     <li>
       <Link href={href} className="hp-row">
-        <span className="hp-label">{label}{note && <span className="hp-note">{note}</span>}</span>
+        <span className="hp-label">{label}{note && <span className="hp-note">{note}</span>}{sub && <span className="hp-sub">{sub}</span>}</span>
         <span className="hp-value" style={valueStyle}>{value}</span>
       </Link>
     </li>
@@ -86,7 +88,7 @@ function daysAgo(ms: number, now: number): string {
 }
 
 export function HomePanel({ data }: { data: HomePanelData }) {
-  const { now, bs, festival, numbers, fuel, veg, quakes, fires24h, news, guides } = data;
+  const { now, bs, festival, numbers, fuel, veg, quakes, fires24h, news, guides, week } = data;
   const rates = new Map((numbers?.forex?.rates ?? []).map((r) => [r.iso3, r]));
   const k = numbers?.kathmandu ?? null;
   const air = k ? aqiLabel(k.aqi) : null;
@@ -145,10 +147,10 @@ export function HomePanel({ data }: { data: HomePanelData }) {
             {CURRENCIES.map(([iso, name]) => {
               const r = rates.get(iso);
               if (!r) return null;
-              return <Row key={iso} href={currencyPath(iso) ?? '/data/forex'} label={name} note={r.unit > 1 ? `per ${r.unit}` : undefined} value={rs(r.sell, 2)} />;
+              return <Row key={iso} href={currencyPath(iso) ?? '/data/forex'} label={name} note={r.unit > 1 ? `per ${r.unit}` : undefined} sub={iso === 'USD' ? week?.usd : null} value={rs(r.sell, 2)} />;
             })}
-            {numbers?.gold && <Row href="/data/gold" label="Gold" note="per tola" value={rs(numbers.gold.fineGoldTola)} />}
-            {numbers?.gold?.silverTola ? <Row href="/data/gold" label="Silver" note="per tola" value={rs(numbers.gold.silverTola)} /> : null}
+            {numbers?.gold && <Row href="/data/gold" label="Gold" note="per tola" sub={week?.gold} value={rs(numbers.gold.fineGoldTola)} />}
+            {numbers?.gold?.silverTola ? <Row href="/data/gold" label="Silver" note="per tola" sub={week?.silver} value={rs(numbers.gold.silverTola)} /> : null}
           </ul>
         </section>
       )}
