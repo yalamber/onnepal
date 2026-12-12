@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
+/** The data as JSON: a file, not a page, so a plain link. */
+const JSON_ADDRESS = '/api/data/earthquakes';
+
 function relativeDays(timeMs: number, now: number): string {
   const days = Math.floor((now - timeMs) / 86_400_000);
   if (days === 0) return 'today';
@@ -144,7 +147,7 @@ export default async function EarthquakesPage() {
               <a href="https://earthquake.usgs.gov/earthquakes/search/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">USGS earthquake catalogue</a> (public domain); events before 1973 are from the{' '}
               <a href={ISC_GEM.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.name}</a>,{' '}
               <a href={ISC_GEM.licenseUrl} target="_blank" rel="license noopener noreferrer" className="underline underline-offset-4">{ISC_GEM.license}</a>, and this list is offered on the same terms.
-              Names are those in general use, added by OnNepal; everything else is as catalogued. JSON: <a href="/api/data/earthquakes" className="underline underline-offset-4">/api/data/earthquakes</a> (<code>largest</code>).
+              Names are those in general use, added by OnNepal; everything else is as catalogued. JSON: <a href={JSON_ADDRESS} className="underline underline-offset-4">{JSON_ADDRESS}</a> (<code>largest</code>).
             </p>
           </section>
         )}
