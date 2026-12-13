@@ -3,7 +3,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup } from 'maplibre-gl';
+import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup, RasterTileSource } from 'maplibre-gl';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
@@ -18,6 +18,7 @@ import { MapPhotos } from './map-photos';
 import { showPlaceCard } from './place-card';
 import { pointInNepal } from '@/lib/open-data-extra';
 import { DENSITY_CLASSES, POPULATION_YEAR } from '@/lib/population';
+import { RAIN_CLASSES, rainWhen } from '@/lib/map/rain';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -75,6 +76,10 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
   const [satDay] = useState(() => satelliteDate(new Date()));
   const [loadingKeys, setLoadingKeys] = useState<OverlayKey[]>([]);
   const [failedKeys, setFailedKeys] = useState<OverlayKey[]>([]);
+  /** For an image overlay (the rain), the time its picture is for, once known; null when it could not be asked. */
+  const [rasterTimes, setRasterTimes] = useState<Partial<Record<OverlayKey, string | null>>>({});
+  /** Bumped every ten minutes while an image overlay is on: asks for a newer picture and rewords "hours ago". */
+  const [rasterTick, setRasterTick] = useState(0);
   const liveCache = useRef(new Map<string, { at: number; json: unknown }>());
   const popupRef = useRef<Popup | null>(null);
   /** The card for a clicked spot, while one is open, and the short wait before one opens. */
@@ -265,10 +270,16 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
         map.addLayer(LOCALLEVELS_HIT_LAYER);
         map.addLayer(DISTRICTS_HIT_LAYER);
         // Those that cover the country go on first, so the rest draw over them.
+        // An image overlay goes above the water, roads and boundaries but beneath the basemap's names, so
+        // they stay readable through it. (The relief and its contour labels are spliced in before the water.)
+        const styleLayers = map.getStyle().layers;
+        const water = styleLayers.findIndex((l) => l.id === 'water');
+        const firstName = styleLayers.find((l, i) => i > water && l.type === 'symbol')?.id;
         for (const o of [...OVERLAYS.filter((x) => x.under), ...OVERLAYS.filter((x) => !x.under)]) {
           if (o.live) map.addSource(`live-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.live.credit });
           if (o.credit) map.addSource(`credit-${o.key}`, { type: 'geojson', data: EMPTY, attribution: o.credit });
-          for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l);
+          if (o.raster) map.addSource(`raster-${o.key}`, { type: 'raster', tiles: [o.raster.tiles('default')], tileSize: 256, maxzoom: o.raster.maxzoom, attribution: o.raster.credit });
+          for (const l of o.layers) map.addLayer({ ...l, layout: { ...(l.layout ?? {}), visibility: 'none' } } as typeof l, o.raster ? firstName : undefined);
         }
         // View-only lines: a trek on its own page, or one opened here by link.
         const drawLines = (target: MlMap, sections: LngLat[][]) => {
@@ -378,6 +389,11 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
     let stale = false;
     for (const o of OVERLAYS) {
       const on = overlays.includes(o.key);
+      // An image overlay is shown by its own effect, once it knows which picture to draw.
+      if (o.raster) {
+        if (!on) for (const l of o.layers) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
+        continue;
+      }
       for (const l of o.layers) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', on ? 'visible' : 'none');
       if (!on || !o.live) continue;
       const live = o.live;
@@ -409,6 +425,46 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       stale = true;
     };
   }, [overlays, ready, writeHash]);
+
+  // Image overlays (the rain): ask which half hour is newest, draw that one by name, and only then show the
+  // layer, so the picture is not loaded twice. Asked again every ten minutes while it is on; the tiles are
+  // swapped only when the time has moved. If the time cannot be asked, GIBS's newest is shown unnamed.
+  const rasterOn = OVERLAYS.filter((o) => o.raster && overlays.includes(o.key)).map((o) => o.key).join(',');
+  useEffect(() => {
+    if (!rasterOn) return;
+    const id = window.setInterval(() => setRasterTick((t) => t + 1), LIVE_TTL_MS);
+    return () => window.clearInterval(id);
+  }, [rasterOn]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !rasterOn) return;
+    let stale = false;
+    for (const o of OVERLAYS) {
+      const raster = o.raster;
+      if (!raster || !overlays.includes(o.key)) continue;
+      const show = () => { for (const l of o.layers) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', 'visible'); };
+      fetch(raster.timeUrl)
+        .then((r) => (r.ok ? (r.json() as Promise<{ time?: unknown }>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then(({ time }) => {
+          if (stale) return;
+          if (typeof time !== 'string') throw new Error('no time');
+          const src = map.getSource(`raster-${o.key}`) as RasterTileSource | undefined;
+          const url = raster.tiles(time);
+          if (src && src.tiles?.[0] !== url) src.setTiles([url]);
+          setRasterTimes((t) => ({ ...t, [o.key]: time }));
+          show();
+        })
+        .catch((err) => {
+          if (stale) return;
+          console.warn('[map] image layer time failed', o.key, String(err).slice(0, 120));
+          // Keep a picture already named; with none, GIBS's newest (the source's first tiles), unnamed.
+          setRasterTimes((t) => (t[o.key] ? t : { ...t, [o.key]: null }));
+          show();
+        });
+    }
+    return () => { stale = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `overlays` is read through `rasterOn`
+  }, [ready, rasterOn, rasterTick]);
 
   // Click a feature of a visible overlay → popup. Pointer cursor on hover.
   useEffect(() => {
@@ -509,6 +565,18 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
           <ul>
             {DENSITY_CLASSES.map((c) => <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>)}
           </ul>
+        </div>
+      )}
+      {ready && overlays.includes('rain') && (
+        // What the colours of the rain mean, and when the picture is for, for as long as it is on.
+        <div className="nmap-card nmap-key nmap-key-rain" role="group" aria-label="Rain estimated from satellites: what the colours mean">
+          <p>Recent rain, mm an hour <span>NASA satellite estimate</span></p>
+          <ul>
+            {RAIN_CLASSES.map((c) => <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>)}
+          </ul>
+          <p className="nmap-key-note">
+            {rasterTimes.rain ? `For ${rainWhen(rasterTimes.rain, Date.now())}.` : 'NASA\'s latest half hour, a few hours old.'} An estimate, not a forecast or a warning.
+          </p>
         </div>
       )}
       {!embed && ready && finderOpen && mapRef.current && (
