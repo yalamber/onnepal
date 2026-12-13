@@ -1,0 +1,21 @@
+.myd { display: grid; gap: 36px; }
+.myd h2 { font-family: var(--font-display, 'Fraunces', serif); font-size: 1.35rem; margin-bottom: 10px; color: var(--ink-900); }
+.myd-hint { color: var(--ink-600); font-size: 0.95rem; max-width: 70ch; margin-bottom: 10px; }
+.myd-private { color: var(--ink-500); font-size: 0.85rem; margin-top: 10px; }
+.myd textarea { width: 100%; font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; padding: 10px 12px; border: 1px solid var(--line, #ddd); border-radius: var(--r-md, 8px); background: #fff; color: var(--ink-900); resize: vertical; }
+.myd-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+.myd-file { position: relative; overflow: hidden; cursor: pointer; }
+.myd-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.myd-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 16px; }
+.myd-fields label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--ink-600); }
+.myd-fields .myd-wide { grid-column: span 2; }
+@media (max-width: 560px) { .myd-fields .myd-wide { grid-column: auto; } }
+.myd-fields input { padding: 8px 10px; border: 1px solid var(--line, #ddd); border-radius: var(--r-sm, 6px); font-size: 0.95rem; background: #fff; color: var(--ink-900); }
+.myd-report { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--accent, #0e7490); background: var(--paper-2, #f7f5ef); font-size: 0.92rem; color: var(--ink-700); display: grid; gap: 6px; }
+.myd-report ul { padding-left: 1.1em; list-style: disc; display: grid; gap: 2px; }
+.myd-svg { width: 100%; height: auto; display: block; border: 1px solid var(--line, #e5e2da); border-radius: var(--r-md, 8px); background: #fff; }
+.myd-svg path:hover { stroke: #14181c; stroke-width: 1.6; }
+.myd-table { width: 100%; max-width: 640px; border-collapse: collapse; font-size: 0.92rem; }
+.myd-table th, .myd-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line, #e5e2da); }
+.myd-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.myd-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: baseline; border: 1px solid rgba(0, 0, 0, 0.15); }

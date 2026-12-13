@@ -51,6 +51,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...DIASPORA_CITIES.map((c) => ({ path: `/time/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { path: '/date-converter', changeFrequency: 'monthly', priority: 0.85 },
     { path: '/land-converter', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/map-your-data', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/tools', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/sun', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/number-in-words', changeFrequency: 'monthly', priority: 0.6 },
