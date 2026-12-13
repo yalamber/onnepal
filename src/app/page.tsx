@@ -14,6 +14,7 @@ import { HomePanel, type HomePanelData } from '@/components/home/home-panel';
 import { shortChange, weekChange } from '@/lib/week';
 import { kathmanduToday } from '@/lib/calendar/bs';
 import { buildSpotlights, type Spotlight } from '@/lib/map/spotlight';
+import { placeHeadline } from '@/lib/map/news-pins';
 
 export const metadata: Metadata = { alternates: { canonical: 'https://onnepal.com' } };
 
@@ -94,6 +95,8 @@ export default async function HomePage() {
     spotlights = buildSpotlights(
       {
         quakes: quakes?.quakes ?? [], hotspots: fires?.hotspots ?? [], news: newsItems, voices: recentVoices,
+        // Headlines go where the News layer puts them: a town, or else the district they name.
+        placeNews: placeHeadline,
         weather: nepalWeather ? { places: nepalWeather.places, fetchedAt: nepalWeather.fetchedAt } : null,
         // Only rivers with a high flow in the forecast become cards: in the dry months, none.
         rivers: riverRows(rivers?.flows, riverToday(now)).map(({ point, summary }) => ({

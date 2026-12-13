@@ -1,3 +1,4 @@
+import { placeHeadline } from '@/lib/map/news-pins';
 import { describe, test, expect } from 'vitest';
 import { buildSpotlights, clusterFires, nearestTown, nextSpot, placeInHeadline, timeAgo, cycleStep, type Spotlight, type CycleState, type RiverIn } from '@/lib/map/spotlight';
 
@@ -363,5 +364,20 @@ describe('river cards', () => {
     expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], rivers: [null, { level: 'high' }, 7] as never }, NOW_R).map((s) => s.kind)).toEqual(['quake']);
     expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [], rivers: 'x' as never }, NOW_R)).toHaveLength(1);
     expect(buildSpotlights({ quakes: [quake], hotspots: [], news: [], voices: [] }, NOW_R)).toHaveLength(1);
+  });
+});
+
+describe('headlines placed by the News layer rule', () => {
+  test('a headline naming only a district becomes a card at the district, and a town still wins', () => {
+    const news = [
+      { link: 'https://e.com/1', sourceName: 'Setopati', lang: 'np' as const, title: 'रसुवा बाढीपछि पुनर्निर्माण सुस्त', publishedAt: NOW - H },
+      { link: 'https://e.com/2', sourceName: 'The Post', lang: 'en' as const, title: 'Chitwan farmers sell crops in Pokhara', publishedAt: NOW - 2 * H },
+      { link: 'https://e.com/3', sourceName: 'The Post', lang: 'en' as const, title: 'Rasuwa flood victims protest in Kathmandu', publishedAt: NOW - 3 * H },
+    ];
+    const cards = buildSpotlights({ quakes: [], hotspots: [], news, voices: [], placeNews: placeHeadline }, NOW).filter((s) => s.kind === 'news');
+    expect(cards.map((c) => c.label)).toEqual(['In the news · Rasuwa district', 'In the news · Pokhara']);
+    // Without the rule, the town table alone: Rasuwa has no card, Chitwan takes Pokhara's story, the capital Rasuwa's.
+    const towns = buildSpotlights({ quakes: [], hotspots: [], news, voices: [] }, NOW).filter((s) => s.kind === 'news');
+    expect(towns.map((c) => c.label)).toEqual(['In the news · Chitwan', 'In the news · Kathmandu']);
   });
 });

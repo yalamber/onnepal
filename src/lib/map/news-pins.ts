@@ -86,6 +86,15 @@ function sameTitle(s: string): string {
   return s.normalize('NFC').toLowerCase().replace(/[\s\p{P}]+/gu, '');
 }
 
+/**
+ * Where a headline goes on the map, for the "Happening now" cards: the same answer the News layer gives,
+ * a town or a district ("Rasuwa district"), or null.
+ */
+export function placeHeadline(title: string): { key: string; name: string; lat: number; lon: number } | null {
+  const p = placeOf(title);
+  return p ? { key: `${p.kind}:${p.slug}`, name: p.kind === 'district' ? `${p.name} district` : p.name, lat: p.lat, lon: p.lon } : null;
+}
+
 /** Places named by headlines of the last `hours`, the one with the newest headline first. */
 export function newsPins(news: NewsIn[], now: number, hours = NEWS_PIN_HOURS): NewsPin[] {
   const byTown = new Map<string, NewsPin>();
