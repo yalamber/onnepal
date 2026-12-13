@@ -107,6 +107,7 @@ const PAGES: Array<[string, string, string, string[]]> = [
   ['/calendar', 'Nepali calendar', 'The Bikram Sambat calendar, month by month', ['bikram sambat', 'patro', 'bs calendar', 'nepali patro']],
   ['/date-converter', 'Date converter', 'Nepali dates to English and back, and age from a date of birth', ['bs to ad', 'ad to bs', 'miti', 'age calculator', 'age', 'umer', 'date of birth']],
   ['/distance', 'Road distances', 'Kilometres by road between towns, with the road on a map', ['distance', 'how far', 'road distance', 'km by road', 'duri', 'kathmandu to pokhara distance']],
+  ['/coordinates-to-places', 'Coordinates to places', 'GPS points to province, district and local level', ['coordinates', 'gps', 'latitude', 'longitude', 'which municipality', 'which district', 'geocode', 'reverse geocode', 'palika']],
   ['/map-your-data', 'Put your data on the map', 'A table of figures by district as a map of Nepal to download', ['choropleth', 'district map', 'map maker', 'thematic map', 'research', 'csv', 'map my data']],
   ['/land-converter', 'Land converter', 'Ropani, aana, bigha and kattha to square feet and metres', ['ropani', 'aana', 'anna', 'paisa', 'daam', 'bigha', 'kattha', 'dhur', 'jagga', 'land area', 'square feet']],
   ['/embassies', 'Embassies and consulates', 'Every Nepali mission abroad, and help for workers', ['embassy', 'consulate', 'passport', 'dutabas']],
