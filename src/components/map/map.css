@@ -125,8 +125,12 @@
 .nmap-key li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .nmap-key i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(15, 20, 25, 0.18); opacity: 0.8; /* the layer is see-through too */ }
 .nmap:has(.nmap-dock) .nmap-key { display: none; }
+.nmap-key .nmap-key-note { margin-top: 5px; font-weight: 400; color: var(--ink-500); font-size: 11.5px; line-height: 1.4; max-width: 300px; }
+/* With the population key on too, the rain key stands above it. */
+.nmap:has(.nmap-key:not(.nmap-key-rain)) .nmap-key-rain { bottom: calc(126px + var(--nmap-inset-bottom, 0px)); }
 /* The homepage's "Happening now" button sits in the same corner: go above it. */
 .nmap:has(.spot-pill) .nmap-key { bottom: calc(80px + var(--nmap-inset-bottom, 0px)); }
+.nmap:has(.spot-pill):has(.nmap-key:not(.nmap-key-rain)) .nmap-key-rain { bottom: calc(166px + var(--nmap-inset-bottom, 0px)); }
 
 /* The card for a clicked spot. */
 .nmap-place dl { grid-template-columns: auto 1fr; }

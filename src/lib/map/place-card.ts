@@ -119,6 +119,7 @@ export const QUICK_LAYERS: Array<{ key: OverlayKey; label: string }> = [
   { key: 'fires', label: 'Fires' },
   { key: 'air', label: 'Air' },
   { key: 'weather', label: 'Weather' },
+  { key: 'rain', label: 'Recent rain' },
 ];
 
 /**

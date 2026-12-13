@@ -33,6 +33,7 @@ Live layers
     https://onnepal.com/news); each is placed by OnNepal at the town it names
   Fire hotspots: NASA FIRMS (LANCE FIRMS, NASA ESDIS), NOAA-20 VIIRS
   Air quality and weather: Open-Meteo, CC BY 4.0, https://open-meteo.com
+  Rain now: NASA GPM IMERG (early run), via NASA GIBS, https://gpm.nasa.gov/data/imerg
   Large earthquakes since 1900: USGS; events before 1973 from the ISC-GEM
     Earthquake Catalogue, International Seismological Centre and GEM
     Foundation, https://doi.org/10.31905/d808b825, CC BY-SA 3.0

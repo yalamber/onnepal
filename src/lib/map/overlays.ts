@@ -20,6 +20,7 @@ import { WEATHER_PLACES } from '@/lib/open-data-extra';
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
 import { whatsOnToGeoJSON } from '@/lib/whats-on';
 import { newsPopup, newsToGeoJSON } from './news-layer';
+import { RAIN_CREDIT, RAIN_MAX_ZOOM, rainTiles } from './rain';
 import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights/rules';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { districtSlug } from '@/lib/districts/rules';
@@ -53,6 +54,12 @@ export interface OverlayDef {
    * carries it; the overlay lists a layer on that source so it comes and goes with the rest.
    */
   credit?: string;
+  /**
+   * An image layer drawn from someone else's tiles (NASA's rain), in a raster source `raster-<key>`,
+   * beneath the basemap's names. `tiles` gives the address for a time; the map asks `timeUrl` which
+   * time is newest and draws that one.
+   */
+  raster?: { tiles: (time: string) => string; maxzoom: number; credit: string; timeUrl: string };
   layers: LayerSpecification[];
   /** Layers that answer clicks with a popup. */
   clickLayers: string[];
@@ -734,6 +741,18 @@ export const OVERLAYS: OverlayDef[] = [
       if (num(p.maxC) != null && num(p.minC) != null) rows.push(['Today', `${p.maxC}° / ${p.minC}°`]);
       return { title: str(p.name) ?? 'Weather', rows, link: { href: '/data/weather', label: '7-day forecast' } };
     },
+  },
+  // NASA's satellite rain estimate: an image, beneath the names and every other overlay.
+  {
+    key: 'rain', label: 'Recent rain', group: 'Live data', color: '#45c000',
+    legend: 'Rain estimated from satellites (NASA GPM IMERG), a 30-minute average a few hours old, in cells about 10 km across. An estimate, weakest over the high mountains: not a forecast or a warning',
+    under: true,
+    raster: { tiles: rainTiles, maxzoom: RAIN_MAX_ZOOM, credit: RAIN_CREDIT, timeUrl: '/api/map/rain' },
+    layers: [
+      { id: 'ov-rain-image', type: 'raster', source: 'raster-rain', paint: { 'raster-opacity': 0.72, 'raster-fade-duration': 0, 'raster-resampling': 'linear' } },
+    ],
+    clickLayers: [],
+    popup: () => ({ title: 'Rain', rows: [] }),
   },
   // Town centres, like the air and weather dots, so drawn after them (and clicked before them).
   {
