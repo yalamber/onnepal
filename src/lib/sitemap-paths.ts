@@ -53,6 +53,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     { path: '/land-converter', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/map-your-data', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/coordinates-to-places', changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/data/map-layers', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/tools', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/sun', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/number-in-words', changeFrequency: 'monthly', priority: 0.6 },

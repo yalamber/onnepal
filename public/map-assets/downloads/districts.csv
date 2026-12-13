@@ -1,0 +1,85 @@
+﻿about,"Districts, with people of Nepal, from OnNepal (https://onnepal.com/data/map-layers), built 2026-12-13"
+source,"Open Knowledge Nepal, Local Boundaries, after the Survey Department (official 2020 map); simplified by OnNepal; people: UNFPA, Common Operational Dataset on Population Statistics for Nepal (https://data.humdata.org/dataset/cod-ps-npl) (https://github.com/openknowledgenp/localboundaries)"
+licence,MIT License (boundaries); CC BY 3.0 IGO (people) (https://github.com/openknowledgenp/localboundaries/blob/master/LICENSE)
+credit,"Boundaries: Open Knowledge Nepal, Local Boundaries (MIT License, Copyright (c) 2015 Camille Diez). Keep the copyright and permission notice with every copy. People: UNFPA, COD-PS for Nepal, via the Humanitarian Data Exchange (CC BY 3.0 IGO, https://creativecommons.org/licenses/by/3.0/igo/); changed by OnNepal (areas measured from these outlines)."
+bear in mind,"Outlines simplified to about 100 m. People are UNFPA's projection, not census counts: modelled from the 2001 and 2011 censuses, they run about 6% above the 2021 census nationally. Areas are measured by OnNepal from these outlines and differ from official tables by over 10% in a few districts."
+licence text,"The MIT License (MIT) Copyright (c) 2015 Camille Diez Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ""Software""), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+
+name,slug,province,people_unfpa_projection,people_year,area_km2,people_per_km2
+Achham,achham,Sudurpashchim,234175,2023,1703,137.5
+Arghakhanchi,arghakhanchi,Lumbini,181445,2023,1241,146.2
+Baglung,baglung,Gandaki,256741,2023,1839,139.6
+Baitadi,baitadi,Sudurpashchim,251031,2023,1495,167.9
+Bajhang,bajhang,Sudurpashchim,196132,2023,3464,56.6
+Bajura,bajura,Sudurpashchim,145006,2023,2301,63
+Banke,banke,Lumbini,649419,2023,1884,344.7
+Bara,bara,Madhesh,808672,2023,1275,634.3
+Bardiya,bardiya,Lumbini,485134,2023,2004,242.1
+Bhaktapur,bhaktapur,Bagmati,475912,2023,123,3869.2
+Bhojpur,bhojpur,Koshi,160924,2023,1526,105.5
+Chitawan,chitawan,Bagmati,776344,2023,2244,346
+Dadeldhura,dadeldhura,Sudurpashchim,145125,2023,1504,96.5
+Dailekh,dailekh,Karnali,261504,2023,1486,176
+Dang,dang,Lumbini,726137,2023,3064,237
+Darchula,darchula,Sudurpashchim,138974,2023,2699,51.5
+Dhading,dhading,Bagmati,337869,2023,1910,176.9
+Dhankuta,dhankuta,Koshi,154987,2023,901,172
+Dhanusha,dhanusha,Madhesh,924655,2023,1191,776.4
+Dolakha,dolakha,Bagmati,177938,2023,2150,82.8
+Dolpa,dolpa,Karnali,45675,2023,7957,5.7
+Doti,doti,Sudurpashchim,212415,2023,2054,103.4
+Gorkha,gorkha,Gandaki,258538,2023,3652,70.8
+Gulmi,gulmi,Lumbini,251824,2023,1110,226.9
+Humla,humla,Karnali,58528,2023,6015,9.7
+Ilam,ilam,Koshi,289675,2023,1689,171.5
+Jajarkot,jajarkot,Karnali,200538,2023,2226,90.1
+Jhapa,jhapa,Koshi,1074577,2023,1607,668.7
+Jumla,jumla,Karnali,124995,2023,2558,48.9
+Kabhrepalanchok,kabhrepalanchok,Bagmati,376628,2023,1396,269.8
+Kailali,kailali,Sudurpashchim,966165,2023,3291,293.6
+Kalikot,kalikot,Karnali,152877,2023,1642,93.1
+Kanchanpur,kanchanpur,Sudurpashchim,546613,2023,1620,337.4
+Kapilbastu,kapilbastu,Lumbini,732098,2023,1654,442.6
+Kaski,kaski,Gandaki,645341,2023,2088,309.1
+Kathmandu,kathmandu,Bagmati,2181575,2023,414,5269.5
+Khotang,khotang,Koshi,178112,2023,1592,111.9
+Lalitpur,lalitpur,Bagmati,590131,2023,397,1486.5
+Lamjung,lamjung,Gandaki,160606,2023,1666,96.4
+Mahottari,mahottari,Madhesh,750959,2023,1003,748.7
+Makawanpur,makawanpur,Bagmati,493790,2023,2448,201.7
+Manang,manang,Gandaki,5768,2023,2325,2.5
+Morang,morang,Koshi,1229979,2023,1826,673.6
+Mugu,mugu,Karnali,68951,2023,3238,21.3
+Mustang,mustang,Gandaki,15235,2023,3570,4.3
+Myagdi,myagdi,Gandaki,110531,2023,2289,48.3
+Nawalparasi East,nawalparasi-east,Gandaki,405350,2023,1429,283.7
+Nawalparasi West,nawalparasi-west,Lumbini,414060,2023,728,568.8
+Nuwakot,nuwakot,Bagmati,272328,2023,1195,227.9
+Okhaldhunga,okhaldhunga,Koshi,144138,2023,1078,133.7
+Palpa,palpa,Lumbini,252870,2023,1465,172.6
+Panchthar,panchthar,Koshi,176725,2023,1250,141.4
+Parbat,parbat,Gandaki,134028,2023,542,247.3
+Parsa,parsa,Madhesh,691463,2023,1409,490.7
+Pyuthan,pyuthan,Lumbini,242520,2023,1323,183.3
+Ramechhap,ramechhap,Bagmati,172739,2023,1567,110.2
+Rasuwa,rasuwa,Bagmati,49253,2023,1503,32.8
+Rautahat,rautahat,Madhesh,871027,2023,1040,837.5
+Rolpa,rolpa,Lumbini,246489,2023,1888,130.6
+Rukum East,rukum-east,Lumbini,58948,2023,1685,35
+Rukum West,rukum-west,Karnali,176692,2023,1215,145.4
+Rupandehi,rupandehi,Lumbini,1215020,2023,1307,929.6
+Salyan,salyan,Karnali,248002,2023,1883,131.7
+Sankhuwasabha,sankhuwasabha,Koshi,164634,2023,3476,47.4
+Saptari,saptari,Madhesh,747875,2023,1284,582.5
+Sarlahi,sarlahi,Madhesh,915320,2023,1266,723
+Sindhuli,sindhuli,Bagmati,313397,2023,2489,125.9
+Sindhupalchok,sindhupalchok,Bagmati,269852,2023,2495,108.2
+Siraha,siraha,Madhesh,789696,2023,1142,691.5
+Solukhumbu,solukhumbu,Koshi,109135,2023,3360,32.5
+Sunsari,sunsari,Koshi,996243,2023,1194,834.4
+Surkhet,surkhet,Karnali,444365,2023,2490,178.5
+Syangja,syangja,Gandaki,258277,2023,1040,248.3
+Tanahu,tanahu,Gandaki,334431,2023,1575,212.3
+Taplejung,taplejung,Koshi,124619,2023,3638,34.3
+Terhathum,terhathum,Koshi,90553,2023,672,134.8
+Udayapur,udayapur,Koshi,359146,2023,2302,156

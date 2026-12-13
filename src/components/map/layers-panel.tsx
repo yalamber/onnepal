@@ -3,6 +3,14 @@
 import { Layers, X } from 'lucide-react';
 import type { BaseKey, OverlayKey } from '@/lib/map/hash';
 import { iconDataUrl, type MapIconId } from '@/lib/map/icons';
+import { DOWNLOAD_LAYERS } from '@/lib/map-downloads';
+
+/** The download for each map layer that has one (/data/map-layers). */
+const DOWNLOAD_FOR = new Map(DOWNLOAD_LAYERS.filter((d) => d.mapLayer).map((d) => [d.mapLayer as string, d.key]));
+// The essentials share one file.
+for (const k of ['money', 'pharmacy', 'police', 'transport']) DOWNLOAD_FOR.set(k, 'essentials');
+// People per km² is the districts file's figures.
+DOWNLOAD_FOR.set('density', 'districts');
 
 export interface OverlayOption {
   key: OverlayKey;
@@ -96,6 +104,7 @@ export function LayersPanel(props: {
                           ? 'Loading…'
                           : o.legend}
                       {o.dataPage && <> · <a href={o.dataPage}>{o.key === 'treks' ? 'trek pages' : 'data'}</a></>}
+                      {DOWNLOAD_FOR.has(o.key) && <> · <a href={`/data/map-layers#${DOWNLOAD_FOR.get(o.key)}`}>download</a></>}
                     </small>
                   </span>
                 </label>

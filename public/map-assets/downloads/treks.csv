@@ -1,0 +1,102 @@
+﻿about,"Trekking routes of Nepal, from OnNepal (https://onnepal.com/data/map-layers), built 2026-12-13"
+source,"OpenStreetMap contributors, extracted by OnNepal (https://www.openstreetmap.org/copyright)"
+licence,Open Database License (ODbL) 1.0 (https://opendatacommons.org/licenses/odbl/1-0/)
+credit,"© OpenStreetMap contributors (ODbL 1.0). If you publish a database made from this one, it must be offered under the ODbL too. Heights: Mapzen terrain tiles on the AWS Registry of Open Data (https://registry.opendata.aws/terrain-tiles/), whose sources ask for credit: https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+bear in mind,"Routes as mapped in OpenStreetMap; a few with no route there were traced by OnNepal along OpenStreetMap paths, and say so (traced = yes). Heights are from Mapzen terrain tiles, about 30 m across. A route as mapped is not a promise that the path is open or safe."
+licence text,See https://opendatacommons.org/licenses/odbl/1-0/
+
+name,slug,page,osm_relation,traced,length_km,highest_m,lowest_m,climb_m,descent_m,districts,provinces
+Annapurna Circuit,annapurna-circuit,https://onnepal.com/treks/annapurna-circuit,1187310,no,238.5,5413,741,15581,12137,Lamjung; Manang; Mustang; Myagdi; Kaski; Parbat,Gandaki
+Upper Dolpo Circuit,upper-dolpo-circuit,https://onnepal.com/treks/upper-dolpo-circuit,11104197,no,209.3,5336,2038,9271,8881,Dolpa,Karnali
+Jomsom to Dolpo,jomsom-to-dolpo,https://onnepal.com/treks/jomsom-to-dolpo,11107384,no,170.6,5547,2039,8400,9053,Dolpa; Mustang,Karnali; Gandaki
+Lumthi to Simikot,lumthi-to-simikot,https://onnepal.com/treks/lumthi-to-simikot,17386583,no,167.1,5326,1309,12770,12802,Bajhang; Humla; Darchula,Sudurpashchim; Karnali
+Manaslu Circuit,manaslu-circuit,https://onnepal.com/treks/manaslu-circuit,1328173,no,146.4,5152,523,7936,6520,Gorkha; Manang,Gandaki
+Dhaulagiri Trek,dhaulagiri-trek,https://onnepal.com/treks/dhaulagiri-trek,11096629,no,111.7,5364,843,7666,5885,Myagdi; Mustang,Gandaki
+Kanchendjunga 1: Suketar - Base Camp,kanchendjunga-1-suketar-base-camp,https://onnepal.com/treks/kanchendjunga-1-suketar-base-camp,12664915,no,99.9,5151,1426,4381,7769,Taplejung,Koshi
+Three Passes Trek,three-passes-trek,https://onnepal.com/treks/three-passes-trek,3777292,no,99.3,5515,2539,4820,5391,Solukhumbu,Koshi
+Numbur Cheese Circuit,numbur-cheese-circuit,https://onnepal.com/treks/numbur-cheese-circuit,7837105,no,88.5,4868,1791,6132,5356,Dolakha; Ramechhap,Bagmati
+Piplang to Siraanchaur,piplang-to-siraanchaur,https://onnepal.com/treks/piplang-to-siraanchaur,17388964,no,84.9,3568,1636,3661,4647,Mugu; Humla,Karnali
+Kanchendjunga 2: Taplejung - Base Camp,kanchendjunga-2-taplejung-base-camp,https://onnepal.com/treks/kanchendjunga-2-taplejung-base-camp,12664914,no,83.2,5151,876,1661,5303,Taplejung,Koshi
+Dhorpatan Trek,dhorpatan-trek,https://onnepal.com/treks/dhorpatan-trek,11109999,no,78,4068,1072,4086,3730,Rukum East; Baglung; Myagdi,Lumbini; Gandaki
+Khanigaon to Chharka Bhot,khanigaon-to-chharka-bhot,https://onnepal.com/treks/khanigaon-to-chharka-bhot,17641418,no,76.8,4418,2598,2687,2350,Dolpa,Karnali
+Saldang to Chharka Bhot,saldang-to-chharka-bhot,https://onnepal.com/treks/saldang-to-chharka-bhot,17387136,no,73.2,5020,3862,2470,1638,Dolpa,Karnali
+Upper Mustang Trek,upper-mustang-trek,https://onnepal.com/treks/upper-mustang-trek,,yes,72.2,4034,2734,3555,2473,Mustang,Gandaki
+Siraanchaur to Bhijer,siraanchaur-to-bhijer,https://onnepal.com/treks/siraanchaur-to-bhijer,17388980,no,71,5536,2908,7197,6228,Mugu; Dolpa,Karnali
+Sangda La,sangda-la,https://onnepal.com/treks/sangda-la,19876659,no,68.4,5547,2830,3266,3321,Dolpa; Mustang,Karnali; Gandaki
+GHT lower trails,ght-lower-trails,https://onnepal.com/treks/ght-lower-trails,15961817,no,66.7,4241,724,5107,3655,Sankhuwasabha,Koshi
+Rupina La,rupina-la,https://onnepal.com/treks/rupina-la,17641970,no,64.9,4714,909,4242,5387,Gorkha,Gandaki
+Juphal to Pelma,juphal-to-pelma,https://onnepal.com/treks/juphal-to-pelma,18246650,no,64.8,4863,1890,3753,5978,Dolpa; Rukum East,Karnali; Lumbini
+Nar Phu Valley Trek,nar-phu-valley-trek,https://onnepal.com/treks/nar-phu-valley-trek,1634863,no,64.3,5297,2575,6621,6914,Manang,Gandaki
+Lumba Samba Pass,lumba-samba-pass,https://onnepal.com/treks/lumba-samba-pass,19876051,no,61,5161,1777,4626,3837,Sankhuwasabha; Taplejung,Koshi
+Darchula to Khandeshwari,darchula-to-khandeshwari,https://onnepal.com/treks/darchula-to-khandeshwari,18211794,no,59.6,4055,897,4812,3803,Darchula,Sudurpashchim
+Tilicho Trek,tilicho-trek,https://onnepal.com/treks/tilicho-trek,11077478,no,58.7,5451,2892,5905,1307,Mustang; Manang,Gandaki
+Tashi Labsa La,tashi-labsa-la,https://onnepal.com/treks/tashi-labsa-la,19876391,no,58.5,5769,1418,4718,2340,Dolakha; Solukhumbu,Bagmati; Koshi
+Naar to Tange,naar-to-tange,https://onnepal.com/treks/naar-to-tange,17641549,no,56.2,5554,3325,3140,3725,Manang; Mustang,Gandaki
+Tilman's Pass,tilman-s-pass,https://onnepal.com/treks/tilman-s-pass,17389384,no,56,5312,1845,4711,2692,Sindhupalchok; Rasuwa,Bagmati
+Everest Base Camp Trek,everest-base-camp-trek,https://onnepal.com/treks/everest-base-camp-trek,1189003,no,53.6,5309,2539,3548,1107,Solukhumbu,Koshi
+Makalu base camp trek with Arun valley,makalu-base-camp-trek-with-arun-valley,https://onnepal.com/treks/makalu-base-camp-trek-with-arun-valley,9387979,no,52.6,4891,726,1936,5400,Sankhuwasabha,Koshi
+Jugal Himal,jugal-himal,https://onnepal.com/treks/jugal-himal,12658318,no,51.7,4723,1788,3865,3777,Sindhupalchok,Bagmati
+Phaliyagaon to Kalapani,phaliyagaon-to-kalapani,https://onnepal.com/treks/phaliyagaon-to-kalapani,18521669,no,51.7,4329,1362,3939,4943,Myagdi; Mustang,Gandaki
+Mera Peak trek (via Zatrw La),mera-peak-trek-via-zatrw-la,https://onnepal.com/treks/mera-peak-trek-via-zatrw-la,6829677,no,51,5472,2865,4634,2039,Solukhumbu,Koshi
+Simikot to Piplang,simikot-to-piplang,https://onnepal.com/treks/simikot-to-piplang,17386956,no,49,4026,1841,4552,3045,Humla,Karnali
+Ghorepani Poon Hill Trek,ghorepani-poon-hill-trek,https://onnepal.com/treks/ghorepani-poon-hill-trek,,yes,48,3201,1010,2804,2804,Kaski; Parbat; Myagdi,Gandaki
+Chitwan-Chepang Hills Trail,chitwan-chepang-hills-trail,https://onnepal.com/treks/chitwan-chepang-hills-trail,17497740,no,45.7,1838,307,3213,2744,Dhading; Chitawan,Bagmati
+Mundum Trek,mundum-trek,https://onnepal.com/treks/mundum-trek,20268170,no,45.7,4121,2364,3316,1591,Khotang; Bhojpur; Solukhumbu,Koshi
+Lampata to Kawadi,lampata-to-kawadi,https://onnepal.com/treks/lampata-to-kawadi,18215493,no,44.8,2747,1203,2229,2336,Bajura,Sudurpashchim
+Helambu Trek,helambu-trek,https://onnepal.com/treks/helambu-trek,4867728,no,43.4,3675,1745,1216,3080,Nuwakot; Sindhupalchok; Kathmandu,Bagmati
+Tama Koshi 2 Bhote Koshi,tama-koshi-2-bhote-koshi,https://onnepal.com/treks/tama-koshi-2-bhote-koshi,19876507,no,42.5,3355,1136,2960,2565,Sindhupalchok; Dolakha,Bagmati
+Kaigoan to Sanduwa,kaigoan-to-sanduwa,https://onnepal.com/treks/kaigoan-to-sanduwa,17641200,no,42.1,5120,2709,2611,2253,Dolpa,Karnali
+Puwa to Talphi,puwa-to-talphi,https://onnepal.com/treks/puwa-to-talphi,18216113,no,41.1,4952,2242,3531,3207,Mugu; Jumla,Karnali
+GosainKunda Trek,gosainkunda-trek,https://onnepal.com/treks/gosainkunda-trek,4867746,no,38.7,4652,1747,3287,3393,Rasuwa; Nuwakot,Bagmati
+Tsum Valley trek,tsum-valley-trek,https://onnepal.com/treks/tsum-valley-trek,11074323,no,38.1,3875,1628,2865,688,Gorkha,Gandaki
+Molung Pokhari,molung-pokhari,https://onnepal.com/treks/molung-pokhari,19876087,no,37.6,4419,2101,3972,2659,Sankhuwasabha,Koshi
+Khorlabesi to Borang,khorlabesi-to-borang,https://onnepal.com/treks/khorlabesi-to-borang,17389209,no,36.2,2986,876,2971,2960,Dhading; Gorkha,Bagmati; Gandaki
+Tamakoshi Valley,tamakoshi-valley,https://onnepal.com/treks/tamakoshi-valley,19876422,no,34.6,2049,1271,1573,1379,Dolakha,Bagmati
+Dudh Pokhari Lake,dudh-pokhari-lake,https://onnepal.com/treks/dudh-pokhari-lake,17641577,no,34.4,4884,1337,2870,4087,Kaski; Lamjung; Manang,Gandaki
+Ganesh Himal Trail,ganesh-himal-trail,https://onnepal.com/treks/ganesh-himal-trail,12648197,no,34.3,3893,827,3528,1118,Dhading,Bagmati
+Dudh Kund,dudh-kund,https://onnepal.com/treks/dudh-kund,17641765,no,33.9,4628,2583,2531,2353,Solukhumbu; Ramechhap,Koshi; Bagmati
+Tiuche Lake,tiuche-lake,https://onnepal.com/treks/tiuche-lake,17641583,no,33.8,4270,1622,3145,3240,Kaski,Gandaki
+Sherpani Amphu Laptsa,sherpani-amphu-laptsa,https://onnepal.com/treks/sherpani-amphu-laptsa,19876104,no,32.8,6159,4722,1961,1847,Solukhumbu; Sankhuwasabha,Koshi
+Langtang Trek,langtang-trek,https://onnepal.com/treks/langtang-trek,1269089,no,30.9,3865,1436,258,2500,Rasuwa,Bagmati
+Mardi Himal trek,mardi-himal-trek,https://onnepal.com/treks/mardi-himal-trek,19267496,no,30.1,4218,1651,2721,1002,Kaski,Gandaki
+Shreenagar to Ripa,shreenagar-to-ripa,https://onnepal.com/treks/shreenagar-to-ripa,17641334,no,29.7,3706,1278,2998,2399,Humla,Karnali
+Ganja La,ganja-la,https://onnepal.com/treks/ganja-la,17641738,no,29.4,5194,2681,2973,2011,Sindhupalchok; Rasuwa,Bagmati
+Miristi Khola,miristi-khola,https://onnepal.com/treks/miristi-khola,17641449,no,29.1,5920,1637,5041,807,Myagdi,Gandaki
+Kaigoan to Sarkiwada,kaigoan-to-sarkiwada,https://onnepal.com/treks/kaigoan-to-sarkiwada,17641212,no,26.8,3825,2054,1891,1213,Dolpa,Karnali
+Gokyo Lakes Trek,gokyo-lakes-trek,https://onnepal.com/treks/gokyo-lakes-trek,,yes,25.2,5329,3527,2260,558,Solukhumbu,Koshi
+Annapurna Base Camp Trek,annapurna-base-camp-trek,https://onnepal.com/treks/annapurna-base-camp-trek,17548991,no,24.1,4115,1534,3450,937,Kaski,Gandaki
+Ripa to Piplang,ripa-to-piplang,https://onnepal.com/treks/ripa-to-piplang,18214674,no,24,1915,1544,710,523,Humla; Mugu,Karnali
+Somdang to Syabru Bensi,somdang-to-syabru-bensi,https://onnepal.com/treks/somdang-to-syabru-bensi,17389344,no,23.8,3730,1479,2325,614,Rasuwa; Dhading,Bagmati
+Bhote Koshi to Balephi Khola,bhote-koshi-to-balephi-khola,https://onnepal.com/treks/bhote-koshi-to-balephi-khola,17395262,no,23.2,3067,1199,2327,1675,Sindhupalchok,Bagmati
+Surki La,surki-la,https://onnepal.com/treks/surki-la,17641777,no,23,4458,1982,2854,2091,Solukhumbu,Koshi
+Somdang to Borang,somdang-to-borang,https://onnepal.com/treks/somdang-to-borang,19877118,no,22.7,3894,1581,2656,955,Dhading,Bagmati
+Panggom La,panggom-la,https://onnepal.com/treks/panggom-la,17641769,no,22,3645,2334,2450,1191,Solukhumbu,Koshi
+Lumthi to Lampata,lumthi-to-lampata,https://onnepal.com/treks/lumthi-to-lampata,18211996,no,21.7,4703,2897,1932,610,Bajura; Humla,Sudurpashchim; Karnali
+Baramji,baramji,https://onnepal.com/treks/baramji,17641933,no,21.3,4056,2024,1069,3266,Dolakha,Bagmati
+Nango La,nango-la,https://onnepal.com/treks/nango-la,19876001,no,21.3,4773,2830,2000,1457,Taplejung,Koshi
+Chisapani-Nagarkot,chisapani-nagarkot,https://onnepal.com/treks/chisapani-nagarkot,9400905,no,21.1,2221,1728,505,711,Nuwakot; Sindhupalchok; Kathmandu; Bhaktapur,Bagmati
+Baula Pokhari,baula-pokhari,https://onnepal.com/treks/baula-pokhari,17641923,no,21.1,4602,3522,1953,1758,Ramechhap; Dolakha,Bagmati
+Bhijer to Saidang,bhijer-to-saidang,https://onnepal.com/treks/bhijer-to-saidang,17387025,no,19.9,5377,3855,1486,1505,Dolpa,Karnali
+Chhoyala Pass,chhoyala-pass,https://onnepal.com/treks/chhoyala-pass,17641231,no,19.9,5054,4270,482,1034,Dolpa,Karnali
+Makalu Basecamp,makalu-basecamp,https://onnepal.com/treks/makalu-basecamp,19876100,no,19.9,4891,3450,1450,68,Sankhuwasabha,Koshi
+Lampata to Ripa,lampata-to-ripa,https://onnepal.com/treks/lampata-to-ripa,18214661,no,19.2,3656,1965,1945,1023,Humla; Bajura,Karnali; Sudurpashchim
+Bhijer to Shey,bhijer-to-shey,https://onnepal.com/treks/bhijer-to-shey,17388988,no,18.7,4872,3855,1596,859,Dolpa,Karnali
+Lamidada to Thorthali,lamidada-to-thorthali,https://onnepal.com/treks/lamidada-to-thorthali,17641936,no,17.3,3748,2135,606,2325,Dolakha; Sindhupalchok,Bagmati
+Mukutgaon,mukutgaon,https://onnepal.com/treks/mukutgaon,17641990,no,17,4858,3453,832,1169,Dolpa,Karnali
+Khaptda Trekking Trail,khaptda-trekking-trail,https://onnepal.com/treks/khaptda-trekking-trail,21703441,no,14.2,3134,2252,1076,290,Doti,Sudurpashchim
+Jharykoi Bhanjyang,jharykoi-bhanjyang,https://onnepal.com/treks/jharykoi-bhanjyang,17641344,no,12.6,5426,4231,1211,669,Dolpa,Karnali
+Sela Mukchung La,sela-mukchung-la,https://onnepal.com/treks/sela-mukchung-la,17641220,no,12.3,5061,4403,648,495,Dolpa,Karnali
+Kapuche Glacier Lake,kapuche-glacier-lake,https://onnepal.com/treks/kapuche-glacier-lake,17641586,no,12.2,2502,1659,305,1357,Kaski,Gandaki
+Mendokiin La to Shey,mendokiin-la-to-shey,https://onnepal.com/treks/mendokiin-la-to-shey,17641218,no,10.9,5137,4320,977,533,Dolpa,Karnali
+Ekle Bhatti to Jomsom,ekle-bhatti-to-jomsom,https://onnepal.com/treks/ekle-bhatti-to-jomsom,19547657,no,9.6,3467,2735,594,658,Mustang,Gandaki
+Shivapuri Peak - Chisapani,shivapuri-peak-chisapani,https://onnepal.com/treks/shivapuri-peak-chisapani,14280706,no,9.5,2563,1987,669,240,Kathmandu; Nuwakot,Bagmati
+Island Peak Trek,island-peak-trek,https://onnepal.com/treks/island-peak-trek,20338099,no,9.5,6109,4733,1355,18,Solukhumbu,Koshi
+Jyanta La to Chhoila Bhaniyan,jyanta-la-to-chhoila-bhaniyan,https://onnepal.com/treks/jyanta-la-to-chhoila-bhaniyan,17641342,no,9.4,5260,4693,603,137,Dolpa,Karnali
+Sundarijal-Chisapani,sundarijal-chisapani,https://onnepal.com/treks/sundarijal-chisapani,9400763,no,9.3,2433,1392,665,490,Kathmandu; Nuwakot,Bagmati
+Lespar - Mohare danda,lespar-mohare-danda,https://onnepal.com/treks/lespar-mohare-danda,8911409,no,8.6,3304,2131,1177,20,Parbat; Myagdi,Gandaki
+Nangi - Mohare danda,nangi-mohare-danda,https://onnepal.com/treks/nangi-mohare-danda,12719575,no,8.1,3304,2331,961,13,Myagdi; Parbat,Gandaki
+Ice Lake Trek,ice-lake-trek,https://onnepal.com/treks/ice-lake-trek,11082014,no,5.8,4627,3471,1146,0,Manang,Gandaki
+Nangi Gumba - Shivapuri Peak,nangi-gumba-shivapuri-peak,https://onnepal.com/treks/nangi-gumba-shivapuri-peak,14284596,no,4.2,2521,1987,523,3,Kathmandu,Bagmati
+Charikot Kuri Hiking Trail,charikot-kuri-hiking-trail,https://onnepal.com/treks/charikot-kuri-hiking-trail,4820120,no,3.8,3418,2998,393,33,Dolakha; Sindhupalchok,Bagmati
+Lespar - Sahasradhara temple,lespar-sahasradhara-temple,https://onnepal.com/treks/lespar-sahasradhara-temple,12719467,no,3.4,2628,2131,480,7,Parbat,Gandaki
+Phematang - Yangle Kharka,phematang-yangle-kharka,https://onnepal.com/treks/phematang-yangle-kharka,14551222,no,3.1,3655,3515,126,10,Sankhuwasabha,Koshi

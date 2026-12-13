@@ -1,0 +1,13 @@
+.ml-list { display: grid; gap: 40px; }
+.ml-item h2 { font-size: 1.5rem; color: var(--ink-900); margin-bottom: 6px; }
+.ml-what { color: var(--ink-700); max-width: 75ch; }
+.ml-files { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.ml-meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 0.9rem; color: var(--ink-700); max-width: 900px; }
+.ml-meta dt { color: var(--ink-500); }
+.ml-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 560px) { .ml-meta { grid-template-columns: 1fr; } .ml-meta dd { margin-bottom: 6px; } }
+.ml-cite { margin-top: 12px; padding: 12px 14px; background: var(--paper-2, #f7f5ef); border-left: 3px solid var(--accent, #0e7490); font-size: 0.88rem; color: var(--ink-700); display: grid; gap: 8px; justify-items: start; max-width: 900px; }
+.ml-cite p { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.8rem; line-height: 1.5; }
+.ml-live { display: grid; gap: 8px; font-size: 0.95rem; }
+.ml-live a { text-decoration: underline; text-underline-offset: 2px; }
+.ml-live span { color: var(--ink-500); font-size: 0.88rem; }

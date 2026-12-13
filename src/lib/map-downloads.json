@@ -1,0 +1,60 @@
+{
+ "built": "2026-12-13",
+ "files": {
+  "provinces": {
+   "features": 7,
+   "bytes": {
+    "geojson": 80413
+   }
+  },
+  "districts": {
+   "features": 77,
+   "bytes": {
+    "geojson": 508133,
+    "csv": 6155
+   }
+  },
+  "local-levels": {
+   "features": 753,
+   "bytes": {
+    "geojson": 2964215,
+    "csv": 35650
+   }
+  },
+  "treks": {
+   "features": 94,
+   "bytes": {
+    "geojson": 2917722,
+    "csv": 14452
+   }
+  },
+  "peaks": {
+   "features": 3289,
+   "bytes": {
+    "geojson": 464768,
+    "csv": 94063
+   }
+  },
+  "health": {
+   "features": 4505,
+   "bytes": {
+    "geojson": 885156,
+    "csv": 396629
+   }
+  },
+  "essentials": {
+   "features": 11703,
+   "bytes": {
+    "geojson": 1905796,
+    "csv": 633094
+   }
+  },
+  "sights": {
+   "features": 196,
+   "bytes": {
+    "geojson": 57279,
+    "csv": 24788
+   }
+  }
+ }
+}
