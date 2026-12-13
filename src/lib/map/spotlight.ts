@@ -33,13 +33,13 @@ const DAY = 24 * HOUR;
 const SKIP = new Set(['gaur', 'daman', 'tatopani', 'lekhnath', 'bidur', 'gorkha', 'lumbini']);
 
 /** Other spellings the papers use. */
-const ALIASES: Record<string, string> = {
+export const ALIASES: Record<string, string> = {
   Namche: 'namche-bazaar', Bhairahawa: 'siddharthanagar', Birganj: 'birgunj', Nepalganj: 'nepalgunj',
   Hetaunda: 'hetauda', Dhangadi: 'dhangadhi', Janakpurdham: 'janakpur',
 };
 
 /** Towns as Nepali headlines write them. Left out where the word is usually something else (गोरखापत्र, दमकल). */
-const NEPALI: Record<string, string[]> = {
+export const NEPALI: Record<string, string[]> = {
   kathmandu: ['काठमाडौं', 'काठमाडौँ', 'काठमाण्डौ'], pokhara: ['पोखरा'], lalitpur: ['ललितपुर'], bhaktapur: ['भक्तपुर'],
   biratnagar: ['विराटनगर'], birgunj: ['वीरगञ्ज', 'वीरगन्ज'], bharatpur: ['भरतपुर'], butwal: ['बुटवल'], dharan: ['धरान'],
   hetauda: ['हेटौंडा', 'हेटौँडा'], janakpur: ['जनकपुर'], nepalgunj: ['नेपालगञ्ज', 'नेपालगन्ज'], dhangadhi: ['धनगढी'],

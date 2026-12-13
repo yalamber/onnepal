@@ -1,0 +1,7 @@
+.nm-form { display: flex; gap: 10px; flex-wrap: wrap; max-width: 640px; }
+.nm-form input { flex: 1 1 280px; padding: 10px 12px; border: 1px solid var(--line, #ddd); border-radius: var(--r-md, 8px); font-size: 1rem; background: #fff; color: var(--ink-900); }
+.nm-scroll { overflow-x: auto; }
+.nm-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.92rem; }
+.nm-table th, .nm-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line, #e5e2da); vertical-align: top; }
+.nm-table a { text-decoration: underline; text-underline-offset: 2px; }
+.nm-how, .nm-none { color: var(--ink-500); font-size: 0.85rem; }
