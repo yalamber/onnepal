@@ -6,6 +6,7 @@ import { Bookmark, Crosshair, LocateFixed, MapPin, PenLine, Ruler, Upload } from
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
+import { AreaStatsPanel } from './area-stats-panel';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
 import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
@@ -599,6 +600,7 @@ export function MapTools(props: {
                   {!closed && draft.length >= 3 && <span className="nmap-hint">Click the first point to measure area</span>}
                 </div>
               )}
+              {closed && draft.length >= 3 && <AreaStatsPanel ring={draft} />}
             </>
           )}
 
