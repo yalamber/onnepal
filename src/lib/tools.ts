@@ -10,5 +10,6 @@ export const TOOLS: Tool[] = [
   { href: '/embed', title: 'Widgets for your site', blurb: 'Today’s exchange rates and gold, or the Nepali date, in a small box to paste into any page.' },
   { href: '/sun', title: 'Sunrise, sunset and full moons', blurb: 'A year of sunrise and sunset for any town, and every new and full moon in Nepal time.' },
   { href: '/number-in-words', title: 'Number in words', blurb: 'An amount in Nepali and English words, in lakh and crore, as on a cheque.' },
+  { href: '/map-your-data', title: 'Put your data on the map', blurb: 'A table of figures by district becomes a map of Nepal to download, whatever the spelling of the names.' },
   { href: '/land-converter', title: 'Land converter', blurb: 'Ropani, aana, bigha and kattha to square feet and metres.' },
 ];
