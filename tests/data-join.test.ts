@@ -116,6 +116,8 @@ describe('drawing and files', () => {
     expect(csvCell('=HYPERLINK("x")')).toBe(`"'=HYPERLINK(""x"")"`);
     expect(csvCell('Kaski, Pokhara')).toBe('"Kaski, Pokhara"');
     expect(csvCell(-3)).toBe('-3');
+    expect(csvCell('-0.5')).toBe('-0.5');
+    expect(csvCell('-cmd')).toBe("'-cmd");
   });
 });
 

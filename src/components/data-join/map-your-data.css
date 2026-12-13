@@ -19,3 +19,7 @@
 .myd-table th, .myd-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line, #e5e2da); }
 .myd-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .myd-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: baseline; border: 1px solid rgba(0, 0, 0, 0.15); }
+.ctp-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 0.9rem; color: var(--ink-700); max-width: 75ch; }
+.ctp-check input { margin-top: 4px; flex: none; }
+.ctp-scroll { overflow-x: auto; margin-top: 16px; }
+.ctp-table { max-width: none; min-width: 720px; }

@@ -285,6 +285,7 @@ export function projector(width: number) {
 /** A CSV cell: quoted when needed, and with a leading apostrophe where a spreadsheet would run it as a formula. */
 export function csvCell(v: string | number): string {
   let s = String(v);
-  if (/^[=+\-@\t\r]/.test(s) && typeof v === 'string') s = `'${s}`;
+  // A plain number (-0.5, +3) is left alone; anything else starting with these is a formula to a spreadsheet.
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s) && !/^[-+]?\d+(\.\d+)?$/.test(s)) s = `'${s}`;
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
