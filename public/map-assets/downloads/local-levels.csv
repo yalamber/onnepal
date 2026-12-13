@@ -1,0 +1,761 @@
+﻿about,"Local levels of Nepal, from OnNepal (https://onnepal.com/data/map-layers), built 2026-12-13"
+source,"Open Knowledge Nepal, Local Boundaries, after the Survey Department (official 2020 map); simplified by OnNepal (https://github.com/openknowledgenp/localboundaries)"
+licence,MIT License (https://github.com/openknowledgenp/localboundaries/blob/master/LICENSE)
+credit,"Boundaries: Open Knowledge Nepal, Local Boundaries (MIT License, Copyright (c) 2015 Camille Diez). Keep the copyright and permission notice with every copy."
+bear in mind,"Simplified to about 30 m: points near a boundary should be checked against the official map. Two local levels are in two pieces (Bansagadhi in Bardiya, Binayee Tribeni in Nawalparasi East), each one feature of two parts. The data leaves a hole in Lumbini Sanskritik around the sacred garden."
+licence text,"The MIT License (MIT) Copyright (c) 2015 Camille Diez Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ""Software""), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+
+name,type,district,province
+Aathrai Tribeni,Rural Municipality,Taplejung,Koshi
+Maiwakhola,Rural Municipality,Taplejung,Koshi
+Meringden,Rural Municipality,Taplejung,Koshi
+Mikwakhola,Rural Municipality,Taplejung,Koshi
+Phaktanglung,Rural Municipality,Taplejung,Koshi
+Phungling,Municipality,Taplejung,Koshi
+Sidingba,Rural Municipality,Taplejung,Koshi
+Sirijangha,Rural Municipality,Taplejung,Koshi
+Pathibhara Yangwarak,Rural Municipality,Taplejung,Koshi
+Falelung,Rural Municipality,Panchthar,Koshi
+Falgunanda,Rural Municipality,Panchthar,Koshi
+Hilihang,Rural Municipality,Panchthar,Koshi
+Kummayak,Rural Municipality,Panchthar,Koshi
+Miklajung,Rural Municipality,Panchthar,Koshi
+Phidim,Municipality,Panchthar,Koshi
+Tumbewa,Rural Municipality,Panchthar,Koshi
+Yangwarak,Rural Municipality,Panchthar,Koshi
+Chulachuli,Rural Municipality,Ilam,Koshi
+Deumai,Municipality,Ilam,Koshi
+Fakphokthum,Rural Municipality,Ilam,Koshi
+Illam,Municipality,Ilam,Koshi
+Mai,Municipality,Ilam,Koshi
+Maijogmai,Rural Municipality,Ilam,Koshi
+Mangsebung,Rural Municipality,Ilam,Koshi
+Rong,Rural Municipality,Ilam,Koshi
+Sandakpur,Rural Municipality,Ilam,Koshi
+Suryodaya,Municipality,Ilam,Koshi
+Arjundhara,Municipality,Jhapa,Koshi
+Barhadashi,Rural Municipality,Jhapa,Koshi
+Bhadrapur,Municipality,Jhapa,Koshi
+Birtamod,Municipality,Jhapa,Koshi
+Buddhashanti,Rural Municipality,Jhapa,Koshi
+Damak,Municipality,Jhapa,Koshi
+Gauradhaha,Municipality,Jhapa,Koshi
+Gauriganj,Rural Municipality,Jhapa,Koshi
+Haldibari,Rural Municipality,Jhapa,Koshi
+Jhapa,Rural Municipality,Jhapa,Koshi
+Kachankawal,Rural Municipality,Jhapa,Koshi
+Kamal,Rural Municipality,Jhapa,Koshi
+Kankai,Municipality,Jhapa,Koshi
+Mechinagar,Municipality,Jhapa,Koshi
+Shivasataxi,Municipality,Jhapa,Koshi
+Belbari,Municipality,Morang,Koshi
+Biratnagar,Metropolitan City,Morang,Koshi
+Budhiganga,Rural Municipality,Morang,Koshi
+Dhanpalthan,Rural Municipality,Morang,Koshi
+Gramthan,Rural Municipality,Morang,Koshi
+Jahada,Rural Municipality,Morang,Koshi
+Kanepokhari,Rural Municipality,Morang,Koshi
+Katahari,Rural Municipality,Morang,Koshi
+Kerabari,Rural Municipality,Morang,Koshi
+Letang,Municipality,Morang,Koshi
+Miklajung,Rural Municipality,Morang,Koshi
+Patahrishanishchare,Municipality,Morang,Koshi
+Rangeli,Municipality,Morang,Koshi
+Ratuwamai,Municipality,Morang,Koshi
+Sundarharaicha,Municipality,Morang,Koshi
+Sunwarshi,Municipality,Morang,Koshi
+Uralabari,Municipality,Morang,Koshi
+Barah,Municipality,Sunsari,Koshi
+Barju,Rural Municipality,Sunsari,Koshi
+Bhokraha Narsingh,Rural Municipality,Sunsari,Koshi
+Dewanganj,Rural Municipality,Sunsari,Koshi
+Dharan,Sub-Metropolitan City,Sunsari,Koshi
+Duhabi,Municipality,Sunsari,Koshi
+Gadhi,Rural Municipality,Sunsari,Koshi
+Harinagar,Rural Municipality,Sunsari,Koshi
+Inaruwa,Municipality,Sunsari,Koshi
+Itahari,Sub-Metropolitan City,Sunsari,Koshi
+Koshi,Rural Municipality,Sunsari,Koshi
+Ramdhuni,Municipality,Sunsari,Koshi
+Chaubise,Rural Municipality,Dhankuta,Koshi
+Chhathar Jorpati,Rural Municipality,Dhankuta,Koshi
+Dhankuta,Municipality,Dhankuta,Koshi
+Shahidbhumi,Rural Municipality,Dhankuta,Koshi
+Mahalaxmi,Municipality,Dhankuta,Koshi
+Pakhribas,Municipality,Dhankuta,Koshi
+Sangurigadhi,Rural Municipality,Dhankuta,Koshi
+Aathrai,Rural Municipality,Terhathum,Koshi
+Chhathar,Rural Municipality,Terhathum,Koshi
+Laligurans,Municipality,Terhathum,Koshi
+Menchayam,Rural Municipality,Terhathum,Koshi
+Myanglung,Municipality,Terhathum,Koshi
+Phedap,Rural Municipality,Terhathum,Koshi
+Bhotkhola,Rural Municipality,Sankhuwasabha,Koshi
+Chainpur,Municipality,Sankhuwasabha,Koshi
+Chichila,Rural Municipality,Sankhuwasabha,Koshi
+Dharmadevi,Municipality,Sankhuwasabha,Koshi
+Khandbari,Municipality,Sankhuwasabha,Koshi
+Madi,Municipality,Sankhuwasabha,Koshi
+Makalu,Rural Municipality,Sankhuwasabha,Koshi
+Panchakhapan,Municipality,Sankhuwasabha,Koshi
+Sabhapokhari,Rural Municipality,Sankhuwasabha,Koshi
+Silichong,Rural Municipality,Sankhuwasabha,Koshi
+Aamchowk,Rural Municipality,Bhojpur,Koshi
+Arun,Rural Municipality,Bhojpur,Koshi
+Bhojpur,Municipality,Bhojpur,Koshi
+Hatuwagadhi,Rural Municipality,Bhojpur,Koshi
+Pauwadungma,Rural Municipality,Bhojpur,Koshi
+Ramprasad Rai,Rural Municipality,Bhojpur,Koshi
+Salpasilichho,Rural Municipality,Bhojpur,Koshi
+Shadananda,Municipality,Bhojpur,Koshi
+Tyamkemaiyung,Rural Municipality,Bhojpur,Koshi
+Thulung Dudhkoshi,Rural Municipality,Solukhumbu,Koshi
+Dudhkoshi,Rural Municipality,Solukhumbu,Koshi
+Khumbupasanglahmu,Rural Municipality,Solukhumbu,Koshi
+Likhupike,Rural Municipality,Solukhumbu,Koshi
+Mahakulung,Rural Municipality,Solukhumbu,Koshi
+Nechasalyan,Rural Municipality,Solukhumbu,Koshi
+Solududhakunda,Municipality,Solukhumbu,Koshi
+Sotang,Rural Municipality,Solukhumbu,Koshi
+Champadevi,Rural Municipality,Okhaldhunga,Koshi
+Chisankhugadhi,Rural Municipality,Okhaldhunga,Koshi
+Khijidemba,Rural Municipality,Okhaldhunga,Koshi
+Likhu,Rural Municipality,Okhaldhunga,Koshi
+Manebhanjyang,Rural Municipality,Okhaldhunga,Koshi
+Molung,Rural Municipality,Okhaldhunga,Koshi
+Siddhicharan,Municipality,Okhaldhunga,Koshi
+Sunkoshi,Rural Municipality,Okhaldhunga,Koshi
+Ainselukhark,Rural Municipality,Khotang,Koshi
+Barahapokhari,Rural Municipality,Khotang,Koshi
+Diprung,Rural Municipality,Khotang,Koshi
+Halesi Tuwachung,Municipality,Khotang,Koshi
+Jantedhunga,Rural Municipality,Khotang,Koshi
+Kepilasagadhi,Rural Municipality,Khotang,Koshi
+Khotehang,Rural Municipality,Khotang,Koshi
+Rawa Besi,Rural Municipality,Khotang,Koshi
+Rupakot Majhuwagadhi,Municipality,Khotang,Koshi
+Sakela,Rural Municipality,Khotang,Koshi
+Belaka,Municipality,Udayapur,Koshi
+Chaudandigadhi,Municipality,Udayapur,Koshi
+Katari,Municipality,Udayapur,Koshi
+Rautamai,Rural Municipality,Udayapur,Koshi
+Sunkoshi,Rural Municipality,Udayapur,Koshi
+Tapli,Rural Municipality,Udayapur,Koshi
+Triyuga,Municipality,Udayapur,Koshi
+Udayapurgadhi,Rural Municipality,Udayapur,Koshi
+Agnisair Krishna Savaran,Rural Municipality,Saptari,Madhesh
+Balan Bihul,Rural Municipality,Saptari,Madhesh
+Belhi Chapena,Rural Municipality,Saptari,Madhesh
+Bishnupur,Rural Municipality,Saptari,Madhesh
+Bode Barsain,Municipality,Saptari,Madhesh
+Chhinnamasta,Rural Municipality,Saptari,Madhesh
+Dakneshwori,Municipality,Saptari,Madhesh
+Hanumannagar Kankalini,Municipality,Saptari,Madhesh
+Kanchanrup,Municipality,Saptari,Madhesh
+Khadak,Municipality,Saptari,Madhesh
+Mahadeva,Rural Municipality,Saptari,Madhesh
+Rajbiraj,Municipality,Saptari,Madhesh
+Rupani,Rural Municipality,Saptari,Madhesh
+Saptakoshi,Municipality,Saptari,Madhesh
+Shambhunath,Municipality,Saptari,Madhesh
+Surunga,Municipality,Saptari,Madhesh
+Tilathi Koiladi,Rural Municipality,Saptari,Madhesh
+Tirahut,Rural Municipality,Saptari,Madhesh
+Arnama,Rural Municipality,Siraha,Madhesh
+Aurahi,Rural Municipality,Siraha,Madhesh
+Bariyarpatti,Rural Municipality,Siraha,Madhesh
+Bhagawanpur,Rural Municipality,Siraha,Madhesh
+Bishnupur,Rural Municipality,Siraha,Madhesh
+Dhangadhimai,Municipality,Siraha,Madhesh
+Golbazar,Municipality,Siraha,Madhesh
+Kalyanpur,Municipality,Siraha,Madhesh
+Karjanha,Municipality,Siraha,Madhesh
+Lahan,Municipality,Siraha,Madhesh
+Laxmipur Patari,Rural Municipality,Siraha,Madhesh
+Mirchaiya,Municipality,Siraha,Madhesh
+Naraha,Rural Municipality,Siraha,Madhesh
+Nawarajpur,Rural Municipality,Siraha,Madhesh
+Sakhuwanankarkatti,Rural Municipality,Siraha,Madhesh
+Siraha,Municipality,Siraha,Madhesh
+Sukhipur,Municipality,Siraha,Madhesh
+Aaurahi,Rural Municipality,Dhanusha,Madhesh
+Bateshwor,Rural Municipality,Dhanusha,Madhesh
+Bideha,Municipality,Dhanusha,Madhesh
+Chhireshwornath,Municipality,Dhanusha,Madhesh
+Dhanauji,Rural Municipality,Dhanusha,Madhesh
+Dhanusadham,Municipality,Dhanusha,Madhesh
+Ganeshman Charnath,Municipality,Dhanusha,Madhesh
+Hansapur,Municipality,Dhanusha,Madhesh
+Janaknandani,Rural Municipality,Dhanusha,Madhesh
+Janakpur,Sub-Metropolitan City,Dhanusha,Madhesh
+Kamala,Municipality,Dhanusha,Madhesh
+Lakshminiya,Rural Municipality,Dhanusha,Madhesh
+Mithila,Municipality,Dhanusha,Madhesh
+Mithila Bihari,Municipality,Dhanusha,Madhesh
+Mukhiyapatti Musarmiya,Rural Municipality,Dhanusha,Madhesh
+Nagarain,Municipality,Dhanusha,Madhesh
+Sabaila,Municipality,Dhanusha,Madhesh
+Sahidnagar,Municipality,Dhanusha,Madhesh
+Aurahi,Municipality,Mahottari,Madhesh
+Balwa,Municipality,Mahottari,Madhesh
+Bardibas,Municipality,Mahottari,Madhesh
+Bhangaha,Municipality,Mahottari,Madhesh
+Ekdanra,Rural Municipality,Mahottari,Madhesh
+Gaushala,Municipality,Mahottari,Madhesh
+Jaleswor,Municipality,Mahottari,Madhesh
+Loharpatti,Municipality,Mahottari,Madhesh
+Mahottari,Rural Municipality,Mahottari,Madhesh
+Manra Siswa,Municipality,Mahottari,Madhesh
+Matihani,Municipality,Mahottari,Madhesh
+Pipra,Rural Municipality,Mahottari,Madhesh
+Ramgopalpur,Municipality,Mahottari,Madhesh
+Samsi,Rural Municipality,Mahottari,Madhesh
+Sonama,Rural Municipality,Mahottari,Madhesh
+Bagmati,Municipality,Sarlahi,Madhesh
+Balara,Municipality,Sarlahi,Madhesh
+Barahathawa,Municipality,Sarlahi,Madhesh
+Basbariya,Rural Municipality,Sarlahi,Madhesh
+Bishnu,Rural Municipality,Sarlahi,Madhesh
+Bramhapuri,Rural Municipality,Sarlahi,Madhesh
+Chakraghatta,Rural Municipality,Sarlahi,Madhesh
+Chandranagar,Rural Municipality,Sarlahi,Madhesh
+Dhankaul,Rural Municipality,Sarlahi,Madhesh
+Godaita,Municipality,Sarlahi,Madhesh
+Haripur,Municipality,Sarlahi,Madhesh
+Haripurwa,Municipality,Sarlahi,Madhesh
+Hariwan,Municipality,Sarlahi,Madhesh
+Ishworpur,Municipality,Sarlahi,Madhesh
+Kabilasi,Municipality,Sarlahi,Madhesh
+Kaudena,Rural Municipality,Sarlahi,Madhesh
+Lalbandi,Municipality,Sarlahi,Madhesh
+Malangawa,Municipality,Sarlahi,Madhesh
+Parsa,Rural Municipality,Sarlahi,Madhesh
+Ramnagar,Rural Municipality,Sarlahi,Madhesh
+Dudhouli,Municipality,Sindhuli,Bagmati
+Ghanglekh,Rural Municipality,Sindhuli,Bagmati
+Golanjor,Rural Municipality,Sindhuli,Bagmati
+Hariharpurgadhi,Rural Municipality,Sindhuli,Bagmati
+Kamalamai,Municipality,Sindhuli,Bagmati
+Marin,Rural Municipality,Sindhuli,Bagmati
+Phikkal,Rural Municipality,Sindhuli,Bagmati
+Sunkoshi,Rural Municipality,Sindhuli,Bagmati
+Tinpatan,Rural Municipality,Sindhuli,Bagmati
+Doramba,Rural Municipality,Ramechhap,Bagmati
+Gokulganga,Rural Municipality,Ramechhap,Bagmati
+Khadadevi,Rural Municipality,Ramechhap,Bagmati
+Likhu Tamakoshi,Rural Municipality,Ramechhap,Bagmati
+Manthali,Municipality,Ramechhap,Bagmati
+Ramechhap,Municipality,Ramechhap,Bagmati
+Sunapati,Rural Municipality,Ramechhap,Bagmati
+Umakunda,Rural Municipality,Ramechhap,Bagmati
+Baiteshwor,Rural Municipality,Dolakha,Bagmati
+Bhimeshwor,Municipality,Dolakha,Bagmati
+Bigu,Rural Municipality,Dolakha,Bagmati
+Gaurishankar,Rural Municipality,Dolakha,Bagmati
+Jiri,Municipality,Dolakha,Bagmati
+Kalinchok,Rural Municipality,Dolakha,Bagmati
+Melung,Rural Municipality,Dolakha,Bagmati
+Sailung,Rural Municipality,Dolakha,Bagmati
+Tamakoshi,Rural Municipality,Dolakha,Bagmati
+Balefi,Rural Municipality,Sindhupalchok,Bagmati
+Barhabise,Municipality,Sindhupalchok,Bagmati
+Bhotekoshi,Rural Municipality,Sindhupalchok,Bagmati
+Chautara SangachokGadhi,Municipality,Sindhupalchok,Bagmati
+Helambu,Rural Municipality,Sindhupalchok,Bagmati
+Indrawati,Rural Municipality,Sindhupalchok,Bagmati
+Jugal,Rural Municipality,Sindhupalchok,Bagmati
+Lisangkhu Pakhar,Rural Municipality,Sindhupalchok,Bagmati
+Melamchi,Municipality,Sindhupalchok,Bagmati
+Panchpokhari Thangpal,Rural Municipality,Sindhupalchok,Bagmati
+Sunkoshi,Rural Municipality,Sindhupalchok,Bagmati
+Tripurasundari,Rural Municipality,Sindhupalchok,Bagmati
+Banepa,Municipality,Kabhrepalanchok,Bagmati
+Bethanchowk,Rural Municipality,Kabhrepalanchok,Bagmati
+Bhumlu,Rural Municipality,Kabhrepalanchok,Bagmati
+Chaurideurali,Rural Municipality,Kabhrepalanchok,Bagmati
+Dhulikhel,Municipality,Kabhrepalanchok,Bagmati
+Khanikhola,Rural Municipality,Kabhrepalanchok,Bagmati
+Mahabharat,Rural Municipality,Kabhrepalanchok,Bagmati
+Mandandeupur,Municipality,Kabhrepalanchok,Bagmati
+Namobuddha,Municipality,Kabhrepalanchok,Bagmati
+Panauti,Municipality,Kabhrepalanchok,Bagmati
+Panchkhal,Municipality,Kabhrepalanchok,Bagmati
+Roshi,Rural Municipality,Kabhrepalanchok,Bagmati
+Temal,Rural Municipality,Kabhrepalanchok,Bagmati
+Bagmati,Rural Municipality,Lalitpur,Bagmati
+Godawari,Municipality,Lalitpur,Bagmati
+Konjyosom,Rural Municipality,Lalitpur,Bagmati
+Lalitpur,Metropolitan City,Lalitpur,Bagmati
+Mahalaxmi,Municipality,Lalitpur,Bagmati
+Mahankal,Rural Municipality,Lalitpur,Bagmati
+Bhaktapur,Municipality,Bhaktapur,Bagmati
+Changunarayan,Municipality,Bhaktapur,Bagmati
+Madhyapur Thimi,Municipality,Bhaktapur,Bagmati
+Suryabinayak,Municipality,Bhaktapur,Bagmati
+Budhanilakantha,Municipality,Kathmandu,Bagmati
+Chandragiri,Municipality,Kathmandu,Bagmati
+Dakshinkali,Municipality,Kathmandu,Bagmati
+Gokarneshwor,Municipality,Kathmandu,Bagmati
+Kageshwori Manahora,Municipality,Kathmandu,Bagmati
+Kathmandu,Metropolitan City,Kathmandu,Bagmati
+Kirtipur,Municipality,Kathmandu,Bagmati
+Nagarjun,Municipality,Kathmandu,Bagmati
+Shankharapur,Municipality,Kathmandu,Bagmati
+Tarakeshwor,Municipality,Kathmandu,Bagmati
+Tokha,Municipality,Kathmandu,Bagmati
+Belkotgadhi,Municipality,Nuwakot,Bagmati
+Bidur,Municipality,Nuwakot,Bagmati
+Dupcheshwar,Rural Municipality,Nuwakot,Bagmati
+Kakani,Rural Municipality,Nuwakot,Bagmati
+Kispang,Rural Municipality,Nuwakot,Bagmati
+Likhu,Rural Municipality,Nuwakot,Bagmati
+Meghang,Rural Municipality,Nuwakot,Bagmati
+Panchakanya,Rural Municipality,Nuwakot,Bagmati
+Shivapuri,Rural Municipality,Nuwakot,Bagmati
+Suryagadhi,Rural Municipality,Nuwakot,Bagmati
+Tadi,Rural Municipality,Nuwakot,Bagmati
+Tarkeshwar,Rural Municipality,Nuwakot,Bagmati
+Gosaikunda,Rural Municipality,Rasuwa,Bagmati
+Kalika,Rural Municipality,Rasuwa,Bagmati
+Naukunda,Rural Municipality,Rasuwa,Bagmati
+Parbati Kunda,Rural Municipality,Rasuwa,Bagmati
+Uttargaya,Rural Municipality,Rasuwa,Bagmati
+Benighat Rorang,Rural Municipality,Dhading,Bagmati
+Dhunibesi,Municipality,Dhading,Bagmati
+Gajuri,Rural Municipality,Dhading,Bagmati
+Galchi,Rural Municipality,Dhading,Bagmati
+Gangajamuna,Rural Municipality,Dhading,Bagmati
+Jwalamukhi,Rural Municipality,Dhading,Bagmati
+Khaniyabash,Rural Municipality,Dhading,Bagmati
+Netrawati Dabjong,Rural Municipality,Dhading,Bagmati
+Nilakantha,Municipality,Dhading,Bagmati
+Rubi Valley,Rural Municipality,Dhading,Bagmati
+Siddhalek,Rural Municipality,Dhading,Bagmati
+Thakre,Rural Municipality,Dhading,Bagmati
+Tripura Sundari,Rural Municipality,Dhading,Bagmati
+Bagmati,Rural Municipality,Makawanpur,Bagmati
+Bakaiya,Rural Municipality,Makawanpur,Bagmati
+Bhimphedi,Rural Municipality,Makawanpur,Bagmati
+Hetauda,Sub-Metropolitan City,Makawanpur,Bagmati
+Indrasarowar,Rural Municipality,Makawanpur,Bagmati
+Kailash,Rural Municipality,Makawanpur,Bagmati
+Makawanpurgadhi,Rural Municipality,Makawanpur,Bagmati
+Manahari,Rural Municipality,Makawanpur,Bagmati
+Raksirang,Rural Municipality,Makawanpur,Bagmati
+Thaha,Municipality,Makawanpur,Bagmati
+Baudhimai,Municipality,Rautahat,Madhesh
+Brindaban,Municipality,Rautahat,Madhesh
+Chandrapur,Municipality,Rautahat,Madhesh
+Dewahhi Gonahi,Municipality,Rautahat,Madhesh
+Durga Bhagwati,Rural Municipality,Rautahat,Madhesh
+Gadhimai,Municipality,Rautahat,Madhesh
+Garuda,Municipality,Rautahat,Madhesh
+Gaur,Municipality,Rautahat,Madhesh
+Gujara,Municipality,Rautahat,Madhesh
+Ishanath,Municipality,Rautahat,Madhesh
+Katahariya,Municipality,Rautahat,Madhesh
+Madhav Narayan,Municipality,Rautahat,Madhesh
+Maulapur,Municipality,Rautahat,Madhesh
+Paroha,Municipality,Rautahat,Madhesh
+Phatuwa Bijayapur,Municipality,Rautahat,Madhesh
+Rajdevi,Municipality,Rautahat,Madhesh
+Rajpur,Municipality,Rautahat,Madhesh
+Yemunamai,Rural Municipality,Rautahat,Madhesh
+Adarshkotwal,Rural Municipality,Bara,Madhesh
+Baragadhi,Rural Municipality,Bara,Madhesh
+Bishrampur,Rural Municipality,Bara,Madhesh
+Devtal,Rural Municipality,Bara,Madhesh
+Jitpur Simara,Sub-Metropolitan City,Bara,Madhesh
+Kalaiya,Sub-Metropolitan City,Bara,Madhesh
+Karaiyamai,Rural Municipality,Bara,Madhesh
+Kolhabi,Municipality,Bara,Madhesh
+Mahagadhimai,Municipality,Bara,Madhesh
+Nijgadh,Municipality,Bara,Madhesh
+Pacharauta,Municipality,Bara,Madhesh
+Parwanipur,Rural Municipality,Bara,Madhesh
+Pheta,Rural Municipality,Bara,Madhesh
+Prasauni,Rural Municipality,Bara,Madhesh
+Simraungadh,Municipality,Bara,Madhesh
+Suwarna,Rural Municipality,Bara,Madhesh
+Bahudaramai,Municipality,Parsa,Madhesh
+Bindabasini,Rural Municipality,Parsa,Madhesh
+Birgunj,Metropolitan City,Parsa,Madhesh
+Chhipaharmai,Rural Municipality,Parsa,Madhesh
+Dhobini,Rural Municipality,Parsa,Madhesh
+Jagarnathpur,Rural Municipality,Parsa,Madhesh
+Jirabhawani,Rural Municipality,Parsa,Madhesh
+Kalikamai,Rural Municipality,Parsa,Madhesh
+Pakahamainpur,Rural Municipality,Parsa,Madhesh
+Parsagadhi,Municipality,Parsa,Madhesh
+Paterwasugauli,Rural Municipality,Parsa,Madhesh
+Pokhariya,Municipality,Parsa,Madhesh
+SakhuwaPrasauni,Rural Municipality,Parsa,Madhesh
+Thori,Rural Municipality,Parsa,Madhesh
+Bharatpur,Metropolitan City,Chitawan,Bagmati
+Ichchhyakamana,Rural Municipality,Chitawan,Bagmati
+Kalika,Municipality,Chitawan,Bagmati
+Khairahani,Municipality,Chitawan,Bagmati
+Madi,Municipality,Chitawan,Bagmati
+Rapti,Municipality,Chitawan,Bagmati
+Ratnanagar,Municipality,Chitawan,Bagmati
+Aarughat,Rural Municipality,Gorkha,Gandaki
+Ajirkot,Rural Municipality,Gorkha,Gandaki
+Bhimsen,Rural Municipality,Gorkha,Gandaki
+Chum Nubri,Rural Municipality,Gorkha,Gandaki
+Dharche,Rural Municipality,Gorkha,Gandaki
+Gandaki,Rural Municipality,Gorkha,Gandaki
+Gorkha,Municipality,Gorkha,Gandaki
+Palungtar,Municipality,Gorkha,Gandaki
+Sahid Lakhan,Rural Municipality,Gorkha,Gandaki
+Siranchok,Rural Municipality,Gorkha,Gandaki
+Sulikot,Rural Municipality,Gorkha,Gandaki
+Besishahar,Municipality,Lamjung,Gandaki
+Dordi,Rural Municipality,Lamjung,Gandaki
+Dudhpokhari,Rural Municipality,Lamjung,Gandaki
+Kwholasothar,Rural Municipality,Lamjung,Gandaki
+MadhyaNepal,Municipality,Lamjung,Gandaki
+Marsyangdi,Rural Municipality,Lamjung,Gandaki
+Rainas,Municipality,Lamjung,Gandaki
+Sundarbazar,Municipality,Lamjung,Gandaki
+Anbukhaireni,Rural Municipality,Tanahu,Gandaki
+Bandipur,Rural Municipality,Tanahu,Gandaki
+Bhanu,Municipality,Tanahu,Gandaki
+Bhimad,Municipality,Tanahu,Gandaki
+Byas,Municipality,Tanahu,Gandaki
+Devghat,Rural Municipality,Tanahu,Gandaki
+Ghiring,Rural Municipality,Tanahu,Gandaki
+Myagde,Rural Municipality,Tanahu,Gandaki
+Rhishing,Rural Municipality,Tanahu,Gandaki
+Shuklagandaki,Municipality,Tanahu,Gandaki
+Aandhikhola,Rural Municipality,Syangja,Gandaki
+Arjunchaupari,Rural Municipality,Syangja,Gandaki
+Bhirkot,Municipality,Syangja,Gandaki
+Biruwa,Rural Municipality,Syangja,Gandaki
+Chapakot,Municipality,Syangja,Gandaki
+Galyang,Municipality,Syangja,Gandaki
+Harinas,Rural Municipality,Syangja,Gandaki
+Kaligandagi,Rural Municipality,Syangja,Gandaki
+Phedikhola,Rural Municipality,Syangja,Gandaki
+Putalibazar,Municipality,Syangja,Gandaki
+Waling,Municipality,Syangja,Gandaki
+Annapurna,Rural Municipality,Kaski,Gandaki
+Machhapuchchhre,Rural Municipality,Kaski,Gandaki
+Madi,Rural Municipality,Kaski,Gandaki
+Pokhara Lekhnath,Metropolitan City,Kaski,Gandaki
+Rupa,Rural Municipality,Kaski,Gandaki
+Chame,Rural Municipality,Manang,Gandaki
+Narphu,Rural Municipality,Manang,Gandaki
+Nashong,Rural Municipality,Manang,Gandaki
+Neshyang,Rural Municipality,Manang,Gandaki
+Barhagaun Muktikhsetra,Rural Municipality,Mustang,Gandaki
+Dalome,Rural Municipality,Mustang,Gandaki
+Gharapjhong,Rural Municipality,Mustang,Gandaki
+Lomanthang,Rural Municipality,Mustang,Gandaki
+Thasang,Rural Municipality,Mustang,Gandaki
+Annapurna,Rural Municipality,Myagdi,Gandaki
+Beni,Municipality,Myagdi,Gandaki
+Dhaulagiri,Rural Municipality,Myagdi,Gandaki
+Malika,Rural Municipality,Myagdi,Gandaki
+Mangala,Rural Municipality,Myagdi,Gandaki
+Raghuganga,Rural Municipality,Myagdi,Gandaki
+Bihadi,Rural Municipality,Parbat,Gandaki
+Jaljala,Rural Municipality,Parbat,Gandaki
+Kushma,Municipality,Parbat,Gandaki
+Mahashila,Rural Municipality,Parbat,Gandaki
+Modi,Rural Municipality,Parbat,Gandaki
+Painyu,Rural Municipality,Parbat,Gandaki
+Phalebas,Municipality,Parbat,Gandaki
+Badigad,Rural Municipality,Baglung,Gandaki
+Baglung,Municipality,Baglung,Gandaki
+Bareng,Rural Municipality,Baglung,Gandaki
+Dhorpatan,Municipality,Baglung,Gandaki
+Galkot,Municipality,Baglung,Gandaki
+Jaimuni,Municipality,Baglung,Gandaki
+Kanthekhola,Rural Municipality,Baglung,Gandaki
+Nisikhola,Rural Municipality,Baglung,Gandaki
+Taman Khola,Rural Municipality,Baglung,Gandaki
+Tara Khola,Rural Municipality,Baglung,Gandaki
+Chandrakot,Rural Municipality,Gulmi,Lumbini
+Chatrakot,Rural Municipality,Gulmi,Lumbini
+Dhurkot,Rural Municipality,Gulmi,Lumbini
+Gulmidarbar,Rural Municipality,Gulmi,Lumbini
+Isma,Rural Municipality,Gulmi,Lumbini
+Kaligandaki,Rural Municipality,Gulmi,Lumbini
+Madane,Rural Municipality,Gulmi,Lumbini
+Malika,Rural Municipality,Gulmi,Lumbini
+Musikot,Municipality,Gulmi,Lumbini
+Resunga,Municipality,Gulmi,Lumbini
+Ruru,Rural Municipality,Gulmi,Lumbini
+Satyawati,Rural Municipality,Gulmi,Lumbini
+Bagnaskali,Rural Municipality,Palpa,Lumbini
+Mathagadhi,Rural Municipality,Palpa,Lumbini
+Nisdi,Rural Municipality,Palpa,Lumbini
+Purbakhola,Rural Municipality,Palpa,Lumbini
+Rainadevi Chhahara,Rural Municipality,Palpa,Lumbini
+Rambha,Rural Municipality,Palpa,Lumbini
+Rampur,Municipality,Palpa,Lumbini
+Ribdikot,Rural Municipality,Palpa,Lumbini
+Tansen,Municipality,Palpa,Lumbini
+Tinau,Rural Municipality,Palpa,Lumbini
+Bardaghat,Municipality,Nawalparasi West,Lumbini
+Palhi Nandan,Rural Municipality,Nawalparasi West,Lumbini
+Pratappur,Rural Municipality,Nawalparasi West,Lumbini
+Ramgram,Municipality,Nawalparasi West,Lumbini
+Sarawal,Rural Municipality,Nawalparasi West,Lumbini
+Sunwal,Municipality,Nawalparasi West,Lumbini
+Susta,Rural Municipality,Nawalparasi West,Lumbini
+Butwal,Sub-Metropolitan City,Rupandehi,Lumbini
+Devdaha,Municipality,Rupandehi,Lumbini
+Gaidahawa,Rural Municipality,Rupandehi,Lumbini
+Kanchan,Rural Municipality,Rupandehi,Lumbini
+Kotahimai,Rural Municipality,Rupandehi,Lumbini
+Lumbini Sanskritik,Municipality,Rupandehi,Lumbini
+Marchawari,Rural Municipality,Rupandehi,Lumbini
+Mayadevi,Rural Municipality,Rupandehi,Lumbini
+Omsatiya,Rural Municipality,Rupandehi,Lumbini
+Rohini,Rural Municipality,Rupandehi,Lumbini
+Sainamaina,Municipality,Rupandehi,Lumbini
+Sammarimai,Rural Municipality,Rupandehi,Lumbini
+Siddharthanagar,Municipality,Rupandehi,Lumbini
+Siyari,Rural Municipality,Rupandehi,Lumbini
+Sudhdhodhan,Rural Municipality,Rupandehi,Lumbini
+Tillotama,Municipality,Rupandehi,Lumbini
+Banganga,Municipality,Kapilbastu,Lumbini
+Bijayanagar,Rural Municipality,Kapilbastu,Lumbini
+Buddhabhumi,Municipality,Kapilbastu,Lumbini
+Kapilbastu,Municipality,Kapilbastu,Lumbini
+Krishnanagar,Municipality,Kapilbastu,Lumbini
+Maharajgunj,Municipality,Kapilbastu,Lumbini
+Mayadevi,Rural Municipality,Kapilbastu,Lumbini
+Shivaraj,Municipality,Kapilbastu,Lumbini
+Suddhodhan,Rural Municipality,Kapilbastu,Lumbini
+Yashodhara,Rural Municipality,Kapilbastu,Lumbini
+Bhumekasthan,Municipality,Arghakhanchi,Lumbini
+Chhatradev,Rural Municipality,Arghakhanchi,Lumbini
+Malarani,Rural Municipality,Arghakhanchi,Lumbini
+Panini,Rural Municipality,Arghakhanchi,Lumbini
+Sandhikharka,Municipality,Arghakhanchi,Lumbini
+Sitganga,Municipality,Arghakhanchi,Lumbini
+Ayirabati,Rural Municipality,Pyuthan,Lumbini
+Gaumukhi,Rural Municipality,Pyuthan,Lumbini
+Jhimruk,Rural Municipality,Pyuthan,Lumbini
+Mallarani,Rural Municipality,Pyuthan,Lumbini
+Mandavi,Rural Municipality,Pyuthan,Lumbini
+Naubahini,Rural Municipality,Pyuthan,Lumbini
+Pyuthan,Municipality,Pyuthan,Lumbini
+Sarumarani,Rural Municipality,Pyuthan,Lumbini
+Sworgadwary,Municipality,Pyuthan,Lumbini
+Duikholi,Rural Municipality,Rolpa,Lumbini
+Lungri,Rural Municipality,Rolpa,Lumbini
+Madi,Rural Municipality,Rolpa,Lumbini
+Rolpa,Municipality,Rolpa,Lumbini
+Runtigadi,Rural Municipality,Rolpa,Lumbini
+Sukidaha,Rural Municipality,Rolpa,Lumbini
+Sunchhahari,Rural Municipality,Rolpa,Lumbini
+Suwarnabati,Rural Municipality,Rolpa,Lumbini
+Thawang,Rural Municipality,Rolpa,Lumbini
+Tribeni,Rural Municipality,Rolpa,Lumbini
+Aathbiskot,Municipality,Rukum West,Karnali
+Banfikot,Rural Municipality,Rukum West,Karnali
+Chaurjahari,Municipality,Rukum West,Karnali
+Musikot,Municipality,Rukum West,Karnali
+Sani Bheri,Rural Municipality,Rukum West,Karnali
+Tribeni,Rural Municipality,Rukum West,Karnali
+Bagchaur,Municipality,Salyan,Karnali
+Bangad Kupinde,Municipality,Salyan,Karnali
+Chhatreshwori,Rural Municipality,Salyan,Karnali
+Darma,Rural Municipality,Salyan,Karnali
+Dhorchaur,Rural Municipality,Salyan,Karnali
+Kalimati,Rural Municipality,Salyan,Karnali
+Kapurkot,Rural Municipality,Salyan,Karnali
+Kumakhmalika,Rural Municipality,Salyan,Karnali
+Sharada,Municipality,Salyan,Karnali
+Tribeni,Rural Municipality,Salyan,Karnali
+Babai,Rural Municipality,Dang,Lumbini
+Banglachuli,Rural Municipality,Dang,Lumbini
+Dangisharan,Rural Municipality,Dang,Lumbini
+Gadhawa,Rural Municipality,Dang,Lumbini
+Ghorahi,Sub-Metropolitan City,Dang,Lumbini
+Lamahi,Municipality,Dang,Lumbini
+Rajpur,Rural Municipality,Dang,Lumbini
+Rapti,Rural Municipality,Dang,Lumbini
+Shantinagar,Rural Municipality,Dang,Lumbini
+Tulsipur,Sub-Metropolitan City,Dang,Lumbini
+Baijanath,Rural Municipality,Banke,Lumbini
+Duduwa,Rural Municipality,Banke,Lumbini
+Janki,Rural Municipality,Banke,Lumbini
+Khajura,Rural Municipality,Banke,Lumbini
+Kohalpur,Municipality,Banke,Lumbini
+Narainapur,Rural Municipality,Banke,Lumbini
+Nepalgunj,Sub-Metropolitan City,Banke,Lumbini
+Rapti Sonari,Rural Municipality,Banke,Lumbini
+Badhaiyatal,Rural Municipality,Bardiya,Lumbini
+Bansagadhi,Municipality,Bardiya,Lumbini
+Barbardiya,Municipality,Bardiya,Lumbini
+Geruwa,Rural Municipality,Bardiya,Lumbini
+Gulariya,Municipality,Bardiya,Lumbini
+Madhuwan,Municipality,Bardiya,Lumbini
+Rajapur,Municipality,Bardiya,Lumbini
+Thakurbaba,Municipality,Bardiya,Lumbini
+Barahtal,Rural Municipality,Surkhet,Karnali
+Bheriganga,Municipality,Surkhet,Karnali
+Birendranagar,Municipality,Surkhet,Karnali
+Chaukune,Rural Municipality,Surkhet,Karnali
+Chingad,Rural Municipality,Surkhet,Karnali
+Gurbhakot,Municipality,Surkhet,Karnali
+Lekbeshi,Municipality,Surkhet,Karnali
+Panchpuri,Municipality,Surkhet,Karnali
+Simta,Rural Municipality,Surkhet,Karnali
+Aathabis,Municipality,Dailekh,Karnali
+Bhagawatimai,Rural Municipality,Dailekh,Karnali
+Bhairabi,Rural Municipality,Dailekh,Karnali
+Chamunda Bindrasaini,Municipality,Dailekh,Karnali
+Dullu,Municipality,Dailekh,Karnali
+Dungeshwor,Rural Municipality,Dailekh,Karnali
+Gurans,Rural Municipality,Dailekh,Karnali
+Mahabu,Rural Municipality,Dailekh,Karnali
+Narayan,Municipality,Dailekh,Karnali
+Naumule,Rural Municipality,Dailekh,Karnali
+Thantikandh,Rural Municipality,Dailekh,Karnali
+Barekot,Rural Municipality,Jajarkot,Karnali
+Bheri,Municipality,Jajarkot,Karnali
+Chhedagad,Municipality,Jajarkot,Karnali
+Junichande,Rural Municipality,Jajarkot,Karnali
+Kuse,Rural Municipality,Jajarkot,Karnali
+Shiwalaya,Rural Municipality,Jajarkot,Karnali
+Tribeni Nalagad,Municipality,Jajarkot,Karnali
+Chharka Tangsong,Rural Municipality,Dolpa,Karnali
+Dolpo Buddha,Rural Municipality,Dolpa,Karnali
+Jagadulla,Rural Municipality,Dolpa,Karnali
+Kaike,Rural Municipality,Dolpa,Karnali
+Mudkechula,Rural Municipality,Dolpa,Karnali
+Shey Phoksundo,Rural Municipality,Dolpa,Karnali
+Thuli Bheri,Municipality,Dolpa,Karnali
+Tripurasundari,Municipality,Dolpa,Karnali
+Chandannath,Municipality,Jumla,Karnali
+Guthichaur,Rural Municipality,Jumla,Karnali
+Hima,Rural Municipality,Jumla,Karnali
+Kanakasundari,Rural Municipality,Jumla,Karnali
+Patrasi,Rural Municipality,Jumla,Karnali
+Sinja,Rural Municipality,Jumla,Karnali
+Tatopani,Rural Municipality,Jumla,Karnali
+Tila,Rural Municipality,Jumla,Karnali
+Kalika,Rural Municipality,Kalikot,Karnali
+Khandachakra,Municipality,Kalikot,Karnali
+Mahawai,Rural Municipality,Kalikot,Karnali
+Naraharinath,Rural Municipality,Kalikot,Karnali
+Pachaljharana,Rural Municipality,Kalikot,Karnali
+Palata,Rural Municipality,Kalikot,Karnali
+Raskot,Municipality,Kalikot,Karnali
+Sanni Tribeni,Rural Municipality,Kalikot,Karnali
+Tilagufa,Municipality,Kalikot,Karnali
+Chhayanath Rara,Municipality,Mugu,Karnali
+Khatyad,Rural Municipality,Mugu,Karnali
+Mugum Karmarong,Rural Municipality,Mugu,Karnali
+Soru,Rural Municipality,Mugu,Karnali
+Adanchuli,Rural Municipality,Humla,Karnali
+Chankheli,Rural Municipality,Humla,Karnali
+Kharpunath,Rural Municipality,Humla,Karnali
+Namkha,Rural Municipality,Humla,Karnali
+Sarkegad,Rural Municipality,Humla,Karnali
+Simkot,Rural Municipality,Humla,Karnali
+Tanjakot,Rural Municipality,Humla,Karnali
+Badimalika,Municipality,Bajura,Sudurpashchim
+Budhiganga,Municipality,Bajura,Sudurpashchim
+Budhinanda,Municipality,Bajura,Sudurpashchim
+Chhededaha,Rural Municipality,Bajura,Sudurpashchim
+Gaumul,Rural Municipality,Bajura,Sudurpashchim
+Himali,Rural Municipality,Bajura,Sudurpashchim
+Pandav Gupha,Rural Municipality,Bajura,Sudurpashchim
+Swami Kartik,Rural Municipality,Bajura,Sudurpashchim
+Tribeni,Municipality,Bajura,Sudurpashchim
+Bithadchir,Rural Municipality,Bajhang,Sudurpashchim
+Bungal,Municipality,Bajhang,Sudurpashchim
+Chabispathivera,Rural Municipality,Bajhang,Sudurpashchim
+Durgathali,Rural Municipality,Bajhang,Sudurpashchim
+JayaPrithivi,Municipality,Bajhang,Sudurpashchim
+Kanda,Rural Municipality,Bajhang,Sudurpashchim
+Kedarseu,Rural Municipality,Bajhang,Sudurpashchim
+Khaptadchhanna,Rural Municipality,Bajhang,Sudurpashchim
+Masta,Rural Municipality,Bajhang,Sudurpashchim
+Surma,Rural Municipality,Bajhang,Sudurpashchim
+Talkot,Rural Municipality,Bajhang,Sudurpashchim
+Thalara,Rural Municipality,Bajhang,Sudurpashchim
+Bannigadhi Jayagadh,Rural Municipality,Achham,Sudurpashchim
+Chaurpati,Rural Municipality,Achham,Sudurpashchim
+Dhakari,Rural Municipality,Achham,Sudurpashchim
+Kamalbazar,Municipality,Achham,Sudurpashchim
+Mangalsen,Municipality,Achham,Sudurpashchim
+Mellekh,Rural Municipality,Achham,Sudurpashchim
+Panchadewal Binayak,Municipality,Achham,Sudurpashchim
+Ramaroshan,Rural Municipality,Achham,Sudurpashchim
+Sanphebagar,Municipality,Achham,Sudurpashchim
+Turmakhad,Rural Municipality,Achham,Sudurpashchim
+Adharsha,Rural Municipality,Doti,Sudurpashchim
+Badikedar,Rural Municipality,Doti,Sudurpashchim
+Bogtan,Rural Municipality,Doti,Sudurpashchim
+Dipayal Silgadi,Municipality,Doti,Sudurpashchim
+Jorayal,Rural Municipality,Doti,Sudurpashchim
+K I Singh,Rural Municipality,Doti,Sudurpashchim
+Purbichauki,Rural Municipality,Doti,Sudurpashchim
+Sayal,Rural Municipality,Doti,Sudurpashchim
+Shikhar,Municipality,Doti,Sudurpashchim
+Bardagoriya,Rural Municipality,Kailali,Sudurpashchim
+Bhajani,Municipality,Kailali,Sudurpashchim
+Chure,Rural Municipality,Kailali,Sudurpashchim
+Dhangadhi,Sub-Metropolitan City,Kailali,Sudurpashchim
+Gauriganga,Municipality,Kailali,Sudurpashchim
+Ghodaghodi,Municipality,Kailali,Sudurpashchim
+Godawari,Municipality,Kailali,Sudurpashchim
+Janaki,Rural Municipality,Kailali,Sudurpashchim
+Joshipur,Rural Municipality,Kailali,Sudurpashchim
+Kailari,Rural Municipality,Kailali,Sudurpashchim
+Lamkichuha,Municipality,Kailali,Sudurpashchim
+Mohanyal,Rural Municipality,Kailali,Sudurpashchim
+Tikapur,Municipality,Kailali,Sudurpashchim
+Bedkot,Municipality,Kanchanpur,Sudurpashchim
+Belauri,Municipality,Kanchanpur,Sudurpashchim
+Beldandi,Rural Municipality,Kanchanpur,Sudurpashchim
+Bhimdatta,Municipality,Kanchanpur,Sudurpashchim
+Krishnapur,Municipality,Kanchanpur,Sudurpashchim
+Laljhadi,Rural Municipality,Kanchanpur,Sudurpashchim
+Mahakali,Municipality,Kanchanpur,Sudurpashchim
+Punarbas,Municipality,Kanchanpur,Sudurpashchim
+Shuklaphanta,Municipality,Kanchanpur,Sudurpashchim
+Ajaymeru,Rural Municipality,Dadeldhura,Sudurpashchim
+Alital,Rural Municipality,Dadeldhura,Sudurpashchim
+Amargadhi,Municipality,Dadeldhura,Sudurpashchim
+Bhageshwar,Rural Municipality,Dadeldhura,Sudurpashchim
+Ganayapdhura,Rural Municipality,Dadeldhura,Sudurpashchim
+Nawadurga,Rural Municipality,Dadeldhura,Sudurpashchim
+Parashuram,Municipality,Dadeldhura,Sudurpashchim
+Dasharathchanda,Municipality,Baitadi,Sudurpashchim
+Dilasaini,Rural Municipality,Baitadi,Sudurpashchim
+Dogadakedar,Rural Municipality,Baitadi,Sudurpashchim
+Melauli,Municipality,Baitadi,Sudurpashchim
+Pancheshwar,Rural Municipality,Baitadi,Sudurpashchim
+Patan,Municipality,Baitadi,Sudurpashchim
+Purchaudi,Municipality,Baitadi,Sudurpashchim
+Shivanath,Rural Municipality,Baitadi,Sudurpashchim
+Sigas,Rural Municipality,Baitadi,Sudurpashchim
+Surnaya,Rural Municipality,Baitadi,Sudurpashchim
+Apihimal,Rural Municipality,Darchula,Sudurpashchim
+Byas,Rural Municipality,Darchula,Sudurpashchim
+Dunhu,Rural Municipality,Darchula,Sudurpashchim
+Lekam,Rural Municipality,Darchula,Sudurpashchim
+Mahakali,Municipality,Darchula,Sudurpashchim
+Malikaarjun,Rural Municipality,Darchula,Sudurpashchim
+Marma,Rural Municipality,Darchula,Sudurpashchim
+Naugad,Rural Municipality,Darchula,Sudurpashchim
+Shailyashikhar,Municipality,Darchula,Sudurpashchim
+Binayee Tribeni,Rural Municipality,Nawalparasi East,Gandaki
+Bulingtar,Rural Municipality,Nawalparasi East,Gandaki
+Bungdikali,Rural Municipality,Nawalparasi East,Gandaki
+Devchuli,Municipality,Nawalparasi East,Gandaki
+Gaidakot,Municipality,Nawalparasi East,Gandaki
+Hupsekot,Rural Municipality,Nawalparasi East,Gandaki
+Kawasoti,Municipality,Nawalparasi East,Gandaki
+Madhyabindu,Municipality,Nawalparasi East,Gandaki
+Bhume,Rural Municipality,Rukum East,Lumbini
+Putha Uttarganga,Rural Municipality,Rukum East,Lumbini
+Sisne,Rural Municipality,Rukum East,Lumbini

@@ -1,0 +1,204 @@
+﻿about,"Places to see of Nepal, from OnNepal (https://onnepal.com/data/map-layers), built 2026-12-13"
+source,"Wikidata, checked by OnNepal against each place's Wikipedia article (https://www.wikidata.org)"
+licence,"CC0 1.0 (Wikidata); a few positions from OpenStreetMap, ODbL 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"
+credit,Wikidata (CC0). Positions marked position_source = OpenStreetMap: © OpenStreetMap contributors (ODbL 1.0).
+bear in mind,"Not a complete list of anything: a known place can be missing because Wikidata classes it otherwise. Positions held only to about a kilometre are marked rough = yes. Places whose Wikidata position disagreed with their article by more than 2 km were left out, unless OnNepal corrected the position by hand: those say where the position comes from (position_source)."
+licence text,See https://creativecommons.org/publicdomain/zero/1.0/
+
+name,kind,wikidata,wikipedia,rough,position_source,near_town,lat,lon
+Adinath Lokeshwar,temple,Q16058104,https://en.wikipedia.org/wiki/Adinath_Lokeshwar,no,Wikidata,Kirtipur,27.6657,85.2913
+Aircraft Museum Dhangadhi,museum,Q55642860,https://en.wikipedia.org/wiki/Aircraft_Museum_Dhangadhi,no,Wikidata,Dhangadhi,28.70748,80.58838
+Aircraft Museum Kathmandu,museum,Q55075091,https://en.wikipedia.org/wiki/Aircraft_Museum_Kathmandu,no,Wikidata,Kathmandu,27.694,85.35356
+Ali Taal (Dadeldhura),lake,Q96371753,https://en.wikipedia.org/wiki/Ali_Taal_(Dadeldhura),no,OpenStreetMap,,29.14074,80.46762
+Ambikeshwori Temple,temple,Q4741483,https://en.wikipedia.org/wiki/Ambikeshwori_Temple,no,Wikidata,Ghorahi,28.045,82.48778
+Andhimul Temple,temple,Q106506509,https://en.wikipedia.org/wiki/Andhimul_Temple,no,Wikidata,Bandipur,27.93,84.447
+Arjundhara Dham,temple,Q3415404,https://en.wikipedia.org/wiki/Arjundhara_Dham,no,Wikidata,Birtamod,26.68528,87.988
+Ashok Binayak Temple,temple,Q21079429,https://en.wikipedia.org/wiki/Ashok_Binayak_Temple,no,OpenStreetMap,Kathmandu,27.70419,85.30597
+"Assumption of the Blessed Virgin Mary Cathedral, Kathmandu",landmark,Q18416909,"https://en.wikipedia.org/wiki/Assumption_of_the_Blessed_Virgin_Mary_Cathedral,_Kathmandu",no,Wikidata,Kathmandu,27.67278,85.30653
+Badimalika Temple,temple,Q13183742,https://en.wikipedia.org/wiki/Badimalika_Temple,no,Wikidata,,29.34692,81.47749
+Bageshwori Temple,temple,Q13183892,https://en.wikipedia.org/wiki/Bageshwori_Temple,no,Wikidata,Nepalgunj,28.0617,81.6238
+Bagh Bhairab Temple,temple,Q19680989,https://en.wikipedia.org/wiki/Bagh_Bhairab_Temple,no,Wikidata,Kirtipur,27.67944,85.27646
+Bala Tripura Sundari Temple,temple,Q104848932,https://en.wikipedia.org/wiki/Bala_Tripura_Sundari_Temple,no,Wikidata,,29.025,82.784
+Balkumari temple,temple,Q106554965,https://en.wikipedia.org/wiki/Balkumari_temple,no,Wikidata,Patan,27.6719,85.3341
+"Balkumari temple, Bhaktapur",temple,Q106597868,"https://en.wikipedia.org/wiki/Balkumari_temple,_Bhaktapur",no,Wikidata,Bhaktapur,27.6759,85.385
+Barhakune Daha,lake,Q111914605,https://en.wikipedia.org/wiki/Barhakune_Daha,no,Wikidata,Ghorahi,28.07333,82.48556
+Barju Taal,lake,Q96373156,https://en.wikipedia.org/wiki/Barju_Taal,no,Wikidata,Biratnagar,26.48544,87.17322
+"Bat Cave, Nepal",cave,Q31209926,"https://en.wikipedia.org/wiki/Bat_Cave,_Nepal",no,Wikidata,Pokhara,28.26746,83.97593
+Begnas Lake,lake,Q3451677,https://en.wikipedia.org/wiki/Begnas_Lake,no,Wikidata,Lekhnath,28.17167,84.1
+Bhadrakali Temple,temple,Q97357162,https://en.wikipedia.org/wiki/Bhadrakali_Temple,no,Wikidata,Pokhara,28.2125,84.00708
+"Bhadrakali Temple, Kathmandu",temple,Q85746836,"https://en.wikipedia.org/wiki/Bhadrakali_Temple,_Kathmandu",no,Wikidata,Kathmandu,27.6993,85.3168
+"Bhairabi Temple, Nuwakot",temple,Q106506210,"https://en.wikipedia.org/wiki/Bhairabi_Temple,_Nuwakot",no,Wikidata,Bidur,27.91258,85.16375
+Bhairabsthan Temple,temple,Q97188189,https://en.wikipedia.org/wiki/Bhairabsthan_Temple,no,Wikidata,Tansen,27.86972,83.47861
+Bhaktapur Durbar Square,square,Q4900869,https://en.wikipedia.org/wiki/Bhaktapur_Durbar_Square,no,Wikidata,Bhaktapur,27.67218,85.42845
+Bhaleshwor Mahadev,temple,Q30232689,https://en.wikipedia.org/wiki/Bhaleshwor_Mahadev,no,Wikidata,Kirtipur,27.6661,85.2054
+Bharat Lake,lake,Q114056366,https://en.wikipedia.org/wiki/Bharat_Lake,no,Wikidata,,27.108,85.472
+Bhutandevi Mandir,temple,Q28183939,https://en.wikipedia.org/wiki/Bhutandevi_Mandir,no,Wikidata,Hetauda,27.4241,85.0232
+Bindhyabasini Temple,temple,Q16254765,https://en.wikipedia.org/wiki/Bindhyabasini_Temple,no,Wikidata,Pokhara,28.23778,83.98417
+Birendra Lake,lake,Q30594107,https://en.wikipedia.org/wiki/Birendra_Lake,no,Wikidata,,28.59583,84.62833
+Birendra Museum,museum,Q16254834,https://en.wikipedia.org/wiki/Birendra_Museum,yes,Wikidata,Kathmandu,27.70428,85.30736
+Bishazari Tal,lake,Q4880120,https://en.wikipedia.org/wiki/Bishazari_Tal,no,Wikidata,Bharatpur,27.61806,84.43639
+Bishnupaduka (shrine),temple,Q13186165,https://en.wikipedia.org/wiki/Bishnupaduka_(shrine),no,Wikidata,Dharan,26.82354,87.24793
+Bolbam Dham,temple,Q124260195,https://en.wikipedia.org/wiki/Bolbam_Dham,no,Wikidata,Butwal,27.6757,83.35435
+Boudha Stupa,stupa,Q889902,https://en.wikipedia.org/wiki/Boudha_Stupa,no,Wikidata,Kathmandu,27.72139,85.36194
+Budha Subba Temple,temple,Q4985069,https://en.wikipedia.org/wiki/Budha_Subba_Temple,yes,Wikidata,Dharan,26.82,87.3
+Budhanilkantha Temple,temple,Q1001415,https://en.wikipedia.org/wiki/Budhanilkantha_Temple,no,Wikidata,Kathmandu,27.77806,85.36222
+Bulbule Lake,lake,Q19681783,https://en.wikipedia.org/wiki/Bulbule_Lake,no,Wikidata,Surkhet,28.58139,81.61944
+Chandannath Temple,temple,Q5070967,https://en.wikipedia.org/wiki/Chandannath_Temple,no,Wikidata,Jumla,29.27421,82.18351
+Chandeshwori Temple,temple,Q5071024,https://en.wikipedia.org/wiki/Chandeshwori_Temple,no,Wikidata,Banepa,27.63583,85.53222
+Changu Narayan Temple,temple,Q1062150,https://en.wikipedia.org/wiki/Changu_Narayan_Temple,no,Wikidata,Bhaktapur,27.71639,85.42778
+Charumati Stupa,stupa,Q30174256,https://en.wikipedia.org/wiki/Charumati_Stupa,no,Wikidata,Kathmandu,27.71589,85.34587
+Children's Art Museum of Nepal,museum,Q19839182,https://en.wikipedia.org/wiki/Children's_Art_Museum_of_Nepal,no,Wikidata,Kathmandu,27.71108,85.32226
+Chinnamasta Bhagawati Temple,temple,Q13181099,https://en.wikipedia.org/wiki/Chinnamasta_Bhagawati_Temple,no,OpenStreetMap,Rajbiraj,26.45108,86.73119
+Chintang Devi temple,temple,Q104879211,https://en.wikipedia.org/wiki/Chintang_Devi_temple,no,Wikidata,Dhankuta,26.955,87.2041
+Chisapani Gadhi,fort,Q104814295,https://en.wikipedia.org/wiki/Chisapani_Gadhi,no,Wikidata,Daman,27.55833,85.1375
+Chitwan National Park,park,Q1075023,https://en.wikipedia.org/wiki/Chitwan_National_Park,no,Wikidata,,27.5,84.33333
+Dakneshwori Temple,temple,Q60742955,https://en.wikipedia.org/wiki/Dakneshwori_Temple,yes,Wikidata,Rajbiraj,26.51,86.62
+Dakshinkali Temple,temple,Q5210100,https://en.wikipedia.org/wiki/Dakshinkali_Temple,no,OpenStreetMap,Kirtipur,27.60526,85.26349
+Dantakali Temple,temple,Q60786069,https://en.wikipedia.org/wiki/Dantakali_Temple,no,Wikidata,Dharan,26.8186,87.2909
+Daunne Devi Temple,temple,Q13182228,https://en.wikipedia.org/wiki/Daunne_Devi_Temple,no,Wikidata,,27.55,83.837
+Davis Falls,waterfall,Q37724,https://en.wikipedia.org/wiki/Davis_Falls,no,Wikidata,Pokhara,28.19008,83.95924
+Dhaneshwor Temple,temple,Q16973680,https://en.wikipedia.org/wiki/Dhaneshwor_Temple,no,Wikidata,Banepa,27.62972,85.52139
+Dharahara,landmark,Q5269090,https://en.wikipedia.org/wiki/Dharahara,yes,Wikidata,Kathmandu,27.7006,85.3117
+Dhumba lake,lake,Q110235975,https://en.wikipedia.org/wiki/Dhumba_lake,no,Wikidata,Jomsom,28.76333,83.71639
+Dipang Lake,lake,Q18351223,https://en.wikipedia.org/wiki/Dipang_Lake,no,Wikidata,Lekhnath,28.18,84.069
+Diyalo Bangala,palace,Q13182269,https://en.wikipedia.org/wiki/Diyalo_Bangala,no,Wikidata,Bharatpur,27.7101,84.43633
+Dolakha Bhimsen Temple,temple,Q19679215,https://en.wikipedia.org/wiki/Dolakha_Bhimsen_Temple,no,Wikidata,Charikot,27.649,86.0892
+Doleshwor Mahadeva Temple,temple,Q5288959,https://en.wikipedia.org/wiki/Doleshwor_Mahadeva_Temple,no,Wikidata,Bhaktapur,27.63889,85.43806
+Dungeshwor Temple,temple,Q19678588,https://en.wikipedia.org/wiki/Dungeshwor_Temple,yes,Wikidata,Dailekh,28.78,81.58
+Gaddi Baithak,palace,Q19671883,https://en.wikipedia.org/wiki/Gaddi_Baithak,no,Wikidata,Kathmandu,27.70401,85.30674
+Gadhimai Temple,temple,Q5516371,https://en.wikipedia.org/wiki/Gadhimai_Temple,yes,Wikidata,Kalaiya,26.9932,85.0466
+Ganeshthan Temple,temple,Q5520885,https://en.wikipedia.org/wiki/Ganeshthan_Temple,no,Wikidata,Bharatpur,27.70611,84.44861
+Gangapurna Lake,lake,Q106406206,https://en.wikipedia.org/wiki/Gangapurna_Lake,no,Wikidata,,28.66389,84.0175
+Garden of Dreams,landmark,Q5522383,https://en.wikipedia.org/wiki/Garden_of_Dreams,no,Wikidata,Kathmandu,27.71417,85.31472
+Ghodaghodi Tal,lake,Q5556813,https://en.wikipedia.org/wiki/Ghodaghodi_Tal,no,Wikidata,,28.68417,80.94528
+Ghunchok Pokhari,lake,Q25104610,https://en.wikipedia.org/wiki/Ghunchok_Pokhari,no,Wikidata,Gorkha,28.11778,84.70417
+Gokarneshwor Mahadev temple,temple,Q1534467,https://en.wikipedia.org/wiki/Gokarneshwor_Mahadev_temple,no,Wikidata,Kathmandu,27.73944,85.38778
+Gokyo Lakes,lake,Q135524,https://en.wikipedia.org/wiki/Gokyo_Lakes,no,Wikidata,Namche Bazaar,27.98028,86.66861
+Gorkha Palace,palace,Q66133854,https://en.wikipedia.org/wiki/Gorkha_Palace,no,Wikidata,Gorkha,28.0044,84.6289
+Gosaikunda,lake,Q2565308,https://en.wikipedia.org/wiki/Gosaikunda,no,Wikidata,,28.08275,85.41361
+Gude Lake,lake,Q18357441,https://en.wikipedia.org/wiki/Gude_Lake,no,Wikidata,Lekhnath,28.19153,84.04156
+Guhyeshwari Temple,temple,Q5615319,https://en.wikipedia.org/wiki/Guhyeshwari_Temple,no,Wikidata,Kathmandu,27.71111,85.35333
+Gupha Pokhari,lake,Q5619700,https://en.wikipedia.org/wiki/Gupha_Pokhari,no,Wikidata,,27.28528,87.50639
+Gupteshwor Mahadev Cave,cave,Q31154559,https://en.wikipedia.org/wiki/Gupteshwor_Mahadev_Cave,no,Wikidata,Pokhara,28.18944,83.95778
+Halesi-Maratika Caves,cave,Q6755052,https://en.wikipedia.org/wiki/Halesi-Maratika_Caves,no,Wikidata,,27.19006,86.62239
+Hanuman Dhoka,palace,Q12947124,https://en.wikipedia.org/wiki/Hanuman_Dhoka,no,Wikidata,Kathmandu,27.70417,85.3075
+Hariharpur Gadhi (fort),fort,Q109905441,https://en.wikipedia.org/wiki/Hariharpur_Gadhi_(fort),no,Wikidata,,27.31642,85.48297
+Harinandeshwar Mahadev Mandir,temple,Q141520829,https://en.wikipedia.org/wiki/Harinandeshwar_Mahadev_Mandir,no,Wikidata,Rajbiraj,26.54095,86.74685
+Hiranya Varna Mahavihar,temple,Q5769439,https://en.wikipedia.org/wiki/Hiranya_Varna_Mahavihar,no,Wikidata,Patan,27.67523,85.3246
+Hyatung Falls,waterfall,Q11045117,https://en.wikipedia.org/wiki/Hyatung_Falls,yes,Wikidata,,27.2072,87.5753
+Ichangu Narayan Temple,temple,Q109534058,https://en.wikipedia.org/wiki/Ichangu_Narayan_Temple,no,Wikidata,Kathmandu,27.7262,85.2515
+Imja Tsho,lake,Q2421886,https://en.wikipedia.org/wiki/Imja_Tsho,no,Wikidata,,27.898,86.928
+International Mountain Museum,museum,Q28183979,https://en.wikipedia.org/wiki/International_Mountain_Museum,no,Wikidata,Pokhara,28.19007,83.98286
+Jagdishpur Reservoir,lake,Q6122354,https://en.wikipedia.org/wiki/Jagdishpur_Reservoir,no,OpenStreetMap,,27.62217,83.10179
+Jakhera Tal,lake,Q111915360,https://en.wikipedia.org/wiki/Jakhera_Tal,no,Wikidata,Ghorahi,27.87528,82.57333
+Jal Binayak Temple,temple,Q13181210,https://en.wikipedia.org/wiki/Jal_Binayak_Temple,no,Wikidata,Kirtipur,27.65833,85.29333
+Jaleshwar Mahadev Temple,temple,Q108824497,https://en.wikipedia.org/wiki/Jaleshwar_Mahadev_Temple,no,Wikidata,Janakpur,26.65111,85.79679
+Janaki Mandir,temple,Q3161830,https://en.wikipedia.org/wiki/Janaki_Mandir,yes,Wikidata,Janakpur,26.7304,85.9257
+Jhilmila Lake,lake,Q25099701,https://en.wikipedia.org/wiki/Jhilmila_Lake,no,Wikidata,Mahendranagar,29.06802,80.18464
+Jhor waterfall,waterfall,Q104880312,https://en.wikipedia.org/wiki/Jhor_waterfall,no,Wikidata,Kathmandu,27.801,85.3222
+Jit Gadhi,fort,Q109593804,https://en.wikipedia.org/wiki/Jit_Gadhi,no,Wikidata,Butwal,27.70344,83.45955
+Ka-Nying Shedrub Ling,monastery,Q6343110,https://en.wikipedia.org/wiki/Ka-Nying_Shedrub_Ling,no,Wikidata,Kathmandu,27.724,85.36275
+Kailashnath Mahadev Statue,landmark,Q6347940,https://en.wikipedia.org/wiki/Kailashnath_Mahadev_Statue,no,Wikidata,Banepa,27.64602,85.47477
+Kajin Sara Lake,lake,Q67913916,https://en.wikipedia.org/wiki/Kajin_Sara_Lake,no,Wikidata,,28.49686,84.25617
+Kalika Bhagawati Temple,temple,Q60761465,https://en.wikipedia.org/wiki/Kalika_Bhagawati_Temple,no,Wikidata,Baglung,28.2559,83.61358
+Kamadhenu Mandir,temple,Q25104621,https://en.wikipedia.org/wiki/Kamadhenu_Mandir,yes,Wikidata,Baglung,28.26,83.66
+Kamal Lake,lake,Q19683221,https://en.wikipedia.org/wiki/Kamal_Lake,no,Wikidata,,28.61417,82.62556
+Kanakpatti Palace,palace,Q141540983,https://en.wikipedia.org/wiki/Kanakpatti_Palace,no,Wikidata,Rajbiraj,26.65517,86.66256
+Kankalini Temple,temple,Q19671049,https://en.wikipedia.org/wiki/Kankalini_Temple,no,Wikidata,Rajbiraj,26.55,86.92
+Karyabinayak Temple,temple,Q21129901,https://en.wikipedia.org/wiki/Karyabinayak_Temple,no,Wikidata,Kirtipur,27.63187,85.30238
+Kasthamandap,temple,Q6374805,https://en.wikipedia.org/wiki/Kasthamandap,no,Wikidata,Kathmandu,27.704,85.30583
+Kathmandu Durbar Square,square,Q6122177,https://en.wikipedia.org/wiki/Kathmandu_Durbar_Square,no,Wikidata,Kathmandu,27.70408,85.30708
+Kathmandu Valley,heritage,Q970717,https://en.wikipedia.org/wiki/Kathmandu_Valley,no,Wikidata,,27.70394,85.30858
+Khaste Lake,lake,Q18342275,https://en.wikipedia.org/wiki/Khaste_Lake,no,Wikidata,Lekhnath,28.19444,84.05
+Kopan Monastery,monastery,Q2352212,https://en.wikipedia.org/wiki/Kopan_Monastery,no,Wikidata,Kathmandu,27.74222,85.36417
+"Krishna Mandir, Patan",temple,Q13183200,"https://en.wikipedia.org/wiki/Krishna_Mandir,_Patan",no,Wikidata,Patan,27.6736,85.32492
+Kubinde Daha,lake,Q111169528,https://en.wikipedia.org/wiki/Kubinde_Daha,no,Wikidata,,28.67056,82.28722
+Kulpani Mandir,temple,Q28408062,https://en.wikipedia.org/wiki/Kulpani_Mandir,no,Wikidata,,27.80707,82.70986
+Kumbheshwar Temple,temple,Q18344056,https://en.wikipedia.org/wiki/Kumbheshwar_Temple,yes,Wikidata,Patan,27.6767,85.3258
+Lamo waterfall,waterfall,Q25620814,https://en.wikipedia.org/wiki/Lamo_waterfall,no,Wikidata,Bandipur,27.824,84.523
+Lumbini,heritage,Q9213,https://en.wikipedia.org/wiki/Lumbini,no,Wikidata,,27.4814,83.27583
+Mahendra Cave,cave,Q16977242,https://en.wikipedia.org/wiki/Mahendra_Cave,yes,Wikidata,Pokhara,28.2714,83.9797
+Mahendra Museum,museum,Q16875694,https://en.wikipedia.org/wiki/Mahendra_Museum,no,Wikidata,Kathmandu,27.70436,85.30721
+Maidi Lake,lake,Q18351706,https://en.wikipedia.org/wiki/Maidi_Lake,no,Wikidata,Lekhnath,28.1765,84.08104
+Maitidevi Temple,temple,Q19682713,https://en.wikipedia.org/wiki/Maitidevi_Temple,no,Wikidata,Kathmandu,27.70595,85.33408
+Makwanpur Gadhi,fort,Q109905451,https://en.wikipedia.org/wiki/Makwanpur_Gadhi,no,Wikidata,Hetauda,27.41103,85.14751
+Manakamana Temple,temple,Q2385286,https://en.wikipedia.org/wiki/Manakamana_Temple,yes,Wikidata,Gorkha,27.9,84.58333
+Manakamana Temple (Sankhuwasabha),temple,Q6746791,https://en.wikipedia.org/wiki/Manakamana_Temple_(Sankhuwasabha),no,Wikidata,,27.3396,87.1889
+Matatirtha Temple,temple,Q108861272,https://en.wikipedia.org/wiki/Matatirtha_Temple,no,Wikidata,Kirtipur,27.67962,85.23106
+Maula Kalika Temple,temple,Q6792424,https://en.wikipedia.org/wiki/Maula_Kalika_Temple,yes,Wikidata,Bharatpur,27.7275,84.4088
+"Maya Devi Temple, Lumbini",buddhist-temple,Q15238480,"https://en.wikipedia.org/wiki/Maya_Devi_Temple,_Lumbini",no,Wikidata,Lumbini,27.46955,83.27579
+"Milarepa Cave, Gandaki",cave,Q104902949,"https://en.wikipedia.org/wiki/Milarepa_Cave,_Gandaki",no,Wikidata,,28.6369,84.0394
+Mohini waterfall,waterfall,Q127040096,https://en.wikipedia.org/wiki/Mohini_waterfall,no,Wikidata,Daman,27.60259,85.14542
+Muktinath,temple,Q1025465,https://en.wikipedia.org/wiki/Muktinath,no,Wikidata,Jomsom,28.81667,83.87083
+Mustang Caves,cave,Q16935459,https://en.wikipedia.org/wiki/Mustang_Caves,no,Wikidata,,28.93,83.91
+Naag Pokhari,lake,Q19679607,https://en.wikipedia.org/wiki/Naag_Pokhari,no,Wikidata,Kathmandu,27.71346,85.32342
+Nagdaha,lake,Q6958740,https://en.wikipedia.org/wiki/Nagdaha,no,Wikidata,Patan,27.6246,85.3331
+Namaste Falls,waterfall,Q19679435,https://en.wikipedia.org/wiki/Namaste_Falls,no,Wikidata,Dharan,26.87111,87.33
+Naradevi Temple,temple,Q25620593,https://en.wikipedia.org/wiki/Naradevi_Temple,no,Wikidata,Kathmandu,27.70764,85.306
+Narayanhiti Palace Museum,museum,Q1050042,https://en.wikipedia.org/wiki/Narayanhiti_Palace_Museum,no,Wikidata,Kathmandu,27.71556,85.32
+Narchyang waterfall,waterfall,Q104787707,https://en.wikipedia.org/wiki/Narchyang_waterfall,no,Wikidata,Tatopani,28.511,83.665
+Natural History Museum of Nepal,museum,Q6980524,https://en.wikipedia.org/wiki/Natural_History_Museum_of_Nepal,no,Wikidata,Kathmandu,27.71451,85.28794
+Nepal Olympic Museum,museum,Q15961667,https://en.wikipedia.org/wiki/Nepal_Olympic_Museum,yes,Wikidata,Kathmandu,27.7056,85.289
+Neureni Lake,lake,Q18391865,https://en.wikipedia.org/wiki/Neureni_Lake,no,Wikidata,Lekhnath,28.19167,84.04861
+Nyatapola Temple,temple,Q1513892,https://en.wikipedia.org/wiki/Nyatapola_Temple,no,Wikidata,Bhaktapur,27.6714,85.4293
+Palanchok Bhagawati Temple,temple,Q7126679,https://en.wikipedia.org/wiki/Palanchok_Bhagawati_Temple,no,Wikidata,Dhulikhel,27.62861,85.67389
+Panch Pokhari,lake,Q13183162,https://en.wikipedia.org/wiki/Panch_Pokhari,no,Wikidata,,28.042,85.716
+Parvati Kunda,lake,Q107427354,https://en.wikipedia.org/wiki/Parvati_Kunda,no,OpenStreetMap,,28.156,85.261
+Pashupatinath Temple,temple,Q380384,https://en.wikipedia.org/wiki/Pashupatinath_Temple,no,Wikidata,Kathmandu,27.7105,85.34865
+Patan Durbar Square,square,Q7144236,https://en.wikipedia.org/wiki/Patan_Durbar_Square,no,Wikidata,Patan,27.67307,85.32571
+Patan Museum,museum,Q17013603,https://en.wikipedia.org/wiki/Patan_Museum,no,Wikidata,Patan,27.67344,85.32522
+Pema Namding Monastery,monastery,Q7161836,https://en.wikipedia.org/wiki/Pema_Namding_Monastery,no,Wikidata,Lukla,27.60459,86.69997
+Phewa Lake,lake,Q1192928,https://en.wikipedia.org/wiki/Phewa_Lake,no,Wikidata,Pokhara,28.21417,83.94722
+Phoksundo Lake,lake,Q3215132,https://en.wikipedia.org/wiki/Phoksundo_Lake,no,Wikidata,,29.2,82.95222
+Pindeshwor Temple,temple,Q60751045,https://en.wikipedia.org/wiki/Pindeshwor_Temple,no,Wikidata,Dharan,26.8133,87.2946
+Pokali waterfall,waterfall,Q19680368,https://en.wikipedia.org/wiki/Pokali_waterfall,no,Wikidata,,27.42448,86.27134
+Pujarimath Museum,museum,Q16917852,https://en.wikipedia.org/wiki/Pujarimath_Museum,no,Wikidata,Bhaktapur,27.67326,85.43558
+Pumdikot Shiva Statue,temple,Q110529436,https://en.wikipedia.org/wiki/Pumdikot_Shiva_Statue,no,OpenStreetMap,Pokhara,28.19874,83.92804
+Purandhara waterfall,waterfall,Q104834836,https://en.wikipedia.org/wiki/Purandhara_waterfall,no,Wikidata,,28.197,82.0188
+Rajarshi Janak Mandir,temple,Q133465016,https://en.wikipedia.org/wiki/Rajarshi_Janak_Mandir,no,Wikidata,Janakpur,26.72915,85.92809
+Rajdevi Temple,temple,Q21092001,https://en.wikipedia.org/wiki/Rajdevi_Temple,yes,Wikidata,Rajbiraj,26.54056,86.74861
+Rajdevi Temple (Gaur),temple,Q28184004,https://en.wikipedia.org/wiki/Rajdevi_Temple_(Gaur),no,Wikidata,Gaur,26.7683,85.3158
+Ramagrama stupa,stupa,Q7288751,https://en.wikipedia.org/wiki/Ramagrama_stupa,no,Wikidata,,27.49778,83.68111
+Rana Ujeshwori Bhagwati temple,temple,Q104849209,https://en.wikipedia.org/wiki/Rana_Ujeshwori_Bhagwati_temple,no,Wikidata,Tansen,27.868,83.544
+Rani Pokhari,lake,Q5300315,https://en.wikipedia.org/wiki/Rani_Pokhari,no,Wikidata,Kathmandu,27.70785,85.31545
+Ranighat Palace,palace,Q13185406,https://en.wikipedia.org/wiki/Ranighat_Palace,no,OpenStreetMap,Tansen,27.92671,83.5278
+Rara Lake,lake,Q2120180,https://en.wikipedia.org/wiki/Rara_Lake,no,Wikidata,,29.52572,82.09021
+Rasuwa Fort,fort,Q13185283,https://en.wikipedia.org/wiki/Rasuwa_Fort,no,Wikidata,,28.27778,85.37778
+Rupa Lake,lake,Q3451065,https://en.wikipedia.org/wiki/Rupa_Lake,no,Wikidata,Lekhnath,28.14861,84.11111
+Rupse Falls,waterfall,Q13185628,https://en.wikipedia.org/wiki/Rupse_Falls,yes,Wikidata,Tatopani,28.5555,83.6361
+Sagarmatha National Park,park,Q2211959,https://en.wikipedia.org/wiki/Sagarmatha_National_Park,no,Wikidata,,27.89107,86.69303
+Salpa Pokhari,lake,Q19712712,https://en.wikipedia.org/wiki/Salpa_Pokhari,no,Wikidata,,27.44639,86.93361
+Sambha gompa,monastery,Q15274671,https://en.wikipedia.org/wiki/Sambha_gompa,no,Wikidata,Jomsom,28.71095,83.64459
+Sankata Temple,temple,Q15747268,https://en.wikipedia.org/wiki/Sankata_Temple,no,Wikidata,Kathmandu,27.70238,85.31215
+Satyawati Temple,temple,Q104868896,https://en.wikipedia.org/wiki/Satyawati_Temple,no,Wikidata,Butwal,27.7598,83.5357
+Shambhunath Temple,temple,Q24934884,https://en.wikipedia.org/wiki/Shambhunath_Temple,no,Wikidata,Rajbiraj,26.62869,86.68587
+"Shanti Stupa, Pokhara",stupa,Q13186128,"https://en.wikipedia.org/wiki/Shanti_Stupa,_Pokhara",no,Wikidata,Pokhara,28.20103,83.94474
+Shashwat Dham,temple,Q106808162,https://en.wikipedia.org/wiki/Shashwat_Dham,no,Wikidata,,27.67722,84.21139
+Sheshnarayan Temple,temple,Q7495631,https://en.wikipedia.org/wiki/Sheshnarayan_Temple,no,Wikidata,Kirtipur,27.63,85.27
+Shree Siddha Baghnath Baba Dham,temple,Q30592783,https://en.wikipedia.org/wiki/Shree_Siddha_Baghnath_Baba_Dham,no,Wikidata,,27.78028,82.62639
+Siddha Baba Temple,temple,Q19898357,https://en.wikipedia.org/wiki/Siddha_Baba_Temple,yes,Wikidata,Butwal,27.722,83.4686
+Siddha Cave,cave,Q16920737,https://en.wikipedia.org/wiki/Siddha_Cave,no,Wikidata,Bandipur,27.94838,84.41852
+Simba waterfall,waterfall,Q104881168,https://en.wikipedia.org/wiki/Simba_waterfall,no,Wikidata,Kirtipur,27.567,85.3031
+Sindhuli Gadhi,fort,Q13186981,https://en.wikipedia.org/wiki/Sindhuli_Gadhi,no,corrected by OnNepal (see the source named on the place's page),,27.2806,85.955
+Sindhuligadhi War Museum,museum,Q107695172,https://en.wikipedia.org/wiki/Sindhuligadhi_War_Museum,no,Wikidata,,27.28076,85.95538
+Supa Deurali Temple,temple,Q19713923,https://en.wikipedia.org/wiki/Supa_Deurali_Temple,no,Wikidata,,27.90022,83.1337
+Suryavinayak Temple,temple,Q7647436,https://en.wikipedia.org/wiki/Suryavinayak_Temple,no,Wikidata,Bhaktapur,27.6563,85.4234
+Swargadwari,temple,Q13187340,https://en.wikipedia.org/wiki/Swargadwari,no,OpenStreetMap,,28.12103,82.67432
+Swayambhunath,stupa,Q12946982,https://en.wikipedia.org/wiki/Swayambhunath,no,Wikidata,Kathmandu,27.715,85.29
+Syarpu lake,lake,Q13187314,https://en.wikipedia.org/wiki/Syarpu_lake,no,Wikidata,,28.6969,82.4758
+Taalpokhara,lake,Q108898199,https://en.wikipedia.org/wiki/Taalpokhara,no,Wikidata,Waling,27.8765,83.8795
+Tal Barahi Temple,temple,Q16172918,https://en.wikipedia.org/wiki/Tal_Barahi_Temple,no,corrected by OnNepal (see the source named on the place's page),Pokhara,28.2074,83.9536
+"Taleju Temple, Kathmandu",temple,Q83776242,"https://en.wikipedia.org/wiki/Taleju_Temple,_Kathmandu",no,Wikidata,Kathmandu,27.70487,85.30801
+Tansen Durbar,palace,Q19678683,https://en.wikipedia.org/wiki/Tansen_Durbar,no,Wikidata,Tansen,27.86736,83.54514
+Taudaha Lake,lake,Q7688661,https://en.wikipedia.org/wiki/Taudaha_Lake,no,Wikidata,Kirtipur,27.6487,85.282
+Tengboche Monastery,monastery,Q7699760,https://en.wikipedia.org/wiki/Tengboche_Monastery,no,OpenStreetMap,Namche Bazaar,27.83615,86.76378
+Tergar Osel Ling Monastery,monastery,Q16901442,https://en.wikipedia.org/wiki/Tergar_Osel_Ling_Monastery,yes,Wikidata,Kathmandu,27.718,85.2767
+"Thrangu Tashi Yangtse Monastery, Nepal",monastery,Q7797125,"https://en.wikipedia.org/wiki/Thrangu_Tashi_Yangtse_Monastery,_Nepal",no,Wikidata,Dhulikhel,27.57111,85.5825
+Tilicho Lake,lake,Q619766,https://en.wikipedia.org/wiki/Tilicho_Lake,no,Wikidata,Jomsom,28.68333,83.85667
+Timbung Pokhari,lake,Q108470932,https://en.wikipedia.org/wiki/Timbung_Pokhari,no,Wikidata,,27.4375,88.05833
+Tindhare Waterfall,waterfall,Q99518953,https://en.wikipedia.org/wiki/Tindhare_Waterfall,no,Wikidata,Dhulikhel,27.50195,85.54637
+Todke waterfall,waterfall,Q30693020,https://en.wikipedia.org/wiki/Todke_waterfall,no,Wikidata,Ilam,27.04417,87.94306
+Tsho Rolpa,lake,Q248010,https://en.wikipedia.org/wiki/Tsho_Rolpa,yes,Wikidata,,27.8667,86.4667
+"Venkatesh Mandir, Kathmandu",temple,Q19595680,"https://en.wikipedia.org/wiki/Venkatesh_Mandir,_Kathmandu",no,Wikidata,Kathmandu,27.70608,85.34324
+Vidhyeshvari Vajra Yogini Temple,temple,Q25674861,https://en.wikipedia.org/wiki/Vidhyeshvari_Vajra_Yogini_Temple,no,Wikidata,Kathmandu,27.71394,85.30089
+"World Peace Pagoda, Lumbini",stupa,Q100989576,"https://en.wikipedia.org/wiki/World_Peace_Pagoda,_Lumbini",no,Wikidata,Lumbini,27.49886,83.27628
