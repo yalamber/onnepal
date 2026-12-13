@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 'use client';
 
+import type { OverlayKey } from '@/lib/map/hash';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { MapEmbed } from './nepal-map';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
@@ -16,11 +17,11 @@ const placeholder = (
   <div className="nmap-placeholder" role="status">Loading the map…</div>
 );
 
-export default function NepalMapLoader({ embed, spotlights }: { embed?: MapEmbed; spotlights?: Spotlight[] } = {}) {
+export default function NepalMapLoader({ embed, spotlights, offerLayers }: { embed?: MapEmbed; spotlights?: Spotlight[]; offerLayers?: readonly OverlayKey[] } = {}) {
   // Render the map only in the browser: it needs WebGL and window.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const waiting = embed ? <div className="nmap-placeholder nmap-embed" role="status">Loading the map…</div> : placeholder;
   if (!mounted || !NepalMap) return waiting;
-  return <Suspense fallback={waiting}><NepalMap embed={embed} spotlights={spotlights} /></Suspense>;
+  return <Suspense fallback={waiting}><NepalMap embed={embed} spotlights={spotlights} offerLayers={offerLayers} /></Suspense>;
 }
