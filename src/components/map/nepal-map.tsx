@@ -19,6 +19,7 @@ import { showPlaceCard } from './place-card';
 import { pointInNepal } from '@/lib/open-data-extra';
 import { DENSITY_CLASSES, POPULATION_YEAR } from '@/lib/population';
 import { RAIN_CLASSES, rainWhen } from '@/lib/map/rain';
+import { OFFERED_KEY, offerLayers, readOffered } from '@/lib/map/home-defaults';
 import type { Spotlight } from '@/lib/map/spotlight-cycle';
 import { MAP_ICONS, iconDataUrl, isMapIcon } from '@/lib/map/icons';
 
@@ -38,16 +39,27 @@ const MAX_BOUNDS: [[number, number], [number, number]] = [[72, 17], [96, 39]];
  * defaults. `fit` is true when nothing says where to look, and the map then
  * fits all of Nepal to whatever screen it is on.
  */
-function initialState(): MapState & { fit: boolean } {
+function storedState(): MapState & { fit: boolean; fromLink: boolean } {
   const fromHash = decodeState(window.location.hash);
-  if (Object.keys(fromHash).length > 0) return { ...DEFAULT_STATE, ...fromHash, fit: !hasExplicitView(fromHash) };
+  if (Object.keys(fromHash).length > 0) return { ...DEFAULT_STATE, ...fromHash, fit: !hasExplicitView(fromHash), fromLink: fromHash.overlays !== undefined };
   try {
     const saved = decodeState(window.localStorage.getItem(STORAGE_KEY) ?? '');
-    if (Object.keys(saved).length > 0) return { ...DEFAULT_STATE, ...saved, tracks: [], fit: !hasExplicitView(saved) };
+    if (Object.keys(saved).length > 0) return { ...DEFAULT_STATE, ...saved, tracks: [], fit: !hasExplicitView(saved), fromLink: false };
   } catch {
     // private mode etc.: defaults are fine
   }
-  return { ...DEFAULT_STATE, fit: true };
+  return { ...DEFAULT_STATE, fit: true, fromLink: false };
+}
+
+/** The state to start from, with any of the page's own layers (`offer`) not yet offered to this visitor switched on. */
+function initialState(offer: readonly OverlayKey[] = []): MapState & { fit: boolean } {
+  const { fromLink, ...start } = storedState();
+  if (!offer.length) return start;
+  let before: string[] = [];
+  try { before = readOffered(window.localStorage.getItem(OFFERED_KEY)); } catch { /* private mode: offered every visit */ }
+  const { overlays, offered } = offerLayers(start.overlays, offer, before, fromLink);
+  try { window.localStorage.setItem(OFFERED_KEY, offered.join(',')); } catch { /* as above */ }
+  return { ...start, overlays };
 }
 
 /** Show these lines on a small, view-only map (a trek page): no tools, no link or storage writes. */
@@ -62,8 +74,14 @@ export interface MapEmbed {
   overlays?: OverlayKey[];
 }
 
-export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spotlights?: Spotlight[] } = {}) {
+export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
+  embed?: MapEmbed;
+  spotlights?: Spotlight[];
+  /** Layers this page switches on for each visitor once (the homepage's News); see home-defaults.ts. */
+  offerLayers?: readonly OverlayKey[];
+} = {}) {
   const embedRef = useRef(embed);
+  const offerRef = useRef(offer);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const [ready, setReady] = useState(false);
@@ -174,7 +192,7 @@ export default function NepalMap({ embed, spotlights }: { embed?: MapEmbed; spot
       // Read now: the first map movement rewrites the link, dropping `trek=`.
       const trekSlug = em ? null : trekSlugFromHash(window.location.hash);
       // Embedded: the base map and overlays the page asks for (terrain and none by default), fitted to its box.
-      const start = em ? { ...DEFAULT_STATE, base: em.base ?? ('terrain' as BaseKey), overlays: em.overlays ?? ([] as OverlayKey[]), tracks: [] as LngLat[][], fit: true } : initialState();
+      const start = em ? { ...DEFAULT_STATE, base: em.base ?? ('terrain' as BaseKey), overlays: em.overlays ?? ([] as OverlayKey[]), tracks: [] as LngLat[][], fit: true } : initialState(offerRef.current);
       const fitTo: [[number, number], [number, number]] = em ? [[em.bbox[0], em.bbox[1]], [em.bbox[2], em.bbox[3]]] : NEPAL_BOUNDS;
       setBase(start.base);
       setOverlays(start.overlays);

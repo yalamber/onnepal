@@ -1,5 +1,6 @@
 'use client';
 
+import { HOME_LAYERS } from '@/lib/map/home-defaults';
 import './home.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -115,7 +116,7 @@ export function HomeShell({ children, spotlights }: { children: React.ReactNode;
       </button>
 
       <div className="home-map">
-        <NepalMapLoader spotlights={spotlights} />
+        <NepalMapLoader spotlights={spotlights} offerLayers={HOME_LAYERS} />
       </div>
     </div>
   );
