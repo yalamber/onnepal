@@ -1,12 +1,12 @@
 /**
- * Rules for `scripts/check-race-dates.ts`: read the AIMS race association's page for Nepal and say
- * which confirmed race dates are not yet events on OnNepal. Pure and tested; the script does the
- * fetching. Nothing here posts anything: events are posted by an admin.
+ * Rules for `scripts/check-race-dates.ts`: read the AIMS race association's page for Nepal and the
+ * race list of nepalmarathon.run, and say which race dates are not yet events on OnNepal. Pure and
+ * tested; the script does the fetching. Nothing here posts anything: events are posted by an admin.
  */
 
 export interface AimsRace {
   name: string;
-  /** Calendar date of the next confirmed edition, `YYYY-MM-DD`, or null when AIMS says "to be confirmed". */
+  /** Calendar date of the next edition, `YYYY-MM-DD`, or null when the source says "to be confirmed". */
   date: string | null;
   url: string;
 }
@@ -39,6 +39,22 @@ export function parseAimsCountry(html: string): AimsRace[] {
     races.push({ name: decode(rawName), date, url });
   }
   return races;
+}
+
+/** One race as nepalmarathon.run's own feed (`/api/v1/events`) gives it. */
+export interface NepalMarathonEvent { title?: unknown; eventDate?: unknown; slug?: unknown; status?: unknown }
+
+/**
+ * Races from nepalmarathon.run's feed. `eventDate` is the start as a UTC instant; the race's day is
+ * Nepal's (5:45 ahead: a 5:30 am start is stored the evening before). Cancelled races are left out.
+ */
+export function parseNepalMarathon(events: NepalMarathonEvent[]): AimsRace[] {
+  return events.flatMap((e): AimsRace[] => {
+    if (typeof e.title !== 'string' || typeof e.slug !== 'string' || e.status === 'cancelled') return [];
+    const t = typeof e.eventDate === 'string' ? Date.parse(e.eventDate) : NaN;
+    const date = Number.isFinite(t) ? new Date(t + 345 * 60_000).toISOString().slice(0, 10) : null;
+    return [{ name: e.title.trim(), date, url: `https://nepalmarathon.run/events/${encodeURIComponent(e.slug)}` }];
+  });
 }
 
 /** Words of a name, lower case, without punctuation or years ("Tenzing-Hillary … 2027" → tenzing hillary …). */
