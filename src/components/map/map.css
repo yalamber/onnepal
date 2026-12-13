@@ -296,3 +296,11 @@
   .spot-body, .spot-dot.is-active::after, .spot-pulse, .spot-progress { animation: none; }
   .spot-dot.is-active::after { opacity: 0.6; transform: scale(1.6); }
 }
+
+/* "What is in this area?" under a closed Measure shape. */
+.nmap-area { margin-top: 10px; display: grid; gap: 8px; }
+.nmap-area-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.nmap-area-check { display: inline-flex; gap: 6px; align-items: center; }
+.nmap-area-list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 12.5px; color: var(--ink-700); }
+.nmap-area-list dt { color: var(--ink-500); }
+.nmap-area-note { font-size: 11.5px; line-height: 1.45; }
