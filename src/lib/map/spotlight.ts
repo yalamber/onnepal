@@ -171,6 +171,11 @@ export interface SpotlightInput {
   weather?: { places: PlaceWeatherIn[]; fetchedAt: number } | null;
   /** The rivers as the rivers page words them (`riverRows`): only those with a high flow in the forecast become cards. */
   rivers?: RiverIn[] | null;
+  /**
+   * Where a headline goes: the News layer's rule (`placeHeadline` in news-pins.ts), which also places a
+   * headline that names only a district. Without it, headlines are placed by the towns they name.
+   */
+  placeNews?: (title: string) => { key: string; name: string; lat: number; lon: number } | null;
 }
 
 export interface RiverIn {
@@ -340,12 +345,17 @@ export function buildSpotlights(input: SpotlightInput, now: number): Spotlight[]
   for (const n of [...input.news].sort((a, b) => b.publishedAt - a.publishedAt)) {
     if (news.length >= 5) break;
     if (now - n.publishedAt > 2 * DAY || !isWebLink(n.link)) continue;
-    const place = placeInHeadline(n.title);
-    const at = place ? cityCoords(place.slug) : null;
-    if (!place || !at || newsTowns.has(place.slug)) continue;
-    newsTowns.add(place.slug);
+    let place: { key: string; name: string; lat: number; lon: number } | null;
+    if (input.placeNews) place = input.placeNews(n.title);
+    else {
+      const town = placeInHeadline(n.title);
+      const at = town ? cityCoords(town.slug) : null;
+      place = town && at ? { key: town.slug, name: town.name, ...at } : null;
+    }
+    if (!place || newsTowns.has(place.key)) continue;
+    newsTowns.add(place.key);
     news.push({
-      id: `news:${place.slug}`, kind: 'news', lon: at.lon, lat: at.lat, label: `In the news · ${place.name}`,
+      id: `news:${place.key}`, kind: 'news', lon: place.lon, lat: place.lat, label: `In the news · ${place.name}`,
       title: n.title, ...(n.lang === 'np' ? { lang: 'ne' as const } : {}), detail: n.sourceName || null, timeMs: n.publishedAt,
       href: n.link, external: true, linkLabel: n.sourceName ? `Read at ${n.sourceName}` : 'Read the story',
     });
