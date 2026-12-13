@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseAimsCountry, sameRace, compareRaces } from '@/lib/race-check';
+import { parseAimsCountry, parseNepalMarathon, sameRace, compareRaces } from '@/lib/race-check';
 
 const PAGE = `
 <div class="rcdi row alpha rule">
@@ -45,5 +45,25 @@ describe('compareRaces', () => {
   });
   it('skips races already held', () => {
     expect(compareRaces(races, [], '2027-06-01').map((s) => s.race.name)).toEqual(['Nepalgunj Marathon']);
+  });
+});
+
+describe('parseNepalMarathon', () => {
+  it("dates each race by Nepal's day and links its page", () => {
+    expect(parseNepalMarathon([
+      { title: 'Kathmandu Marathon', eventDate: '2026-10-09T23:45:00.000Z', slug: 'kathmandu-marathon-1a02', status: 'completed' },
+      { title: ' Pokhara Marathon 2027 ', eventDate: '2027-02-13T01:15:00.000Z', slug: 'pokhara-marathon-2027-x1', status: 'upcoming' },
+      { title: 'Called off', eventDate: '2027-03-01T01:00:00.000Z', slug: 'off', status: 'cancelled' },
+      { title: 'No date', slug: 'tbc' },
+      { eventDate: '2027-03-01T01:00:00.000Z', slug: 'no-title' },
+    ])).toEqual([
+      { name: 'Kathmandu Marathon', date: '2026-10-10', url: 'https://nepalmarathon.run/events/kathmandu-marathon-1a02' },
+      { name: 'Pokhara Marathon 2027', date: '2027-02-13', url: 'https://nepalmarathon.run/events/pokhara-marathon-2027-x1' },
+      { name: 'No date', date: null, url: 'https://nepalmarathon.run/events/tbc' },
+    ]);
+  });
+  it('matches our events by name', () => {
+    const races = parseNepalMarathon([{ title: 'Pokhara Marathon 2027', eventDate: '2027-02-13T01:15:00.000Z', slug: 'p' }]);
+    expect(compareRaces(races, [{ title: 'Pokhara Marathon 2027', startDate: '2027-02-13' }], '2026-12-13')[0].kind).toBe('listed');
   });
 });
