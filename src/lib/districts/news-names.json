@@ -1,0 +1,1038 @@
+{
+ "source": "Nepali names: Wikidata (CC0), by item id; points: OnNepal, from the district outlines",
+ "districts": [
+  {
+   "slug": "achham",
+   "name": "Achham",
+   "qid": "Q28426",
+   "en": [
+    "Achham"
+   ],
+   "ne": [
+    "अछाम"
+   ],
+   "lat": 29.1125,
+   "lon": 81.2988
+  },
+  {
+   "slug": "arghakhanchi",
+   "name": "Arghakhanchi",
+   "qid": "Q28432",
+   "en": [
+    "Arghakhanchi"
+   ],
+   "ne": [
+    "अर्घाखाँची",
+    "अर्घाखांची"
+   ],
+   "lat": 27.9083,
+   "lon": 83.0813
+  },
+  {
+   "slug": "baglung",
+   "name": "Baglung",
+   "qid": "Q28162",
+   "en": [
+    "Baglung"
+   ],
+   "ne": [
+    "बागलुङ"
+   ],
+   "lat": 28.3473,
+   "lon": 83.2524
+  },
+  {
+   "slug": "baitadi",
+   "name": "Baitadi",
+   "qid": "Q28076",
+   "en": [
+    "Baitadi"
+   ],
+   "ne": [
+    "बैतडी"
+   ],
+   "lat": 29.5075,
+   "lon": 80.5731
+  },
+  {
+   "slug": "bajhang",
+   "name": "Bajhang",
+   "qid": "Q28592",
+   "en": [
+    "Bajhang"
+   ],
+   "ne": [
+    "बझाङ"
+   ],
+   "lat": 29.7082,
+   "lon": 81.1804
+  },
+  {
+   "slug": "bajura",
+   "name": "Bajura",
+   "qid": "Q28071",
+   "en": [
+    "Bajura"
+   ],
+   "ne": [
+    "बाजुरा"
+   ],
+   "lat": 29.5613,
+   "lon": 81.5649
+  },
+  {
+   "slug": "banke",
+   "name": "Banke",
+   "qid": "Q28447",
+   "en": [
+    "Banke"
+   ],
+   "ne": [
+    "बाँके",
+    "बांके"
+   ],
+   "lat": 28.087,
+   "lon": 81.8241
+  },
+  {
+   "slug": "bara",
+   "name": "Bara",
+   "qid": "Q28608",
+   "en": [
+    "Bara"
+   ],
+   "ne": [
+    "बारा"
+   ],
+   "lat": 27.1076,
+   "lon": 85.0729
+  },
+  {
+   "slug": "bardiya",
+   "name": "Bardiya",
+   "qid": "Q28458",
+   "en": [
+    "Bardiya"
+   ],
+   "ne": [
+    "बर्दिया"
+   ],
+   "lat": 28.3835,
+   "lon": 81.4033
+  },
+  {
+   "slug": "bhaktapur",
+   "name": "Bhaktapur",
+   "qid": "Q28451",
+   "en": [
+    "Bhaktapur"
+   ],
+   "ne": [
+    "भक्तपुर"
+   ],
+   "lat": 27.6774,
+   "lon": 85.4431
+  },
+  {
+   "slug": "bhojpur",
+   "name": "Bhojpur",
+   "qid": "Q2284812",
+   "en": [
+    "Bhojpur"
+   ],
+   "ne": [
+    "भोजपुर"
+   ],
+   "lat": 27.1815,
+   "lon": 87.0704
+  },
+  {
+   "slug": "chitawan",
+   "name": "Chitawan",
+   "qid": "Q28583",
+   "en": [
+    "Chitawan",
+    "Chitwan"
+   ],
+   "ne": [
+    "चितवन"
+   ],
+   "lat": 27.5847,
+   "lon": 84.4367
+  },
+  {
+   "slug": "dadeldhura",
+   "name": "Dadeldhura",
+   "qid": "Q28594",
+   "en": [
+    "Dadeldhura"
+   ],
+   "ne": [
+    "डडेलधुरा"
+   ],
+   "lat": 29.2231,
+   "lon": 80.4907
+  },
+  {
+   "slug": "dailekh",
+   "name": "Dailekh",
+   "qid": "Q28443",
+   "en": [
+    "Dailekh"
+   ],
+   "ne": [
+    "दैलेख"
+   ],
+   "lat": 28.8813,
+   "lon": 81.6807
+  },
+  {
+   "slug": "dang",
+   "name": "Dang",
+   "qid": "Q28066",
+   "en": [
+    "Dang"
+   ],
+   "ne": [
+    "दाङ"
+   ],
+   "lat": 27.9686,
+   "lon": 82.4042
+  },
+  {
+   "slug": "darchula",
+   "name": "Darchula",
+   "qid": "Q28601",
+   "en": [
+    "Darchula"
+   ],
+   "ne": [
+    "दार्चुला"
+   ],
+   "lat": 29.9481,
+   "lon": 80.793
+  },
+  {
+   "slug": "dhading",
+   "name": "Dhading",
+   "qid": "Q28454",
+   "en": [
+    "Dhading"
+   ],
+   "ne": [
+    "धादिङ"
+   ],
+   "lat": 27.9545,
+   "lon": 84.9624
+  },
+  {
+   "slug": "dhankuta",
+   "name": "Dhankuta",
+   "qid": "Q28081",
+   "en": [
+    "Dhankuta"
+   ],
+   "ne": [
+    "धनकुटा"
+   ],
+   "lat": 26.9906,
+   "lon": 87.3334
+  },
+  {
+   "slug": "dhanusha",
+   "name": "Dhanusha",
+   "qid": "Q29036",
+   "en": [
+    "Dhanusha",
+    "Dhanusa"
+   ],
+   "ne": [
+    "धनुषा"
+   ],
+   "lat": 26.8284,
+   "lon": 86.0362
+  },
+  {
+   "slug": "dolakha",
+   "name": "Dolakha",
+   "qid": "Q28621",
+   "en": [
+    "Dolakha"
+   ],
+   "ne": [
+    "दोलखा"
+   ],
+   "lat": 27.7854,
+   "lon": 86.201
+  },
+  {
+   "slug": "dolpa",
+   "name": "Dolpa",
+   "qid": "Q28610",
+   "en": [
+    "Dolpa"
+   ],
+   "ne": [
+    "डोल्पा"
+   ],
+   "lat": 29.1706,
+   "lon": 83.0541
+  },
+  {
+   "slug": "doti",
+   "name": "Doti",
+   "qid": "Q28600",
+   "en": [
+    "Doti"
+   ],
+   "ne": [
+    "डोटी"
+   ],
+   "lat": 29.1696,
+   "lon": 80.8962
+  },
+  {
+   "slug": "gorkha",
+   "name": "Gorkha",
+   "qid": "Q28476",
+   "en": [
+    "Gorkha"
+   ],
+   "ne": [
+    "गोरखा"
+   ],
+   "lat": 28.3186,
+   "lon": 84.7924
+  },
+  {
+   "slug": "gulmi",
+   "name": "Gulmi",
+   "qid": "Q28572",
+   "en": [
+    "Gulmi"
+   ],
+   "ne": [
+    "गुल्मी"
+   ],
+   "lat": 28.0937,
+   "lon": 83.309
+  },
+  {
+   "slug": "humla",
+   "name": "Humla",
+   "qid": "Q28623",
+   "en": [
+    "Humla"
+   ],
+   "ne": [
+    "हुम्ला"
+   ],
+   "lat": 30.0323,
+   "lon": 81.8817
+  },
+  {
+   "slug": "ilam",
+   "name": "Ilam",
+   "qid": "Q29016",
+   "en": [
+    "Ilam"
+   ],
+   "ne": [
+    "इलाम"
+   ],
+   "lat": 26.8808,
+   "lon": 87.9041
+  },
+  {
+   "slug": "jajarkot",
+   "name": "Jajarkot",
+   "qid": "Q29430",
+   "en": [
+    "Jajarkot"
+   ],
+   "ne": [
+    "जाजरकोट"
+   ],
+   "lat": 28.8653,
+   "lon": 82.1697
+  },
+  {
+   "slug": "jhapa",
+   "name": "Jhapa",
+   "qid": "Q28160",
+   "en": [
+    "Jhapa"
+   ],
+   "ne": [
+    "झापा"
+   ],
+   "lat": 26.5841,
+   "lon": 87.9158
+  },
+  {
+   "slug": "jumla",
+   "name": "Jumla",
+   "qid": "Q28619",
+   "en": [
+    "Jumla"
+   ],
+   "ne": [
+    "जुम्ला"
+   ],
+   "lat": 29.2717,
+   "lon": 82.2191
+  },
+  {
+   "slug": "kabhrepalanchok",
+   "name": "Kabhrepalanchok",
+   "qid": "Q28569",
+   "en": [
+    "Kabhrepalanchok",
+    "Kavrepalanchok",
+    "Kavre"
+   ],
+   "ne": [
+    "काभ्रेपलाञ्चोक",
+    "काभ्रे"
+   ],
+   "lat": 27.5351,
+   "lon": 85.6218
+  },
+  {
+   "slug": "kailali",
+   "name": "Kailali",
+   "qid": "Q28153",
+   "en": [
+    "Kailali"
+   ],
+   "ne": [
+    "कैलाली"
+   ],
+   "lat": 28.7415,
+   "lon": 80.8809
+  },
+  {
+   "slug": "kalikot",
+   "name": "Kalikot",
+   "qid": "Q28102",
+   "en": [
+    "Kalikot"
+   ],
+   "ne": [
+    "कालीकोट"
+   ],
+   "lat": 29.195,
+   "lon": 81.7538
+  },
+  {
+   "slug": "kanchanpur",
+   "name": "Kanchanpur",
+   "qid": "Q28981",
+   "en": [
+    "Kanchanpur"
+   ],
+   "ne": [
+    "कञ्चनपुर"
+   ],
+   "lat": 28.8617,
+   "lon": 80.3234
+  },
+  {
+   "slug": "kapilbastu",
+   "name": "Kapilbastu",
+   "qid": "Q28574",
+   "en": [
+    "Kapilbastu",
+    "Kapilvastu"
+   ],
+   "ne": [
+    "कपिलवस्तु",
+    "कपिलबस्तु"
+   ],
+   "lat": 27.6276,
+   "lon": 82.9834
+  },
+  {
+   "slug": "kaski",
+   "name": "Kaski",
+   "qid": "Q28436",
+   "en": [
+    "Kaski"
+   ],
+   "ne": [
+    "कास्की"
+   ],
+   "lat": 28.3548,
+   "lon": 83.9994
+  },
+  {
+   "slug": "kathmandu",
+   "name": "Kathmandu",
+   "qid": "Q797472",
+   "en": [
+    "Kathmandu"
+   ],
+   "ne": [
+    "काठमाडौं",
+    "काठमाडौँ",
+    "काठमाण्डौ"
+   ],
+   "lat": 27.7279,
+   "lon": 85.3496
+  },
+  {
+   "slug": "khotang",
+   "name": "Khotang",
+   "qid": "Q28599",
+   "en": [
+    "Khotang"
+   ],
+   "ne": [
+    "खोटाङ"
+   ],
+   "lat": 27.1678,
+   "lon": 86.7895
+  },
+  {
+   "slug": "lalitpur",
+   "name": "Lalitpur",
+   "qid": "Q1108338",
+   "en": [
+    "Lalitpur"
+   ],
+   "ne": [
+    "ललितपुर"
+   ],
+   "lat": 27.5394,
+   "lon": 85.3449
+  },
+  {
+   "slug": "lamjung",
+   "name": "Lamjung",
+   "qid": "Q29275",
+   "en": [
+    "Lamjung"
+   ],
+   "ne": [
+    "लमजुङ"
+   ],
+   "lat": 28.2891,
+   "lon": 84.4322
+  },
+  {
+   "slug": "mahottari",
+   "name": "Mahottari",
+   "qid": "Q28618",
+   "en": [
+    "Mahottari"
+   ],
+   "ne": [
+    "महोत्तरी"
+   ],
+   "lat": 26.8788,
+   "lon": 85.8222
+  },
+  {
+   "slug": "makawanpur",
+   "name": "Makawanpur",
+   "qid": "Q28174",
+   "en": [
+    "Makawanpur",
+    "Makwanpur"
+   ],
+   "ne": [
+    "मकवानपुर"
+   ],
+   "lat": 27.4697,
+   "lon": 85.0814
+  },
+  {
+   "slug": "manang",
+   "name": "Manang",
+   "qid": "Q28434",
+   "en": [
+    "Manang"
+   ],
+   "ne": [
+    "मनाङ"
+   ],
+   "lat": 28.6728,
+   "lon": 84.2266
+  },
+  {
+   "slug": "morang",
+   "name": "Morang",
+   "qid": "Q28083",
+   "en": [
+    "Morang"
+   ],
+   "ne": [
+    "मोरङ"
+   ],
+   "lat": 26.6171,
+   "lon": 87.4727
+  },
+  {
+   "slug": "mugu",
+   "name": "Mugu",
+   "qid": "Q28593",
+   "en": [
+    "Mugu"
+   ],
+   "ne": [
+    "मुगु"
+   ],
+   "lat": 29.618,
+   "lon": 82.3725
+  },
+  {
+   "slug": "mustang",
+   "name": "Mustang",
+   "qid": "Q2239575",
+   "en": [
+    "Mustang"
+   ],
+   "ne": [
+    "मुस्ताङ"
+   ],
+   "lat": 28.9812,
+   "lon": 83.8599
+  },
+  {
+   "slug": "myagdi",
+   "name": "Myagdi",
+   "qid": "Q28624",
+   "en": [
+    "Myagdi"
+   ],
+   "ne": [
+    "म्याग्दी"
+   ],
+   "lat": 28.553,
+   "lon": 83.462
+  },
+  {
+   "slug": "nawalparasi-east",
+   "name": "Nawalparasi East",
+   "qid": "Q50822475",
+   "en": [
+    "Nawalparasi East",
+    "East Nawalparasi",
+    "Nawalpur"
+   ],
+   "ne": [
+    "नवलपरासी पूर्व",
+    "नवलपुर"
+   ],
+   "lat": 27.6872,
+   "lon": 84.0643
+  },
+  {
+   "slug": "nawalparasi-west",
+   "name": "Nawalparasi West",
+   "qid": "Q50824791",
+   "en": [
+    "Nawalparasi West",
+    "West Nawalparasi",
+    "Parasi"
+   ],
+   "ne": [
+    "नवलपरासी पश्चिम",
+    "परासी"
+   ],
+   "lat": 27.528,
+   "lon": 83.7408
+  },
+  {
+   "slug": "nuwakot",
+   "name": "Nuwakot",
+   "qid": "Q28430",
+   "en": [
+    "Nuwakot"
+   ],
+   "ne": [
+    "नुवाकोट"
+   ],
+   "lat": 27.9148,
+   "lon": 85.2376
+  },
+  {
+   "slug": "okhaldhunga",
+   "name": "Okhaldhunga",
+   "qid": "Q29026",
+   "en": [
+    "Okhaldhunga"
+   ],
+   "ne": [
+    "ओखलढुङ्गा",
+    "ओखलढुंगा"
+   ],
+   "lat": 27.3292,
+   "lon": 86.421
+  },
+  {
+   "slug": "palpa",
+   "name": "Palpa",
+   "qid": "Q28440",
+   "en": [
+    "Palpa"
+   ],
+   "ne": [
+    "पाल्पा"
+   ],
+   "lat": 27.8172,
+   "lon": 83.6257
+  },
+  {
+   "slug": "panchthar",
+   "name": "Panchthar",
+   "qid": "Q28155",
+   "en": [
+    "Panchthar"
+   ],
+   "ne": [
+    "पाँचथर",
+    "पांचथर"
+   ],
+   "lat": 27.1147,
+   "lon": 87.7784
+  },
+  {
+   "slug": "parbat",
+   "name": "Parbat",
+   "qid": "Q28421",
+   "en": [
+    "Parbat"
+   ],
+   "ne": [],
+   "lat": 28.2111,
+   "lon": 83.6809
+  },
+  {
+   "slug": "parsa",
+   "name": "Parsa",
+   "qid": "Q28625",
+   "en": [
+    "Parsa"
+   ],
+   "ne": [
+    "पर्सा"
+   ],
+   "lat": 27.2394,
+   "lon": 84.7823
+  },
+  {
+   "slug": "pyuthan",
+   "name": "Pyuthan",
+   "qid": "Q28094",
+   "en": [
+    "Pyuthan"
+   ],
+   "ne": [
+    "प्युठान"
+   ],
+   "lat": 28.1153,
+   "lon": 82.867
+  },
+  {
+   "slug": "ramechhap",
+   "name": "Ramechhap",
+   "qid": "Q28611",
+   "en": [
+    "Ramechhap"
+   ],
+   "ne": [
+    "रामेछाप"
+   ],
+   "lat": 27.5133,
+   "lon": 86.1797
+  },
+  {
+   "slug": "rasuwa",
+   "name": "Rasuwa",
+   "qid": "Q28605",
+   "en": [
+    "Rasuwa"
+   ],
+   "ne": [
+    "रसुवा"
+   ],
+   "lat": 28.183,
+   "lon": 85.4182
+  },
+  {
+   "slug": "rautahat",
+   "name": "Rautahat",
+   "qid": "Q28098",
+   "en": [
+    "Rautahat"
+   ],
+   "ne": [
+    "रौतहट"
+   ],
+   "lat": 27.0013,
+   "lon": 85.3046
+  },
+  {
+   "slug": "rolpa",
+   "name": "Rolpa",
+   "qid": "Q28597",
+   "en": [
+    "Rolpa"
+   ],
+   "ne": [
+    "रोल्पा"
+   ],
+   "lat": 28.344,
+   "lon": 82.63
+  },
+  {
+   "slug": "rukum-east",
+   "name": "Rukum East",
+   "qid": "Q51844688",
+   "en": [
+    "Rukum East",
+    "East Rukum",
+    "Eastern Rukum"
+   ],
+   "ne": [
+    "पूर्वी रुकुम",
+    "रुकुम पूर्व"
+   ],
+   "lat": 28.6739,
+   "lon": 82.8128
+  },
+  {
+   "slug": "rukum-west",
+   "name": "Rukum West",
+   "qid": "Q53018063",
+   "en": [
+    "Rukum West",
+    "West Rukum",
+    "Western Rukum"
+   ],
+   "ne": [
+    "पश्चिमी रुकुम",
+    "रुकुम पश्चिम"
+   ],
+   "lat": 28.7387,
+   "lon": 82.4623
+  },
+  {
+   "slug": "rupandehi",
+   "name": "Rupandehi",
+   "qid": "Q28438",
+   "en": [
+    "Rupandehi"
+   ],
+   "ne": [
+    "रुपन्देही"
+   ],
+   "lat": 27.5764,
+   "lon": 83.3916
+  },
+  {
+   "slug": "salyan",
+   "name": "Salyan",
+   "qid": "Q28571",
+   "en": [
+    "Salyan"
+   ],
+   "ne": [
+    "सल्यान"
+   ],
+   "lat": 28.4018,
+   "lon": 82.1455
+  },
+  {
+   "slug": "sankhuwasabha",
+   "name": "Sankhuwasabha",
+   "qid": "Q28596",
+   "en": [
+    "Sankhuwasabha"
+   ],
+   "ne": [
+    "सङ्खुवासभा",
+    "संखुवासभा"
+   ],
+   "lat": 27.5818,
+   "lon": 87.2807
+  },
+  {
+   "slug": "saptari",
+   "name": "Saptari",
+   "qid": "Q28613",
+   "en": [
+    "Saptari"
+   ],
+   "ne": [
+    "सप्तरी"
+   ],
+   "lat": 26.5977,
+   "lon": 86.7486
+  },
+  {
+   "slug": "sarlahi",
+   "name": "Sarlahi",
+   "qid": "Q28074",
+   "en": [
+    "Sarlahi"
+   ],
+   "ne": [
+    "सर्लाही"
+   ],
+   "lat": 26.9858,
+   "lon": 85.5676
+  },
+  {
+   "slug": "sindhuli",
+   "name": "Sindhuli",
+   "qid": "Q28586",
+   "en": [
+    "Sindhuli"
+   ],
+   "ne": [
+    "सिन्धुली"
+   ],
+   "lat": 27.2012,
+   "lon": 85.9461
+  },
+  {
+   "slug": "sindhupalchok",
+   "name": "Sindhupalchok",
+   "qid": "Q28445",
+   "en": [
+    "Sindhupalchok",
+    "Sindhupalchowk"
+   ],
+   "ne": [
+    "सिन्धुपाल्चोक"
+   ],
+   "lat": 27.9147,
+   "lon": 85.7419
+  },
+  {
+   "slug": "siraha",
+   "name": "Siraha",
+   "qid": "Q28088",
+   "en": [
+    "Siraha"
+   ],
+   "ne": [
+    "सिराहा"
+   ],
+   "lat": 26.7461,
+   "lon": 86.3448
+  },
+  {
+   "slug": "solukhumbu",
+   "name": "Solukhumbu",
+   "qid": "Q28363",
+   "en": [
+    "Solukhumbu"
+   ],
+   "ne": [
+    "सोलुखुम्बु"
+   ],
+   "lat": 27.7102,
+   "lon": 86.723
+  },
+  {
+   "slug": "sunsari",
+   "name": "Sunsari",
+   "qid": "Q28157",
+   "en": [
+    "Sunsari"
+   ],
+   "ne": [
+    "सुनसरी"
+   ],
+   "lat": 26.6502,
+   "lon": 87.1725
+  },
+  {
+   "slug": "surkhet",
+   "name": "Surkhet",
+   "qid": "Q28589",
+   "en": [
+    "Surkhet"
+   ],
+   "ne": [
+    "सुर्खेत"
+   ],
+   "lat": 28.6411,
+   "lon": 81.5882
+  },
+  {
+   "slug": "syangja",
+   "name": "Syangja",
+   "qid": "Q28448",
+   "en": [
+    "Syangja"
+   ],
+   "ne": [
+    "स्याङ्जा",
+    "स्याङजा",
+    "स्यांजा"
+   ],
+   "lat": 28.0209,
+   "lon": 83.8053
+  },
+  {
+   "slug": "tanahu",
+   "name": "Tanahu",
+   "qid": "Q28446",
+   "en": [
+    "Tanahu",
+    "Tanahun"
+   ],
+   "ne": [
+    "तनहुँ",
+    "तनहूँ"
+   ],
+   "lat": 27.9552,
+   "lon": 84.2533
+  },
+  {
+   "slug": "taplejung",
+   "name": "Taplejung",
+   "qid": "Q28590",
+   "en": [
+    "Taplejung"
+   ],
+   "ne": [
+    "ताप्लेजुङ"
+   ],
+   "lat": 27.5818,
+   "lon": 87.8244
+  },
+  {
+   "slug": "terhathum",
+   "name": "Terhathum",
+   "qid": "Q28585",
+   "en": [
+    "Terhathum",
+    "Tehrathum"
+   ],
+   "ne": [
+    "तेह्रथुम"
+   ],
+   "lat": 27.154,
+   "lon": 87.5515
+  },
+  {
+   "slug": "udayapur",
+   "name": "Udayapur",
+   "qid": "Q28582",
+   "en": [
+    "Udayapur",
+    "Udaypur"
+   ],
+   "ne": [
+    "उदयपुर"
+   ],
+   "lat": 26.9027,
+   "lon": 86.6837
+  }
+ ]
+}

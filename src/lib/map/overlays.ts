@@ -738,7 +738,7 @@ export const OVERLAYS: OverlayDef[] = [
   // Town centres, like the air and weather dots, so drawn after them (and clicked before them).
   {
     key: 'news', label: 'News', group: 'Live data', color: '#334155', icon: 'onn-news', dataPage: '/news',
-    legend: 'Towns that headlines of the last two days name. A story names the town; it may not have happened there. Headlines naming only a district have no pin',
+    legend: 'Towns and districts that headlines of the last two days name. A story names the place; it may not have happened there. A district\'s pin marks the district, not a place in it',
     live: {
       slug: 'news',
       url: '/api/map/news',

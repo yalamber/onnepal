@@ -8,6 +8,8 @@ import { timeAgo } from './spotlight-cycle';
 
 interface Item { title: string; source: string; link: string; lang?: string; publishedAt: number }
 
+const PAGE = /^\/(city|district)\/[a-z0-9-]+$/;
+
 /** Headlines listed in a pin's popup; the rest are counted. */
 export const NEWS_POPUP_LIST = 6;
 
@@ -30,13 +32,18 @@ export function newsToGeoJSON(envelope: unknown, now: number): FeatureCollection
     if (!items.length) continue;
     // The server sends the newest few and counts them all.
     const total = Number.isInteger(p.total) && p.total >= items.length ? p.total : items.length;
+    const district = p.kind === 'district';
+    const label = district ? `${p.name} district` : p.name;
     features.push({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
       properties: {
         name: p.name,
+        kind: district ? 'district' : 'town',
+        // Our own pages only.
+        ...(typeof p.href === 'string' && PAGE.test(p.href) ? { href: p.href } : {}),
         count: total,
-        label: total > 1 ? `${p.name} · ${total}` : p.name,
+        label: total > 1 ? `${label} · ${total}` : label,
         // Newer stories are drawn above older ones where pins meet.
         newest: Math.max(...items.map((i: Item) => i.publishedAt)),
         // Feature properties must be flat: the list travels as JSON and the popup reads it back.
@@ -57,13 +64,18 @@ export function newsPopup(p: Record<string, unknown>) {
     }
   } catch { /* no list: the pin still names its town */ }
   const name = typeof p.name === 'string' ? p.name : 'News';
+  const district = p.kind === 'district';
+  const page = typeof p.href === 'string' && PAGE.test(p.href) ? p.href : null;
   const count = typeof p.count === 'number' && p.count >= items.length ? p.count : items.length;
   const more = count - NEWS_POPUP_LIST;
   return {
-    title: `${name} in the news`,
-    subtitle: 'Headlines that name the town, from the last two days. A story names it; it may not have happened there.',
+    title: district ? `${name} district in the news` : `${name} in the news`,
+    subtitle: district
+      ? 'Headlines of the last two days that name the district. The pin marks the district, not a place in it, and a story may not have happened there.'
+      : 'Headlines that name the town, from the last two days. A story names it; it may not have happened there.',
     rows: [] as [string, string][],
     list: items.slice(0, NEWS_POPUP_LIST).map((i) => ({ label: i.title, text: [i.source, i.ago].filter(Boolean).join(' · '), href: i.link, ...(i.lang === 'ne' ? { lang: 'ne' as const } : {}) })),
     link: more > 0 ? { href: '/news', label: `${more} more, and all the news` } : { href: '/news', label: 'All the news' },
+    ...(page ? { links: [{ href: page, label: district ? `About ${name} district` : `About ${name}` }] } : {}),
   };
 }

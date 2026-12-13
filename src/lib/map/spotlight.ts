@@ -64,22 +64,30 @@ const NE_ENDINGS = 'मा|को|का|की|ले|लाई|बाट|द�
 const BY_SLUG = new Map(NEPAL_CITIES.map((c) => [c.slug, c]));
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/**
+ * A place's English name as a whole word in a headline. Case matters ("Dang", not "dang"); not inside a
+ * longer word ("Gorkhas"); not "Kathmandu-bound" or "Ilam-born"; not the province, a university, a team or
+ * a person named after the place.
+ */
+export function englishNameRe(name: string): RegExp {
+  return new RegExp(`(?<![A-Za-z])${escapeRe(name)}(?![A-Za-z])(?![-\\s](?:bound|born)\\b)(?!\\s+(?:${NOT_THE_TOWN})\\b)`, '');
+}
+
+/**
+ * A place's Nepali name as a whole word in a headline. Nepali attaches case endings (पोखरामा, पोखराको); any
+ * other letter after the name makes another word (धराने, इलामे: "of the Dharan kind"); the sentence marks । and ॥
+ * end it. Not the province.
+ */
+export function nepaliNameRe(name: string): RegExp {
+  return new RegExp(`(?<![\\u0900-\\u097F])${escapeRe(name)}(?:${NE_ENDINGS})?(?![\\u0900-\\u0963\\u0966-\\u097F])(?!\\s+प्रदेश)`);
+}
+
 /** Every way a town can be named, with the pattern that finds it as a whole word. */
 const PATTERNS: Array<{ slug: string; re: RegExp }> = [
   ...NEPAL_CITIES.filter((c) => !SKIP.has(c.slug)).map((c) => ({ slug: c.slug, name: c.name })),
   ...Object.entries(ALIASES).map(([name, slug]) => ({ slug, name })),
-].map(({ slug, name }) => ({
-  slug,
-  // Case matters ("Dang", not "dang"); not inside a longer word ("Gorkhas"); not "Kathmandu-bound" or
-  // "Ilam-born"; not the province, a university, a team or a person named after the town.
-  re: new RegExp(`(?<![A-Za-z])${escapeRe(name)}(?![A-Za-z])(?![-\\s](?:bound|born)\\b)(?!\\s+(?:${NOT_THE_TOWN})\\b)`, ''),
-})).concat(
-  Object.entries(NEPALI).flatMap(([slug, names]) => names.map((name) => ({
-    slug,
-    // Nepali attaches case endings (पोखरामा, पोखराको); any other letter after the name makes another word
-    // (धराने, इलामे: "of the Dharan kind").
-    re: new RegExp(`(?<![\\u0900-\\u097F])${escapeRe(name)}(?:${NE_ENDINGS})?(?![\\u0900-\\u097F])(?!\\s+प्रदेश)`),
-  }))),
+].map(({ slug, name }) => ({ slug, re: englishNameRe(name) })).concat(
+  Object.entries(NEPALI).flatMap(([slug, names]) => names.map((name) => ({ slug, re: nepaliNameRe(name) }))),
 );
 
 /**
