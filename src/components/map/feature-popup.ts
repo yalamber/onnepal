@@ -40,6 +40,11 @@ export function popupNode(content: PopupContent, actions: Array<{ label: string;
       const a = document.createElement('a');
       a.href = item.href;
       a.textContent = item.label;
+      if (item.lang) a.lang = item.lang;
+      if (/^https?:/.test(item.href)) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
       const note = document.createElement('span');
       note.textContent = item.text;
       li.appendChild(a);

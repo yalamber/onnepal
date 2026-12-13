@@ -29,6 +29,8 @@ Satellite imagery
 
 Live layers
   Earthquakes: USGS Earthquake Hazards Program (public domain)
+  News: headlines and links from the publishers' own news feeds (see
+    https://onnepal.com/news); each is placed by OnNepal at the town it names
   Fire hotspots: NASA FIRMS (LANCE FIRMS, NASA ESDIS), NOAA-20 VIIRS
   Air quality and weather: Open-Meteo, CC BY 4.0, https://open-meteo.com
   Large earthquakes since 1900: USGS; events before 1973 from the ISC-GEM

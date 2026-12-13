@@ -1,7 +1,7 @@
 /**
  * Marker icons for our own map layers: a summit, a hospital, a clinic, a
  * fire, and the everyday essentials (fuel, bank, cash machine, pharmacy,
- * police, bus park, airport), places to see, and what's on (a calendar leaf). Drawn here as small SVGs and handed to the map at run time, so
+ * police, bus park, airport), places to see, what's on (a calendar leaf) and the news (a newspaper). Drawn here as small SVGs and handed to the map at run time, so
  * they need no sprite sheet. Each is a 24×24 drawing shown at `size`
  * pixels; ids start with "onn-" to keep clear of the basemap's sprite.
  *
@@ -98,6 +98,14 @@ export const MAP_ICONS = {
   // What's on: a calendar leaf. Crimson for a festival's own place, teal for an event's town.
   'onn-festival': { size: 24, body: calendarLeaf('#b3253a') },
   'onn-event': { size: 22, body: calendarLeaf('#0c5e6e') },
+  // News: a folded newspaper, for a town that recent headlines name.
+  'onn-news': {
+    size: 22,
+    body: badge('#334155') + '<rect x="6" y="6.4" width="12" height="11.2" rx="1" fill="#fff"/>' +
+      '<path d="M7.8 8.6h8.4" stroke="#334155" stroke-width="1.6"/>' +
+      '<path d="M7.8 11.2h3.6M7.8 13.2h3.6M7.8 15.2h8.4" stroke="#334155" stroke-width="1"/>' +
+      '<rect x="12.6" y="10.6" width="3.6" height="3.2" fill="#334155"/>',
+  },
 } as const satisfies Record<string, MapIcon>;
 
 export type MapIconId = keyof typeof MAP_ICONS;

@@ -19,6 +19,7 @@ import { WEATHER_PLACES } from '@/lib/open-data-extra';
 
 import { dayAndMonth, formatFlow } from '@/lib/rivers';
 import { whatsOnToGeoJSON } from '@/lib/whats-on';
+import { newsPopup, newsToGeoJSON } from './news-layer';
 import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights/rules';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { districtSlug } from '@/lib/districts/rules';
@@ -29,7 +30,7 @@ export interface PopupContent {
   subtitle?: string;
   rows: [string, string][];
   /** Things at this place, one per line: a link with a note beside it. */
-  list?: Array<{ label: string; text: string; href: string }>;
+  list?: Array<{ label: string; text: string; href: string; lang?: 'ne' }>;
   link?: { href: string; label: string };
   /** Further links, shown as given (no arrow); `download` saves the target as a file. */
   links?: Array<{ href: string; label: string; download?: boolean }>;
@@ -733,6 +734,38 @@ export const OVERLAYS: OverlayDef[] = [
       if (num(p.maxC) != null && num(p.minC) != null) rows.push(['Today', `${p.maxC}° / ${p.minC}°`]);
       return { title: str(p.name) ?? 'Weather', rows, link: { href: '/data/weather', label: '7-day forecast' } };
     },
+  },
+  // Town centres, like the air and weather dots, so drawn after them (and clicked before them).
+  {
+    key: 'news', label: 'News', group: 'Live data', color: '#334155', icon: 'onn-news', dataPage: '/news',
+    legend: 'Towns that headlines of the last two days name. A story names the town; it may not have happened there. Headlines naming only a district have no pin',
+    live: {
+      slug: 'news',
+      url: '/api/map/news',
+      credit: 'Headlines: the publishers, via <a href="https://onnepal.com/news" target="_blank" rel="noopener">OnNepal news</a>',
+      toGeoJSON: (e, now) => newsToGeoJSON(e, now),
+    },
+    layers: [
+      {
+        id: 'ov-news-icon', type: 'symbol', source: 'live-news',
+        layout: {
+          'icon-image': 'onn-news',
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 5, 0.85, 12, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true,
+          // Sort keys draw lower values first: the newest story goes on top.
+          'symbol-sort-key': ['get', 'newest'],
+          // Beside the town centre, not on it: "What's on" pins the same towns' centres.
+          'icon-offset': [-14, -10],
+        },
+      },
+      {
+        id: 'ov-news-label', type: 'symbol', source: 'live-news', minzoom: 6.5,
+        layout: { 'text-field': ['get', 'label'], 'text-font': FONT_MEDIUM, 'text-size': 11, 'text-offset': [-1.25, -2.1], 'text-anchor': 'bottom', 'text-max-width': 10, 'text-optional': true },
+        paint: { 'text-color': '#1e293b', ...HALO },
+      },
+    ],
+    clickLayers: ['ov-news-icon'],
+    popup: (p) => newsPopup(p),
   },
   // Last, so its pins are drawn above (and are clicked before) the air and weather dots, which sit
   // on the same town centres.

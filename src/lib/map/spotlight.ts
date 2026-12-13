@@ -85,12 +85,14 @@ const PATTERNS: Array<{ slug: string; re: RegExp }> = [
 /**
  * The town a headline names, if any: the first one mentioned, and the
  * capital only when no other town is (it is in half the headlines as the
- * place they were written).
+ * place they were written). With `allowed`, only those places count: a
+ * headline that names a district first and a town after it goes to the town.
  */
-export function placeInHeadline(title: string): { slug: string; name: string } | null {
+export function placeInHeadline(title: string, allowed?: ReadonlySet<string>): { slug: string; name: string } | null {
   let best: { slug: string; at: number } | null = null;
   let capital = false;
   for (const { slug, re } of PATTERNS) {
+    if (allowed && !allowed.has(slug)) continue;
     const m = re.exec(title);
     if (!m) continue;
     if (slug === 'kathmandu') { capital = true; continue; }

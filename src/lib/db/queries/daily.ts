@@ -1,4 +1,4 @@
-import { sql, eq, desc, inArray, notInArray, and } from 'drizzle-orm';
+import { sql, eq, desc, gte, inArray, notInArray, and } from 'drizzle-orm';
 import { newsItems, dataSnapshots } from '../schema';
 import type { Database } from '../index';
 import { NEWS_SOURCES, type NewsSource } from '@/lib/news-sources';
@@ -101,6 +101,17 @@ export async function refreshNews(db: Database): Promise<Record<string, number |
   await db.delete(newsItems).where(notInArray(newsItems.source, activeIds));
 
   return report;
+}
+
+/** Headlines published since `sinceMs`, newest first: only what a headline needs to be placed and linked. */
+export async function getNewsSince(db: Database, sinceMs: number, limit = 1500) {
+  const rows = await db
+    .select({ link: newsItems.link, sourceName: newsItems.sourceName, lang: newsItems.lang, title: newsItems.title, publishedAt: newsItems.publishedAt })
+    .from(newsItems)
+    .where(gte(newsItems.publishedAt, new Date(sinceMs)))
+    .orderBy(desc(newsItems.publishedAt))
+    .limit(limit);
+  return rows.map((r) => ({ ...r, publishedAt: toMs(r.publishedAt) }));
 }
 
 export async function getNews(
