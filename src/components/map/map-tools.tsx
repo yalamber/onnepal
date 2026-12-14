@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import Link from 'next/link';
-import { Bookmark, Crosshair, LocateFixed, MapPin, PenLine, Ruler, Upload } from 'lucide-react';
+import { Bookmark, Crosshair, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
 import { AreaStatsPanel } from './area-stats-panel';
+import { MyDataPanel, isTableFile, useMyData, type MapClickHook } from './my-data';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
 import { parseTrackFile, toGPX, toGeoJSON, toKML, upsertTrack, type Track } from '@/lib/map/tracks';
@@ -81,6 +82,8 @@ export function MapTools(props: {
   onShowOverlay?: (key: OverlayKey) => void;
   /** Called before the search opens its card, so a card the map already has open is closed first. */
   onSearchCard?: () => void;
+  /** The map asks this first on a click: "Your data" answers clicks on its own points and districts. */
+  clickHook: MapClickHook;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const locatedRef = useRef(0);
@@ -96,6 +99,9 @@ export function MapTools(props: {
   const [editingId, setEditingId] = useState<string | null>(null);
   /** The "My saved routes" list is open in the dock. */
   const [savedOpen, setSavedOpen] = useState(false);
+  /** The "Your data" panel is open in the dock (its data stays on the map when it is closed). */
+  const [dataOpen, setDataOpen] = useState(false);
+  const myData = useMyData(map, ml, props.clickHook);
   /** Ids (track or saved route) with a request in flight: their buttons are disabled. */
   const [busy, setBusy] = useState<string[]>([]);
   // Ask for the member's saved routes only once the route tools are in use.
@@ -361,9 +367,19 @@ export function MapTools(props: {
   };
 
   const importFiles = async (files: FileList | File[]) => {
+    const all = Array.from(files);
+    const isTable = await Promise.all(all.map(async (f) => isTableFile(f.name, /\.txt$/i.test(f.name) ? await f.slice(0, 2000).text() : '')));
+    const tables = all.filter((_, i) => isTable[i]);
+    if (tables.length) {
+      const problem = await myData.openFile(tables[0]);
+      setTool(null);
+      setDataOpen(true);
+      if (problem) notify(problem);
+      if (tables.length === all.length) return;
+    }
     const added: Track[] = [];
     let unreadable = 0;
-    for (const file of Array.from(files)) {
+    for (const file of all.filter((_, i) => !isTable[i])) {
       if (file.size > MAX_FILE_BYTES) { unreadable++; continue; }
       const found = parseTrackFile(file.name, await file.text());
       if (found.length === 0) unreadable++;
@@ -371,10 +387,12 @@ export function MapTools(props: {
     }
     if (added.length) {
       setTracks((cur) => [...cur, ...added]);
+      // The routes list is in the dock: make room for it.
+      if (!tables.length) setDataOpen(false);
       setSelectedId(added[0].id);
       fit(added.flatMap((t) => t.points));
     }
-    const total = Array.from(files).length;
+    const total = all.length - tables.length;
     if (added.length === 0) notify(total > 1 ? 'No tracks found in those files. GPX, KML and GeoJSON lines are supported.' : 'No track found in that file. GPX, KML and GeoJSON lines are supported.');
     else if (unreadable) notify(`Added ${added.length} track${added.length === 1 ? '' : 's'}; ${unreadable} file${unreadable === 1 ? '' : 's'} had nothing usable.`);
     else notify(`Added ${added.length} track${added.length === 1 ? '' : 's'}.`);
@@ -556,7 +574,7 @@ export function MapTools(props: {
   );
 
   const draftLength = useMemo(() => lineLengthMeters(closed ? [...draft, draft[0]] : draft), [draft, closed]);
-  const showDock = tool !== null || tracks.length > 0 || savedOpen;
+  const showDock = tool !== null || tracks.length > 0 || savedOpen || dataOpen;
 
   return (
     <>
@@ -565,6 +583,7 @@ export function MapTools(props: {
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
         {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
+        {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
         {toolButton('saved', <Bookmark aria-hidden="true" />, toggleSaved, savedOpen)}
         {toolButton('locate', <LocateFixed aria-hidden="true" />, locate)}
         <input
@@ -632,7 +651,9 @@ export function MapTools(props: {
             </div>
           )}
 
-          {tool === null && tracks.length > 0 && (
+          {tool === null && dataOpen && <MyDataPanel api={myData} onClose={() => setDataOpen(false)} />}
+
+          {tool === null && !dataOpen && tracks.length > 0 && (
             <>
               <div className="nmap-dock-head">
                 <strong>Routes</strong>
@@ -672,7 +693,7 @@ export function MapTools(props: {
             </>
           )}
 
-          {tool === null && savedOpen && (
+          {tool === null && !dataOpen && savedOpen && (
             <div className={tracks.length > 0 ? 'nmap-saved-block' : undefined}>
               <div className="nmap-dock-head">
                 <strong>My saved routes</strong>

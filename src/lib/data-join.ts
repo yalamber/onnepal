@@ -176,7 +176,8 @@ export function guessColumns(rows: string[][]): { name: number; values: number[]
   return { name, values };
 }
 
-export interface JoinedRow { slug: string; name: string; given: string; value: number; how: MatchHow }
+/** `line` counts from 1, the header included. */
+export interface JoinedRow { slug: string; name: string; given: string; value: number; how: MatchHow; line: number }
 export interface JoinResult {
   rows: JoinedRow[];
   /** Rows whose name matched no district, with why. */
@@ -203,7 +204,7 @@ export function joinTable(rows: string[][], nameCol: number, valueCol: number): 
     if (value === null) { out.noValue.push({ given, line }); return; }
     if (seen.has(m.slug)) { out.repeated.push(m.name); return; }
     seen.add(m.slug);
-    out.rows.push({ slug: m.slug, name: m.name, given, value, how: m.how });
+    out.rows.push({ slug: m.slug, name: m.name, given, value, how: m.how, line });
   });
   return out;
 }
