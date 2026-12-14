@@ -76,3 +76,18 @@ describe('"of which named as hospitals" is a part of the health facilities', () 
     }
   });
 });
+
+describe('the compare JSON (read by the map\'s Compare tool)', () => {
+  test('answers for two districts by any spelling, and refuses one district twice or an unknown one', async () => {
+    const { GET } = await import('@/app/api/districts/compare/route');
+    const ok = await GET(new Request('https://onnepal.com/api/districts/compare?a=Kaski&b=Chitwan'));
+    expect(ok.status).toBe(200);
+    const j = await ok.json() as { a: { slug: string }; b: { slug: string }; rows: Array<{ label: string }>; note: string };
+    expect([j.a.slug, j.b.slug]).toEqual(['kaski', 'chitawan']);
+    expect(j.rows.some((r) => r.label === 'People (projection)')).toBe(true);
+    expect(j.note).toContain('not census counts');
+    for (const q of ['a=kaski&b=kaski', 'a=kaski&b=atlantis', 'a=kaski']) {
+      expect((await GET(new Request(`https://onnepal.com/api/districts/compare?${q}`))).status).toBe(400);
+    }
+  });
+});

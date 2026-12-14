@@ -330,3 +330,11 @@
 .nmap-rings-table td[data-none] { color: var(--ink-400); font-size: 12px; }
 .nmap-rings-nearest { color: var(--ink-700); font-size: 12px; }
 .nmap-rings-note { margin-top: 6px; font-size: 12px; }
+
+/* Compare districts: two columns of figures under their districts' colours. */
+.nmap-cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.nmap-cmp-table th, .nmap-cmp-table td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--ink-100); text-align: left; vertical-align: top; }
+.nmap-cmp-table thead th { font-weight: 600; color: var(--ink-900); width: 36%; }
+.nmap-cmp-table tbody th { font-weight: 400; color: var(--ink-500); font-size: 12.5px; }
+.nmap-cmp-table td { color: var(--ink-900); }
+.nmap-cmp-group th { padding-top: 10px; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-500); }
