@@ -41,6 +41,7 @@ export const DATA_SOURCES: SourceRow[] = [
   dataset('neighbours', 'Nepal and its neighbours', 'Weekly', 'The latest year the World Bank has for each country, so a column can mix years; the latest are often estimates. The choice of countries is OnNepal\'s.'),
   dataset('society', 'Health, schools, land', 'Weekly', 'Annual figures, several of them estimates modelled by UN agencies.'),
   dataset('tourism', 'Tourist arrivals', 'When a new edition or monthly release is published', 'Arrivals, not people; Indian visitors who come by land are mostly not counted. The latest months are preliminary.'),
+  dataset('schools', 'Schools and students', 'When a new Flash report is published', 'What schools report at the start of the school year; one year is missing and districts are from 2021/22.'),
   dataset('population', 'Population by district', 'When a new year is published', 'A projection, not census counts: for the country as a whole it runs about 6% above the 2021 census.'),
   dataset('hospitals', 'Hospitals', 'When the map data is rebuilt', 'Hospitals as mapped and named by volunteers: not a register.'),
 ];

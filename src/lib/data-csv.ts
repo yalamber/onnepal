@@ -39,6 +39,7 @@ export const DATASET_TABLES: Record<string, Array<{ key: string; title: string }
   society: [{ key: 'series', title: 'Indicators by year' }],
   neighbours: [{ key: 'figures', title: 'Latest figure by country' }],
   tourism: [{ key: 'yearly', title: 'Arrivals by year' }, { key: 'monthly', title: 'Arrivals by month' }, { key: 'nationality', title: 'Arrivals by nationality' }, { key: 'earnings', title: 'Earnings by fiscal year' }],
+  schools: [{ key: 'provinces', title: 'By province and year' }, { key: 'districts', title: 'Schools by district' }],
   population: [{ key: 'districts', title: 'Districts' }, { key: 'provinces', title: 'Provinces' }],
   hospitals: [{ key: 'hospitals', title: 'Hospitals' }],
 };
@@ -165,6 +166,8 @@ const population = (first: 'district' | 'province'): Builder => (d) => ({
 
 const tourismNotes = (d: Obj) => notes([['Note', d.note], ['Preliminary', d.preliminary], ['As printed', d.sourceErrors], ['Changes', d.changes]]);
 
+const schoolNotes = (d: Obj) => notes([['Note', d.note], ['Gaps', d.gaps], ['As printed', d.asPrinted], ['Changes', d.changes]]);
+
 const BUILDERS: Record<string, Record<string, Builder>> = {
   tourism: {
     yearly: (d) => ({
@@ -186,6 +189,24 @@ const BUILDERS: Record<string, Record<string, Builder>> = {
       columns: ['fiscal_year_bs', 'fiscal_year_ad', 'earnings_npr_million', 'npr_per_usd', 'earnings_usd_million', 'part_year'],
       rows: list(d.earnings).map((r) => [str(r.fiscalYear), str(r.fiscalYearAd), num(r.nprMillion), num(r.nprPerUsd), num(r.usdMillion), str(r.partial)]),
       notes: tourismNotes(d),
+    }),
+  },
+  schools: {
+    provinces: (d) => ({
+      columns: ['school_year_bs', 'school_year_ad', 'province', 'schools', 'community_schools', 'institutional_schools',
+        'eced_children', 'eced_girls', 'grade_1_8_students', 'grade_1_8_girls', 'grade_9_12_students', 'grade_9_12_girls'],
+      rows: list(d.years).flatMap((y) => Object.entries(obj(y.places)).map(([place, v]) => {
+        const p = obj(v); const sc = obj(p.schools); const st = obj(p.students);
+        const s = (k: string) => obj(st[k]);
+        return [num(y.bs), str(y.ad), place, num(sc.total), num(sc.community), num(sc.institutional),
+          num(s('eced').total), num(s('eced').girls), num(s('basic').total), num(s('basic').girls), num(s('secondary').total), num(s('secondary').girls)];
+      })),
+      notes: schoolNotes(d),
+    }),
+    districts: (d) => ({
+      columns: ['school_year_bs', 'school_year_ad', 'district', 'province', 'schools', 'community_schools', 'institutional_schools', 'schools_to_grade_8_at_most', 'schools_with_grade_9_or_above'],
+      rows: list(d.districts).map((r) => [num(r.year), str(r.yearAd), str(r.district), str(r.province), num(r.schools), num(r.community), num(r.institutional), num(r.basicOnly), num(r.secondary)]),
+      notes: schoolNotes(d),
     }),
   },
   forex: {

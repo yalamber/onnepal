@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { ALSO_WRITTEN, DISTRICTS, DISTRICTS_BUILT, canonicalDistrictSlug, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 import { constituenciesIn, horCandidateHref, localLevelsIn } from '@/lib/elections';
+import { districtSchools } from '@/lib/schools';
 import { EMERGENCY, HOSPITALS_NOTE, hospitalLabel, hospitalMapHref, hospitalsIn } from '@/lib/hospitals';
 import { DistrictMap } from '@/components/district/district-map';
 import '@/components/map/map.css';
@@ -40,6 +41,7 @@ export default async function DistrictPage({ params }: Props) {
   const hospitals = hospitalsIn(d.name);
   const seats = constituenciesIn(d.name);
   const palikas = localLevelsIn(d.name);
+  const schools = districtSchools(d.name);
   const neighbours = DISTRICTS.filter((o) => o.province === d.province && o.slug !== d.slug);
   const builtOn = new Date(`${DISTRICTS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const m = d.mapped;
@@ -118,6 +120,22 @@ export default async function DistrictPage({ params }: Props) {
                   Source: Election Commission of Nepal.
                 </p>
               )}
+            </section>
+          )}
+
+          {schools && (
+            <section className="city-section" aria-labelledby="district-schools-h">
+              <h2 id="district-schools-h">Schools</h2>
+              <dl className="city-facts">
+                <div><dt>Schools</dt><dd>{schools.schools.toLocaleString('en-US')}</dd></div>
+                <div><dt>Community</dt><dd>{schools.community.toLocaleString('en-US')}</dd></div>
+                <div><dt>Private</dt><dd>{schools.institutional.toLocaleString('en-US')}</dd></div>
+                <div><dt>Teaching grade 9 or above</dt><dd>{schools.secondary.toLocaleString('en-US')}</dd></div>
+              </dl>
+              <p className="city-note">
+                School year {schools.year} ({schools.yearAd}), the latest the education ministry&rsquo;s Flash report gives by district. Source: Center for Education and Human Resource Development, Flash I report.{' '}
+                <Link href="/data/schools">Schools in every district and province</Link>
+              </p>
             </section>
           )}
 
