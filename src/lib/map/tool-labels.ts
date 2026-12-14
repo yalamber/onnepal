@@ -8,6 +8,7 @@ export const TOOL_BUTTONS = {
   route: { label: 'Draw', description: 'Draw a route and see its elevation profile' },
   inspect: { label: 'What’s here', description: 'What’s here? Coordinates, elevation and municipality of a point' },
   rings: { label: 'Rings', description: 'Rings: count hospitals and everyday places within set distances of a spot' },
+  compare: { label: 'Compare', description: 'Compare two districts: click them on the map to set their figures side by side' },
   import: { label: 'Import', description: 'Import a GPX, KML or GeoJSON file' },
   data: { label: 'Your data', description: 'Your data: put a table of points or figures by district on the map' },
   image: { label: 'Save image', description: 'Save image: download the map as a PNG with its scale and credits' },

@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import Link from 'next/link';
-import { Bookmark, CircleDot, Crosshair, ImageDown, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
+import { Bookmark, CircleDot, Columns2, Crosshair, ImageDown, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
 import { AreaStatsPanel } from './area-stats-panel';
 import { SaveImagePanel, type ImageKey } from './save-image';
 import { RingsPanel, addRingLayers, drawRings } from './rings-panel';
+import { ComparePanel, addCompareLayers, districtAt, drawCompare } from './compare-panel';
 import { DEFAULT_RINGS } from '@/lib/map/rings';
 import { columnName } from '@/lib/map/my-data';
 import { MyDataPanel, isTableFile, useMyData, type MapClickHook } from './my-data';
@@ -28,7 +29,7 @@ import { SearchBox } from './search-box';
 import { useSavedRoutes } from './use-saved-routes';
 import { trekLinks } from '@/lib/treks/ids';
 
-type Tool = null | 'measure' | 'route' | 'inspect' | 'rings';
+type Tool = null | 'measure' | 'route' | 'inspect' | 'rings' | 'compare';
 type MapLibre = typeof import('maplibre-gl');
 
 const ACCENT = '#0e7490';
@@ -109,6 +110,8 @@ export function MapTools(props: {
   /** The centre of the rings and their distances; the rings stay on the map until cleared. */
   const [ringCentre, setRingCentre] = useState<LngLat | null>(null);
   const [ringRadii, setRingRadii] = useState<number[]>(DEFAULT_RINGS);
+  /** The two districts compared (as the boundary files spell them) and which a click fills next: the older one. */
+  const [cmp, setCmp] = useState<{ a: string | null; b: string | null; next: 'a' | 'b' }>({ a: null, b: null, next: 'a' });
   /** The "Save image" panel is open in the dock. */
   const [imageOpen, setImageOpen] = useState(false);
   const imageKey: ImageKey | null = myData.classes && myData.valueCol !== null
@@ -139,6 +142,7 @@ export function MapTools(props: {
   // ---- map sources and layers (once) ---------------------------------------
   useEffect(() => {
     addRingLayers(map);
+    addCompareLayers(map);
     if (map.getSource('tool-tracks')) return; // already set up on this map
     map.addSource('tool-tracks', { type: 'geojson', data: fc([]) });
     map.addSource('tool-draft', { type: 'geojson', data: fc([]) });
@@ -183,6 +187,7 @@ export function MapTools(props: {
   }, [map, draft, closed]);
 
   useEffect(() => { drawRings(map, ringCentre, ringRadii); }, [map, ringCentre, ringRadii]);
+  useEffect(() => { drawCompare(map, cmp.a, cmp.b); }, [map, cmp.a, cmp.b]);
 
   useEffect(() => {
     onTracksChange(tracks.filter((t) => !hidden.includes(t.id)).map((t) => t.points));
@@ -249,6 +254,15 @@ export function MapTools(props: {
         // The index holds places in Nepal only: a centre outside would count nothing across the border.
         if (!pointInNepal(e.lngLat.lng, e.lngLat.lat)) return notify('Rings are counted around spots inside Nepal.');
         return setRingCentre([e.lngLat.lng, e.lngLat.lat]);
+      }
+      if (toolRef.current === 'compare') {
+        void districtAt(e.lngLat.lng, e.lngLat.lat).then((name) => {
+          if (toolRef.current !== 'compare') return;
+          if (!name) return notify('Click a district inside Nepal.');
+          // From the latest state: two quick clicks each fill their own slot.
+          setCmp((c) => (name === c.a || name === c.b ? c : { ...c, [c.next]: name, next: c.next === 'a' ? 'b' : 'a' }));
+        }, () => notify('Could not load the district outlines just now. Try again.'));
+        return;
       }
       if (!drawing) return;
       const d = draftRef.current;
@@ -612,6 +626,7 @@ export function MapTools(props: {
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
         {toolButton('rings', <CircleDot aria-hidden="true" />, () => { setDataOpen(false); setImageOpen(false); pickTool('rings'); }, tool === 'rings' || ringCentre !== null)}
+        {toolButton('compare', <Columns2 aria-hidden="true" />, () => { setDataOpen(false); setImageOpen(false); pickTool('compare'); }, tool === 'compare' || cmp.a !== null)}
         {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
         {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setImageOpen(false); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
         {toolButton('image', <ImageDown aria-hidden="true" />, () => { setTool(null); setDataOpen(false); setImageOpen(!imageOpen); }, imageOpen)}
@@ -684,6 +699,16 @@ export function MapTools(props: {
 
           {tool === 'rings' && (
             <RingsPanel centre={ringCentre} radii={ringRadii} onRadii={setRingRadii} onClear={() => setRingCentre(null)} onDone={() => setTool(null)} />
+          )}
+
+          {tool === 'compare' && (
+            <ComparePanel
+              a={cmp.a}
+              b={cmp.b}
+              onSwap={() => setCmp((c) => ({ a: c.b, b: c.a, next: c.next === 'a' ? 'b' : 'a' }))}
+              onClear={() => setCmp({ a: null, b: null, next: 'a' })}
+              onDone={() => setTool(null)}
+            />
           )}
 
           {tool === null && dataOpen && <MyDataPanel api={myData} onClose={() => setDataOpen(false)} />}

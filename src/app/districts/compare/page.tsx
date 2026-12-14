@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { DISTRICTS, canonicalDistrictSlug, districtBySlug, districtTowns, districtTreks, districtsByProvince } from '@/lib/districts';
-import { districtPopulation } from '@/lib/population';
-import { hospitalsIn } from '@/lib/hospitals';
+import { DISTRICTS, canonicalDistrictSlug, districtsByProvince } from '@/lib/districts';
+import { compareSide } from '@/lib/districts/compare-side';
 import { firstParam } from '@/lib/calendar/bs';
 import { COMPARE_NOTE, comparePair, compareRows, type CompareSide } from '@/lib/districts/compare';
 import '@/components/calendar/calendar.css';
@@ -18,16 +17,7 @@ export const dynamic = 'force-dynamic';
 
 const SLUGS = DISTRICTS.map((d) => d.slug);
 
-function side(slug: string): CompareSide {
-  const facts = districtBySlug(slug)!;
-  return {
-    facts,
-    people: districtPopulation(facts.name),
-    hospitals: hospitalsIn(facts.name).length,
-    treks: districtTreks(facts.name).length,
-    towns: districtTowns(facts.name).length,
-  };
-}
+const side = (slug: string): CompareSide => compareSide(slug)!;
 
 function Picker({ name, value, label }: { name: string; value: string; label: string }) {
   return (
