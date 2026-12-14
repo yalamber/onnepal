@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test, vi } from 'vitest';
 import { HOR, LOCAL } from '@/lib/elections';
 import { OFFICES_NOTE, officeHref, officeSlug, officeTitle, officeTitleNe, parseOfficeSlug, toNepaliDigits, type OfficeRef } from '@/lib/offices/rules';
-import { TIERS, allOffices, currentTerm, levelOffices, officeBySlug, wardChairById, wardChairHref } from '@/lib/offices';
+import { NAMED_OFFICES } from '@/lib/offices/rules';
+import { TIERS, allOffices, currentTerm, earliestDay, levelOffices, officeBySlug, wardChairById, wardChairHref } from '@/lib/offices';
+import { cleanChange, leftPhrase, officialSource, timeline, type Change } from '@/lib/offices/changes';
 import { newsSubject, subjectFor } from '@/lib/elections/subjects';
 
 // The ward chairs are read through the worker's assets binding; here, from the file itself. `unreadable` plays the
@@ -56,7 +58,7 @@ describe('offices from the results', () => {
   const offices = allOffices();
 
   test('one office per seat elected, each with its own address that finds it again', () => {
-    expect(offices).toHaveLength(165 + 1506 + 6743);
+    expect(offices).toHaveLength(NAMED_OFFICES.length + 165 + 1506 + 6743);
     expect(new Set(offices.map((o) => o.slug)).size).toBe(offices.length);
     for (const o of offices) expect(officeBySlug(o.slug)?.href).toBe(o.href);
   });
@@ -126,5 +128,103 @@ describe('ward chairs', () => {
   test('addresses with a leading zero are not offices', () => {
     expect(parseOfficeSlug('kathmandu-kathmandu-ward-03')).toBeNull();
     expect(parseOfficeSlug('house-jhapa-05')).toBeNull();
+  });
+});
+
+describe('changes to who holds an office', () => {
+  const base = { earliest: '2022-05-13', today: '2026-12-15' };
+  const ok = { kind: 'left', reason: 'resigned', personEn: 'Balendra Shah', date: '2026-01-18', sourceUrl: 'https://kathmandu.gov.np/notice/1', agreed: true };
+
+  test('a suggestion is cleaned, or says what is wrong', () => {
+    const c = cleanChange(ok, base);
+    expect(c.ok && c.value).toMatchObject({ kind: 'left', reason: 'resigned', date: '2026-01-18', sourceSite: 'kathmandu.gov.np' });
+    expect(cleanChange({ ...ok, kind: 'gone' }, base).ok).toBe(false);
+    expect(cleanChange({ ...ok, reason: 'appointed' }, base).ok).toBe(false); // a "took" reason for a departure
+    expect(cleanChange({ ...ok, kind: 'took', reason: 'by-election', personEn: '' }, base).ok).toBe(false); // who took it?
+    expect(cleanChange({ ...ok, date: '2026-02-30' }, base).ok).toBe(false);
+    expect(cleanChange({ ...ok, date: '2021-01-01' }, base).ok).toBe(false); // before the election
+    expect(cleanChange({ ...ok, date: '2026-12-16' }, base).ok).toBe(false); // tomorrow
+    expect(cleanChange({ ...ok, sourceUrl: 'http://localhost/x' }, base).ok).toBe(false);
+    expect(cleanChange({ ...ok, note: '<b>hi</b>' }, base)).toMatchObject({ ok: true, value: { note: 'hi' } });
+  });
+
+  test('official sources are the government’s', () => {
+    expect(officialSource('kathmandu.gov.np')).toBe(true);
+    expect(officialSource('hr.parliament.gov.np')).toBe(true);
+    expect(officialSource('election.gov.np')).toBe(true);
+    expect(officialSource('kathmandupost.com')).toBe(false);
+    expect(officialSource('gov.np.example.com')).toBe(false);
+  });
+
+  const elected = { name: 'Balendra Shah', nameNe: 'वालेन्द्र साह', party: 'Independent', how: 'Elected', from: '2022-05-13', href: '/candidates/x-l1', sources: [] };
+  const change = (c: Partial<Change>): Change => ({ id: String(Math.random()), kind: 'left', reason: 'resigned', personEn: '', personNe: '', party: '', date: '2026-01-18', sourceUrl: 'https://a.gov.np/', sourceSite: 'a.gov.np', note: '', createdAt: 1, ...c });
+
+  test('with no changes the elected holder holds it, unchanged', () => {
+    const t = timeline(elected, []);
+    expect(t.current?.name).toBe('Balendra Shah');
+    expect(t.changed).toBe(false);
+  });
+
+  test('a departure leaves the office empty until someone takes it', () => {
+    const t = timeline(elected, [change({})]);
+    expect(t.current).toBeNull();
+    expect(t.terms[0]).toMatchObject({ to: '2026-01-18', ended: 'Resigned' });
+    const t2 = timeline(elected, [change({ kind: 'took', reason: 'acting', personEn: 'Sunita Dangol', date: '2026-01-19' }), change({})]);
+    expect(t2.current).toMatchObject({ name: 'Sunita Dangol', how: 'Took charge as acting holder', from: '2026-01-19' });
+    expect(t2.terms).toHaveLength(2);
+    expect(t2.changed).toBe(true);
+  });
+
+  test('on one day a departure comes before an arrival, whatever order they were sent in', () => {
+    for (const [leftAt, tookAt] of [[1, 2], [2, 1]]) {
+      const t = timeline(elected, [
+        change({ kind: 'took', reason: 'appointed', personEn: 'B', date: '2026-01-18', createdAt: tookAt }),
+        change({ kind: 'left', reason: 'resigned', personEn: 'Balendra Shah', date: '2026-01-18', createdAt: leftAt }),
+      ]);
+      expect(t.terms.map((x) => [x.name, x.ended])).toEqual([['Balendra Shah', 'Resigned'], ['B', null]]);
+      expect(t.current?.name).toBe('B');
+    }
+  });
+
+  test('a departure names who left: it does not end someone else’s term', () => {
+    // An acting holder took over, and the elected holder's formal resignation came later.
+    const t = timeline(elected, [
+      change({ kind: 'took', reason: 'acting', personEn: 'B', date: '2026-04-20' }),
+      change({ kind: 'left', reason: 'resigned', personEn: 'balendra  shah', date: '2026-05-01' }),
+    ]);
+    expect(t.current?.name).toBe('B');
+    expect(t.terms[0]).toMatchObject({ to: '2026-04-20', ended: 'Resigned', endedKey: 'resigned' });
+    // Someone who never held it: set aside for an admin.
+    const u = timeline(elected, [change({ personEn: 'Someone Else' })]);
+    expect(u.current?.name).toBe('Balendra Shah');
+    expect(u.unplaced).toHaveLength(1);
+  });
+
+  test('the same change recorded twice counts once', () => {
+    const took = { kind: 'took' as const, reason: 'appointed', personEn: 'B', date: '2026-01-18' };
+    const t = timeline(elected, [change({}), change({ ...took, createdAt: 2 }), change({ ...took, createdAt: 3 })]);
+    expect(t.terms.map((x) => x.name)).toEqual(['Balendra Shah', 'B']);
+    expect(t.unplaced).toHaveLength(1);
+  });
+
+  test('how a departure reads after a name', () => {
+    expect(leftPhrase('suspended')).toBe('was suspended');
+    expect(leftPhrase('term-ended')).toBe('came to the end of their term');
+    expect(leftPhrase(null)).toBe('left office');
+  });
+
+  test('a departure from an empty office is set aside, not applied', () => {
+    const t = timeline(null, [change({})]);
+    expect(t.current).toBeNull();
+    expect(t.unplaced).toHaveLength(1);
+    expect(t.changed).toBe(false);
+  });
+
+  test('named offices have addresses and no election', async () => {
+    expect(parseOfficeSlug('prime-minister')).toEqual({ kind: 'named', key: 'prime-minister' });
+    const o = officeBySlug('chief-minister-gandaki')!;
+    expect(o.title).toBe('Chief Minister of Gandaki Province');
+    expect(await currentTerm(o)).toBeNull();
+    expect(earliestDay(o)).toBe('2015-09-20');
   });
 });

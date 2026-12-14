@@ -76,7 +76,8 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...Object.entries(HOR.who).map(([id, [, name]]) => ({ path: `/candidates/${name || 'candidate'}-h${id}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
     ...LOCAL.levels.flatMap((l) => l.heads.map((h) => ({ path: localHeadHref(h), changeFrequency: 'monthly' as const, priority: 0.4 }))),
     // Every office; ward chairs' own pages are reached from their office (their names are not in the worker's bundle).
-    ...allOffices().map((o) => ({ path: o.href, changeFrequency: 'monthly' as const, priority: o.ref.kind === 'ward-chair' ? 0.3 : 0.5 })),
+    // Named offices are left out: they are noindex until a holder is recorded, which the sitemap cannot know.
+    ...allOffices().filter((o) => o.ref.kind !== 'named').map((o) => ({ path: o.href, changeFrequency: 'monthly' as const, priority: o.ref.kind === 'ward-chair' ? 0.3 : 0.5 })),
     ...PROVINCE_LIST.map((p) => ({ path: `/province/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   ];
 }

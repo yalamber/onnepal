@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Bell, Feather, Check, Loader2,
+  Bell, Feather, Check, Landmark, Loader2,
 } from 'lucide-react';
 import type { NotificationType } from '@/lib/db/queries/notifications';
 
@@ -34,6 +34,9 @@ const ICON_FOR_TYPE: Record<NotificationType, React.ComponentType<{ size?: numbe
   news_approved: Feather,
   news_rejected: Feather,
   news_pending: Feather,
+  change_approved: Landmark,
+  change_rejected: Landmark,
+  change_pending: Landmark,
 };
 
 const TONE_FOR_TYPE: Record<NotificationType, string> = {
@@ -52,6 +55,9 @@ const TONE_FOR_TYPE: Record<NotificationType, string> = {
   news_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
   news_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
   news_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
+  change_approved: 'text-[var(--evergreen-700)] bg-[var(--evergreen-100)]',
+  change_rejected: 'text-[var(--crimson-700)] bg-[var(--crimson-100)]',
+  change_pending: 'text-[var(--saffron-600)] bg-[var(--saffron-100)]',
 };
 
 function relativeTime(ms: number): string {

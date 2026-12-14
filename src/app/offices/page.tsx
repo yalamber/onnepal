@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HOR, LOCAL, PROVINCES, EC_RESULTS } from '@/lib/elections';
-import { OFFICES_NOTE, TIERS, headOffice, houseOfficeFor } from '@/lib/offices';
+import { getDb } from '@/lib/db';
+import { getD1Database } from '@/lib/cloudflare';
+import { approvedChangesByOffice } from '@/lib/db/queries/office-changes';
+import { timeline, type Change } from '@/lib/offices/changes';
+import { OFFICES_NOTE, currentTerm, electedEntry, headOffice, houseOfficeFor, namedOffices, tiers, type Office } from '@/lib/offices';
 import { NameLink, TableFrame, bodyRow, fmt, headRow, td, th } from '@/components/elections/tables';
 
 export const metadata: Metadata = {
@@ -10,7 +14,26 @@ export const metadata: Metadata = {
   description: 'The members of the House elected in Nepal’s 165 constituencies, and the mayors, chairs, deputies and ward chairs of all 753 local levels, each office with a page, from the Election Commission’s results.',
 };
 
-export default function OfficesPage() {
+// Read on every request, so a recorded change shows at once.
+export const dynamic = 'force-dynamic';
+
+export default async function OfficesPage() {
+  const changes = await approvedChangesByOffice(getDb(getD1Database()));
+  const named = namedOffices().map((o) => ({ o, now: timeline(null, changes.get(o.slug) ?? []).current }));
+  /** The holder now, as recorded: the House members and the heads of local levels (none of which reads a file). */
+  const holders = new Map<string, { name: string; party: string } | null>();
+  const listed: Office[] = [...HOR.constituencies.map(houseOfficeFor), ...LOCAL.levels.flatMap((l) => {
+    const head = l.heads.find((h) => h.post === 'Mayor' || h.post === 'Chair');
+    const o = head ? headOffice(l, head.post) : null;
+    return o ? [o] : [];
+  })];
+  await Promise.all(listed.map(async (o) => {
+    const t = await currentTerm(o);
+    const term = t === 'gone' ? null : t;
+    const list: Change[] = changes.get(o.slug) ?? [];
+    holders.set(o.slug, list.length ? timeline(term ? electedEntry(term) : null, list).current : term ? { name: term.person.name, party: term.partyEn } : null);
+  }));
+  const holder = (o: Office) => holders.get(o.slug) ?? null;
   return (
     <main>
       <div className="page-hero">
@@ -29,7 +52,7 @@ export default function OfficesPage() {
               <tr className={headRow}><th scope="col" className={th}>Offices</th><th scope="col" className={`${th} text-right`}>Seats</th><th scope="col" className={`${th} text-right`}>Recorded</th><th scope="col" className={th}>Notes</th></tr>
             </thead>
             <tbody>
-              {TIERS.map((t) => (
+              {tiers(named.filter((n) => n.now).length).map((t) => (
                 <tr key={t.key} className={bodyRow}>
                   <th scope="row" className={`${td} font-normal text-left`}>{t.name}</th>
                   <td className={`${td} text-right`}>{t.seats == null ? '–' : fmt(t.seats)}</td>
@@ -42,6 +65,25 @@ export default function OfficesPage() {
           <p className="t-meta mt-3">
             Download the list: <Link prefetch={false} href="/api/offices?format=csv" className="underline underline-offset-4">CSV</Link> · <Link prefetch={false} href="/api/offices" className="underline underline-offset-4">JSON</Link>
           </p>
+        </section>
+
+        <section aria-labelledby="named">
+          <h2 id="named" className="t-display mb-1" style={{ fontSize: 24 }}>Head of state, government and the houses</h2>
+          <p className="text-sm text-[var(--ink-700)] mb-4">Offices filled by appointment or by a vote of a house. Each is recorded from a suggestion with a source, checked by OnNepal.</p>
+          <TableFrame label="President, Prime Minister, Speakers and chief ministers" wide={520}>
+            <thead>
+              <tr className={headRow}><th scope="col" className={th}>Office</th><th scope="col" className={th}>Holds it, as recorded</th><th scope="col" className={th}>Party</th></tr>
+            </thead>
+            <tbody>
+              {named.map(({ o, now }) => (
+                <tr key={o.slug} className={bodyRow}>
+                  <th scope="row" className={`${td} font-normal text-left`}><NameLink href={o.href}>{o.title}</NameLink></th>
+                  <td className={td}>{now?.name ?? <span className="text-[var(--ink-500)]">not recorded yet</span>}</td>
+                  <td className={td}>{now?.party || '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </TableFrame>
         </section>
 
         <section aria-labelledby="house">
@@ -59,11 +101,12 @@ export default function OfficesPage() {
                   <tbody>
                     {cs.map((c) => {
                       const o = houseOfficeFor(c);
+                      const h = holder(o);
                       return (
                         <tr key={c.slug} className={bodyRow}>
                           <th scope="row" className={`${td} font-normal text-left`}><NameLink href={o.href}>{c.nameEn}</NameLink></th>
-                          <td className={td}>{c.winner?.latin ?? '–'}</td>
-                          <td className={td}>{c.winner?.partyEn ?? '–'}</td>
+                          <td className={td}>{h?.name ?? '–'}</td>
+                          <td className={td}>{h?.party || '–'}</td>
                         </tr>
                       );
                     })}
@@ -90,10 +133,11 @@ export default function OfficesPage() {
                         {LOCAL.levels.filter((l) => l.district === d).sort((a, b) => a.name.localeCompare(b.name)).map((l) => {
                           const head = l.heads.find((h) => h.post === 'Mayor' || h.post === 'Chair');
                           const o = head ? headOffice(l, head.post) : null;
+                          const h = o ? holder(o) : null;
                           return (
                             <li key={l.slug}>
                               <NameLink href={o?.href ?? null}>{l.name}</NameLink>
-                              {head && <span className="text-[var(--ink-500)]"> · {head.post.toLowerCase()} {head.en}</span>}
+                              {head && <span className="text-[var(--ink-500)]"> · {head.post.toLowerCase()} {h?.name ?? 'none recorded'}</span>}
                             </li>
                           );
                         })}
@@ -113,3 +157,4 @@ export default function OfficesPage() {
     </main>
   );
 }
+

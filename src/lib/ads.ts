@@ -17,6 +17,7 @@ const NO_ADS = [
   /^\/treks\/suggest(\/|$)/,
   /^\/(events|places|voices)\/post(\/|$)/,
   /^\/city\/[^/]+\/post(\/|$)/,
+  /^\/offices\/[^/]+\/suggest(\/|$)/,
 ];
 
 export function adsAllowed(path: string, hash = ''): boolean {
