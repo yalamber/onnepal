@@ -1,3 +1,4 @@
+import { voiceCoverKey } from '@/lib/photos';
 import { sql } from 'drizzle-orm';
 import { events, places, voices } from '../schema';
 import type { Database } from '../index';
@@ -75,7 +76,7 @@ export async function searchAll(db: Database, query: string, location?: string):
   return {
     pages: sitePages(query),
     voices: voiceRows.map((r) => ({
-      id: r.id, title: r.title, description: r.excerpt, type: 'voice' as const, imageUrl: r.coverImageUrl, href: `/voices/${r.slug}`,
+      id: r.id, title: r.title, description: r.excerpt, type: 'voice' as const, imageUrl: voiceCoverKey(r.slug, r.coverImageUrl, 800), href: `/voices/${r.slug}`,
     })),
     events: eventRows.map((r) => ({
       id: r.id, title: r.title, description: r.description, type: 'event' as const, imageUrl: parseFirstImage(r.imageUrls), href: `/events/${r.id}`,

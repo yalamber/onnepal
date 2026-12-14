@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { allPhotos, cityPhoto, trekPhoto } from '@/lib/photos';
+import { allPhotos, allVoicePhotos, cityPhoto, trekPhoto, voiceCoverKey, voicePhoto } from '@/lib/photos';
 import { allowedLicence, commonsPage } from '@/lib/photos/credit';
 import { TREKS } from '@/lib/treks';
 import { ALL_CITIES } from '@/lib/nepal-cities';
@@ -19,7 +19,10 @@ describe('the photo list', () => {
   });
 
   test('every photo is the file that was picked, and every pick has its photo', () => {
-    const shown = new Map(allPhotos().map(({ kind, slug, photo }) => [`${kind}:${slug}`, photo]));
+    const shown = new Map([
+      ...allPhotos().map(({ kind, slug, photo }): [string, typeof photo] => [`${kind}:${slug}`, photo]),
+      ...allVoicePhotos().map(({ slug, photo }): [string, typeof photo] => [`voice:${slug}`, photo]),
+    ]);
     for (const [id, pick] of Object.entries(picks)) {
       const photo = shown.get(id);
       expect(photo, `${id} is picked but not in the list: rebuild`).toBeTruthy();
@@ -47,6 +50,19 @@ describe('the photo list', () => {
       expect(photo.w, `${kind}:${slug}`).toBeGreaterThanOrEqual(800);
       expect(photo.w / photo.h, `${kind}:${slug}`).toBeGreaterThan(1.1);
     }
+  });
+
+  test('voices covers are free to reuse, credited, our own copies, and take the place of a stored cover', () => {
+    for (const { slug, photo } of allVoicePhotos()) {
+      expect(allowedLicence(photo.licence), slug).toBe(true);
+      if (/^CC BY/i.test(photo.licence)) expect(photo.author.trim(), slug).not.toBe('');
+      expect(photo.author, `${slug}: a credit names the photographer, not a wiki page`).not.toMatch(/^User:/);
+      expect(photo.key, slug).toMatch(new RegExp(`^photos/voices/${slug}-[0-9a-f]{6}$`));
+      expect(photo.caption.trim(), slug).not.toBe('');
+      expect(voiceCoverKey(slug, 'seed/voices/old.jpg', 800)).toBe(`${photo.key}-800.jpg`);
+    }
+    expect(voicePhoto('no-such-article')).toBeNull();
+    expect(voiceCoverKey('no-such-article', 'seed/voices/old.jpg', 1600)).toBe('seed/voices/old.jpg');
   });
 
   test('a page without a photo has none; names every object has are not photos', () => {
