@@ -4,6 +4,7 @@ import { firstParam } from '@/lib/calendar/bs';
 import { LAND_NOTE, LAND_UNITS, formatAmount, readLandQuery, writtenHill, writtenTerai, type LandQuery, type LandSystem } from '@/lib/land-units';
 import '@/components/calendar/calendar.css';
 import './land.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Nepal Land Converter: Ropani, Aana, Bigha, Kattha to Square Feet and Metres (जग्गा नाप)',
@@ -47,6 +48,7 @@ export default async function LandConverterPage({ searchParams }: { searchParams
 
   return (
     <main>
+      <ToolsFrame path="/land-converter">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Land converter · जग्गा नाप</div>
@@ -176,6 +178,7 @@ export default async function LandConverterPage({ searchParams }: { searchParams
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { ROADS, ROADS_NOTE, ROADS_NO_TIME, leftOut, pairKind, pairPath, roadlessOf, roadsFrom, townName } from '@/lib/distances';
 import '@/components/ui/combobox.css';
 import './distance.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Road distances between towns in Nepal',
@@ -44,6 +45,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
 
   return (
     <main>
+      <ToolsFrame path="/distance">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Map · Road distances</div>
         <h1 className="page-hero-title">How far, <em>by road.</em></h1>
@@ -111,6 +113,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

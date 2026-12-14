@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CalendarNote } from '@/components/calendar/sources';
 import { FESTIVALS } from '@/lib/festivals';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 import {
   BS_MONTHS, FIRST_BS_YEAR, LAST_PUBLISHED_BS_YEAR, LAST_TABLE_BS_YEAR, WEEKDAYS,
   adLabel, adToBs, bsLabel, bsLabelNe, firstParam, kathmanduToday, monthPath,
@@ -86,6 +87,7 @@ export default async function DateConverterPage({ searchParams }: { searchParams
 
   return (
     <main>
+      <ToolsFrame path="/date-converter">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Date converter · मिति परिवर्तन</div>
@@ -261,6 +263,7 @@ export default async function DateConverterPage({ searchParams }: { searchParams
           <CalendarNote />
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

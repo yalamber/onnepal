@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { firstParam } from '@/lib/calendar/bs';
 import { NAME_SOURCES, gazetteer, searchNames, type NameHit, type PlaceKind } from '@/lib/gazetteer';
 import './names.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Place Names of Nepal: English and Nepali Names and Spellings of Districts, Municipalities and Towns',
@@ -32,6 +33,7 @@ export default async function NamesPage({ searchParams }: { searchParams: Promis
 
   return (
     <main>
+      <ToolsFrame path="/names">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · ठाउँका नाम</div>
         <h1 className="page-hero-title">Place names, <em>every spelling.</em></h1>
@@ -93,6 +95,7 @@ export default async function NamesPage({ searchParams }: { searchParams: Promis
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

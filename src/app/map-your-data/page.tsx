@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MapYourData, type ExampleTable } from '@/components/data-join/map-your-data';
 import { POPULATION, POPULATION_YEAR, density } from '@/lib/population';
 import { csvCell } from '@/lib/data-join';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Put Your Own Data on a Map of Nepal: District Map Maker',
@@ -32,6 +33,7 @@ const JSON_LD = {
 export default function MapYourDataPage() {
   return (
     <main>
+      <ToolsFrame path="/map-your-data">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · तथ्याङ्क नक्सामा</div>
@@ -62,6 +64,7 @@ export default function MapYourDataPage() {
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

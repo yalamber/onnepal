@@ -5,6 +5,7 @@ import { SUN_NOTE, daylightWords, nepalClock, nepalDayMonth } from '@/lib/sun-mo
 import { SUN_YEARS, moonPhasesOf, sunExtremes, sunYear, sunYearAsked } from '@/lib/sun-year';
 import { firstParam, kathmanduToday } from '@/lib/calendar/bs';
 import '@/components/calendar/calendar.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Sunrise, Sunset and Full Moons in Nepal for the Year',
@@ -28,6 +29,7 @@ export default async function SunPage({ searchParams }: { searchParams: Promise<
 
   return (
     <main>
+      <ToolsFrame path="/sun">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Sun and moon · {year}</div>
         <h1 className="page-hero-title">{town.name}, <em>sunrise to sunset.</em></h1>
@@ -119,6 +121,7 @@ export default async function SunPage({ searchParams }: { searchParams: Promise<
           Worked out on OnNepal from published formulas (NOAA&rsquo;s for the sun, Meeus&rsquo;s for the moon), tested against published times to within three minutes for the sun and twenty for a new or full moon; nothing is fetched. {SUN_NOTE} A new or full moon is the instant shown; the lunar day (tithi) the Nepali calendar names can differ, so for a festival&rsquo;s day see <Link href="/festivals" className="underline underline-offset-4">the festival calendar</Link>.
         </p>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

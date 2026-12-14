@@ -4,6 +4,7 @@ import { CSV_ABOUT_LINES, DOWNLOAD_LAYERS, downloadPath, fileSize, type Download
 import manifest from '@/lib/map-downloads.json';
 import { CiteBox } from './cite-box';
 import './map-layers.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Download Nepal Map Layers: Boundaries, Treks, Peaks, Hospitals as GeoJSON and CSV',
@@ -27,6 +28,7 @@ const LIVE: Array<{ title: string; page: string; slug: string; note: string }> =
 export default function MapLayersPage() {
   return (
     <main>
+      <ToolsFrame path="/data/map-layers">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · नक्साका तहहरू</div>
         <h1 className="page-hero-title">The map&rsquo;s layers, <em>to download.</em></h1>
@@ -93,6 +95,7 @@ export default function MapLayersPage() {
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }
