@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import Link from 'next/link';
-import { Bookmark, Crosshair, ImageDown, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
+import { Bookmark, CircleDot, Crosshair, ImageDown, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
 import { AreaStatsPanel } from './area-stats-panel';
 import { SaveImagePanel, type ImageKey } from './save-image';
+import { RingsPanel, addRingLayers, drawRings } from './rings-panel';
+import { DEFAULT_RINGS } from '@/lib/map/rings';
 import { columnName } from '@/lib/map/my-data';
 import { MyDataPanel, isTableFile, useMyData, type MapClickHook } from './my-data';
 import { sampleElevations } from '@/lib/map/elevation';
@@ -19,14 +21,14 @@ import { wikipediaUrl } from '@/lib/sights/rules';
 import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { singleFlight } from '@/lib/single-flight';
 import { TOOL_BUTTONS, type ToolButtonKey } from '@/lib/map/tool-labels';
-import { nearestPlace } from '@/lib/open-data-extra';
+import { nearestPlace, pointInNepal } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
 import { SearchBox } from './search-box';
 import { useSavedRoutes } from './use-saved-routes';
 import { trekLinks } from '@/lib/treks/ids';
 
-type Tool = null | 'measure' | 'route' | 'inspect';
+type Tool = null | 'measure' | 'route' | 'inspect' | 'rings';
 type MapLibre = typeof import('maplibre-gl');
 
 const ACCENT = '#0e7490';
@@ -104,6 +106,9 @@ export function MapTools(props: {
   /** The "Your data" panel is open in the dock (its data stays on the map when it is closed). */
   const [dataOpen, setDataOpen] = useState(false);
   const myData = useMyData(map, ml, props.clickHook);
+  /** The centre of the rings and their distances; the rings stay on the map until cleared. */
+  const [ringCentre, setRingCentre] = useState<LngLat | null>(null);
+  const [ringRadii, setRingRadii] = useState<number[]>(DEFAULT_RINGS);
   /** The "Save image" panel is open in the dock. */
   const [imageOpen, setImageOpen] = useState(false);
   const imageKey: ImageKey | null = myData.classes && myData.valueCol !== null
@@ -133,6 +138,7 @@ export function MapTools(props: {
 
   // ---- map sources and layers (once) ---------------------------------------
   useEffect(() => {
+    addRingLayers(map);
     if (map.getSource('tool-tracks')) return; // already set up on this map
     map.addSource('tool-tracks', { type: 'geojson', data: fc([]) });
     map.addSource('tool-draft', { type: 'geojson', data: fc([]) });
@@ -175,6 +181,8 @@ export function MapTools(props: {
     draft.forEach((pt, index) => features.push({ type: 'Feature', properties: { index }, geometry: { type: 'Point', coordinates: pt } }));
     (map.getSource('tool-draft') as GeoJSONSource | undefined)?.setData(fc(features));
   }, [map, draft, closed]);
+
+  useEffect(() => { drawRings(map, ringCentre, ringRadii); }, [map, ringCentre, ringRadii]);
 
   useEffect(() => {
     onTracksChange(tracks.filter((t) => !hidden.includes(t.id)).map((t) => t.points));
@@ -237,6 +245,11 @@ export function MapTools(props: {
     const onClick = (e: MapMouseEvent) => {
       if (dragged) { dragged = false; return; }
       if (toolRef.current === 'inspect') return showInfo(e.lngLat, e.point);
+      if (toolRef.current === 'rings') {
+        // The index holds places in Nepal only: a centre outside would count nothing across the border.
+        if (!pointInNepal(e.lngLat.lng, e.lngLat.lat)) return notify('Rings are counted around spots inside Nepal.');
+        return setRingCentre([e.lngLat.lng, e.lngLat.lat]);
+      }
       if (!drawing) return;
       const d = draftRef.current;
       if (toolRef.current === 'measure') {
@@ -329,7 +342,7 @@ export function MapTools(props: {
       map.off('movestart', cancelPress);
       window.removeEventListener('keydown', onKey);
     };
-  }, [map, tool, showInfo, toolActiveRef]);
+  }, [map, tool, showInfo, toolActiveRef, notify]);
 
   // Leaving a drawing tool discards its unfinished draft.
   useEffect(() => {
@@ -598,6 +611,7 @@ export function MapTools(props: {
         {toolButton('measure', <Ruler aria-hidden="true" />, () => pickTool('measure'), tool === 'measure')}
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
+        {toolButton('rings', <CircleDot aria-hidden="true" />, () => { setDataOpen(false); setImageOpen(false); pickTool('rings'); }, tool === 'rings' || ringCentre !== null)}
         {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
         {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setImageOpen(false); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
         {toolButton('image', <ImageDown aria-hidden="true" />, () => { setTool(null); setDataOpen(false); setImageOpen(!imageOpen); }, imageOpen)}
@@ -666,6 +680,10 @@ export function MapTools(props: {
               <p className="nmap-hint"><Crosshair aria-hidden="true" style={{ width: 14, height: 14, display: 'inline', verticalAlign: '-2px' }} /> Click anywhere for coordinates, elevation and the municipality. Right-click or long-press does the same at any time.</p>
               <button type="button" className="nmap-link" onClick={() => setTool(null)}>Done</button>
             </div>
+          )}
+
+          {tool === 'rings' && (
+            <RingsPanel centre={ringCentre} radii={ringRadii} onRadii={setRingRadii} onClear={() => setRingCentre(null)} onDone={() => setTool(null)} />
           )}
 
           {tool === null && dataOpen && <MyDataPanel api={myData} onClose={() => setDataOpen(false)} />}

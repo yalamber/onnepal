@@ -57,7 +57,7 @@ export function placeCardContent({ lat, lng, admin, district: districtUnder, nea
 const NEAREST_KM = NEARBY_REACH_KM;
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
-function away(from: { lat: number; lng: number }, to: { lat: number; lng: number }): { km: number; way: string } {
+export function away(from: { lat: number; lng: number }, to: { lat: number; lng: number }): { km: number; way: string } {
   const rad = Math.PI / 180;
   const dLat = (to.lat - from.lat) * rad;
   const dLng = (to.lng - from.lng) * rad;
@@ -68,7 +68,7 @@ function away(from: { lat: number; lng: number }, to: { lat: number; lng: number
 }
 
 /** 430 m, 1.1 km, 12 km: never "1000 m" or "10.0 km". */
-const far = (km: number) => {
+export const far = (km: number) => {
   const m = Math.max(10, Math.round((km * 1000) / 10) * 10);
   if (m < 1000) return `${m} m`;
   const tenths = Math.round(km * 10) / 10;
