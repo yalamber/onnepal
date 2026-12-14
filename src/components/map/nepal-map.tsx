@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup, RasterTileSource } from 'maplibre-gl';
 import { dataLinkFromHash, withoutDataLink } from '@/lib/map/data-link';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
+import { nepalLimits } from '@/lib/map/bounds';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { NONE, OTHER, PARTY_GROUPS } from '@/lib/map/elected';
@@ -31,9 +32,8 @@ const EMPTY = { type: 'FeatureCollection' as const, features: [] };
 const PANEL_OPTIONS = OVERLAYS.map(({ key, label, group, legend, color, icon, dataPage }) => ({ key, label, group, legend, color, icon, dataPage }));
 /** Icons are drawn at three times their shown size, so they stay sharp on dense screens. */
 const ICON_SCALE = 3;
-// Keep people on the part of the world our basemap covers.
-// Tall on purpose: on a narrow phone, fitting Nepal's width shows about 14° of
-// latitude, and a tighter limit would force the zoom in and cut the country off.
+// Until the map has loaded and the limit for this screen is worked out (`nepalLimits`), the part of the world our
+// basemap covers. Tall on purpose: on a narrow phone, fitting Nepal's width shows about 14° of latitude.
 const MAX_BOUNDS: [[number, number], [number, number]] = [[72, 17], [96, 39]];
 
 /**
@@ -277,12 +277,24 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
       // container; redo it at load unless the user has already moved the map.
       let userMoved = false;
       map.once('movestart', (e) => { if ((e as { originalEvent?: unknown }).originalEvent) userMoved = true; });
+      // Keep the map on Nepal: no panning or zooming out beyond the view that fits the country on this screen
+      // (beside the tool column and panel), with a small margin. Worked out again when the map changes size.
+      const lockToNepal = () => {
+        if (!map || !containerRef.current) return;
+        const { clientWidth: w, clientHeight: h } = containerRef.current;
+        if (!w || !h) return;
+        const { maxBounds, minZoom } = nepalLimits(NEPAL_BOUNDS, w, h, fitPadding());
+        map.setMinZoom(Math.max(3, minZoom));
+        map.setMaxBounds(maxBounds);
+      };
+      map.on('resize', lockToNepal);
       map.on('load', () => {
         if (cancelled || !map) return;
         if (start.fit && !userMoved) {
           map.resize();
           map.fitBounds(fitTo, { padding: fitPadding(), animate: false });
         }
+        lockToNepal();
         // Our marker icons (summit, hospital, clinic, fire) are handed to the map
         // here; the listener covers any the style asks for before they arrive.
         const addIcon = (id: string) => {
