@@ -109,6 +109,8 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
   const mlRef = useRef<typeof import('maplibre-gl') | null>(null);
   /** Set while a drawing tool owns clicks, so features don't pop up under it. */
   const toolActiveRef = useRef(false);
+  /** "Your data" answers clicks on its own points and districts first. */
+  const dataClickRef = useRef<((e: MapMouseEvent, phase: 'points' | 'districts') => boolean) | null>(null);
   const [initialTracks, setInitialTracks] = useState<LngLat[][]>([]);
   /** `#r=<id>`: a saved route to open, read once before the link is rewritten. */
   const [openSavedId] = useState(() => (embed ? null : savedRouteIdFromHash(window.location.hash)));
@@ -509,8 +511,11 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
 
     const onClick = (e: MapMouseEvent) => {
       if (toolActiveRef.current) return;
+      if (dataClickRef.current?.(e, 'points')) { placeRef.current?.remove(); popupRef.current?.remove(); return; }
       const f = hit(e)[0];
       const def = f ? overlayByLayerId(f.layer.id) : undefined;
+      // A district coloured by "Your data" answers only where none of the map's own layers did.
+      if (!(f && def) && dataClickRef.current?.(e, 'districts')) { placeRef.current?.remove(); popupRef.current?.remove(); return; }
       // Nothing under the pointer: say what this spot is. On the full map that is a card with
       // the local level, nearest town, height and the forecast for the spot; a view-only map in
       // a page only names the province or district when those are shown.
@@ -537,7 +542,9 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
     };
     const onMove = (e: MapMouseEvent) => {
       if (toolActiveRef.current) return;
-      map.getCanvas().style.cursor = hit(e).length ? 'pointer' : '';
+      const overData = map.getLayer('mydata-pts') && map.getLayoutProperty('mydata-pts', 'visibility') === 'visible'
+        && map.queryRenderedFeatures([[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]], { layers: ['mydata-pts'] }).length > 0;
+      map.getCanvas().style.cursor = overData || hit(e).length ? 'pointer' : '';
     };
     map.on('click', onClick);
     map.on('mousemove', onMove);
@@ -608,6 +615,7 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
           map={mapRef.current}
           ml={mlRef.current}
           toolActiveRef={toolActiveRef}
+          clickHook={dataClickRef}
           initialTracks={initialTracks}
           onTracksChange={onTracksChange}
           notify={notify}

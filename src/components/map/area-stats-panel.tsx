@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { LngLat } from '@/lib/map/geo';
 import { polygonAreaSqMeters } from '@/lib/map/geo';
 import { boxOf, cellsInBox, countPlaces, heightSummary, heightZoom, inRing, sampleGrid, selfIntersects, shareOfBox, sharePct, shares, thin, type PlaceCounts } from '@/lib/map/area-stats';
-import { decodeNation, indexLevels, locate, type LevelIndex, type LevelShape } from '@/lib/coords';
+import { locate } from '@/lib/coords';
+import { loadLevels } from './level-index';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
 import type { NearbyFile } from '@/lib/map/nearby';
@@ -23,13 +24,6 @@ interface Stats {
   heights: ReturnType<typeof heightSummary>;
   sights: string[];
 }
-
-// Large and shared by every shape: fetched once a session.
-let levelsOnce: Promise<{ index: LevelIndex[]; nation: ReturnType<typeof decodeNation> }> | null = null;
-const loadLevels = () => (levelsOnce ??= fetch('/map-assets/locallevels-all.json')
-  .then((r) => (r.ok ? r.json() as Promise<{ levels: LevelShape[]; nation?: string[] }> : Promise.reject(new Error(String(r.status)))))
-  .then((j) => ({ index: indexLevels(j.levels), nation: decodeNation(j.nation ?? []) }))
-  .catch((e) => { levelsOnce = null; throw e; }));
 
 const PLACES: Array<[keyof PlaceCounts, string, string]> = [
   ['hospital', 'Hospitals', 'hospital'], ['pharmacy', 'Pharmacies', 'pharmacy'], ['fuel', 'Petrol pumps', 'petrol pump'],

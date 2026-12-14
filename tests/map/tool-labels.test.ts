@@ -4,7 +4,7 @@ import { TOOL_BUTTONS } from '@/lib/map/tool-labels';
 describe('TOOL_BUTTONS', () => {
   const all = Object.values(TOOL_BUTTONS);
   test('every map tool has a short visible label', () => {
-    expect(Object.keys(TOOL_BUTTONS).sort()).toEqual(['import', 'inspect', 'locate', 'measure', 'route', 'saved']);
+    expect(Object.keys(TOOL_BUTTONS).sort()).toEqual(['data', 'import', 'inspect', 'locate', 'measure', 'route', 'saved']);
     for (const b of all) {
       expect(b.label.length, b.label).toBeGreaterThan(2);
       expect(b.label.length, b.label).toBeLessThanOrEqual(11);
