@@ -12,7 +12,11 @@ import {
 } from '@/lib/elections';
 import { slugify } from '@/lib/elections/translit';
 import type { WardChair } from '@/lib/elections/files';
-import { LOCAL_POSTS, officeHref, officeSlug, officeTitle, officeTitleNe, parseOfficeSlug, type LocalPost, type OfficeRef, type Term, type Tier } from './rules';
+import {
+  CONSTITUTION_DAY, LOCAL_POSTS, NAMED_OFFICES, namedOffice, officeHref, officeSlug, officeTitle, officeTitleNe, parseOfficeSlug,
+  type LocalPost, type OfficeRef, type Term, type Tier,
+} from './rules';
+import { timeline, type Change, type Timeline } from './changes';
 
 export * from './rules';
 
@@ -22,9 +26,9 @@ export interface Office {
   href: string;
   title: string;
   titleNe: string;
-  tier: 'federal' | 'local';
-  /** Where the office is: its constituency or local level, district and province. */
-  place: { name: string; nameNe: string; href: string; district: string; districtSlug: string; province: string };
+  tier: 'federal' | 'province' | 'local';
+  /** Where the office is: its constituency or local level, district and province (none for a national office). */
+  place: { name: string; nameNe: string; href: string; district: string | null; districtSlug: string | null; province: string | null };
   /** The local level the office belongs to, for listing its other offices. */
   level?: LocalLevelResult;
   constituency?: Constituency;
@@ -54,6 +58,21 @@ function localOffice(l: LocalLevelResult, ref: OfficeRef): Office {
   };
 }
 
+function named(key: string): Office | null {
+  const n = namedOffice(key);
+  if (!n) return null;
+  const ref: OfficeRef = { kind: 'named', key };
+  return {
+    ref, slug: key, href: officeHref(ref), title: n.title, titleNe: n.titleNe, tier: n.tier,
+    place: n.province
+      ? { name: `${n.province} Province`, nameNe: `${n.titleNe.split(' ')[0]} प्रदेश`, href: `/province/${n.province.toLowerCase()}`, district: null, districtSlug: null, province: n.province }
+      : { name: 'Nepal', nameNe: 'नेपाल', href: '/offices', district: null, districtSlug: null, province: null },
+  };
+}
+
+/** The offices filled by appointment or a vote of a house, in the order the overview lists them. */
+export const namedOffices = (): Office[] => NAMED_OFFICES.map((n) => named(n.key)!);
+
 const headRef = (l: LocalLevelResult, post: LocalPost): OfficeRef => ({ kind: LOCAL_POSTS[post].kind, level: l.slug, post });
 const wardRef = (l: LocalLevelResult, ward: number): OfficeRef => ({ kind: 'ward-chair', level: l.slug, ward });
 
@@ -61,6 +80,7 @@ const wardRef = (l: LocalLevelResult, ward: number): OfficeRef => ({ kind: 'ward
 export function officeBySlug(slug: string): Office | null {
   const ref = parseOfficeSlug(slug);
   if (!ref) return null;
+  if (ref.kind === 'named') return named(ref.key);
   if (ref.kind === 'house') {
     const c = constituencyBySlug(ref.constituency);
     return c ? houseOffice(c) : null;
@@ -110,6 +130,7 @@ export async function wardChairById(id: number): Promise<{ chair: WardChair; off
 
 /** The term recorded for an office: the person elected. Null when there is none; 'gone' when the ward file cannot be read. */
 export async function currentTerm(o: Office): Promise<Term | null | 'gone'> {
+  if (o.ref.kind === 'named') return null;
   if (o.ref.kind === 'house') {
     const w = o.constituency?.winner;
     if (!w) return null;
@@ -142,6 +163,24 @@ export async function currentTerm(o: Office): Promise<Term | null | 'gone'> {
   };
 }
 
+/** The first day a change can be recorded for an office: its election's polling day, or the Constitution's. */
+export function earliestDay(o: Office): string {
+  if (o.ref.kind === 'named') return CONSTITUTION_DAY;
+  return o.ref.kind === 'house' ? HOUSE_FROM : LOCAL_FROM;
+}
+
+/** The elected term as the first entry of a timeline. */
+export function electedEntry(t: Term) {
+  return {
+    name: t.person.name, nameNe: t.person.nameNe, party: t.partyEn,
+    how: t.how === 'elected-unopposed' ? 'Elected unopposed' : 'Elected', from: t.from, href: t.person.href,
+    sources: [{ url: t.source.url, site: 'result.election.gov.np' }],
+  };
+}
+
+/** Who has held the office: the person elected, then the approved changes. */
+export const officeTimeline = (t: Term | null, changes: Change[]): Timeline => timeline(t ? electedEntry(t) : null, changes);
+
 /** The office a local head holds, by the Commission's id. */
 export function headOffice(l: LocalLevelResult, post: string): Office | null {
   return post in LOCAL_POSTS ? localOffice(l, headRef(l, post as LocalPost)) : null;
@@ -149,17 +188,17 @@ export function headOffice(l: LocalLevelResult, post: string): Office | null {
 
 export const houseOfficeFor = (c: Constituency) => houseOffice(c);
 
-/** Every office the site holds a term for, in order: the House by constituency, then each local level's offices. */
+/** Every office the site has a page for, in order: the named offices, the House by constituency, then each local level's. */
 export function allOffices(): Office[] {
-  return [...HOR.constituencies.map(houseOffice), ...LOCAL.levels.flatMap(levelOffices)];
+  return [...namedOffices(), ...HOR.constituencies.map(houseOffice), ...LOCAL.levels.flatMap(levelOffices)];
 }
 
 export const WARD_COUNT = LOCAL.levels.reduce((s, l) => s + l.wards, 0);
 export const HEAD_COUNT = LOCAL.levels.reduce((s, l) => s + l.heads.length, 0);
 
 /** What is held, tier by tier. The seat counts are the Constitution's; "held" is how many have a recorded holder here. */
-export const TIERS: Tier[] = [
-  { key: 'government', name: 'Prime Minister and ministers', seats: null, held: 0, note: 'Not recorded yet: they are appointed, not elected, and each will be entered with its source.' },
+export const tiers = (namedHeld: number): Tier[] => [
+  { key: 'named', name: 'President, Prime Minister, Speakers and chief ministers', seats: NAMED_OFFICES.length, held: namedHeld, note: 'Appointed or chosen by a house, not elected by voters: recorded only from members’ suggestions with a source. Ministers are not listed yet.' },
   { key: 'house', name: 'House of Representatives, constituency members', seats: 165, held: HOR.constituencies.filter((c) => c.winner).length, note: `Elected on ${HOR_ELECTION.date}.` },
   { key: 'house-pr', name: 'House of Representatives, party-list members', seats: 110, held: 0, note: 'Not recorded yet: the Commission’s seat notice gives each party’s number of seats, not the members’ names.' },
   { key: 'national-assembly', name: 'National Assembly', seats: 59, held: 0, note: 'Not recorded yet.' },
@@ -167,3 +206,4 @@ export const TIERS: Tier[] = [
   { key: 'local-heads', name: 'Mayors and chairs, deputy mayors and vice chairs', seats: HEAD_COUNT, held: HEAD_COUNT, note: `Elected on ${LOCAL_ELECTION.date}.` },
   { key: 'ward-chairs', name: 'Ward chairs', seats: WARD_COUNT, held: WARD_COUNT, note: `Elected on ${LOCAL_ELECTION.date}.` },
 ];
+export const TIERS = tiers(0);

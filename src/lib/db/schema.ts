@@ -609,6 +609,32 @@ export const candidateNews = sqliteTable('candidate_news', {
   index('candidate_news_status_idx').on(table.status),
 ]));
 
+// Changes to who holds an office after an election, suggested by members with a source (see src/lib/offices/changes.ts).
+export const officeChanges = sqliteTable('office_changes', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  office: text('office').notNull(), // an office's address without /offices/
+  kind: text('kind').notNull(), // left | took
+  reason: text('reason').notNull(), // a LEFT_REASONS or TOOK_HOW key
+  personEn: text('person_en').notNull().default(''),
+  personNe: text('person_ne').notNull().default(''),
+  party: text('party').notNull().default(''),
+  date: text('date').notNull(), // YYYY-MM-DD, the day it happened
+  sourceUrl: text('source_url').notNull(),
+  sourceSite: text('source_site').notNull(),
+  note: text('note').notNull().default(''),
+  creditName: text('credit_name').notNull(),
+  agreedAt: integer('agreed_at').notNull(),
+  status: text('status').notNull().default('pending'), // pending | approved | rejected
+  createdAt: integer('created_at').notNull(),
+  reviewedAt: integer('reviewed_at'),
+  reviewedBy: text('reviewed_by'),
+}, (table) => ([
+  index('office_changes_user_idx').on(table.userId),
+  index('office_changes_office_status_idx').on(table.office, table.status),
+  index('office_changes_status_idx').on(table.status),
+]));
+
 // Counters that cap calls to outside services (see queries/api-budget.ts).
 export const apiCounters = sqliteTable('api_counters', {
   key: text('key').primaryKey(), // "<service>:<window>"
