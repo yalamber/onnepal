@@ -6,6 +6,7 @@ import {
   refreshKalimati, refreshQuakes, recordNumbersHistory, syncForexDays,
   getFuelFresh, getNepalWeatherFresh, getEconomyFresh, getFiresFresh, getRiversFresh, getBigQuakesFresh, getSocietyFresh, getNeighboursFresh,
 } from '@/lib/db/queries/open-data';
+import { officeCheckDaily } from '@/lib/offices/check';
 
 // Internal refresh endpoint, invoked by the worker's `scheduled` handler
 // (see worker/index.ts) via an in-process synthetic request. Guarded by the
@@ -37,7 +38,9 @@ export async function POST(request: NextRequest) {
       r.status === 'fulfilled'
         ? r.value ? `fetched ${Math.round((Date.now() - r.value.fetchedAt) / 60000)} min ago` : 'no data'
         : `error: ${String(r.reason)}`;
-    const summary = { tookMs: Date.now() - startedAt, economy: describe(economy), fires: describe(fires), rivers: describe(rivers), bigQuakes: describe(bigQuakes), society: describe(society), neighbours: describe(neighbours) };
+    // The daily check of who holds office (once a Nepal day; it tells the admins when it finds something new).
+    const officeCheck = await officeCheckDaily(db, now).catch((e) => `error: ${String(e)}`);
+    const summary = { tookMs: Date.now() - startedAt, economy: describe(economy), fires: describe(fires), rivers: describe(rivers), bigQuakes: describe(bigQuakes), society: describe(society), neighbours: describe(neighbours), officeCheck };
     console.log('[cron/refresh heavy]', JSON.stringify(summary));
     return NextResponse.json(summary);
   }

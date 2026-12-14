@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Loader2, Check, X, RefreshCw } from 'lucide-react';
 import { singleFlight } from '@/lib/single-flight';
 import { leftLabel, officialSource, tookLabel } from '@/lib/offices/changes';
+import { CheckFlags } from '@/components/offices/check-flags';
 
 type Status = 'pending' | 'approved' | 'rejected';
 interface Row {
@@ -82,6 +83,8 @@ export default function AdminOfficeChangesPage() {
           <RefreshCw className="h-4 w-4" /> Refresh
         </button>
       </div>
+
+      <CheckFlags />
 
       <div className="flex flex-wrap items-center gap-2 mb-5" role="group" aria-label="Which changes to show">
         {TABS.map((t) => (
