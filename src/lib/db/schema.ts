@@ -586,6 +586,29 @@ export const cityPosts = sqliteTable('city_posts', {
   index('city_posts_parent_idx').on(table.parentId),
 ]));
 
+// Links to news reports about a candidate, sent by members (src/lib/candidate-news.ts). OnNepal keeps the
+// link, a headline and a short summary only. Nothing is public until an admin approves it.
+export const candidateNews = sqliteTable('candidate_news', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  subject: text('subject').notNull(), // "candidate:<slug>"
+  url: text('url').notNull(),
+  title: text('title').notNull(),
+  description: text('description').notNull().default(''),
+  site: text('site').notNull(),
+  // The member's display name when they sent it: what it is credited to.
+  creditName: text('credit_name').notNull(),
+  agreedAt: integer('agreed_at').notNull(), // epoch seconds
+  status: text('status').notNull().default('pending'), // pending | approved | rejected
+  createdAt: integer('created_at').notNull(), // epoch seconds
+  reviewedAt: integer('reviewed_at'),
+  reviewedBy: text('reviewed_by'),
+}, (table) => ([
+  index('candidate_news_user_idx').on(table.userId),
+  index('candidate_news_subject_status_idx').on(table.subject, table.status),
+  index('candidate_news_status_idx').on(table.status),
+]));
+
 // Counters that cap calls to outside services (see queries/api-budget.ts).
 export const apiCounters = sqliteTable('api_counters', {
   key: text('key').primaryKey(), // "<service>:<window>"

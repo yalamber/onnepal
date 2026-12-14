@@ -6,16 +6,26 @@
  *
  * Every name here is one the site already uses, with where it comes from: the boundary files' spellings (Open
  * Knowledge Nepal, MIT), Wikidata's labels (CC0), and OnNepal's own tables of towns and common spellings. The
- * local levels have English names only: the site holds no Nepali names for them, and the page says so.
+ * local levels' Nepali names are the Election Commission's, as it wrote them for the 2022 local elections
+ * (`districts/locallevel-names.json`, written by scripts/data/build-elections.ts); a local level renamed since
+ * the boundary files were drawn has its new name among its other spellings.
  */
 import districtNames from './districts/news-names.json';
 import districtFacts from './districts/index.json';
+import localLevelNames from './districts/locallevel-names.json';
+import localResults from './elections/local2022.json';
 import { ALSO_WRITTEN } from './districts/rules';
 import { nepalTowns } from './nepal-cities';
 import { ALIASES as TOWN_ALIASES, NEPALI as TOWN_NEPALI } from './map/spotlight';
 import { SIGHTS } from './sights';
 import { nameKey } from './data-join';
 import { MIT_NOTICE } from './map-downloads';
+
+/** Local levels' Nepali names, as the Election Commission writes them. */
+const LOCAL_NE = (localLevelNames as { names: Record<string, { ne: string; qid?: string }> }).names;
+/** Local levels renamed since the boundary files were drawn: the boundary files' name → the name in use. */
+const RENAMED_NOW = new Map((localResults as { levels: Array<{ name: string; boundaryName?: string; district: string }> }).levels
+  .filter((l) => l.boundaryName).map((l) => [`${l.district}|${l.boundaryName}`, l.name]));
 
 /** The boundary files' notice, which must go with every copy of the local level names. */
 export const NAMES_LICENCE = { boundaries: 'MIT License, Copyright (c) 2015 Camille Diez (Open Knowledge Nepal, Local Boundaries)', notice: MIT_NOTICE, wikidata: 'CC0 1.0' };
@@ -80,7 +90,12 @@ export function gazetteer(): NameEntry[] {
       province: f?.province, wikidata: d.qid, lat: d.lat, lon: d.lon, page: `/district/${d.slug}`,
     });
     for (const l of f?.localLevels ?? []) {
-      out.push({ kind: 'local level', name: l.name, ne: [], also: [], detail: l.type, district: d.name, province: f?.province, page: `/district/${d.slug}` });
+      const ln = LOCAL_NE[`${d.name}|${l.name}`];
+      const now = RENAMED_NOW.get(`${d.name}|${l.name}`);
+      out.push({
+        kind: 'local level', name: l.name, ne: ln ? [ln.ne] : [], also: now ? [now] : [], detail: now ? `${l.type}, now called ${now}` : l.type,
+        district: d.name, province: f?.province, wikidata: ln?.qid, page: `/district/${d.slug}`,
+      });
     }
   }
   const aliasesBySlug = new Map<string, string[]>();
@@ -131,4 +146,4 @@ export function searchNames(query: string, entries: NameEntry[], limit = 50): Na
 }
 
 /** Where a name comes from, for the page and the files. */
-export const NAME_SOURCES = 'Province, district and local level names: the official boundary files as published by Open Knowledge Nepal (MIT). Nepali names of districts and places to see, and their Wikidata items: Wikidata (CC0). Town names, their Nepali forms and other spellings, and province names in Nepali: OnNepal.';
+export const NAME_SOURCES = 'Province, district and local level names: the official boundary files as published by Open Knowledge Nepal (MIT). Nepali names of districts and places to see, and their Wikidata items: Wikidata (CC0). Nepali names of local levels: the Election Commission of Nepal, as written for the 2022 local elections. Town names, their Nepali forms and other spellings, and province names in Nepali: OnNepal.';

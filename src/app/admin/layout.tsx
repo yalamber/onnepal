@@ -10,6 +10,7 @@ const NAV = [
   { href: '/admin/voices', label: 'Voices', icon: Feather, exact: false },
   { href: '/admin/treks', label: 'Shared treks', icon: Mountain, exact: false },
   { href: '/admin/city-posts', label: 'City page posts', icon: MessageSquare, exact: false },
+  { href: '/admin/candidate-news', label: 'Candidate news', icon: MessageSquare, exact: false },
   { href: '/admin/photos', label: 'Member photos', icon: Camera, exact: false },
   { href: '/admin/users', label: 'Users', icon: Users, exact: false },
 ];

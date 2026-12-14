@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ALSO_WRITTEN, DISTRICTS, DISTRICTS_BUILT, canonicalDistrictSlug, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
+import { constituenciesIn, horCandidateHref, localLevelsIn } from '@/lib/elections';
 import { districtSchools } from '@/lib/schools';
 import { EMERGENCY, HOSPITALS_NOTE, hospitalLabel, hospitalMapHref, hospitalsIn } from '@/lib/hospitals';
 import { DistrictMap } from '@/components/district/district-map';
@@ -38,6 +39,8 @@ export default async function DistrictPage({ params }: Props) {
   const treks = districtTreks(d.name);
   const towns = districtTowns(d.name);
   const hospitals = hospitalsIn(d.name);
+  const seats = constituenciesIn(d.name);
+  const palikas = localLevelsIn(d.name);
   const schools = districtSchools(d.name);
   const neighbours = DISTRICTS.filter((o) => o.province === d.province && o.slug !== d.slug);
   const builtOn = new Date(`${DISTRICTS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -91,6 +94,32 @@ export default async function DistrictPage({ params }: Props) {
                 <a href={POPULATION_LICENCE_URL} target="_blank" rel="license noopener noreferrer">CC BY 3.0 IGO</a>. {POPULATION_CHANGES}{' '}
                 <Link href="/data/population">All 77 districts compared</Link>
               </p>
+            </section>
+          )}
+
+          {(seats.length > 0 || palikas.length > 0) && (
+            <section className="city-section" aria-labelledby="district-elections-h">
+              <h2 id="district-elections-h">Elected</h2>
+              {seats.length > 0 && (
+                <>
+                  <p className="city-note" style={{ marginTop: 0 }}>House of Representatives, 5 March 2026:</p>
+                  <ul className="city-treks">
+                    {seats.map((c) => (
+                      <li key={c.slug}>
+                        <Link href={`/elections/house-2026/${c.slug}`}>{c.nameEn}</Link>
+                        {c.winner && <>: <Link href={horCandidateHref(c.winner.id, c.winner.latin)}>{c.winner.latin}</Link>, {c.winner.partyEn}</>}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {palikas.length > 0 && (
+                <p className="city-note">
+                  Mayors and chairs of its {palikas.length} local levels, elected in May 2022:{' '}
+                  {palikas.map((l, i) => <span key={l.slug}>{i > 0 ? ', ' : ''}<Link href={`/elections/local-2022/${l.slug}`}>{l.name}</Link></span>)}.
+                  Source: Election Commission of Nepal.
+                </p>
+              )}
             </section>
           )}
 
