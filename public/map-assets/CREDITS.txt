@@ -85,3 +85,10 @@ treks/*.json  (trek lines for the trek pages and their GPX/KML downloads)
   https://www.openstreetmap.org/copyright
   Hiking route relations, joined into sections by scripts/map/build-treks.ts.
   Heights on the trek pages: Mapzen/AWS Terrain Tiles (see the map's credits).
+
+constituencies.json  (the "Elected: House constituencies" layer)
+  Outlines of the 165 House of Representatives constituencies, built by OnNepal (scripts/map/build-constituencies.ts):
+  which local levels and wards make each constituency is from the Election Commission of Nepal's notice of the
+  Constituency Delimitation Commission's descriptions (2074); whole local levels are the Local Boundaries outlines
+  (Open Knowledge Nepal, MIT); local levels split between constituencies are cut along ward boundaries
+  © OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://www.openstreetmap.org/copyright

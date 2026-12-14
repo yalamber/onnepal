@@ -1,0 +1,873 @@
+constituency,district,local_level,wards
+taplejung-1,Taplejung,Aathrai Tribeni,all
+taplejung-1,Taplejung,Maiwakhola,all
+taplejung-1,Taplejung,Meringden,all
+taplejung-1,Taplejung,Mikwakhola,all
+taplejung-1,Taplejung,Pathibhara Yangwarak,all
+taplejung-1,Taplejung,Phaktanglung,all
+taplejung-1,Taplejung,Phungling,all
+taplejung-1,Taplejung,Sidingba,all
+taplejung-1,Taplejung,Sirijangha,all
+panchthar-1,Panchthar,Falelung,all
+panchthar-1,Panchthar,Falgunanda,all
+panchthar-1,Panchthar,Hilihang,all
+panchthar-1,Panchthar,Kummayak,all
+panchthar-1,Panchthar,Miklajung,all
+panchthar-1,Panchthar,Phidim,all
+panchthar-1,Panchthar,Tumbewa,all
+panchthar-1,Panchthar,Yangwarak,all
+ilam-1,Ilam,Illam,10
+ilam-1,Ilam,Mai,1 2 3 4 5 9 10
+ilam-1,Ilam,Maijogmai,all
+ilam-1,Ilam,Rong,all
+ilam-1,Ilam,Sandakpur,all
+ilam-1,Ilam,Suryodaya,all
+ilam-2,Ilam,Chulachuli,all
+ilam-2,Ilam,Deumai,all
+ilam-2,Ilam,Fakphokthum,all
+ilam-2,Ilam,Illam,1 2 3 4 5 6 7 8 9 11 12
+ilam-2,Ilam,Mai,6 7 8
+ilam-2,Ilam,Mangsebung,all
+jhapa-1,Jhapa,Bhadrapur,9 10
+jhapa-1,Jhapa,Buddhashanti,4 5 6 7
+jhapa-1,Jhapa,Mechinagar,all
+jhapa-2,Jhapa,Arjundhara,all
+jhapa-2,Jhapa,Birtamod,1 2 3 4 5 6 7 8 9
+jhapa-2,Jhapa,Buddhashanti,1 2 3
+jhapa-2,Jhapa,Kankai,8 9
+jhapa-3,Jhapa,Barhadashi,all
+jhapa-3,Jhapa,Bhadrapur,1 2 3 4 5 6 7 8
+jhapa-3,Jhapa,Birtamod,10
+jhapa-3,Jhapa,Haldibari,all
+jhapa-3,Jhapa,Kachankawal,all
+jhapa-4,Jhapa,Gauradhaha,9
+jhapa-4,Jhapa,Gauriganj,1 2
+jhapa-4,Jhapa,Jhapa,all
+jhapa-4,Jhapa,Kankai,1 2 3 4 5 6 7
+jhapa-4,Jhapa,Shivasataxi,all
+jhapa-5,Jhapa,Damak,all
+jhapa-5,Jhapa,Gauradhaha,1 2 3 4 5 6 7 8
+jhapa-5,Jhapa,Gauriganj,3 4 5 6
+jhapa-5,Jhapa,Kamal,all
+sankhuwasabha-1,Sankhuwasabha,Bhotkhola,all
+sankhuwasabha-1,Sankhuwasabha,Chainpur,all
+sankhuwasabha-1,Sankhuwasabha,Chichila,all
+sankhuwasabha-1,Sankhuwasabha,Dharmadevi,all
+sankhuwasabha-1,Sankhuwasabha,Khandbari,all
+sankhuwasabha-1,Sankhuwasabha,Madi,all
+sankhuwasabha-1,Sankhuwasabha,Makalu,all
+sankhuwasabha-1,Sankhuwasabha,Panchakhapan,all
+sankhuwasabha-1,Sankhuwasabha,Sabhapokhari,all
+sankhuwasabha-1,Sankhuwasabha,Silichong,all
+terhathum-1,Terhathum,Aathrai,all
+terhathum-1,Terhathum,Chhathar,all
+terhathum-1,Terhathum,Laligurans,all
+terhathum-1,Terhathum,Menchayam,all
+terhathum-1,Terhathum,Myanglung,all
+terhathum-1,Terhathum,Phedap,all
+bhojpur-1,Bhojpur,Aamchowk,all
+bhojpur-1,Bhojpur,Arun,all
+bhojpur-1,Bhojpur,Bhojpur,all
+bhojpur-1,Bhojpur,Hatuwagadhi,all
+bhojpur-1,Bhojpur,Pauwadungma,all
+bhojpur-1,Bhojpur,Ramprasad Rai,all
+bhojpur-1,Bhojpur,Salpasilichho,all
+bhojpur-1,Bhojpur,Shadananda,all
+bhojpur-1,Bhojpur,Tyamkemaiyung,all
+dhankuta-1,Dhankuta,Chaubise,all
+dhankuta-1,Dhankuta,Chhathar Jorpati,all
+dhankuta-1,Dhankuta,Dhankuta,all
+dhankuta-1,Dhankuta,Mahalaxmi,all
+dhankuta-1,Dhankuta,Pakhribas,all
+dhankuta-1,Dhankuta,Sangurigadhi,all
+dhankuta-1,Dhankuta,Shahidbhumi,all
+morang-1,Morang,Kerabari,all
+morang-1,Morang,Letang,all
+morang-1,Morang,Miklajung,all
+morang-1,Morang,Uralabari,all
+morang-2,Morang,Kanepokhari,1 2 3
+morang-2,Morang,Patahrishanishchare,5 6
+morang-2,Morang,Rangeli,1 2 3 8 9
+morang-2,Morang,Ratuwamai,all
+morang-2,Morang,Sunwarshi,all
+morang-3,Morang,Belbari,1 2 3 4 8 9 10 11
+morang-3,Morang,Kanepokhari,4 5 6 7
+morang-3,Morang,Patahrishanishchare,1 2 3 4 7 8 9 10
+morang-3,Morang,Sundarharaicha,1 8 9 10 11 12
+morang-4,Morang,Belbari,5 6 7
+morang-4,Morang,Biratnagar,1 2 3 8 10 19
+morang-4,Morang,Gramthan,all
+morang-4,Morang,Katahari,all
+morang-5,Morang,Biratnagar,13 14 15 16 17 18
+morang-5,Morang,Dhanpalthan,all
+morang-5,Morang,Jahada,all
+morang-5,Morang,Rangeli,4 5 6 7
+morang-6,Morang,Biratnagar,4 5 6 7 9 11 12
+morang-6,Morang,Budhiganga,all
+morang-6,Morang,Sundarharaicha,2 3 4 5 6 7
+sunsari-1,Sunsari,Barah,1 2 3 4 5
+sunsari-1,Sunsari,Dharan,all
+sunsari-1,Sunsari,Ramdhuni,6 7
+sunsari-2,Sunsari,Dewanganj,all
+sunsari-2,Sunsari,Harinagar,3
+sunsari-2,Sunsari,Inaruwa,1 2 5 6 9 10
+sunsari-2,Sunsari,Itahari,1 2 3 4 5 16 17 18 19 20
+sunsari-2,Sunsari,Ramdhuni,1 2 3 5 8 9
+sunsari-3,Sunsari,Barju,all
+sunsari-3,Sunsari,Duhabi,all
+sunsari-3,Sunsari,Gadhi,all
+sunsari-3,Sunsari,Inaruwa,7
+sunsari-3,Sunsari,Itahari,6 7 8 9 10 11 12 13 14 15
+sunsari-4,Sunsari,Barah,6 7 8 9 10 11
+sunsari-4,Sunsari,Bhokraha Narsingh,all
+sunsari-4,Sunsari,Harinagar,1 2 4 5 6 7
+sunsari-4,Sunsari,Inaruwa,3 4 8
+sunsari-4,Sunsari,Koshi,all
+sunsari-4,Sunsari,Ramdhuni,4
+solukhumbu-1,Solukhumbu,Dudhkoshi,all
+solukhumbu-1,Solukhumbu,Khumbupasanglahmu,all
+solukhumbu-1,Solukhumbu,Likhupike,all
+solukhumbu-1,Solukhumbu,Mahakulung,all
+solukhumbu-1,Solukhumbu,Nechasalyan,all
+solukhumbu-1,Solukhumbu,Solududhakunda,all
+solukhumbu-1,Solukhumbu,Sotang,all
+solukhumbu-1,Solukhumbu,Thulung Dudhkoshi,all
+khotang-1,Khotang,Ainselukhark,all
+khotang-1,Khotang,Barahapokhari,all
+khotang-1,Khotang,Diprung,all
+khotang-1,Khotang,Halesi Tuwachung,all
+khotang-1,Khotang,Jantedhunga,all
+khotang-1,Khotang,Kepilasagadhi,all
+khotang-1,Khotang,Khotehang,all
+khotang-1,Khotang,Rawa Besi,all
+khotang-1,Khotang,Rupakot Majhuwagadhi,all
+khotang-1,Khotang,Sakela,all
+okhaldhunga-1,Okhaldhunga,Champadevi,all
+okhaldhunga-1,Okhaldhunga,Chisankhugadhi,all
+okhaldhunga-1,Okhaldhunga,Khijidemba,all
+okhaldhunga-1,Okhaldhunga,Likhu,all
+okhaldhunga-1,Okhaldhunga,Manebhanjyang,all
+okhaldhunga-1,Okhaldhunga,Molung,all
+okhaldhunga-1,Okhaldhunga,Siddhicharan,all
+okhaldhunga-1,Okhaldhunga,Sunkoshi,all
+udayapur-1,Udayapur,Belaka,all
+udayapur-1,Udayapur,Chaudandigadhi,all
+udayapur-1,Udayapur,Triyuga,all
+udayapur-2,Udayapur,Katari,all
+udayapur-2,Udayapur,Rautamai,all
+udayapur-2,Udayapur,Sunkoshi,all
+udayapur-2,Udayapur,Tapli,all
+udayapur-2,Udayapur,Udayapurgadhi,all
+saptari-1,Saptari,Agnisair Krishna Savaran,all
+saptari-1,Saptari,Hanumannagar Kankalini,all
+saptari-1,Saptari,Kanchanrup,all
+saptari-1,Saptari,Saptakoshi,all
+saptari-1,Saptari,Tirahut,all
+saptari-2,Saptari,Chhinnamasta,all
+saptari-2,Saptari,Mahadeva,all
+saptari-2,Saptari,Rajbiraj,all
+saptari-2,Saptari,Tilathi Koiladi,all
+saptari-3,Saptari,Belhi Chapena,all
+saptari-3,Saptari,Bishnupur,all
+saptari-3,Saptari,Dakneshwori,all
+saptari-3,Saptari,Rupani,all
+saptari-3,Saptari,Shambhunath,all
+saptari-4,Saptari,Balan Bihul,all
+saptari-4,Saptari,Bode Barsain,all
+saptari-4,Saptari,Khadak,all
+saptari-4,Saptari,Surunga,all
+siraha-1,Siraha,Bhagawanpur,all
+siraha-1,Siraha,Dhangadhimai,1 2
+siraha-1,Siraha,Lahan,all
+siraha-1,Siraha,Laxmipur Patari,2 3 4 5 6
+siraha-1,Siraha,Sakhuwanankarkatti,all
+siraha-2,Siraha,Arnama,4 5
+siraha-2,Siraha,Aurahi,all
+siraha-2,Siraha,Bariyarpatti,all
+siraha-2,Siraha,Dhangadhimai,3 4 5 6 7 8 9 10 11 12 13 14
+siraha-2,Siraha,Golbazar,13
+siraha-2,Siraha,Laxmipur Patari,1
+siraha-2,Siraha,Nawarajpur,all
+siraha-2,Siraha,Sukhipur,all
+siraha-3,Siraha,Arnama,1 2 3
+siraha-3,Siraha,Bishnupur,1 5
+siraha-3,Siraha,Golbazar,1 2 3 4 5 6 7 8 9 10 11 12
+siraha-3,Siraha,Naraha,1 2
+siraha-3,Siraha,Siraha,all
+siraha-4,Siraha,Bishnupur,2 3 4
+siraha-4,Siraha,Kalyanpur,all
+siraha-4,Siraha,Karjanha,all
+siraha-4,Siraha,Mirchaiya,all
+siraha-4,Siraha,Naraha,3 4 5
+dolakha-1,Dolakha,Baiteshwor,all
+dolakha-1,Dolakha,Bhimeshwor,all
+dolakha-1,Dolakha,Bigu,all
+dolakha-1,Dolakha,Gaurishankar,all
+dolakha-1,Dolakha,Jiri,all
+dolakha-1,Dolakha,Kalinchok,all
+dolakha-1,Dolakha,Melung,all
+dolakha-1,Dolakha,Sailung,all
+dolakha-1,Dolakha,Tamakoshi,all
+ramechhap-1,Ramechhap,Doramba,all
+ramechhap-1,Ramechhap,Gokulganga,all
+ramechhap-1,Ramechhap,Khadadevi,all
+ramechhap-1,Ramechhap,Likhu Tamakoshi,all
+ramechhap-1,Ramechhap,Manthali,all
+ramechhap-1,Ramechhap,Ramechhap,all
+ramechhap-1,Ramechhap,Sunapati,all
+ramechhap-1,Ramechhap,Umakunda,all
+sindhuli-1,Sindhuli,Dudhouli,all
+sindhuli-1,Sindhuli,Golanjor,all
+sindhuli-1,Sindhuli,Kamalamai,9 13 14
+sindhuli-1,Sindhuli,Phikkal,all
+sindhuli-1,Sindhuli,Tinpatan,all
+sindhuli-2,Sindhuli,Ghanglekh,all
+sindhuli-2,Sindhuli,Hariharpurgadhi,all
+sindhuli-2,Sindhuli,Kamalamai,1 2 3 4 5 6 7 8 10 11 12
+sindhuli-2,Sindhuli,Marin,all
+sindhuli-2,Sindhuli,Sunkoshi,all
+dhanusha-1,Dhanusha,Chhireshwornath,8 9
+dhanusha-1,Dhanusha,Dhanusadham,all
+dhanusha-1,Dhanusha,Ganeshman Charnath,all
+dhanusha-1,Dhanusha,Hansapur,2 3 5 7 8
+dhanusha-1,Dhanusha,Mithila,4
+dhanusha-1,Dhanusha,Mithila Bihari,1 3 4 5
+dhanusha-1,Dhanusha,Sabaila,all
+dhanusha-2,Dhanusha,Aaurahi,all
+dhanusha-2,Dhanusha,Bideha,1 2 3 4 5 6 7 8
+dhanusha-2,Dhanusha,Hansapur,1 4 6 9
+dhanusha-2,Dhanusha,Janaknandani,all
+dhanusha-2,Dhanusha,Janakpur,17 18
+dhanusha-2,Dhanusha,Kamala,all
+dhanusha-2,Dhanusha,Sahidnagar,all
+dhanusha-3,Dhanusha,Bideha,9
+dhanusha-3,Dhanusha,Dhanauji,all
+dhanusha-3,Dhanusha,Janakpur,1 2 3 4 5 6 7 8 10 11 12 15 16 20 23 24 25
+dhanusha-3,Dhanusha,Mukhiyapatti Musarmiya,all
+dhanusha-3,Dhanusha,Nagarain,all
+dhanusha-4,Dhanusha,Bateshwor,all
+dhanusha-4,Dhanusha,Chhireshwornath,1 2 3 4 5 6 7 10
+dhanusha-4,Dhanusha,Janakpur,9 13 14 19 21 22
+dhanusha-4,Dhanusha,Lakshminiya,all
+dhanusha-4,Dhanusha,Mithila,1 2 3 5 6 7 8 9 10 11
+dhanusha-4,Dhanusha,Mithila Bihari,2 6 7 8 9 10
+mahottari-1,Mahottari,Bardibas,all
+mahottari-1,Mahottari,Bhangaha,3 4 5 9
+mahottari-1,Mahottari,Gaushala,all
+mahottari-2,Mahottari,Aurahi,7 8 9
+mahottari-2,Mahottari,Balwa,all
+mahottari-2,Mahottari,Bhangaha,1 2 6 7 8
+mahottari-2,Mahottari,Ekdanra,6
+mahottari-2,Mahottari,Loharpatti,all
+mahottari-2,Mahottari,Mahottari,all
+mahottari-2,Mahottari,Pipra,6
+mahottari-3,Mahottari,Ekdanra,1 2 3 4 5
+mahottari-3,Mahottari,Jaleswor,all
+mahottari-3,Mahottari,Manra Siswa,8 9 10
+mahottari-3,Mahottari,Matihani,all
+mahottari-3,Mahottari,Pipra,1 2 3 4 5 7
+mahottari-4,Mahottari,Aurahi,1 2 3 4 5 6
+mahottari-4,Mahottari,Manra Siswa,1 2 3 4 5 6 7
+mahottari-4,Mahottari,Ramgopalpur,all
+mahottari-4,Mahottari,Samsi,all
+mahottari-4,Mahottari,Sonama,all
+sarlahi-1,Sarlahi,Chandranagar,all
+sarlahi-1,Sarlahi,Haripur,2 3 4 5 6 7 8 9
+sarlahi-1,Sarlahi,Ishworpur,1 2 3 4 5 6 7 8 9 10 11 12 13 14
+sarlahi-1,Sarlahi,Kabilasi,1 2 7
+sarlahi-1,Sarlahi,Lalbandi,all
+sarlahi-2,Sarlahi,Bishnu,5 6 7 8
+sarlahi-2,Sarlahi,Bramhapuri,all
+sarlahi-2,Sarlahi,Haripurwa,all
+sarlahi-2,Sarlahi,Ishworpur,15
+sarlahi-2,Sarlahi,Kabilasi,8 9 10
+sarlahi-2,Sarlahi,Kaudena,all
+sarlahi-2,Sarlahi,Malangawa,all
+sarlahi-2,Sarlahi,Parsa,all
+sarlahi-3,Sarlahi,Bagmati,all
+sarlahi-3,Sarlahi,Barahathawa,5 6 7 8 9 10 11 12 16 17 18
+sarlahi-3,Sarlahi,Basbariya,4 5 6
+sarlahi-3,Sarlahi,Chakraghatta,all
+sarlahi-3,Sarlahi,Haripur,1
+sarlahi-3,Sarlahi,Hariwan,all
+sarlahi-3,Sarlahi,Kabilasi,3 4 5 6
+sarlahi-4,Sarlahi,Balara,all
+sarlahi-4,Sarlahi,Barahathawa,1 2 3 4 13 14 15
+sarlahi-4,Sarlahi,Basbariya,1 2 3
+sarlahi-4,Sarlahi,Bishnu,1 2 3 4
+sarlahi-4,Sarlahi,Dhankaul,all
+sarlahi-4,Sarlahi,Godaita,all
+sarlahi-4,Sarlahi,Ramnagar,all
+rasuwa-1,Rasuwa,Gosaikunda,all
+rasuwa-1,Rasuwa,Kalika,all
+rasuwa-1,Rasuwa,Naukunda,all
+rasuwa-1,Rasuwa,Parbati Kunda,all
+rasuwa-1,Rasuwa,Uttargaya,all
+dhading-1,Dhading,Benighat Rorang,all
+dhading-1,Dhading,Dhunibesi,all
+dhading-1,Dhading,Gajuri,all
+dhading-1,Dhading,Galchi,all
+dhading-1,Dhading,Siddhalek,all
+dhading-1,Dhading,Thakre,all
+dhading-2,Dhading,Gangajamuna,all
+dhading-2,Dhading,Jwalamukhi,all
+dhading-2,Dhading,Khaniyabash,all
+dhading-2,Dhading,Netrawati Dabjong,all
+dhading-2,Dhading,Nilakantha,all
+dhading-2,Dhading,Rubi Valley,all
+dhading-2,Dhading,Tripura Sundari,all
+nuwakot-1,Nuwakot,Dupcheshwar,all
+nuwakot-1,Nuwakot,Kakani,all
+nuwakot-1,Nuwakot,Likhu,all
+nuwakot-1,Nuwakot,Panchakanya,all
+nuwakot-1,Nuwakot,Shivapuri,all
+nuwakot-1,Nuwakot,Suryagadhi,all
+nuwakot-1,Nuwakot,Tadi,all
+nuwakot-2,Nuwakot,Belkotgadhi,all
+nuwakot-2,Nuwakot,Bidur,all
+nuwakot-2,Nuwakot,Kispang,all
+nuwakot-2,Nuwakot,Meghang,all
+nuwakot-2,Nuwakot,Tarkeshwar,all
+kathmandu-1,Kathmandu,Kathmandu,10 11 29 31
+kathmandu-2,Kathmandu,Kageshwori Manahora,4 5 6 7 8 9
+kathmandu-2,Kathmandu,Kathmandu,9 32
+kathmandu-2,Kathmandu,Shankharapur,all
+kathmandu-3,Kathmandu,Gokarneshwor,all
+kathmandu-3,Kathmandu,Kageshwori Manahora,1 2 3
+kathmandu-3,Kathmandu,Kathmandu,6
+kathmandu-4,Kathmandu,Budhanilakantha,1 2 8 9 10 11 12 13
+kathmandu-4,Kathmandu,Kathmandu,1 7 8 30
+kathmandu-5,Kathmandu,Budhanilakantha,3 4 5 6 7
+kathmandu-5,Kathmandu,Kathmandu,2 3 4 5
+kathmandu-5,Kathmandu,Tokha,2 3 4 5 6 7
+kathmandu-6,Kathmandu,Kathmandu,26 27 28
+kathmandu-6,Kathmandu,Tarakeshwor,1 2 6 7 8 9 10 11
+kathmandu-6,Kathmandu,Tokha,1 8 9 10 11
+kathmandu-7,Kathmandu,Kathmandu,16 17 18 25
+kathmandu-7,Kathmandu,Nagarjun,1 2 3
+kathmandu-7,Kathmandu,Tarakeshwor,3 4 5
+kathmandu-8,Kathmandu,Kathmandu,13 15 19 20 23 24
+kathmandu-8,Kathmandu,Nagarjun,4 5
+kathmandu-9,Kathmandu,Chandragiri,1 12 13 14 15
+kathmandu-9,Kathmandu,Kathmandu,12 14 21 22
+kathmandu-9,Kathmandu,Nagarjun,6 7 8 9 10
+kathmandu-10,Kathmandu,Chandragiri,2 3 4 5 6 7 8 9 10 11
+kathmandu-10,Kathmandu,Dakshinkali,all
+kathmandu-10,Kathmandu,Kirtipur,all
+bhaktapur-1,Bhaktapur,Bhaktapur,all
+bhaktapur-1,Bhaktapur,Changunarayan,all
+bhaktapur-2,Bhaktapur,Madhyapur Thimi,all
+bhaktapur-2,Bhaktapur,Suryabinayak,all
+lalitpur-1,Lalitpur,Bagmati,all
+lalitpur-1,Lalitpur,Godawari,1 2 3 4 5 6 7 8 9 10 11 13
+lalitpur-1,Lalitpur,Konjyosom,all
+lalitpur-1,Lalitpur,Mahankal,all
+lalitpur-2,Lalitpur,Lalitpur,6 7 8 9 11 12 16 17 19
+lalitpur-2,Lalitpur,Mahalaxmi,all
+lalitpur-3,Lalitpur,Godawari,12 14
+lalitpur-3,Lalitpur,Lalitpur,1 2 3 4 5 10 13 14 15 18 20 21 22 23 24 25 26 27 28 29
+kabhrepalanchok-1,Kabhrepalanchok,Bethanchowk,6
+kabhrepalanchok-1,Kabhrepalanchok,Chaurideurali,all
+kabhrepalanchok-1,Kabhrepalanchok,Dhulikhel,8 9 10 11 12
+kabhrepalanchok-1,Kabhrepalanchok,Khanikhola,all
+kabhrepalanchok-1,Kabhrepalanchok,Mahabharat,all
+kabhrepalanchok-1,Kabhrepalanchok,Namobuddha,all
+kabhrepalanchok-1,Kabhrepalanchok,Panauti,4 5 6 7 8 9 10
+kabhrepalanchok-1,Kabhrepalanchok,Roshi,all
+kabhrepalanchok-1,Kabhrepalanchok,Temal,all
+kabhrepalanchok-2,Kabhrepalanchok,Banepa,all
+kabhrepalanchok-2,Kabhrepalanchok,Bethanchowk,1 2 3 4 5
+kabhrepalanchok-2,Kabhrepalanchok,Bhumlu,all
+kabhrepalanchok-2,Kabhrepalanchok,Dhulikhel,1 2 3 4 5 6 7
+kabhrepalanchok-2,Kabhrepalanchok,Mandandeupur,all
+kabhrepalanchok-2,Kabhrepalanchok,Panauti,1 2 3 11 12
+kabhrepalanchok-2,Kabhrepalanchok,Panchkhal,all
+sindhupalchok-1,Sindhupalchok,Balefi,all
+sindhupalchok-1,Sindhupalchok,Barhabise,all
+sindhupalchok-1,Sindhupalchok,Bhotekoshi,all
+sindhupalchok-1,Sindhupalchok,Chautara SangachokGadhi,2 3 4 9 10
+sindhupalchok-1,Sindhupalchok,Jugal,all
+sindhupalchok-1,Sindhupalchok,Lisangkhu Pakhar,all
+sindhupalchok-1,Sindhupalchok,Sunkoshi,all
+sindhupalchok-1,Sindhupalchok,Tripurasundari,all
+sindhupalchok-2,Sindhupalchok,Chautara SangachokGadhi,1 5 6 7 8 11 12 13 14
+sindhupalchok-2,Sindhupalchok,Helambu,all
+sindhupalchok-2,Sindhupalchok,Indrawati,all
+sindhupalchok-2,Sindhupalchok,Melamchi,all
+sindhupalchok-2,Sindhupalchok,Panchpokhari Thangpal,all
+makawanpur-1,Makawanpur,Bagmati,all
+makawanpur-1,Makawanpur,Bakaiya,all
+makawanpur-1,Makawanpur,Hetauda,2 4 5 6 7 8 9 10 12 13 14 15 16 17 18
+makawanpur-1,Makawanpur,Makawanpurgadhi,1 2 3 4
+makawanpur-2,Makawanpur,Bhimphedi,all
+makawanpur-2,Makawanpur,Hetauda,1 3 11 19
+makawanpur-2,Makawanpur,Indrasarowar,all
+makawanpur-2,Makawanpur,Kailash,all
+makawanpur-2,Makawanpur,Makawanpurgadhi,5 6 7 8
+makawanpur-2,Makawanpur,Manahari,all
+makawanpur-2,Makawanpur,Raksirang,all
+makawanpur-2,Makawanpur,Thaha,all
+rautahat-1,Rautahat,Durga Bhagwati,all
+rautahat-1,Rautahat,Gadhimai,6 7 8
+rautahat-1,Rautahat,Garuda,1
+rautahat-1,Rautahat,Gaur,all
+rautahat-1,Rautahat,Madhav Narayan,all
+rautahat-1,Rautahat,Rajdevi,all
+rautahat-1,Rautahat,Yemunamai,all
+rautahat-2,Rautahat,Baudhimai,all
+rautahat-2,Rautahat,Dewahhi Gonahi,1 2 3 4
+rautahat-2,Rautahat,Ishanath,all
+rautahat-2,Rautahat,Maulapur,6 7
+rautahat-2,Rautahat,Paroha,all
+rautahat-2,Rautahat,Rajpur,all
+rautahat-3,Rautahat,Dewahhi Gonahi,5 6 7 8 9
+rautahat-3,Rautahat,Garuda,5 6 7
+rautahat-3,Rautahat,Gujara,all
+rautahat-3,Rautahat,Katahariya,all
+rautahat-3,Rautahat,Maulapur,1 2 3 4 5 8 9
+rautahat-3,Rautahat,Phatuwa Bijayapur,all
+rautahat-4,Rautahat,Brindaban,all
+rautahat-4,Rautahat,Chandrapur,all
+rautahat-4,Rautahat,Gadhimai,1 2 3 4 5 9
+rautahat-4,Rautahat,Garuda,2 3 4 8 9
+bara-1,Bara,Adarshkotwal,all
+bara-1,Bara,Baragadhi,all
+bara-1,Bara,Kolhabi,1 2 3 4 5 6 7 9 10 11
+bara-1,Bara,Nijgadh,all
+bara-1,Bara,Simraungadh,all
+bara-2,Bara,Devtal,all
+bara-2,Bara,Karaiyamai,all
+bara-2,Bara,Kolhabi,8
+bara-2,Bara,Mahagadhimai,all
+bara-2,Bara,Pacharauta,all
+bara-2,Bara,Suwarna,all
+bara-3,Bara,Jitpur Simara,11 12 13 14 15 16 17 18
+bara-3,Bara,Kalaiya,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 26 27
+bara-3,Bara,Pheta,5 6 7
+bara-4,Bara,Bishrampur,all
+bara-4,Bara,Jitpur Simara,1 2 3 4 5 6 7 8 9 10 19 20 21 22 23 24
+bara-4,Bara,Kalaiya,17
+bara-4,Bara,Parwanipur,all
+bara-4,Bara,Pheta,1 2 3 4
+bara-4,Bara,Prasauni,all
+parsa-1,Parsa,Birgunj,2 4 5 7 8 11 12 13 14 15 16 18 20 21 22 23 30 31 32
+parsa-2,Parsa,Bahudaramai,2 3 4 6
+parsa-2,Parsa,Birgunj,1 3 6 9 10 17 19 24 25 26 27 28 29
+parsa-2,Parsa,Parsagadhi,all
+parsa-3,Parsa,Bahudaramai,1 5 7 8 9
+parsa-3,Parsa,Bindabasini,all
+parsa-3,Parsa,Jagarnathpur,6
+parsa-3,Parsa,Pakahamainpur,1 2 3 4
+parsa-3,Parsa,Paterwasugauli,all
+parsa-3,Parsa,Pokhariya,1 2 4 5 6 7 8 9 10
+parsa-3,Parsa,SakhuwaPrasauni,all
+parsa-4,Parsa,Chhipaharmai,all
+parsa-4,Parsa,Dhobini,all
+parsa-4,Parsa,Jagarnathpur,1 2 3 4 5
+parsa-4,Parsa,Jirabhawani,all
+parsa-4,Parsa,Kalikamai,all
+parsa-4,Parsa,Pakahamainpur,5
+parsa-4,Parsa,Pokhariya,3
+parsa-4,Parsa,Thori,all
+chitawan-1,Chitawan,Khairahani,all
+chitawan-1,Chitawan,Rapti,all
+chitawan-1,Chitawan,Ratnanagar,all
+chitawan-2,Chitawan,Bharatpur,1 2 3 4 5 7 10 11 12 29
+chitawan-2,Chitawan,Ichchhyakamana,all
+chitawan-2,Chitawan,Kalika,all
+chitawan-3,Chitawan,Bharatpur,6 8 9 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28
+chitawan-3,Chitawan,Madi,all
+gorkha-1,Gorkha,Aarughat,all
+gorkha-1,Gorkha,Bhimsen,all
+gorkha-1,Gorkha,Chum Nubri,all
+gorkha-1,Gorkha,Dharche,all
+gorkha-1,Gorkha,Gandaki,all
+gorkha-1,Gorkha,Gorkha,1 2 3 4 5 6 7
+gorkha-1,Gorkha,Sahid Lakhan,all
+gorkha-2,Gorkha,Ajirkot,all
+gorkha-2,Gorkha,Gorkha,8 9 10 11 12 13 14
+gorkha-2,Gorkha,Palungtar,all
+gorkha-2,Gorkha,Siranchok,all
+gorkha-2,Gorkha,Sulikot,all
+manang-1,Manang,Chame,all
+manang-1,Manang,Narphu,all
+manang-1,Manang,Nashong,all
+manang-1,Manang,Neshyang,all
+lamjung-1,Lamjung,Besishahar,all
+lamjung-1,Lamjung,Dordi,all
+lamjung-1,Lamjung,Dudhpokhari,all
+lamjung-1,Lamjung,Kwholasothar,all
+lamjung-1,Lamjung,MadhyaNepal,all
+lamjung-1,Lamjung,Marsyangdi,all
+lamjung-1,Lamjung,Rainas,all
+lamjung-1,Lamjung,Sundarbazar,all
+kaski-1,Kaski,Madi,all
+kaski-1,Kaski,Pokhara Lekhnath,10 12 13 14 26 27 28 29 30 31 32
+kaski-1,Kaski,Rupa,all
+kaski-2,Kaski,Pokhara Lekhnath,4 7 8 9 11 15 16 17 20 21 33
+kaski-3,Kaski,Annapurna,all
+kaski-3,Kaski,Machhapuchchhre,all
+kaski-3,Kaski,Pokhara Lekhnath,1 2 3 5 6 18 19 22 23 24 25
+tanahu-1,Tanahu,Anbukhaireni,all
+tanahu-1,Tanahu,Bandipur,all
+tanahu-1,Tanahu,Bhanu,all
+tanahu-1,Tanahu,Byas,1 2 3 4 7 8 9 10 11 12 13 14
+tanahu-1,Tanahu,Devghat,all
+tanahu-2,Tanahu,Bhimad,all
+tanahu-2,Tanahu,Byas,5 6
+tanahu-2,Tanahu,Ghiring,all
+tanahu-2,Tanahu,Myagde,all
+tanahu-2,Tanahu,Rhishing,all
+tanahu-2,Tanahu,Shuklagandaki,all
+syangja-1,Syangja,Aandhikhola,all
+syangja-1,Syangja,Arjunchaupari,all
+syangja-1,Syangja,Bhirkot,1 2 3 4
+syangja-1,Syangja,Biruwa,all
+syangja-1,Syangja,Harinas,all
+syangja-1,Syangja,Phedikhola,all
+syangja-1,Syangja,Putalibazar,all
+syangja-1,Syangja,Waling,3 4
+syangja-2,Syangja,Bhirkot,5 6 7 8 9
+syangja-2,Syangja,Chapakot,all
+syangja-2,Syangja,Galyang,all
+syangja-2,Syangja,Kaligandagi,all
+syangja-2,Syangja,Waling,1 2 5 6 7 8 9 10 11 12 13 14
+gulmi-1,Gulmi,Chandrakot,all
+gulmi-1,Gulmi,Chatrakot,all
+gulmi-1,Gulmi,Gulmidarbar,all
+gulmi-1,Gulmi,Kaligandaki,all
+gulmi-1,Gulmi,Resunga,7 8 9 10 11 12 13 14
+gulmi-1,Gulmi,Ruru,all
+gulmi-1,Gulmi,Satyawati,all
+gulmi-2,Gulmi,Dhurkot,all
+gulmi-2,Gulmi,Isma,all
+gulmi-2,Gulmi,Madane,all
+gulmi-2,Gulmi,Malika,all
+gulmi-2,Gulmi,Musikot,all
+gulmi-2,Gulmi,Resunga,1 2 3 4 5 6
+palpa-1,Palpa,Mathagadhi,2 3 4 5 6 7 8
+palpa-1,Palpa,Nisdi,all
+palpa-1,Palpa,Purbakhola,all
+palpa-1,Palpa,Rambha,all
+palpa-1,Palpa,Rampur,all
+palpa-1,Palpa,Tansen,8
+palpa-1,Palpa,Tinau,5
+palpa-2,Palpa,Bagnaskali,all
+palpa-2,Palpa,Mathagadhi,1
+palpa-2,Palpa,Rainadevi Chhahara,all
+palpa-2,Palpa,Ribdikot,all
+palpa-2,Palpa,Tansen,1 2 3 4 5 6 7 9 10 11 12 13 14
+palpa-2,Palpa,Tinau,1 2 3 4 6
+arghakhanchi-1,Arghakhanchi,Bhumekasthan,all
+arghakhanchi-1,Arghakhanchi,Chhatradev,all
+arghakhanchi-1,Arghakhanchi,Malarani,all
+arghakhanchi-1,Arghakhanchi,Panini,all
+arghakhanchi-1,Arghakhanchi,Sandhikharka,all
+arghakhanchi-1,Arghakhanchi,Sitganga,all
+nawalparasi-east-1,Nawalparasi East,Bulingtar,all
+nawalparasi-east-1,Nawalparasi East,Devchuli,all
+nawalparasi-east-1,Nawalparasi East,Gaidakot,all
+nawalparasi-east-1,Nawalparasi East,Kawasoti,1 2 5 6 7 8 9 10 11 12 13
+nawalparasi-east-2,Nawalparasi East,Binayee Tribeni,all
+nawalparasi-east-2,Nawalparasi East,Bungdikali,all
+nawalparasi-east-2,Nawalparasi East,Hupsekot,all
+nawalparasi-east-2,Nawalparasi East,Kawasoti,3 4 14 15 16 17
+nawalparasi-east-2,Nawalparasi East,Madhyabindu,all
+rupandehi-1,Rupandehi,Devdaha,all
+rupandehi-1,Rupandehi,Omsatiya,1 3 4 5 6
+rupandehi-1,Rupandehi,Rohini,all
+rupandehi-1,Rupandehi,Tillotama,7 8 9 10 11 12 15 16 17
+rupandehi-2,Rupandehi,Butwal,1 2 3 4 5 6 7 8 9 10 11 12 13
+rupandehi-2,Rupandehi,Sainamaina,1 2 3 4
+rupandehi-2,Rupandehi,Tillotama,1 2 3 4 5 6
+rupandehi-3,Rupandehi,Butwal,14 15 16 17 18 19
+rupandehi-3,Rupandehi,Mayadevi,7 8
+rupandehi-3,Rupandehi,Omsatiya,2
+rupandehi-3,Rupandehi,Siddharthanagar,all
+rupandehi-3,Rupandehi,Siyari,1 2 3 6 7
+rupandehi-3,Rupandehi,Sudhdhodhan,all
+rupandehi-3,Rupandehi,Tillotama,13 14
+rupandehi-4,Rupandehi,Kotahimai,all
+rupandehi-4,Rupandehi,Lumbini Sanskritik,2 12 13
+rupandehi-4,Rupandehi,Marchawari,all
+rupandehi-4,Rupandehi,Mayadevi,2 3 4 5 6
+rupandehi-4,Rupandehi,Sammarimai,all
+rupandehi-4,Rupandehi,Siyari,4 5
+rupandehi-5,Rupandehi,Gaidahawa,all
+rupandehi-5,Rupandehi,Kanchan,all
+rupandehi-5,Rupandehi,Lumbini Sanskritik,1 3 4 5 6 7 8 9 10 11
+rupandehi-5,Rupandehi,Mayadevi,1
+rupandehi-5,Rupandehi,Sainamaina,5 6 7 8 9 10 11
+kapilbastu-1,Kapilbastu,Banganga,all
+kapilbastu-1,Kapilbastu,Kapilbastu,7 8 9 10 11
+kapilbastu-1,Kapilbastu,Mayadevi,all
+kapilbastu-1,Kapilbastu,Suddhodhan,all
+kapilbastu-2,Kapilbastu,Buddhabhumi,all
+kapilbastu-2,Kapilbastu,Kapilbastu,1 2 3 4 5 6 12
+kapilbastu-2,Kapilbastu,Maharajgunj,1 2 3 4 8 9 10 11
+kapilbastu-2,Kapilbastu,Yashodhara,all
+kapilbastu-3,Kapilbastu,Bijayanagar,all
+kapilbastu-3,Kapilbastu,Krishnanagar,all
+kapilbastu-3,Kapilbastu,Maharajgunj,5 6 7
+kapilbastu-3,Kapilbastu,Shivaraj,all
+mustang-1,Mustang,Barhagaun Muktikhsetra,all
+mustang-1,Mustang,Dalome,all
+mustang-1,Mustang,Gharapjhong,all
+mustang-1,Mustang,Lomanthang,all
+mustang-1,Mustang,Thasang,all
+myagdi-1,Myagdi,Annapurna,all
+myagdi-1,Myagdi,Beni,all
+myagdi-1,Myagdi,Dhaulagiri,all
+myagdi-1,Myagdi,Malika,all
+myagdi-1,Myagdi,Mangala,all
+myagdi-1,Myagdi,Raghuganga,all
+baglung-1,Baglung,Baglung,all
+baglung-1,Baglung,Bareng,all
+baglung-1,Baglung,Jaimuni,all
+baglung-1,Baglung,Kanthekhola,all
+baglung-2,Baglung,Badigad,all
+baglung-2,Baglung,Dhorpatan,all
+baglung-2,Baglung,Galkot,all
+baglung-2,Baglung,Nisikhola,all
+baglung-2,Baglung,Taman Khola,all
+baglung-2,Baglung,Tara Khola,all
+parbat-1,Parbat,Bihadi,all
+parbat-1,Parbat,Jaljala,all
+parbat-1,Parbat,Kushma,all
+parbat-1,Parbat,Mahashila,all
+parbat-1,Parbat,Modi,all
+parbat-1,Parbat,Painyu,all
+parbat-1,Parbat,Phalebas,all
+rukum-east-1,Rukum East,Bhume,all
+rukum-east-1,Rukum East,Putha Uttarganga,all
+rukum-east-1,Rukum East,Sisne,all
+rolpa-1,Rolpa,Duikholi,all
+rolpa-1,Rolpa,Lungri,all
+rolpa-1,Rolpa,Madi,all
+rolpa-1,Rolpa,Rolpa,all
+rolpa-1,Rolpa,Runtigadi,all
+rolpa-1,Rolpa,Sukidaha,all
+rolpa-1,Rolpa,Sunchhahari,all
+rolpa-1,Rolpa,Suwarnabati,all
+rolpa-1,Rolpa,Thawang,all
+rolpa-1,Rolpa,Tribeni,all
+pyuthan-1,Pyuthan,Ayirabati,all
+pyuthan-1,Pyuthan,Gaumukhi,all
+pyuthan-1,Pyuthan,Jhimruk,all
+pyuthan-1,Pyuthan,Mallarani,all
+pyuthan-1,Pyuthan,Mandavi,all
+pyuthan-1,Pyuthan,Naubahini,all
+pyuthan-1,Pyuthan,Pyuthan,all
+pyuthan-1,Pyuthan,Sarumarani,all
+pyuthan-1,Pyuthan,Sworgadwary,all
+salyan-1,Salyan,Bagchaur,all
+salyan-1,Salyan,Bangad Kupinde,all
+salyan-1,Salyan,Chhatreshwori,all
+salyan-1,Salyan,Darma,all
+salyan-1,Salyan,Dhorchaur,all
+salyan-1,Salyan,Kalimati,all
+salyan-1,Salyan,Kapurkot,all
+salyan-1,Salyan,Kumakhmalika,all
+salyan-1,Salyan,Sharada,all
+salyan-1,Salyan,Tribeni,all
+dang-1,Dang,Gadhawa,all
+dang-1,Dang,Ghorahi,1 2 3 5
+dang-1,Dang,Lamahi,all
+dang-1,Dang,Rajpur,all
+dang-1,Dang,Rapti,all
+dang-2,Dang,Banglachuli,all
+dang-2,Dang,Ghorahi,4 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+dang-2,Dang,Tulsipur,16 17 18 19
+dang-3,Dang,Babai,all
+dang-3,Dang,Dangisharan,all
+dang-3,Dang,Shantinagar,all
+dang-3,Dang,Tulsipur,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+dolpa-1,Dolpa,Chharka Tangsong,all
+dolpa-1,Dolpa,Dolpo Buddha,all
+dolpa-1,Dolpa,Jagadulla,all
+dolpa-1,Dolpa,Kaike,all
+dolpa-1,Dolpa,Mudkechula,all
+dolpa-1,Dolpa,Shey Phoksundo,all
+dolpa-1,Dolpa,Thuli Bheri,all
+dolpa-1,Dolpa,Tripurasundari,all
+mugu-1,Mugu,Chhayanath Rara,all
+mugu-1,Mugu,Khatyad,all
+mugu-1,Mugu,Mugum Karmarong,all
+mugu-1,Mugu,Soru,all
+jumla-1,Jumla,Chandannath,all
+jumla-1,Jumla,Guthichaur,all
+jumla-1,Jumla,Hima,all
+jumla-1,Jumla,Kanakasundari,all
+jumla-1,Jumla,Patrasi,all
+jumla-1,Jumla,Sinja,all
+jumla-1,Jumla,Tatopani,all
+jumla-1,Jumla,Tila,all
+kalikot-1,Kalikot,Kalika,all
+kalikot-1,Kalikot,Khandachakra,all
+kalikot-1,Kalikot,Mahawai,all
+kalikot-1,Kalikot,Naraharinath,all
+kalikot-1,Kalikot,Pachaljharana,all
+kalikot-1,Kalikot,Palata,all
+kalikot-1,Kalikot,Raskot,all
+kalikot-1,Kalikot,Sanni Tribeni,all
+kalikot-1,Kalikot,Tilagufa,all
+humla-1,Humla,Adanchuli,all
+humla-1,Humla,Chankheli,all
+humla-1,Humla,Kharpunath,all
+humla-1,Humla,Namkha,all
+humla-1,Humla,Sarkegad,all
+humla-1,Humla,Simkot,all
+humla-1,Humla,Tanjakot,all
+jajarkot-1,Jajarkot,Barekot,all
+jajarkot-1,Jajarkot,Bheri,all
+jajarkot-1,Jajarkot,Chhedagad,all
+jajarkot-1,Jajarkot,Junichande,all
+jajarkot-1,Jajarkot,Kuse,all
+jajarkot-1,Jajarkot,Shiwalaya,all
+jajarkot-1,Jajarkot,Tribeni Nalagad,all
+dailekh-1,Dailekh,Bhagawatimai,all
+dailekh-1,Dailekh,Dungeshwor,all
+dailekh-1,Dailekh,Gurans,all
+dailekh-1,Dailekh,Mahabu,all
+dailekh-1,Dailekh,Narayan,all
+dailekh-1,Dailekh,Naumule,all
+dailekh-2,Dailekh,Aathabis,all
+dailekh-2,Dailekh,Bhairabi,all
+dailekh-2,Dailekh,Chamunda Bindrasaini,all
+dailekh-2,Dailekh,Dullu,all
+dailekh-2,Dailekh,Thantikandh,all
+surkhet-1,Surkhet,Bheriganga,all
+surkhet-1,Surkhet,Birendranagar,15 16
+surkhet-1,Surkhet,Chingad,all
+surkhet-1,Surkhet,Gurbhakot,all
+surkhet-1,Surkhet,Lekbeshi,all
+surkhet-1,Surkhet,Simta,all
+surkhet-2,Surkhet,Barahtal,all
+surkhet-2,Surkhet,Birendranagar,1 2 3 4 5 6 7 8 9 10 11 12 13 14
+surkhet-2,Surkhet,Chaukune,all
+surkhet-2,Surkhet,Panchpuri,all
+banke-1,Banke,Kohalpur,all
+banke-1,Banke,Narainapur,all
+banke-1,Banke,Rapti Sonari,all
+banke-2,Banke,Duduwa,all
+banke-2,Banke,Nepalgunj,1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 18 19 20 21 22 23
+banke-3,Banke,Baijanath,all
+banke-3,Banke,Janki,all
+banke-3,Banke,Khajura,all
+banke-3,Banke,Nepalgunj,16 17
+bardiya-1,Bardiya,Badhaiyatal,all
+bardiya-1,Bardiya,Bansagadhi,all
+bardiya-1,Bardiya,Barbardiya,4 5 6 7 8 9 10 11
+bardiya-1,Bardiya,Gulariya,all
+bardiya-2,Bardiya,Barbardiya,1 2 3
+bardiya-2,Bardiya,Geruwa,all
+bardiya-2,Bardiya,Madhuwan,all
+bardiya-2,Bardiya,Rajapur,all
+bardiya-2,Bardiya,Thakurbaba,all
+bajura-1,Bajura,Badimalika,all
+bajura-1,Bajura,Budhiganga,all
+bajura-1,Bajura,Budhinanda,all
+bajura-1,Bajura,Chhededaha,all
+bajura-1,Bajura,Gaumul,all
+bajura-1,Bajura,Himali,all
+bajura-1,Bajura,Pandav Gupha,all
+bajura-1,Bajura,Swami Kartik,all
+bajura-1,Bajura,Tribeni,all
+achham-1,Achham,Bannigadhi Jayagadh,all
+achham-1,Achham,Chaurpati,all
+achham-1,Achham,Mellekh,all
+achham-1,Achham,Ramaroshan,all
+achham-1,Achham,Sanphebagar,all
+achham-2,Achham,Dhakari,all
+achham-2,Achham,Kamalbazar,all
+achham-2,Achham,Mangalsen,all
+achham-2,Achham,Panchadewal Binayak,all
+achham-2,Achham,Turmakhad,all
+bajhang-1,Bajhang,Bithadchir,all
+bajhang-1,Bajhang,Bungal,all
+bajhang-1,Bajhang,Chabispathivera,all
+bajhang-1,Bajhang,Durgathali,all
+bajhang-1,Bajhang,JayaPrithivi,all
+bajhang-1,Bajhang,Kanda,all
+bajhang-1,Bajhang,Kedarseu,all
+bajhang-1,Bajhang,Khaptadchhanna,all
+bajhang-1,Bajhang,Masta,all
+bajhang-1,Bajhang,Surma,all
+bajhang-1,Bajhang,Talkot,all
+bajhang-1,Bajhang,Thalara,all
+doti-1,Doti,Adharsha,all
+doti-1,Doti,Badikedar,all
+doti-1,Doti,Bogtan,all
+doti-1,Doti,Dipayal Silgadi,all
+doti-1,Doti,Jorayal,all
+doti-1,Doti,K I Singh,all
+doti-1,Doti,Purbichauki,all
+doti-1,Doti,Sayal,all
+doti-1,Doti,Shikhar,all
+kailali-1,Kailali,Bhajani,6 8
+kailali-1,Kailali,Janaki,1 3 4 6 7
+kailali-1,Kailali,Joshipur,all
+kailali-1,Kailali,Tikapur,all
+kailali-2,Kailali,Bardagoriya,all
+kailali-2,Kailali,Janaki,2 5 8 9
+kailali-2,Kailali,Lamkichuha,all
+kailali-2,Kailali,Mohanyal,1 2 3 4 6 7
+kailali-3,Kailali,Bhajani,1 2 3 4 5 7 9
+kailali-3,Kailali,Ghodaghodi,all
+kailali-3,Kailali,Kailari,1 2 3 4 5 7 8
+kailali-4,Kailali,Chure,all
+kailali-4,Kailali,Gauriganga,all
+kailali-4,Kailali,Godawari,all
+kailali-4,Kailali,Mohanyal,5
+kailali-5,Kailali,Dhangadhi,all
+kailali-5,Kailali,Kailari,6 9
+darchula-1,Darchula,Apihimal,all
+darchula-1,Darchula,Byas,all
+darchula-1,Darchula,Dunhu,all
+darchula-1,Darchula,Lekam,all
+darchula-1,Darchula,Mahakali,all
+darchula-1,Darchula,Malikaarjun,all
+darchula-1,Darchula,Marma,all
+darchula-1,Darchula,Naugad,all
+darchula-1,Darchula,Shailyashikhar,all
+baitadi-1,Baitadi,Dasharathchanda,all
+baitadi-1,Baitadi,Dilasaini,all
+baitadi-1,Baitadi,Dogadakedar,all
+baitadi-1,Baitadi,Melauli,all
+baitadi-1,Baitadi,Pancheshwar,all
+baitadi-1,Baitadi,Patan,all
+baitadi-1,Baitadi,Purchaudi,all
+baitadi-1,Baitadi,Shivanath,all
+baitadi-1,Baitadi,Sigas,all
+baitadi-1,Baitadi,Surnaya,all
+dadeldhura-1,Dadeldhura,Ajaymeru,all
+dadeldhura-1,Dadeldhura,Alital,all
+dadeldhura-1,Dadeldhura,Amargadhi,all
+dadeldhura-1,Dadeldhura,Bhageshwar,all
+dadeldhura-1,Dadeldhura,Ganayapdhura,all
+dadeldhura-1,Dadeldhura,Nawadurga,all
+dadeldhura-1,Dadeldhura,Parashuram,all
+kanchanpur-1,Kanchanpur,Belauri,all
+kanchanpur-1,Kanchanpur,Beldandi,all
+kanchanpur-1,Kanchanpur,Laljhadi,all
+kanchanpur-1,Kanchanpur,Punarbas,all
+kanchanpur-2,Kanchanpur,Bedkot,1 2 3 4 5 6 7 9 10
+kanchanpur-2,Kanchanpur,Krishnapur,all
+kanchanpur-2,Kanchanpur,Shuklaphanta,all
+kanchanpur-3,Kanchanpur,Bedkot,8
+kanchanpur-3,Kanchanpur,Bhimdatta,all
+kanchanpur-3,Kanchanpur,Mahakali,all
+nawalparasi-west-1,Nawalparasi West,Bardaghat,all
+nawalparasi-west-1,Nawalparasi West,Pratappur,all
+nawalparasi-west-1,Nawalparasi West,Sarawal,4 5 6 7
+nawalparasi-west-1,Nawalparasi West,Susta,all
+nawalparasi-west-2,Nawalparasi West,Palhi Nandan,all
+nawalparasi-west-2,Nawalparasi West,Ramgram,all
+nawalparasi-west-2,Nawalparasi West,Sarawal,1 2 3
+nawalparasi-west-2,Nawalparasi West,Sunwal,all
+rukum-west-1,Rukum West,Aathbiskot,all
+rukum-west-1,Rukum West,Banfikot,all
+rukum-west-1,Rukum West,Chaurjahari,all
+rukum-west-1,Rukum West,Musikot,all
+rukum-west-1,Rukum West,Sani Bheri,all
+rukum-west-1,Rukum West,Tribeni,all

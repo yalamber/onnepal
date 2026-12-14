@@ -189,7 +189,7 @@ describe("what's on", () => {
 
   test('reads its own endpoint, not a dataset', () => {
     expect(whatson.live).toMatchObject({ slug: 'whats-on', url: '/api/whats-on' });
-    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson' && x.key !== 'sights' && x.key !== 'news')) expect(o.live!.url, o.key).toBeUndefined();
+    for (const o of OVERLAYS.filter((x) => x.live && x.key !== 'whatson' && x.key !== 'sights' && x.key !== 'news' && x.key !== 'house')) expect(o.live!.url, o.key).toBeUndefined();
   });
 
   test('a pin lists what is on at its place, each a link to its page with its day beside it', () => {

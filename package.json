@@ -72,6 +72,7 @@
     "@vitejs/plugin-react": "^6.0.1",
     "@vitejs/plugin-rsc": "^0.5.21",
     "@xmldom/xmldom": "^0.9.12",
+    "clipper-lib": "^6.4.2",
     "drizzle-kit": "^0.31.6",
     "eslint": "^9",
     "eslint-config-next": "15.4.6",

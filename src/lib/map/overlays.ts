@@ -8,7 +8,7 @@
  * (the basemap ships pre-shaped glyphs), so Nepali names appear in popups,
  * where the browser renders them.
  */
-import type { FeatureCollection, Point } from 'geojson';
+import type { FeatureCollection, Geometry, Point } from 'geojson';
 import { trekLinks, trekPageForOsmId } from '@/lib/treks/ids';
 import type { LayerSpecification } from 'maplibre-gl';
 import type { OverlayKey } from './hash';
@@ -24,7 +24,10 @@ import { RAIN_CREDIT, RAIN_MAX_ZOOM, rainTiles } from './rain';
 import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights/rules';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { districtSlug } from '@/lib/districts/rules';
-import { ELECTED_NOTE, NONE, electedFill, electedPopup, rememberElected, type ElectedEnvelope } from './elected';
+import {
+  ELECTED_NOTE, HOUSE_CREDIT, HOUSE_NOTE, NONE, electedFill, electedPopup, houseFill, housePopup, rememberElected, rememberHouse,
+  type ElectedEnvelope, type HouseEnvelope,
+} from './elected';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
@@ -75,7 +78,7 @@ export interface OverlayDef {
     url?: string;
     /** Attribution HTML for the map's credit line while this overlay is on. */
     credit: string;
-    toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point>;
+    toGeoJSON: (envelope: unknown, now: number) => FeatureCollection<Point> | FeatureCollection<Geometry>;
   };
   popup: (props: Record<string, unknown>) => PopupContent;
 }
@@ -406,6 +409,35 @@ export const OVERLAYS: OverlayDef[] = [
     ],
     clickLayers: ['ov-elected-fill'],
     popup: (p) => electedPopup(p),
+  },
+  {
+    // The 165 constituencies shaded by the party of their member as recorded. The outlines are a static file read
+    // when the layer is first shown (`live`); the colours come from /api/map/house (`styled`), matched on slug.
+    key: 'house', label: 'Elected: House constituencies', group: 'Boundaries', color: '#6A3D9A', dataPage: '/offices', under: true,
+    legend: `${HOUSE_NOTE} Click a constituency for its member`,
+    live: {
+      slug: 'house-shapes', url: '/map-assets/constituencies.json', credit: HOUSE_CREDIT,
+      toGeoJSON: (e) => ({ type: 'FeatureCollection', features: ((e as FeatureCollection<Geometry>)?.features ?? []) }),
+    },
+    styled: {
+      url: '/api/map/house',
+      paint: (json) => {
+        const env = json as HouseEnvelope;
+        rememberHouse(env);
+        return [{ layer: 'ov-house-fill', property: 'fill-color', value: houseFill(env) }];
+      },
+    },
+    layers: [
+      { id: 'ov-house-fill', type: 'fill', source: 'live-house', paint: { 'fill-color': NONE.color, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.78, 11, 0.45] } },
+      { id: 'ov-house-line', type: 'line', source: 'live-house', paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.6, 11, 1.6] } },
+      {
+        id: 'ov-house-label', type: 'symbol', source: 'live-house', minzoom: 7.5,
+        layout: { 'text-field': ['get', 'name'], 'text-font': FONT_MEDIUM, 'text-size': 11, 'text-allow-overlap': false },
+        paint: { 'text-color': '#1f2937', ...HALO },
+      },
+    ] as unknown as LayerSpecification[],
+    clickLayers: ['ov-house-fill'],
+    popup: (p) => housePopup(p),
   },
   {
     key: 'protected', label: 'Protected areas', group: 'Boundaries', color: '#3b6a52',

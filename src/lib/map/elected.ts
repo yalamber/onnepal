@@ -19,7 +19,16 @@ export const PARTY_GROUPS: PartyGroup[] = [
   { key: 'us', label: 'CPN (Unified Socialist)', color: '#56B4E9', names: ['Nepal Communist Party(Ekakrit Samajbadi)', 'CPN (Unified Socialist)', 'Nepal Communist Party (Unified Socialist)'] },
   { key: 'lsp', label: 'Loktantrik Samajwadi Party', color: '#D55E00', names: ['Loktantrik Samajwadi Party, Nepal', 'Loktantrik Samajwadi Party'] },
   { key: 'ind', label: 'Independent', color: '#5b5b5b', names: ['Independent'] },
+  // The House of 2026: RSP won most constituencies, and the Nepali Communist Party is a new party. Colours beyond
+  // the Okabe and Ito set, chosen to stay apart from it.
+  { key: 'rsp', label: 'Rastriya Swatantra Party', color: '#6A3D9A', names: ['Rastriya Swatantra Party'] },
+  { key: 'ncp', label: 'Nepali Communist Party', color: '#882255', names: ['Nepali Communist Party'] },
 ];
+
+/** The parties each layer's key lists, in order; "Other" and "No one recorded" follow. */
+export const LOCAL_KEY = ['nc', 'uml', 'mc', 'jsp', 'us', 'lsp', 'ind'];
+export const HOUSE_KEY = ['rsp', 'nc', 'uml', 'ncp', 'ind'];
+export const keyGroups = (keys: string[]) => [...keys.map((k) => PARTY_GROUPS.find((g) => g.key === k)!), OTHER, NONE];
 export const OTHER = { key: 'other', label: 'Other parties', color: '#b9b4ab' };
 export const NONE = { key: 'none', label: 'No one recorded', color: '#f4f1ea' };
 
@@ -76,3 +85,37 @@ export function electedKey(env: ElectedEnvelope): Array<{ label: string; color: 
 }
 
 export const ELECTED_NOTE = 'Each local level shaded by the party of its mayor or chair, as elected in May 2022 and with any change recorded since. The Election Commission’s results; colours are OnNepal’s, not the parties’.';
+
+// ---- The House: constituencies by the party of their member ---------------------------------
+
+export interface HouseMember { name: string; party: string; group: string; href: string | null; how: string; changed: boolean }
+export interface HouseEnvelope { asOf: string; source: string; members: Record<string, HouseMember | null>; counts: Record<string, number> }
+
+/** The fill for the constituency outlines: matched on their slug ("jhapa-5"). */
+export function houseFill(env: HouseEnvelope): unknown {
+  const pairs: string[] = [];
+  for (const [slug, m] of Object.entries(env.members)) pairs.push(slug, groupColor(m ? m.group : NONE.key));
+  return pairs.length ? ['match', ['get', 'slug'], ...pairs, NONE.color] : NONE.color;
+}
+
+let latestHouse: HouseEnvelope | null = null;
+export const rememberHouse = (env: HouseEnvelope) => { latestHouse = env; };
+
+/** The popup for a constituency. */
+export function housePopup(props: Record<string, unknown>, env: HouseEnvelope | null = latestHouse) {
+  const slug = typeof props.slug === 'string' ? props.slug : '';
+  const name = typeof props.name === 'string' ? props.name : 'Constituency';
+  const m = env?.members[slug];
+  const rows: [string, string][] = [['Member', m ? `${m.name}${m.party ? `, ${m.party}` : ''}` : env ? 'no one recorded' : 'Loading…']];
+  if (typeof props.district === 'string') rows.push(['District', props.district]);
+  return {
+    title: name,
+    subtitle: m?.changed ? 'As recorded, with changes since the election of 5 March 2026' : 'As elected on 5 March 2026; later changes are recorded when members send them with a source',
+    rows,
+    link: { href: `/offices/house-${slug}`, label: 'Member for this constituency: the record' },
+    links: [{ href: `/elections/house-2026/${slug}`, label: 'Every candidate' }],
+  };
+}
+
+export const HOUSE_NOTE = 'The 165 constituencies shaded by the party of their member of the House, as elected in March 2026 and with any change recorded since. Outlines built by OnNepal from the Election Commission’s delimitation of 2074 and ward boundaries from OpenStreetMap; party-list members are not shown on the map.';
+export const HOUSE_CREDIT = 'Constituencies: OnNepal, from the <a href="https://election.gov.np" target="_blank" rel="noopener">Election Commission</a>’s delimitation (2074) and ward boundaries © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL); local levels: Local Boundaries (MIT)';

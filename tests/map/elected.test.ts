@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { LOCAL } from '@/lib/elections';
-import { NONE, OTHER, PARTY_GROUPS, electedFill, electedKey, electedPopup, groupColor, levelKey, partyGroup, type ElectedEnvelope } from '@/lib/map/elected';
+import { HOUSE_KEY, LOCAL_KEY, NONE, OTHER, PARTY_GROUPS, electedFill, electedKey, electedPopup, groupColor, houseFill, housePopup, keyGroups, levelKey, partyGroup, type ElectedEnvelope } from '@/lib/map/elected';
 
 describe('the Elected layer', () => {
   test('every local level with a result is named as the tiles name it', () => {
@@ -45,5 +45,33 @@ describe('the Elected layer', () => {
 
   test('the key lists colours by count, other and none last', () => {
     expect(electedKey(env).map((r) => r.label)).toEqual(['Nepali Congress', 'No one recorded']);
+  });
+});
+
+describe('the House layer', () => {
+  test('every constituency outline is a constituency with results, and the reverse', async () => {
+    const { HOR } = await import('@/lib/elections');
+    const shapes = JSON.parse(readFileSync('public/map-assets/constituencies.json', 'utf8')) as { features: Array<{ properties: { slug: string } }> };
+    expect(shapes.features.map((f) => f.properties.slug).sort()).toEqual(HOR.constituencies.map((c) => c.slug).sort());
+  });
+
+  test('the parties that won constituencies in 2026 have their own colours, bar the smallest', async () => {
+    const { HOR } = await import('@/lib/elections');
+    const groups = HOR.constituencies.map((c) => partyGroup(c.winner?.partyEn));
+    expect(groups.filter((g) => g === OTHER.key).length).toBeLessThanOrEqual(5);
+    expect(groups.filter((g) => g === 'rsp').length).toBe(125);
+  });
+
+  test('the fill matches on slug; the popup names the member', () => {
+    const env = { asOf: 'x', source: 'x', counts: {}, members: { 'jhapa-5': { name: 'A B', party: 'Rastriya Swatantra Party', group: 'rsp', href: null, how: 'Elected', changed: false }, 'jhapa-1': null } };
+    expect(houseFill(env)).toEqual(['match', ['get', 'slug'], 'jhapa-5', groupColor('rsp'), 'jhapa-1', NONE.color, NONE.color]);
+    const p = housePopup({ slug: 'jhapa-5', name: 'Jhapa-5', district: 'Jhapa' }, env);
+    expect(p.rows[0]).toEqual(['Member', 'A B, Rastriya Swatantra Party']);
+    expect(p.link.href).toBe('/offices/house-jhapa-5');
+  });
+
+  test('each key lists its parties, then other and none', () => {
+    expect(keyGroups(HOUSE_KEY).map((g) => g.key)).toEqual(['rsp', 'nc', 'uml', 'ncp', 'ind', 'other', 'none']);
+    expect(new Set(keyGroups(LOCAL_KEY).map((g) => g.color)).size).toBe(LOCAL_KEY.length + 2);
   });
 });
