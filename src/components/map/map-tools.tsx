@@ -89,6 +89,8 @@ export function MapTools(props: {
   onSearchCard?: () => void;
   /** The map asks this first on a click: "Your data" answers clicks on its own points and districts. */
   clickHook: MapClickHook;
+  /** A table carried in the link (`data=`), to put on the map at start. */
+  dataLink: string | null;
 }) {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const locatedRef = useRef(0);
@@ -107,6 +109,17 @@ export function MapTools(props: {
   /** The "Your data" panel is open in the dock (its data stays on the map when it is closed). */
   const [dataOpen, setDataOpen] = useState(false);
   const myData = useMyData(map, ml, props.clickHook);
+  // A table from the link: open it, with the panel showing what it is.
+  const openedLink = useRef(false);
+  useEffect(() => {
+    if (!props.dataLink || openedLink.current) return;
+    openedLink.current = true;
+    void myData.openLink(props.dataLink).then((ok) => {
+      if (ok) { setDataOpen(true); notify('Opened the table from the link. It stays in this browser.'); }
+      else notify('The table in that link could not be read. It may have been cut short when it was sent.');
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.dataLink]);
   /** The centre of the rings and their distances; the rings stay on the map until cleared. */
   const [ringCentre, setRingCentre] = useState<LngLat | null>(null);
   const [ringRadii, setRingRadii] = useState<number[]>(DEFAULT_RINGS);

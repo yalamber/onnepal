@@ -10,6 +10,7 @@ import {
   pointsBox, readMyTable, rowDetails, MY_DATA_MAX_ROWS, isTableFile,
 } from '@/lib/map/my-data';
 import { popupNode } from './feature-popup';
+import { DATA_LINK_MAX, dataLinkUrl, packDataLink, unpackDataLink, type DataLink } from '@/lib/map/data-link';
 import { loadLevels } from './level-index';
 
 type MapLibre = typeof import('maplibre-gl');
@@ -61,13 +62,28 @@ export function useMyData(map: MlMap, ml: MapLibre, clickHook: MapClickHook) {
   const [k, setK] = useState(5);
   const [method, setMethod] = useState<BreakMethod>('quantile');
   const popupRef = useRef<Popup | null>(null);
+  /** Columns a link asked for: used in place of the guess for the table it brought. */
+  const pending = useRef<DataLink | null>(null);
 
   const table = useMemo(() => readMyTable(text), [text]);
   const { rows, kind } = table;
 
-  // A new table: guess its columns again.
+  // A new table: guess its columns again (or take the ones its link gave).
   useEffect(() => {
     popupRef.current?.remove();
+    const asked = pending.current && pending.current.text === text ? pending.current : null;
+    pending.current = null;
+    if (asked && table.kind) {
+      const width = Math.max(0, ...table.rows.map((r) => r.length));
+      const col = (c: number | null) => (c !== null && c < width ? c : null);
+      if (table.kind === 'districts') setNameCol(col(asked.nameCol) ?? table.nameCol);
+      if (table.kind === 'points') setLabelCol(col(asked.labelCol));
+      const v = col(asked.valueCol);
+      setValueCol(v !== null && table.valueCols.includes(v) ? v : table.kind === 'districts' ? (table.valueCols[0] ?? null) : null);
+      setK(asked.k);
+      setMethod(asked.method);
+      return;
+    }
     if (table.kind === 'districts') {
       setNameCol(table.nameCol);
       setValueCol(table.valueCols[0] ?? null);
@@ -76,7 +92,7 @@ export function useMyData(map: MlMap, ml: MapLibre, clickHook: MapClickHook) {
       setLabelCol(labelColumn(table.rows, skip));
       setValueCol(null);
     }
-  }, [table]);
+  }, [table]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const coordSkip = table.coords ? (table.coords.pair !== undefined ? [table.coords.pair] : [table.coords.lat, table.coords.lon]) : [];
   const join = useMemo(() => (kind === 'districts' && valueCol !== null ? joinTable(rows, nameCol, valueCol) : null), [kind, rows, nameCol, valueCol]);
@@ -213,6 +229,20 @@ export function useMyData(map: MlMap, ml: MapLibre, clickHook: MapClickHook) {
     return null;
   };
 
+  /** Opens a table carried in a link; false if the link's table cannot be read. */
+  const openLink = async (value: string) => {
+    const d = await unpackDataLink(value);
+    if (!d) return false;
+    pending.current = d;
+    setFileName(d.file);
+    setText(d.text);
+    return true;
+  };
+
+  /** A link to this view with the table in it, or null when the table is too large for one. */
+  const makeLink = async () => packDataLink({ text, file: fileName, nameCol, valueCol, labelCol, k, method })
+    .then((packed) => (packed ? dataLinkUrl(window.location.origin, '/map', window.location.hash, packed) : null));
+
   const clear = () => {
     popupRef.current?.remove();
     setText('');
@@ -221,7 +251,7 @@ export function useMyData(map: MlMap, ml: MapLibre, clickHook: MapClickHook) {
   };
 
   return {
-    text, setText, fileName, openFile, clear, table, kind, rows, join, read, classes, features,
+    text, setText, fileName, openFile, openLink, makeLink, clear, table, kind, rows, join, read, classes, features,
     nameCol, setNameCol, valueCol, setValueCol, labelCol, setLabelCol, k, setK, method, setMethod, coordSkip,
     on: kind !== null,
   };
@@ -233,7 +263,21 @@ export type MyDataApi = ReturnType<typeof useMyData>;
 export function MyDataPanel({ api, onClose }: { api: MyDataApi; onClose: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
+  const [linkState, setLinkState] = useState<{ text: string; note: string; url?: string } | null>(null);
   const { rows, kind, join, read, classes, table } = api;
+  const shareNote = linkState && linkState.text === api.text ? linkState : null;
+
+  const share = async () => {
+    const asked = api.text;
+    const url = await api.makeLink().catch(() => null);
+    if (url === null) {
+      setLinkState({ text: asked, note: `This table is too large to go in a link (over ${DATA_LINK_MAX.toLocaleString('en-US')} characters packed). Send the file itself instead.` });
+      return;
+    }
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch { /* shown below to copy by hand */ }
+    setLinkState({ text: asked, url, note: copied ? 'Link copied.' : 'Copy this link:' });
+  };
   const cols = Array.from({ length: Math.max(0, ...rows.map((r) => r.length)) }, (_, c) => c);
   const valueChoices = table.valueCols;
 
@@ -355,6 +399,21 @@ export function MyDataPanel({ api, onClose }: { api: MyDataApi; onClose: () => v
                 <li key={c}><i style={{ background: c }} aria-hidden="true" />{classes.labels[i]} <span>({classes.counts[i]})</span></li>
               ))}
             </ul>
+          )}
+
+          {kind !== null && (
+            <div className="nmap-mydata-share">
+              <button type="button" className="nmap-link" onClick={() => void share()}>Copy a link with this table</button>
+              {shareNote && (
+                <p className="nmap-hint" role="status">
+                  {shareNote.note}
+                  {shareNote.url && shareNote.note !== 'Link copied.' && (
+                    <input className="nmap-mydata-url" readOnly value={shareNote.url} aria-label="Link with your table" onFocus={(e) => e.currentTarget.select()} />
+                  )}
+                  {shareNote.url && ' The link holds your whole table: anyone you give it to can read every row. It is not sent to OnNepal; it goes where you send it.'}
+                </p>
+              )}
+            </div>
           )}
 
           <p className="nmap-hint nmap-area-note">

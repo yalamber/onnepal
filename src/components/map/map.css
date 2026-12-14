@@ -338,3 +338,8 @@
 .nmap-cmp-table tbody th { font-weight: 400; color: var(--ink-500); font-size: 12.5px; }
 .nmap-cmp-table td { color: var(--ink-900); }
 .nmap-cmp-group th { padding-top: 10px; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-500); }
+
+/* "Your data": the link that carries the table. */
+.nmap-mydata-share { margin-top: 8px; }
+.nmap-mydata-share .nmap-hint { margin-top: 4px; }
+.nmap-mydata-url { display: block; width: 100%; margin: 4px 0; padding: 4px 6px; font-size: 12px; border: 1px solid var(--ink-200); border-radius: var(--r-sm); background: var(--paper); color: var(--ink-900); }

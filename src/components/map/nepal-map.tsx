@@ -4,6 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './map.css';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GeoJSONSource, Map as MlMap, MapMouseEvent, Popup, RasterTileSource } from 'maplibre-gl';
+import { dataLinkFromHash, withoutDataLink } from '@/lib/map/data-link';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
@@ -114,6 +115,11 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
   const [initialTracks, setInitialTracks] = useState<LngLat[][]>([]);
   /** `#r=<id>`: a saved route to open, read once before the link is rewritten. */
   const [openSavedId] = useState(() => (embed ? null : savedRouteIdFromHash(window.location.hash)));
+  /** `data=`: a "Your data" table carried in the link, read once and then taken out of the address bar. */
+  const [dataLink] = useState(() => (embed ? null : dataLinkFromHash(window.location.hash)));
+  useEffect(() => {
+    if (dataLink) window.history.replaceState(null, '', `#${withoutDataLink(window.location.hash)}`);
+  }, [dataLink]);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -355,7 +361,8 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
       const raw = window.location.hash.replace(/^#/, '');
       if (!raw || raw === lastHash.current) return;
       const next = decodeState(raw);
-      if (next.tracks) return window.location.reload();
+      // A route or a table in the link: open it fresh, as on first load.
+      if (next.tracks || dataLinkFromHash(raw)) return window.location.reload();
       const map = mapRef.current;
       if (map && next.zoom != null && next.lat != null && next.lon != null) {
         map.jumpTo({ center: [next.lon, next.lat], zoom: next.zoom, bearing: next.bearing ?? 0, pitch: next.pitch ?? 0 });
@@ -620,6 +627,7 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
           onTracksChange={onTracksChange}
           notify={notify}
           openSavedId={openSavedId}
+          dataLink={dataLink}
           onShowOverlay={(key) => setOverlays((cur) => (cur.includes(key) ? cur : [...cur, key]))}
           onSearchCard={() => { popupRef.current?.remove(); popupRef.current = null; }}
           onLocated={(at) => {
