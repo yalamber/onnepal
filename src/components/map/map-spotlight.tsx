@@ -86,6 +86,8 @@ export function MapSpotlight({
   const quietUntil = useRef(0);
   const shownBefore = useRef(false);
   const wasHolding = useRef(false);
+  /** Stepped with the card's own buttons: keep the card where it is until the map moves or the cards move on by themselves. */
+  const pinned = useRef(false);
   /** The last card shown, so the turn order carries on after a quiet spell instead of starting over. */
   const lastShown = useRef<string | null>(null);
   const modeRef = useRef(mode);
@@ -124,6 +126,8 @@ export function MapSpotlight({
 
   const step = useCallback((dir: 1 | -1) => {
     quietUntil.current = 0;
+    // The card stays where it is while the reader steps, so Next is still under the pointer; its dot is marked.
+    pinned.current = true;
     show(nextSpot(items, currentRef.current ?? lastShown.current, inView, dir));
   }, [items, inView, show]);
 
@@ -176,7 +180,8 @@ export function MapSpotlight({
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(${tx}, ${ty})`;
       el.dataset.anchor = anchor;
     };
-    place();
+    if (pinned.current && floatRef.current?.style.transform) pinned.current = false;
+    else place();
     map.on('move', place);
     map.on('resize', place);
     return () => { map.off('move', place); map.off('resize', place); };
