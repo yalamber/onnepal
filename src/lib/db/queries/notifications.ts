@@ -18,7 +18,10 @@ export type NotificationType =
   | 'city_post_pending' // admin-only
   | 'photo_approved'
   | 'photo_rejected'
-  | 'photo_pending'; // admin-only
+  | 'photo_pending' // admin-only
+  | 'news_approved'
+  | 'news_rejected'
+  | 'news_pending'; // admin-only
 
 export const ALL_NOTIFICATION_TYPES: NotificationType[] = [
   'voice_approved',
@@ -33,6 +36,9 @@ export const ALL_NOTIFICATION_TYPES: NotificationType[] = [
   'photo_approved',
   'photo_rejected',
   'photo_pending',
+  'news_approved',
+  'news_rejected',
+  'news_pending',
 ];
 
 // Human-readable labels used in the prefs UI and the popover empty-state
@@ -50,11 +56,14 @@ export const NOTIFICATION_LABELS: Record<NotificationType, string> = {
   photo_approved: 'When a photo I shared is published',
   photo_rejected: 'When a photo I shared is not published',
   photo_pending: 'New member photos to review',
+  news_approved: 'When a news link I sent about a candidate is published',
+  news_rejected: 'When a news link I sent about a candidate is not published',
+  news_pending: 'New candidate news links to review',
 };
 
 // Admin-only types — these are inserted into rows for users where is_admin = 1
 // and should be hidden in the prefs UI for non-admins.
-export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending', 'trek_pending', 'city_post_pending', 'photo_pending'];
+export const ADMIN_ONLY_TYPES: NotificationType[] = ['voice_pending', 'trek_pending', 'city_post_pending', 'photo_pending', 'news_pending'];
 
 export interface NotificationRow {
   id: string;
