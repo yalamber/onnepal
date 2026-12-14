@@ -21,7 +21,7 @@ import { wikipediaUrl } from '@/lib/sights/rules';
 import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { singleFlight } from '@/lib/single-flight';
 import { TOOL_BUTTONS, type ToolButtonKey } from '@/lib/map/tool-labels';
-import { nearestPlace } from '@/lib/open-data-extra';
+import { nearestPlace, pointInNepal } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
 import { SearchBox } from './search-box';
@@ -138,6 +138,7 @@ export function MapTools(props: {
 
   // ---- map sources and layers (once) ---------------------------------------
   useEffect(() => {
+    addRingLayers(map);
     if (map.getSource('tool-tracks')) return; // already set up on this map
     map.addSource('tool-tracks', { type: 'geojson', data: fc([]) });
     map.addSource('tool-draft', { type: 'geojson', data: fc([]) });
@@ -150,7 +151,6 @@ export function MapTools(props: {
     map.addLayer({ id: 'tool-draft-points', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 6, 'circle-color': '#ffffff', 'circle-stroke-color': INK, 'circle-stroke-width': 2 } });
     // A generous, near-invisible grab area around each point, sized for fingers.
     map.addLayer({ id: 'tool-draft-hit', type: 'circle', source: 'tool-draft', filter: ['==', ['geometry-type'], 'Point'], paint: { 'circle-radius': 18, 'circle-color': INK, 'circle-opacity': 0.01 } });
-    addRingLayers(map);
     map.addLayer({ id: 'tool-marker', type: 'circle', source: 'tool-marker', paint: { 'circle-radius': 7, 'circle-color': INK, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5 } });
     // The parent removes the whole map on unmount; nothing to tear down here.
   }, [map]);
@@ -245,7 +245,11 @@ export function MapTools(props: {
     const onClick = (e: MapMouseEvent) => {
       if (dragged) { dragged = false; return; }
       if (toolRef.current === 'inspect') return showInfo(e.lngLat, e.point);
-      if (toolRef.current === 'rings') return setRingCentre([e.lngLat.lng, e.lngLat.lat]);
+      if (toolRef.current === 'rings') {
+        // The index holds places in Nepal only: a centre outside would count nothing across the border.
+        if (!pointInNepal(e.lngLat.lng, e.lngLat.lat)) return notify('Rings are counted around spots inside Nepal.');
+        return setRingCentre([e.lngLat.lng, e.lngLat.lat]);
+      }
       if (!drawing) return;
       const d = draftRef.current;
       if (toolRef.current === 'measure') {
@@ -338,7 +342,7 @@ export function MapTools(props: {
       map.off('movestart', cancelPress);
       window.removeEventListener('keydown', onKey);
     };
-  }, [map, tool, showInfo, toolActiveRef]);
+  }, [map, tool, showInfo, toolActiveRef, notify]);
 
   // Leaving a drawing tool discards its unfinished draft.
   useEffect(() => {

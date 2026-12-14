@@ -49,15 +49,17 @@ export function RingsPanel({ centre, radii, onRadii, onClear, onDone }: {
   onClear: () => void;
   onDone: () => void;
 }) {
-  const [counts, setCounts] = useState<KindRings[] | null>(null);
+  // Counts carry the key they were worked out for: new headings never sit over old figures.
+  const [result, setResult] = useState<{ key: string; counts: KindRings[] } | null>(null);
   const [place, setPlace] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'working' | 'failed'>('idle');
   const [attempt, setAttempt] = useState(0);
   const rs = usableRadii(radii);
   const key = centre ? `${centre[0].toFixed(6)},${centre[1].toFixed(6)}|${rs.join(',')}` : '';
+  const counts = result && result.key === key ? result.counts : null;
 
   useEffect(() => {
-    setCounts(null);
+    setResult(null);
     setPlace(null);
     if (!centre) { setState('idle'); return; }
     let live = true;
@@ -67,13 +69,14 @@ export function RingsPanel({ centre, radii, onRadii, onClear, onDone }: {
       if (!live) return;
       // A square of the index that could not be read would undercount: then no counts at all.
       if (!features) { setState('failed'); return; }
-      setCounts(ringCounts({ lat, lng }, rs, features));
+      setResult({ key, counts: ringCounts({ lat, lng }, rs, features) });
       setState('idle');
     }).catch(() => { if (live) setState('failed'); });
     loadLevels().then(({ index, nation }) => {
       if (!live) return;
       const p = locate(lng, lat, index, nation);
-      if (p.kind === 'in' || p.kind === 'gap' || p.kind === 'hole') setPlace(`${p.level.name} ${p.level.type}, ${p.level.district}`);
+      if (p.kind === 'in' || p.kind === 'hole') setPlace(`${p.level.name} ${p.level.type}, ${p.level.district}`);
+      else if (p.kind === 'gap') setPlace(`near ${p.level.name} ${p.level.type}, ${p.level.district} (on a boundary: check)`);
       else setPlace('outside Nepal');
     }).catch(() => {});
     return () => { live = false; };

@@ -39,7 +39,11 @@ describe('rings', () => {
     expect(counts.find((c) => c.kind === 'pharmacy')!.within).toEqual([0, 0, 1]);
     const police = counts.find((c) => c.kind === 'police')!;
     expect(police.within).toEqual([0, 0, 0]);
-    expect(nearestText(police.nearest)).toBe('none within reach');
+    expect(nearestText(police.nearest)).toBe('none within 45 km');
+    // The nearest can lie beyond the widest ring.
+    const far = ringCounts(ktm, [1, 2, 5], [{ kind: 'police', name: 'X', ...north(6) }]).find((c) => c.kind === 'police')!;
+    expect(far.within).toEqual([0, 0, 0]);
+    expect(far.nearest?.name).toBe('X');
   });
 
   it('never shows a bare 0', () => {
@@ -53,7 +57,7 @@ describe('rings', () => {
     expect(rows[0][1]).toContain('27.71720, 85.32400 (Kathmandu Metropolitan City, Kathmandu)');
     expect(String(rows[2][1])).toContain('ODbL');
     expect(rows[3]).toEqual([]);
-    expect(rows[4]).toEqual(['kind', 'within_5_km', 'within_10_km', 'nearest_name', 'nearest_km']);
+    expect(rows[4]).toEqual(['kind', 'within_5_km', 'within_10_km', 'nearest_name (within 45 km)', 'nearest_km']);
     expect(rows.find((r) => r[0] === 'Banks')).toEqual(['Banks', 1, 1, 'B', 0]);
   });
 });

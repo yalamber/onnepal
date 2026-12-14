@@ -24,7 +24,7 @@ export const RING_KINDS: Array<{ kind: string; one: string; many: string }> = [
   { kind: 'police', one: 'Police', many: 'Police' },
 ];
 
-export const RINGS_NOTE = 'Straight-line distances, not by road or path. Places as mapped in OpenStreetMap: not a complete list, and a place nobody has mapped is not counted. Hospitals are only those named as hospitals.';
+export const RINGS_NOTE = 'Straight-line distances, not by road or path. Places inside Nepal only, as mapped in OpenStreetMap: not a complete list, and a place nobody has mapped is not counted, nor anything across the border. Hospitals are only those named as hospitals.';
 
 /** Radii that the index can vouch for, smallest first, without repeats. */
 export function usableRadii(radii: number[]): number[] {
@@ -54,7 +54,7 @@ export interface KindRings {
   many: string;
   /** How many lie within each radius (each count includes the smaller rings'). */
   within: number[];
-  /** The nearest within the widest ring, if any. */
+  /** The nearest within the index's reach (NEARBY_REACH_KM), which can lie beyond the widest ring. */
   nearest: { name: string | null; km: number; way: string } | null;
 }
 
@@ -68,8 +68,8 @@ export function ringCounts(center: { lat: number; lng: number }, radii: number[]
     for (const f of features) {
       if (f.kind !== kind) continue;
       const d = away(center, f);
-      if (d.km > widest) continue;
-      rs.forEach((r, i) => { if (d.km <= r) within[i]++; });
+      if (d.km > NEARBY_REACH_KM) continue;
+      if (d.km <= widest) rs.forEach((r, i) => { if (d.km <= r) within[i]++; });
       if (!nearest || d.km < nearest.km) nearest = { name: f.name, ...d };
     }
     return { kind, one, many, within, nearest };
@@ -81,7 +81,7 @@ export const countText = (n: number) => (n > 0 ? n.toLocaleString('en-US') : 'no
 
 /** "Kanti Children's Hospital, 2.3 km NE", or "2.3 km NE" for a place with no name. */
 export function nearestText(n: KindRings['nearest']): string {
-  if (!n) return 'none within reach';
+  if (!n) return `none within ${NEARBY_REACH_KM} km`;
   return `${n.name ? `${n.name}, ` : ''}${far(n.km)} ${n.way}`;
 }
 
@@ -96,7 +96,7 @@ export function ringsCsvRows(center: { lat: number; lng: number }, radii: number
     ['note', RINGS_NOTE],
     ['source', 'OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)'],
     [],
-    ['kind', ...rs.map((r) => `within_${r}_km`), 'nearest_name', 'nearest_km'],
+    ['kind', ...rs.map((r) => `within_${r}_km`), `nearest_name (within ${NEARBY_REACH_KM} km)`, 'nearest_km'],
     ...counts.map((c) => [c.many, ...c.within, c.nearest?.name ?? '', c.nearest ? Math.round(c.nearest.km * 100) / 100 : '']),
   ];
 }
