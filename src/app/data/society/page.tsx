@@ -52,7 +52,7 @@ export default async function SocietyPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Health, schools, land</div>
-        <h1 className="page-hero-title">A generation, <em>measured.</em></h1>
+        <h1 className="page-hero-title">Health, schools and land</h1>
         <p className="page-hero-sub">
           How life in Nepal has changed since 2000, in the World Bank&rsquo;s development indicators
           {then && latest

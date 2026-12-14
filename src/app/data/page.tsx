@@ -71,7 +71,7 @@ export default async function DataCatalogPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Open data · खुला तथ्याङ्क</div>
-        <h1 className="page-hero-title">Nepal, <em>in numbers.</em></h1>
+        <h1 className="page-hero-title">Nepal in numbers</h1>
         <p className="page-hero-sub">
           Live datasets refreshed through the day, each attributed and linked to its source
           of record — and every one served as JSON for agents and apps.

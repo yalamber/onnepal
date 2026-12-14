@@ -45,7 +45,7 @@ export default async function CompareDistrictsPage({ searchParams }: { searchPar
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Districts · Compare</div>
-        <h1 className="page-hero-title">{A.facts.name} <em>and</em> {B.facts.name}.</h1>
+        <h1 className="page-hero-title">{A.facts.name} and {B.facts.name}</h1>
         <p className="page-hero-sub">Any two of Nepal&rsquo;s 77 districts side by side, from the figures their own pages show.</p>
       </div>
 

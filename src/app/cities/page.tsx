@@ -44,7 +44,7 @@ export default async function CitiesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> {rows.length} cities · across Nepal</div>
-        <h1 className="page-hero-title">Every <em>city,</em> mapped.</h1>
+        <h1 className="page-hero-title">Every city, mapped</h1>
         <p className="page-hero-sub">
           Pick a city for its weather and air today, nearby earthquakes, events, places
           and local guides.

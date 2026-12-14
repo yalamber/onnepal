@@ -48,7 +48,7 @@ export default async function DistanceIndex({ searchParams }: { searchParams: Pr
       <ToolsFrame path="/distance">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Map · Road distances</div>
-        <h1 className="page-hero-title">How far, <em>by road.</em></h1>
+        <h1 className="page-hero-title">Road distances in Nepal</h1>
         <p className="page-hero-sub">
           Kilometres by road from {ROADS.hubs.map(townName).join(', ').replace(/, ([^,]*)$/, ' and $1')} to the other towns OnNepal has a page for,
           each with the road drawn on a map.

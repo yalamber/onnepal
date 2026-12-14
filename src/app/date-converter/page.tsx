@@ -91,7 +91,7 @@ export default async function DateConverterPage({ searchParams }: { searchParams
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Date converter · मिति परिवर्तन</div>
-        <h1 className="page-hero-title">BS to AD, <em>and back.</em></h1>
+        <h1 className="page-hero-title">Date converter: BS to AD and back</h1>
         <p className="page-hero-sub">
           Convert a date between Nepal&rsquo;s Bikram Sambat calendar and the Gregorian one, for any day from 2000 to
           2090 BS (1943 to 2034 AD): for forms, citizenship and passport papers, birthdays and anniversaries.

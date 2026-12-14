@@ -36,7 +36,7 @@ export default async function NamesPage({ searchParams }: { searchParams: Promis
       <ToolsFrame path="/names">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · ठाउँका नाम</div>
-        <h1 className="page-hero-title">Place names, <em>every spelling.</em></h1>
+        <h1 className="page-hero-title">Place names in every spelling</h1>
         <p className="page-hero-sub">
           Chitwan or Chitawan, Kavre or Kabhrepalanchok, काठमाडौं or Kathmandu: look a place up by any spelling, in English
           or Nepali, and see the name the official boundaries use, its other names and where it is.

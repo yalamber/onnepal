@@ -76,7 +76,7 @@ export default async function CurrencyPage({ params }: { params: Promise<{ curre
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/data/forex">Exchange rates</Link> · {c.iso3}</div>
-        <h1 className="page-hero-title">{Name} to <em>Nepali rupee.</em></h1>
+        <h1 className="page-hero-title">{Name} to Nepali rupee</h1>
         {latest ? (
           <p className="page-hero-sub">
             Nepal Rastra Bank&rsquo;s reference rate for {dateWords(latest.date)}: a bank buys {unit} at <strong>रू {money(latest.buy)}</strong> and

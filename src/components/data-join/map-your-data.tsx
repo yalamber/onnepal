@@ -219,7 +219,7 @@ export function MapYourData({ example }: { example: ExampleTable }) {
             role="img"
             aria-label={joined ? `${mapTitle}, by district of Nepal` : 'The 77 districts of Nepal'}
             className="myd-svg"
-            fontFamily="Inter Tight, Inter, Helvetica, Arial, sans-serif"
+            fontFamily="Public Sans, Helvetica, Arial, sans-serif"
           >
             <rect width={WIDTH} height={svgHeight} fill="#ffffff" />
             {joined && <text x={0} y={22} fontSize={22} fontWeight={600} fill="#14181c">{mapTitle}</text>}

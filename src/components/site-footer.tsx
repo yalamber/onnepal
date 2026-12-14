@@ -79,7 +79,7 @@ export function SiteFooter() {
         <div>
           <Logo className="h-10" />
           <p className="footer-tag t-display">
-            <em>Nepal, in numbers.</em>
+            Nepal in numbers
             <br />
             <span className="t-deva" style={{ fontSize: 18 }}>नेपालका अङ्कहरू, एकै ठाउँ।</span>
           </p>

@@ -25,7 +25,7 @@ export default function PopulationPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Population</div>
-        <h1 className="page-hero-title">Who lives where, <em>district by district.</em></h1>
+        <h1 className="page-hero-title">Population by district</h1>
         <p className="page-hero-sub">
           UNFPA&rsquo;s projection for {POPULATION_YEAR} puts about {roundPeople(nepal.total)} people in 77 districts: from {roundPeople(most.total)} in {most.name} to {roundPeople(fewest.total)} in {fewest.name}.
         </p>

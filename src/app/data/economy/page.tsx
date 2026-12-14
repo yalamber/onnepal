@@ -52,7 +52,7 @@ export default async function EconomyPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Economy</div>
-        <h1 className="page-hero-title">The long view, <em>year by year.</em></h1>
+        <h1 className="page-hero-title">The economy, year by year</h1>
         <p className="page-hero-sub">
           Nepal since 2000 in the World Bank&rsquo;s development indicators
           {latestRemit

@@ -30,7 +30,7 @@ export default async function LocalLevelPage({ params }: Props) {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/elections/local-2022">Local elections 2022</Link> · {l.district}</div>
-        <h1 className="page-hero-title">{l.name} <em>{l.type}</em></h1>
+        <h1 className="page-hero-title">{l.name} {l.type}</h1>
         <p className="page-hero-sub"><span lang="ne">{l.nameNe}</span>{l.boundaryName ? ` · formerly ${l.boundaryName}, the name the boundary maps still use` : ''}</p>
       </div>
 

@@ -30,7 +30,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
       <ToolsFrame path="/embed">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For your website</div>
-        <h1 className="page-hero-title">Nepal&rsquo;s rates, <em>on your site.</em></h1>
+        <h1 className="page-hero-title">Nepal&rsquo;s rates on your site</h1>
         <p className="page-hero-sub">
           A small widget with today&rsquo;s exchange rates and the gold and silver price. Pick the currencies, copy one line, paste it into your page.
         </p>

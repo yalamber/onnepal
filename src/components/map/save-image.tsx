@@ -10,7 +10,7 @@ export interface ImageKey { title: string; items: Array<{ colour: string; label:
 const PAPER = '#fbfaf7';
 const INK = '#0f1419';
 const MUTED = '#5a6470';
-const FONT = '"Inter Tight", "Inter", system-ui, sans-serif';
+const FONT = '"Public Sans", system-ui, sans-serif';
 
 /** Resolves once the map has finished loading what is in view, or after `ms` whatever its state. */
 function settled(map: MlMap, ms: number): Promise<void> {

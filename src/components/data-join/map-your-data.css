@@ -1,5 +1,5 @@
 .myd { display: grid; gap: 36px; }
-.myd h2 { font-family: var(--font-display, 'Fraunces', serif); font-size: 1.35rem; margin-bottom: 10px; color: var(--ink-900); }
+.myd h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; color: var(--ink-900); }
 .myd-hint { color: var(--ink-600); font-size: 0.95rem; max-width: 70ch; margin-bottom: 10px; }
 .myd-private { color: var(--ink-500); font-size: 0.85rem; margin-top: 10px; }
 .myd textarea { width: 100%; font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; padding: 10px 12px; border: 1px solid var(--line, #ddd); border-radius: var(--r-md, 8px); background: #fff; color: var(--ink-900); resize: vertical; }

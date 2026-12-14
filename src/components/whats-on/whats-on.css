@@ -4,7 +4,7 @@
 .won-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--ink-900); }
 .won-item { display: grid; grid-template-columns: 92px 1fr auto; gap: 8px 24px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--ink-200); }
 .won-date { text-align: left; }
-.won-day { font-family: var(--font-onn-display), Georgia, serif; font-size: 34px; line-height: 1; color: var(--ink-900); font-variant-numeric: tabular-nums; }
+.won-day { font-weight: 700; font-size: 32px; line-height: 1; color: var(--ink-900); font-variant-numeric: tabular-nums; }
 .won-month { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-700); }
 .won-bs { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-500); }
 .won-bs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

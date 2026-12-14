@@ -20,7 +20,7 @@ export default function Gorkha2015Page() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Earthquakes · 2015</div>
-        <h1 className="page-hero-title">25 April 2015, <em>and the year after.</em></h1>
+        <h1 className="page-hero-title">25 April 2015 and the year after</h1>
         <p className="page-hero-sub">
           The magnitude {main.mag.toFixed(1)} Gorkha earthquake struck at {nepalTime(main.timeMs).split(', ')[1]} Nepal time. In the year that followed the USGS catalogue lists {GORKHA_QUAKES.length - 1} more of magnitude 4 and above in the same area.
         </p>

@@ -59,7 +59,7 @@ export default async function CityTimePage({ params }: Props) {
         <div className="t-eyebrow">
           <span className="dot" /> <Link href="/time">Nepal time</Link> · {city.flag} {city.country}
         </div>
-        <h1 className="page-hero-title">Nepal and <em>{city.name}.</em></h1>
+        <h1 className="page-hero-title">Time in Nepal and {city.name}</h1>
         <p className="page-hero-sub">
           {city.name} is {diffLabel(diff)}{diff === 0 ? '' : `: when it is noon in Nepal it is ${noon.there} in ${city.name}${noon.day ? `, ${dayWord(noon.day)}` : ''}`}.
         </p>

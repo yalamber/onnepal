@@ -55,7 +55,7 @@ export default function SourcesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Open data · Sources</div>
-        <h1 className="page-hero-title">Where it all <em>comes from.</em></h1>
+        <h1 className="page-hero-title">Data sources</h1>
         <p className="page-hero-sub">
           The sources OnNepal rests on, in one list: who publishes each, the terms it is used on, and what to bear in mind when reading it.
         </p>

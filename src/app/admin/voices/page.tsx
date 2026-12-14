@@ -106,7 +106,7 @@ export default function AdminVoicesPage() {
       <div className="flex items-end justify-between gap-4 flex-wrap">
         <div>
           <h1 className="t-display" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)' }}>
-            Voices <em>moderation.</em>
+            Voices moderation
           </h1>
           <p className="text-[var(--ink-500)] text-sm mt-2">
             Approve pending submissions, mark editor picks for the homepage, or reject spam.

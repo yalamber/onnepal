@@ -39,7 +39,7 @@ export default async function ProvincePage({ params }: Props) {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Province · प्रदेश</div>
-        <h1 className="page-hero-title">{p.name} <em>Province.</em></h1>
+        <h1 className="page-hero-title">{p.name} Province</h1>
         <p className="page-hero-sub">
           {p.districts.length} districts and {localLevels} local levels{totals ? `, with about ${roundPeople(totals.total)} people by the United Nations' projection for ${POPULATION_YEAR}` : ''}. Its capital is {p.capital}.
         </p>

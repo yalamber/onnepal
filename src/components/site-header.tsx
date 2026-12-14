@@ -148,6 +148,8 @@ export function SiteHeader() {
       setVisibleCount(Math.max(1, count));
     };
     measure();
+    // Link widths change when the web font arrives: measure again then.
+    document.fonts?.ready.then(measure);
     const ro = new ResizeObserver(measure);
     if (navRef.current) ro.observe(navRef.current);
     window.addEventListener('resize', measure);

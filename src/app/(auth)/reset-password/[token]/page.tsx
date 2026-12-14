@@ -55,7 +55,7 @@ export default function ResetPasswordPage({ params }: Props) {
             <>
               <div className="flex items-center gap-2 text-[var(--evergreen-700)] mb-4">
                 <CheckCircle2 className="h-6 w-6" />
-                <h1 className="auth-title" style={{ margin: 0, fontSize: 28 }}>All <em>done.</em></h1>
+                <h1 className="auth-title" style={{ margin: 0, fontSize: 28 }}>Password changed</h1>
               </div>
               <p className="text-[var(--ink-500)] text-sm">
                 Your password has been updated. Redirecting you to login…
@@ -63,7 +63,7 @@ export default function ResetPasswordPage({ params }: Props) {
             </>
           ) : (
             <>
-              <h1 className="auth-title">Choose a new <em>password.</em></h1>
+              <h1 className="auth-title">Choose a new password</h1>
               <p className="text-[var(--ink-500)] text-sm mt-2 mb-6">
                 At least 8 characters. Pick something only you would know.
               </p>

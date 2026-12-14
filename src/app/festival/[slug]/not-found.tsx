@@ -5,7 +5,7 @@ export default function FestivalNotFound() {
     <NotFoundView
       label="Festival not found"
       title="Festival not found"
-      heading={<>That festival <em>isn&rsquo;t in our calendar.</em></>}
+      heading={<>That festival isn&rsquo;t in our calendar</>}
       links={[{ href: '/festivals', label: 'See the festival calendar' }]}
     />
   );

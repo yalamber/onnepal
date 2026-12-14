@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
         <div className="auth-card">
           {submitted ? (
             <>
-              <h1 className="auth-title">Check your <em>inbox.</em></h1>
+              <h1 className="auth-title">Check your inbox</h1>
               <p className="text-[var(--ink-500)] text-sm mt-2 mb-6">
                 If an OnNepal account exists for <strong className="text-[var(--ink-900)]">{email}</strong>,
                 we&rsquo;ve sent a password-reset link. It expires in 60 minutes.
@@ -66,7 +66,7 @@ export default function ForgotPasswordPage() {
             </>
           ) : (
             <>
-              <h1 className="auth-title">Forgot your <em>password?</em></h1>
+              <h1 className="auth-title">Forgot your password?</h1>
               <p className="text-[var(--ink-500)] text-sm mt-2 mb-6">
                 Enter the email on your account and we&rsquo;ll send a reset link.
               </p>

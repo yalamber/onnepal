@@ -60,7 +60,7 @@ export default async function DistrictPage({ params }: Props) {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> District · <Link href={`/province/${d.province.toLowerCase()}`} className="underline underline-offset-4">{d.province} Province</Link></div>
-        <h1 className="page-hero-title">{d.name} <em>district.</em></h1>
+        <h1 className="page-hero-title">{d.name} district</h1>
         <p className="page-hero-sub">
           {other ? `Also written ${other.join(' or ')}. ` : ''}{localLevelSummary(d.localLevels).replace(/^./, (c) => c.toUpperCase())}
           {people ? `, and about ${roundPeople(people.total)} people by the United Nations' projection for ${POPULATION_YEAR}.` : '.'}

@@ -22,7 +22,7 @@ import type { OverlayKey } from '@/lib/map/hash';
 import { wikipediaUrl } from '@/lib/sights/rules';
 import { loadFailureNotice, reconcileWithSaved, routeSaveState, signInHref, type SavedRouteSummary } from '@/lib/map/saved-routes';
 import { singleFlight } from '@/lib/single-flight';
-import { TOOL_BUTTONS, type ToolButtonKey } from '@/lib/map/tool-labels';
+import { TOOL_BUTTONS, tooltipParts, type ToolButtonKey } from '@/lib/map/tool-labels';
 import { nearestPlace, pointInNepal } from '@/lib/open-data-extra';
 import { popupNode } from './feature-popup';
 import { ProfilePanel } from './profile-panel';
@@ -96,6 +96,10 @@ export function MapTools(props: {
   const { map, ml, toolActiveRef, onTracksChange, notify } = props;
   const locatedRef = useRef(0);
   const [tool, setTool] = useState<Tool>(null);
+  // The tool buttons are icons; their names show in a tooltip beside the
+  // column (drawn outside it, since the column scrolls and would clip it).
+  const [tip, setTip] = useState<{ key: ToolButtonKey; top: number } | null>(null);
+  const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [draft, setDraft] = useState<LngLat[]>([]);
   const [closed, setClosed] = useState(false);
   const [tracks, setTracks] = useState<Track[]>(() =>
@@ -629,12 +633,33 @@ export function MapTools(props: {
     else download(`${base}.geojson`, 'application/geo+json', toGeoJSON(list));
   };
 
-  // A toolbar button: icon with its name underneath, so the tools explain
-  // themselves on phones too (hover text never shows there).
+  // A toolbar button: an icon, named by its description for screen readers
+  // and in a tooltip beside it on hover, keyboard focus or (briefly) a tap.
+  const showTip = (key: ToolButtonKey, el: HTMLElement, forMs?: number) => {
+    if (tipTimer.current) clearTimeout(tipTimer.current);
+    const shell = el.closest('.nmap-tools')?.parentElement;
+    if (!shell) return;
+    const b = el.getBoundingClientRect();
+    setTip({ key, top: b.top - shell.getBoundingClientRect().top + b.height / 2 });
+    if (forMs) tipTimer.current = setTimeout(() => setTip(null), forMs);
+  };
+  const hideTip = () => { if (tipTimer.current) clearTimeout(tipTimer.current); setTip(null); };
+  useEffect(() => () => { if (tipTimer.current) clearTimeout(tipTimer.current); }, []);
   const toolButton = (key: ToolButtonKey, icon: React.ReactNode, onClick: () => void, pressed?: boolean) => (
-    <button type="button" className="nmap-btn nmap-tool" aria-pressed={pressed} title={TOOL_BUTTONS[key].description} aria-label={TOOL_BUTTONS[key].description} onClick={onClick}>
+    <button
+      type="button"
+      className="nmap-btn nmap-tool"
+      aria-pressed={pressed}
+      aria-label={TOOL_BUTTONS[key].description}
+      onClick={onClick}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') showTip(key, e.currentTarget); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') hideTip(); }}
+      onPointerDown={(e) => { if (e.pointerType !== 'mouse') showTip(key, e.currentTarget, 1600); }}
+      onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) showTip(key, e.currentTarget); }}
+      onBlur={hideTip}
+      onKeyDown={(e) => { if (e.key === 'Escape') hideTip(); }}
+    >
       {icon}
-      <span>{TOOL_BUTTONS[key].label}</span>
     </button>
   );
 
@@ -643,7 +668,7 @@ export function MapTools(props: {
 
   return (
     <>
-      <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical">
+      <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical" onScroll={hideTip}>
         {toolButton('measure', <Ruler aria-hidden="true" />, () => pickTool('measure'), tool === 'measure')}
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
@@ -663,6 +688,13 @@ export function MapTools(props: {
           onChange={(e) => { if (e.target.files?.length) void importFiles(e.target.files); e.target.value = ''; }}
         />
       </div>
+
+      {tip && (
+        <div className="nmap-tooltip" aria-hidden="true" style={{ top: tip.top }}>
+          <strong>{tooltipParts(tip.key).title}</strong>
+          {tooltipParts(tip.key).detail && <span>{tooltipParts(tip.key).detail}</span>}
+        </div>
+      )}
 
       <SearchBox onPick={onSearchPick} />
 

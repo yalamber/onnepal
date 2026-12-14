@@ -22,7 +22,7 @@ export default function HospitalsPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Hospitals</div>
-        <h1 className="page-hero-title">Hospitals, <em>district by district.</em></h1>
+        <h1 className="page-hero-title">Hospitals by district</h1>
         <p className="page-hero-sub">
           {HOSPITALS.length} hospitals across Nepal&rsquo;s 77 districts, each linked to its place on the map.
         </p>

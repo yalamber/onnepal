@@ -108,8 +108,7 @@
 .hp-section { margin-top: 28px; }
 .hp-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
 .hp-section-head h2 {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-size: 19px; line-height: 1.3; font-weight: 500; margin: 0;
+  font-size: 18px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; margin: 0;
 }
 .hp-section-head a { font-size: 13px; color: var(--ink-500); text-decoration: underline; text-decoration-color: var(--ink-300); text-underline-offset: 4px; white-space: nowrap; }
 .hp-section-head a:hover { color: var(--accent); text-decoration-color: currentColor; }

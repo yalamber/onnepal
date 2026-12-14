@@ -72,7 +72,7 @@ export default function SightsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(sites)).replace(/</g, '\\u003c') }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Places to see · <span className="t-deva" lang="ne">घुम्ने ठाउँ</span></div>
-        <h1 className="page-hero-title">Places to see <em>in Nepal.</em></h1>
+        <h1 className="page-hero-title">Places to see in Nepal</h1>
         <p className="page-hero-sub">
           The four World Heritage sites, and {SIGHTS.length - sites.length} temples, stupas, monasteries, palaces, museums, lakes,
           waterfalls, caves and landmarks, each with its place on the map.

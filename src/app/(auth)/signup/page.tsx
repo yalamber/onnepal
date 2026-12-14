@@ -57,7 +57,7 @@ export default function SignupPage() {
         </div>
 
         <div className="auth-card">
-          <h1 className="auth-title">Make it <em>yours.</em></h1>
+          <h1 className="auth-title">Create an account</h1>
           <p className="text-[var(--ink-500)] text-sm mt-2 mb-6">Join Nepal&apos;s local community platform</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">

@@ -5,7 +5,7 @@ export default function NotFound() {
     <NotFoundView
       label="Page not found"
       title="Page not found"
-      heading={<>That page <em>isn&rsquo;t here.</em></>}
+      heading={<>That page isn&rsquo;t here</>}
       text="The link you followed may be old, or the page has moved."
       links={[
         { href: '/', label: 'Home' },

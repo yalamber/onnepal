@@ -37,7 +37,7 @@ export default function MapYourDataPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · तथ्याङ्क नक्सामा</div>
-        <h1 className="page-hero-title">Put your own data <em>on the map.</em></h1>
+        <h1 className="page-hero-title">Put your own data on the map</h1>
         <p className="page-hero-sub">
           A table of figures by district, in English or Nepali and spelled any common way, becomes a map of Nepal&rsquo;s
           77 districts to put in a report: download it as SVG or PNG, with the table as matched.

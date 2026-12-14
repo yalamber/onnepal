@@ -49,7 +49,7 @@ export default async function GoldPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Gold & silver</div>
-        <h1 className="page-hero-title">Gold, <em>per tola.</em></h1>
+        <h1 className="page-hero-title">Gold and silver, per tola</h1>
         <p className="page-hero-sub">
           The price every wedding season runs on — fine gold (छापावाल) and silver per tola,
           as published by Nepal&rsquo;s gold and silver dealers&rsquo; federation.
