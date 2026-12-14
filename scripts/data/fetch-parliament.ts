@@ -1,6 +1,7 @@
 /**
  * The members of the House of Representatives as the Federal Parliament Secretariat lists them, for the daily check
- * of who holds office (src/lib/offices/parliament.ts). Run by .github/workflows/parliament-members.yml once a day:
+ * of who holds office (src/lib/offices/parliament.ts). Run once a day by the owner's scheduled task on their Mac
+ * ("OnNepal: refresh Parliament's member list"), which opens and merges a pull request only when the list changed:
  *
  *   NODE_EXTRA_CA_CERTS=scripts/data/parliament/sectigo-dv-r36.pem npx --yes tsx scripts/data/fetch-parliament.ts
  *
@@ -12,7 +13,7 @@
  * member since 2074 and the secretariat's staff: kept are the members registered in 2082 BS. Only name, party, seat
  * and role are written; the feed also carries dates of birth and photos, which are not.
  *
- * Writes src/lib/offices/parliament.json only when the list changed (so the workflow commits only then). Stops
+ * Writes src/lib/offices/parliament.json only when the list changed (so a pull request is opened only then). Stops
  * without writing when the answer does not look like the House: too few or too many members, or seats it cannot place.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
