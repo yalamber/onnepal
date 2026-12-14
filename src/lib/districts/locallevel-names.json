@@ -1,862 +1,92 @@
 {
  "built": "2026-12-14",
- "source": "Wikidata (CC0 1.0)",
+ "source": "Election Commission of Nepal, local election results 2079 BS (2022); Wikidata item ids (CC0) where Wikidata has the local level",
  "names": {
-  "Achham|Kamalbazar": {
-   "ne": "कमलबजार नगरपालिका",
-   "qid": "Q21064753"
-  },
-  "Achham|Mangalsen": {
-   "ne": "मंगलसेन नगरपालिका",
-   "qid": "Q2481200"
-  },
-  "Achham|Panchadewal Binayak": {
-   "ne": "पञ्चदेवल विनायक नगरपालिका",
-   "qid": "Q65410424"
-  },
-  "Achham|Sanphebagar": {
-   "ne": "साँफेबगर (अछाम)",
-   "qid": "Q7418908"
-  },
-  "Achham|Bannigadhi Jayagadh": {
-   "ne": "बान्नीगढी जयगढ गाउँपालिका",
-   "qid": "Q65396816"
-  },
-  "Achham|Chaurpati": {
-   "ne": "चौरपाटी गाउँपालिका",
-   "qid": "Q65410259"
-  },
-  "Achham|Dhakari": {
-   "ne": "ढकारी गाउँपालिका",
-   "qid": "Q65410327"
-  },
-  "Achham|Mellekh": {
-   "ne": "मेल्लेख गाउँपालिका",
-   "qid": "Q65410566"
-  },
-  "Achham|Ramaroshan": {
-   "ne": "रामारोशन गाउँपालिका",
-   "qid": "Q65410585"
-  },
-  "Achham|Turmakhad": {
-   "ne": "तुर्माखाँद गाउँपालिकाको परिचय",
-   "qid": "Q65410357"
-  },
-  "Arghakhanchi|Bhumekasthan": {
-   "ne": "भूमिकास्थान नगरपालिका",
-   "qid": "Q33062189"
-  },
-  "Arghakhanchi|Sandhikharka": {
-   "ne": "सन्धिखर्क",
-   "qid": "Q3091584"
-  },
-  "Arghakhanchi|Sitganga": {
-   "ne": "शीतगंगा नगरपालिका",
-   "qid": "Q33062151"
-  },
-  "Arghakhanchi|Chhatradev": {
-   "ne": "छत्रदेव गाउँपालिका",
-   "qid": "Q33062078"
-  },
-  "Arghakhanchi|Malarani": {
-   "ne": "मालारानी गाउँपालिका",
-   "qid": "Q33062080"
-  },
-  "Arghakhanchi|Panini": {
-   "ne": "पाणिनी गाउँपालिका",
-   "qid": "Q31767293"
-  },
-  "Baglung|Baglung": {
-   "ne": "बागलुङ",
-   "qid": "Q1659597"
-  },
-  "Baglung|Dhorpatan": {
-   "ne": "ढोरपाटन नगरपालिका",
-   "qid": "Q5269781"
-  },
-  "Baglung|Galkot": {
-   "ne": "गल्कोट नगरपालिका",
-   "qid": "Q25110677"
-  },
-  "Baglung|Jaimuni": {
-   "ne": "जैमिनी नगरपालिका",
-   "qid": "Q33106611"
-  },
-  "Baglung|Badigad": {
-   "ne": "वडिगाड  गाउँपालिका",
-   "qid": "Q97175896"
-  },
-  "Baglung|Bareng": {
-   "ne": "वरेङ गाउँपालिका",
-   "qid": "Q33097654"
-  },
-  "Baglung|Kanthekhola": {
-   "ne": "काठेखोला गाउँपालिका",
-   "qid": "Q33094981"
-  },
-  "Baglung|Nisikhola": {
-   "ne": "निसीखोला गाउँपालिका",
-   "qid": "Q33097194"
-  },
-  "Baglung|Taman Khola": {
-   "ne": "तमानखोला गाउँपालिका",
-   "qid": "Q33096141"
-  },
-  "Baglung|Tara Khola": {
-   "ne": "ताराखोला गाउँपालिका",
-   "qid": "Q33096718"
-  },
-  "Baitadi|Dasharathchanda": {
-   "ne": "दसरथचन्द न.पा.",
-   "qid": "Q1564243"
-  },
-  "Baitadi|Melauli": {
-   "ne": "मेलौली",
-   "qid": "Q3414856"
-  },
-  "Baitadi|Patan": {
-   "ne": "पाटन नगरपालिका",
-   "qid": "Q6628057"
-  },
-  "Baitadi|Purchaudi": {
-   "ne": "पुर्चौडी नगरपालिका",
-   "qid": "Q85795056"
-  },
-  "Baitadi|Dilasaini": {
-   "ne": "डिलासैनी गाउँपालिका",
-   "qid": "Q97167778"
-  },
-  "Baitadi|Dogadakedar": {
-   "ne": "दोगडाकेदार गाउँपालिका",
-   "qid": "Q97167787"
-  },
-  "Baitadi|Pancheshwar": {
-   "ne": "पञ्चेश्वर गाउँपालिका",
-   "qid": "Q97168679"
-  },
-  "Baitadi|Shivanath": {
-   "ne": "शिवनाथ गाउँपालिका",
-   "qid": "Q97160493"
-  },
-  "Baitadi|Sigas": {
-   "ne": "सिगास गाउँपालिका",
-   "qid": "Q97169178"
-  },
-  "Baitadi|Surnaya": {
-   "ne": "सुर्नया गाउँपालिका",
-   "qid": "Q65397459"
-  },
-  "Bajhang|Bungal": {
-   "ne": "बुङ्गल नगरपालिका",
-   "qid": "Q85749520"
-  },
-  "Bajhang|JayaPrithivi": {
-   "ne": "जयपृथ्वी नगरपालिका",
-   "qid": "Q17870386"
-  },
-  "Bajhang|Bithadchir": {
-   "ne": "बित्थडचिर",
-   "qid": "Q97159457"
-  },
-  "Bajhang|Chabispathivera": {
-   "ne": "छबिसपाथिभेरा",
-   "qid": "Q97159466"
-  },
-  "Bajhang|Durgathali": {
-   "ne": "दुर्गाथली",
-   "qid": "Q97159479"
-  },
-  "Bajhang|Kedarseu": {
-   "ne": "केदारस्युँ",
-   "qid": "Q97159736"
-  },
-  "Bajhang|Masta": {
-   "ne": "मष्टा",
-   "qid": "Q97160022"
-  },
-  "Bajhang|Surma": {
-   "ne": "सूर्मा",
-   "qid": "Q97160592"
-  },
-  "Bajhang|Talkot": {
-   "ne": "तलकोट",
-   "qid": "Q97160669"
-  },
-  "Bajhang|Thalara": {
-   "ne": "थलारा",
-   "qid": "Q97160692"
-  },
-  "Bajura|Badimalika": {
-   "ne": "बडिमालिका नगरपालिका",
-   "qid": "Q20822699"
-  },
-  "Bajura|Budhinanda": {
-   "ne": "बुढीनन्दा नगरपालिका",
-   "qid": "Q85749365"
-  },
-  "Bajura|Gaumul": {
-   "ne": "गौमुल गाउँपालिका",
-   "qid": "Q65410230"
-  },
-  "Bajura|Himali": {
-   "ne": "हिमाली गाउँपालिका",
-   "qid": "Q65410742"
-  },
-  "Banke|Nepalgunj": {
-   "ne": "नेपालगञ्ज नगरपालिका",
-   "qid": "Q1025462"
-  },
-  "Banke|Kohalpur": {
-   "ne": "कोहलपुर नगरपालिका",
-   "qid": "Q3416596"
-  },
-  "Banke|Baijanath": {
-   "ne": "बैजनाथ गाउँपालिका",
-   "qid": "Q65410483"
-  },
-  "Banke|Duduwa": {
-   "ne": "डुडुवा गाउँपालिका",
-   "qid": "Q65410318"
-  },
-  "Banke|Janki": {
-   "ne": "जानकी गाउँपालिका, बाँके",
-   "qid": "Q65410283"
-  },
-  "Banke|Narainapur": {
-   "ne": "नरैनापुर",
-   "qid": "Q13182532"
-  },
-  "Banke|Rapti Sonari": {
-   "ne": "राप्तीसोनारी गाउँपालिका",
-   "qid": "Q65410583"
-  },
-  "Bara|Jitpur Simara": {
-   "ne": "जितपुरसिमरा उपमहानगरपालिका",
-   "qid": "Q6173006"
-  },
-  "Bara|Kalaiya": {
-   "ne": "कलैया उपमहानगरपालिका",
-   "qid": "Q2506989"
-  },
-  "Bara|Kolhabi": {
-   "ne": "कोल्हवी",
-   "qid": "Q3421909"
-  },
-  "Bara|Mahagadhimai": {
-   "ne": "महागढीमाई नगरपालिका",
-   "qid": "Q21013584"
-  },
-  "Bara|Nijgadh": {
-   "ne": "निजगढ नगरपालिका",
-   "qid": "Q3425003"
-  },
-  "Bara|Pacharauta": {
-   "ne": "पचरौता नगरपालिका",
-   "qid": "Q60765640"
-  },
-  "Bara|Simraungadh": {
-   "ne": "सिम्रौनगढ नगरपालिका",
-   "qid": "Q21013701"
-  },
-  "Bara|Adarshkotwal": {
-   "ne": "आदर्श कोतवाल गाउँपालिका",
-   "qid": "Q60765686"
-  },
-  "Bara|Baragadhi": {
-   "ne": "बारागढी गाउँपालिका",
-   "qid": "Q60766144"
-  },
-  "Bara|Bishrampur": {
-   "ne": "विश्रामपुर गाउँपालिका",
-   "qid": "Q4918138"
-  },
-  "Bara|Devtal": {
-   "ne": "देवताल गाउँपालिका",
-   "qid": "Q60766134"
-  },
-  "Bara|Karaiyamai": {
-   "ne": "करैयामाई गाउँपालिका",
-   "qid": "Q60765698"
-  },
-  "Bara|Parwanipur": {
-   "ne": "परवानीपुर गाउँपालिका",
-   "qid": "Q60766139"
-  },
-  "Bara|Pheta": {
-   "ne": "फेटा",
-   "qid": "Q3424520"
-  },
-  "Bara|Prasauni": {
-   "ne": "परसौनी",
-   "qid": "Q3418227"
-  },
-  "Bara|Suwarna": {
-   "ne": "सुवर्ण गाउँपालिका",
-   "qid": "Q60766146"
-  },
-  "Bardiya|Bansagadhi": {
-   "ne": "बाँसगढी नगरपालिका",
-   "qid": "Q20984820"
-  },
-  "Bardiya|Barbardiya": {
-   "ne": "बारबर्दिया नगरपालिका",
-   "qid": "Q65410472"
-  },
-  "Bardiya|Gulariya": {
-   "ne": "गुलरिया नगरपालिका",
-   "qid": "Q1765809"
-  },
-  "Bardiya|Madhuwan": {
-   "ne": "सानोश्री-ताराताल नगरपालिका",
-   "qid": "Q20984797"
-  },
-  "Bardiya|Rajapur": {
-   "ne": "राजापुर",
-   "qid": "Q6650810"
-  },
-  "Bardiya|Thakurbaba": {
-   "ne": "ठाकुरबाबा नगरपालिका",
-   "qid": "Q65410304"
-  },
-  "Bardiya|Badhaiyatal": {
-   "ne": "बढैयाताल गाउँपालिका",
-   "qid": "Q65410459"
-  },
-  "Bardiya|Geruwa": {
-   "ne": "गेरुवा",
-   "qid": "Q104856890"
-  },
-  "Bhaktapur|Bhaktapur": {
-   "ne": "भक्तपुर",
-   "qid": "Q843138"
-  },
-  "Bhaktapur|Madhyapur Thimi": {
-   "ne": "मध्यपुर ठिमी नगरपालिका",
-   "qid": "Q1457909"
-  },
-  "Bhaktapur|Suryabinayak": {
-   "ne": "सूर्यविनायक नगरपालिका",
-   "qid": "Q21001381"
-  },
-  "Bhojpur|Bhojpur": {
-   "ne": "भोजपुर नगरपालिका",
-   "qid": "Q2900702"
-  },
-  "Bhojpur|Shadananda": {
-   "ne": "षडानन्द नगरपालिका",
-   "qid": "Q21043148"
-  },
-  "Bhojpur|Aamchowk": {
-   "ne": "आमचोक गाउँपालिका",
-   "qid": "Q55075080"
-  },
-  "Bhojpur|Arun": {
-   "ne": "अरुण गाउँपालिका",
-   "qid": "Q51532039"
-  },
-  "Bhojpur|Hatuwagadhi": {
-   "ne": "हतुवागढी",
-   "qid": "Q55075056"
-  },
-  "Bhojpur|Pauwadungma": {
-   "ne": "पौवादुङमा गाउँपालिका",
-   "qid": "Q51551586"
-  },
-  "Bhojpur|Ramprasad Rai": {
-   "ne": "रामप्रसादराई गाउँपालिका",
-   "qid": "Q55075058"
-  },
-  "Bhojpur|Salpasilichho": {
-   "ne": "साल्पासिलिछो",
-   "qid": "Q55075097"
-  },
-  "Bhojpur|Tyamkemaiyung": {
-   "ne": "ट्याम्केमैयुम गाउँपालिका",
-   "qid": "Q50961915"
-  },
-  "Chitawan|Khairahani": {
-   "ne": "खैरहानी नगरपालिका",
-   "qid": "Q6399052"
-  },
-  "Chitawan|Ratnanagar": {
-   "ne": "रत्ननगर नगरपालिका",
-   "qid": "Q1844084"
-  },
-  "Chitawan|Ichchhyakamana": {
-   "ne": "इच्छाकामना गाउँपालिका",
-   "qid": "Q30317034"
-  },
-  "Dadeldhura|Amargadhi": {
-   "ne": "अमरगढी नगरपालिका",
-   "qid": "Q3428727"
-  },
-  "Dadeldhura|Parashuram": {
-   "ne": "परशुराम नगरपालिका",
-   "qid": "Q19680051"
-  },
-  "Dadeldhura|Alital": {
-   "ne": "आलिताल",
-   "qid": "Q65410129"
-  },
-  "Dadeldhura|Bhageshwar": {
-   "ne": "भागेश्वर गाउँपालिका",
-   "qid": "Q65410494"
-  },
-  "Dadeldhura|Nawadurga": {
-   "ne": "नवदुर्गा गाउँपालिका",
-   "qid": "Q65410402"
-  },
-  "Dailekh|Aathabis": {
-   "ne": "आठबीस नगरपालिका",
-   "qid": "Q55840414"
-  },
-  "Dailekh|Chamunda Bindrasaini": {
-   "ne": "चामुण्डा बिन्द्रासैनी नगरपालिका",
-   "qid": "Q55886489"
-  },
-  "Dailekh|Dullu": {
-   "ne": "दुल्लु",
-   "qid": "Q3411696"
-  },
-  "Dailekh|Narayan": {
-   "ne": "नारायण नगरपालिका",
-   "qid": "Q1590553"
-  },
-  "Dailekh|Bhagawatimai": {
-   "ne": "भगवतीमाई गाउँपालिका",
-   "qid": "Q56276796"
-  },
-  "Dailekh|Bhairabi": {
-   "ne": "भैरवी गाउँपालिका",
-   "qid": "Q55888163"
-  },
-  "Dailekh|Dungeshwor": {
-   "ne": "डुङ्गेश्वर गाउँपालिका",
-   "qid": "Q56276930"
-  },
-  "Dailekh|Gurans": {
-   "ne": "गुराँस गाउँपालिका",
-   "qid": "Q55888069"
-  },
-  "Dailekh|Mahabu": {
-   "ne": "महाबु गाउँपालिका",
-   "qid": "Q56276718"
-  },
-  "Dailekh|Naumule": {
-   "ne": "नौमुले गाउँपालिका",
-   "qid": "Q55887673"
-  },
-  "Dailekh|Thantikandh": {
-   "ne": "ठाँटीकाँध गाउँपालिका",
-   "qid": "Q56276789"
-  },
-  "Dang|Ghorahi": {
-   "ne": "घोराही उपमहानगरपालिका",
-   "qid": "Q1447290"
-  },
-  "Dang|Tulsipur": {
-   "ne": "तुलसीपुर नगरपालिका",
-   "qid": "Q1766076"
-  },
-  "Dang|Lamahi": {
-   "ne": "लमही नगरपालिका",
-   "qid": "Q20985730"
-  },
-  "Dang|Babai": {
-   "ne": "बबई गाउँपालिका",
-   "qid": "Q65410463"
-  },
-  "Dang|Banglachuli": {
-   "ne": "बंगलाचुली",
-   "qid": "Q97170119"
-  },
-  "Dang|Dangisharan": {
-   "ne": "दंगीशरण",
-   "qid": "Q97170343"
-  },
-  "Dang|Gadhawa": {
-   "ne": "गढवा गाउँपालिका",
-   "qid": "Q56276418"
-  },
-  "Dang|Shantinagar": {
-   "ne": "शान्तिनगर, दाङ",
-   "qid": "Q6973512"
-  },
-  "Darchula|Shailyashikhar": {
-   "ne": "शैल्यशिखर नगरपालिका",
-   "qid": "Q65410655"
-  },
-  "Darchula|Apihimal": {
-   "ne": "अपिहिमाल गाउँपालिका",
-   "qid": "Q65410115"
-  },
-  "Darchula|Dunhu": {
-   "ne": "दुहुँ",
-   "qid": "Q104855629"
-  },
-  "Darchula|Lekam": {
-   "ne": "लेकम",
-   "qid": "Q104846117"
-  },
-  "Darchula|Malikaarjun": {
-   "ne": "मालिकार्जुन गाउँपालिका",
-   "qid": "Q104846104"
-  },
-  "Darchula|Marma": {
-   "ne": "मार्मा",
-   "qid": "Q104846115"
-  },
-  "Dhading|Dhunibesi": {
-   "ne": "धुनिवेशी नगरपालिका",
-   "qid": "Q104871391"
-  },
-  "Dhading|Nilakantha": {
-   "ne": "निलकण्ठ",
-   "qid": "Q7090066"
-  },
-  "Dhading|Benighat Rorang": {
-   "ne": "बेनीघाट रोराङ",
-   "qid": "Q104870678"
-  },
-  "Dhading|Gajuri": {
-   "ne": "गजुरी",
-   "qid": "Q3412433"
-  },
-  "Dhading|Galchi": {
-   "ne": "गल्छी",
-   "qid": "Q30625429"
-  },
-  "Dhading|Gangajamuna": {
-   "ne": "गङ्गाजमुना गाउँपालिका",
-   "qid": "Q30625434"
-  },
-  "Dhading|Jwalamukhi": {
-   "ne": "ज्वालामुखी गाउँपालिका",
-   "qid": "Q30625433"
-  },
-  "Dhading|Khaniyabash": {
-   "ne": "खनियाबास",
-   "qid": "Q30625428"
-  },
-  "Dhading|Netrawati Dabjong": {
-   "ne": "नेत्रावती डबजोङ",
-   "qid": "Q85788327"
-  },
-  "Dhading|Rubi Valley": {
-   "ne": "रूबीभ्याली गाउँपालिका",
-   "qid": "Q97262057"
-  },
-  "Dhading|Siddhalek": {
-   "ne": "सिद्धलेक गाउँपालिका",
-   "qid": "Q104871378"
-  },
-  "Dhading|Thakre": {
-   "ne": "थाक्रे गाउँपालिका",
-   "qid": "Q31767300"
-  },
-  "Dhading|Tripura Sundari": {
-   "ne": "त्रिपुरासुन्दरी, धादिङ",
-   "qid": "Q104902252"
-  },
-  "Dhankuta|Dhankuta": {
-   "ne": "धनकुटा नगरपालिका",
-   "qid": "Q1530717"
-  },
-  "Dhankuta|Mahalaxmi": {
-   "ne": "महालक्ष्मी नगरपालिका, धनकुटा",
-   "qid": "Q55621751"
-  },
-  "Dhankuta|Pakhribas": {
-   "ne": "पाख्रीबास",
-   "qid": "Q3414697"
-  },
-  "Dhankuta|Chaubise": {
-   "ne": "चौबिसे गाउँपालिका",
-   "qid": "Q51816454"
-  },
-  "Dhankuta|Chhathar Jorpati": {
-   "ne": "छथर जोरपाटी गाउँपालिका",
-   "qid": "Q51822366"
-  },
-  "Dhankuta|Sangurigadhi": {
-   "ne": "साँगुरीगढी गाउँपालिका",
-   "qid": "Q51816500"
-  },
-  "Dhanusha|Janakpur": {
-   "ne": "जनकपुर उपमहानगरपालिका",
-   "qid": "Q378649"
-  },
-  "Dhanusha|Bideha": {
-   "ne": "विदेह नगरपालिका",
-   "qid": "Q60761134"
-  },
-  "Dhanusha|Chhireshwornath": {
-   "ne": "छिरेश्वरनाथ नगरपालिका",
-   "qid": "Q17633948"
-  },
-  "Dhanusha|Ganeshman Charnath": {
-   "ne": "गणेशमान चारनाथ नगरपालिका",
-   "qid": "Q20096760"
-  },
-  "Dhanusha|Hansapur": {
-   "ne": "हंसपुर नगरपालिका",
-   "qid": "Q60761145"
-  },
-  "Dhanusha|Kamala": {
-   "ne": "कमला नगरपालिका",
-   "qid": "Q60761277"
-  },
-  "Dhanusha|Mithila": {
-   "ne": "मिथिला नगरपालिका",
-   "qid": "Q20750552"
-  },
-  "Dhanusha|Mithila Bihari": {
-   "ne": "मिथिला बिहारी नगरपालिका",
-   "qid": "Q60761141"
-  },
-  "Dhanusha|Sahidnagar": {
-   "ne": "शहीदनगर नगरपालिका",
-   "qid": "Q60761142"
-  },
-  "Dhanusha|Aaurahi": {
-   "ne": "औरही, धनुषा",
-   "qid": "Q4822068"
-  },
-  "Dhanusha|Dhanauji": {
-   "ne": "धनौजी",
-   "qid": "Q3412694"
-  },
-  "Dhanusha|Janaknandani": {
-   "ne": "जनकनन्दिनी",
-   "qid": "Q60761157"
-  },
-  "Dhanusha|Lakshminiya": {
-   "ne": "लक्ष्मीनिया गाउँपालिका",
-   "qid": "Q60761269"
-  },
-  "Dhanusha|Mukhiyapatti Musarmiya": {
-   "ne": "मुखीयापटी मुसरनिया",
-   "qid": "Q6933480"
-  },
-  "Dolakha|Bhimeshwor": {
-   "ne": "चरिकोट",
-   "qid": "Q1590869"
-  },
-  "Dolakha|Jiri": {
-   "ne": "जिरी",
-   "qid": "Q1689637"
-  },
-  "Dolakha|Baiteshwor": {
-   "ne": "वैतेश्वर गाउँपालिका",
-   "qid": "Q65396532"
-  },
-  "Dolakha|Bigu": {
-   "ne": "बिगु",
-   "qid": "Q3412219"
-  },
-  "Dolakha|Gaurishankar": {
-   "ne": "गौरीशंकर गाउँपालिका",
-   "qid": "Q48965752"
-  },
-  "Dolakha|Kalinchok": {
-   "ne": "कालिञ्चोक",
-   "qid": "Q3426793"
-  },
-  "Dolakha|Melung": {
-   "ne": "मेलुङ गाउँपालिका",
-   "qid": "Q3415316"
-  },
-  "Dolakha|Sailung": {
-   "ne": "शैलुङ गाउँपालिका",
-   "qid": "Q104902258"
-  },
-  "Dolakha|Tamakoshi": {
-   "ne": "तामाकोशी गाउँपालिका",
-   "qid": "Q104902260"
-  },
-  "Dolpa|Thuli Bheri": {
-   "ne": "ठुलिभेरी नगरपालिका",
-   "qid": "Q55887648"
-  },
-  "Dolpa|Tripurasundari": {
-   "ne": "त्रिपुरासुन्दरी नगरपालिका, डोल्पा",
-   "qid": "Q55887593"
-  },
-  "Dolpa|Chharka Tangsong": {
-   "ne": "छार्का ताङसोङ",
-   "qid": "Q60746707"
-  },
-  "Dolpa|Dolpo Buddha": {
-   "ne": "डोल्पोबुद्ध",
-   "qid": "Q60746503"
-  },
-  "Dolpa|Jagadulla": {
-   "ne": "जगदुल्ला",
-   "qid": "Q60746506"
-  },
-  "Dolpa|Kaike": {
-   "ne": "काईके",
-   "qid": "Q60746702"
-  },
-  "Dolpa|Mudkechula": {
-   "ne": "मुड्केचुला",
-   "qid": "Q60746698"
-  },
-  "Dolpa|Shey Phoksundo": {
-   "ne": "शे फोक्सुण्डो गाउँपालिका",
-   "qid": "Q60746504"
-  },
-  "Doti|Dipayal Silgadi": {
-   "ne": "दिपायल सिलगढी नगरपालिका",
-   "qid": "Q2514694"
-  },
-  "Doti|Shikhar": {
-   "ne": "शिखर नगरपालिका",
-   "qid": "Q65410638"
-  },
-  "Doti|Adharsha": {
-   "ne": "आदर्श गाउँपालिका",
-   "qid": "Q65410124"
-  },
-  "Doti|Badikedar": {
-   "ne": "बडीकेदार गाउँपालिका",
-   "qid": "Q65410456"
-  },
-  "Doti|Jorayal": {
-   "ne": "जोरायल डोटी",
-   "qid": "Q65410292"
-  },
-  "Doti|K I Singh": {
-   "ne": "के.आई.सिंह गाउँपालिका",
-   "qid": "Q104846208"
-  },
-  "Doti|Purbichauki": {
-   "ne": "पूर्वीचौकी गाउँपालिका",
-   "qid": "Q65410448"
-  },
-  "Doti|Sayal": {
-   "ne": "सायल गाउँपालिका",
-   "qid": "Q65410687"
-  },
-  "Gorkha|Gorkha": {
-   "ne": "गोरखा नगरपालिका",
-   "qid": "Q262223"
-  },
-  "Gorkha|Palungtar": {
-   "ne": "पालुङटार नगरपालिका",
-   "qid": "Q20986768"
-  },
-  "Gorkha|Aarughat": {
-   "ne": "आरूघाट गाउँपालिका",
-   "qid": "Q30277208"
-  },
-  "Gorkha|Ajirkot": {
-   "ne": "अजिरकोट गाउँपालिका",
-   "qid": "Q30277170"
-  },
-  "Gorkha|Dharche": {
-   "ne": "धार्चे गाउँपालिका",
-   "qid": "Q30317339"
-  },
-  "Gorkha|Gandaki": {
-   "ne": "गण्डकी गाउँपालिका",
-   "qid": "Q30277468"
-  },
-  "Gorkha|Sahid Lakhan": {
-   "ne": "सहिद लखन गाउँपालिका",
-   "qid": "Q30317282"
-  },
-  "Gorkha|Siranchok": {
-   "ne": "सिरानचोक गाउँपालिका",
-   "qid": "Q30317206"
-  },
-  "Gulmi|Resunga": {
-   "ne": "रेसुङगा नगरपालिका",
-   "qid": "Q20669600"
-  },
-  "Gulmi|Chandrakot": {
-   "ne": "चन्द्रकोट गाउँपालिका",
-   "qid": "Q65410236"
-  },
-  "Gulmi|Chatrakot": {
-   "ne": "छत्रकोट",
-   "qid": "Q65410263"
-  },
-  "Gulmi|Dhurkot": {
-   "ne": "धुर्कोट गाउँपालिका",
-   "qid": "Q65410391"
-  },
-  "Gulmi|Gulmidarbar": {
-   "ne": "गुल्मीदरबार गाउँपालिका",
-   "qid": "Q65410209"
-  },
-  "Gulmi|Isma": {
-   "ne": "इस्मा गाउँपालिका",
-   "qid": "Q65410133"
-  },
-  "Gulmi|Kaligandaki": {
-   "ne": "कालीगण्डकी गाउँपालिका, गुल्मी",
-   "qid": "Q65410162"
-  },
-  "Gulmi|Madane": {
-   "ne": "मदाने गाउँपालिका",
-   "qid": "Q65410517"
-  },
-  "Gulmi|Malika": {
-   "ne": "मालिका गाउँपालिका, गुल्मी",
-   "qid": "Q65410547"
-  },
-  "Gulmi|Satyawati": {
-   "ne": "सत्यवती गाउँपालिका",
-   "qid": "Q65410659"
-  },
-  "Humla|Adanchuli": {
-   "ne": "अदानचुली",
-   "qid": "Q60747056"
-  },
-  "Humla|Chankheli": {
-   "ne": "चंखेली गाउँपालिका",
-   "qid": "Q60746738"
-  },
-  "Humla|Kharpunath": {
-   "ne": "खार्पुनाथ गाउँपालिका",
-   "qid": "Q65395620"
-  },
-  "Humla|Namkha": {
-   "ne": "नाम्खा गाउँपालिका",
-   "qid": "Q56640437"
-  },
-  "Humla|Sarkegad": {
-   "ne": "सर्केगाड गाउँपालिका",
-   "qid": "Q65410679"
-  },
-  "Humla|Simkot": {
-   "ne": "सिमकोट गाउँपालिका",
-   "qid": "Q65410692"
-  },
-  "Humla|Tanjakot": {
-   "ne": "ताँजाकोट गाउँपालिका",
-   "qid": "Q60747060"
-  },
-  "Ilam|Deumai": {
-   "ne": "देउमाई नगरपालिका",
-   "qid": "Q20809760"
+  "Taplejung|Aathrai Tribeni": {
+   "ne": "आठराई त्रिवेणी गाउँपालिका",
+   "qid": "Q30626088"
+  },
+  "Taplejung|Phaktanglung": {
+   "ne": "फक्ताङलुङ गाउँपालिका",
+   "qid": "Q30626095"
+  },
+  "Taplejung|Phungling": {
+   "ne": "फुङलिङ नगरपालिका",
+   "qid": "Q668851"
+  },
+  "Taplejung|Mikwakhola": {
+   "ne": "मिक्वाखोला गाउँपालिका",
+   "qid": "Q30626098"
+  },
+  "Taplejung|Meringden": {
+   "ne": "मेरिङदेन गाउँपालिका",
+   "qid": "Q30626171"
+  },
+  "Taplejung|Maiwakhola": {
+   "ne": "मैवाखोला गाउँपालिका",
+   "qid": "Q30626174"
+  },
+  "Taplejung|Pathibhara Yangwarak": {
+   "ne": "पाथीभरा याङवरक गाउँपालिका"
+  },
+  "Taplejung|Sidingba": {
+   "ne": "सिदिङ्वा गाउँपालिका",
+   "qid": "Q30626091"
+  },
+  "Taplejung|Sirijangha": {
+   "ne": "सिरीजङ्घा गाउँपालिका",
+   "qid": "Q30626178"
+  },
+  "Panchthar|Kummayak": {
+   "ne": "कुम्मायक गाउँपालिका",
+   "qid": "Q30596092"
+  },
+  "Panchthar|Tumbewa": {
+   "ne": "तुम्वेवा गाउँपालिका",
+   "qid": "Q52037319"
+  },
+  "Panchthar|Falelung": {
+   "ne": "फालेलुङ गाउँपालिका",
+   "qid": "Q52024781"
+  },
+  "Panchthar|Falgunanda": {
+   "ne": "फाल्गुनन्द गाउँपालिका",
+   "qid": "Q51977391"
+  },
+  "Panchthar|Phidim": {
+   "ne": "फिदिम नगरपालिका",
+   "qid": "Q3423893"
+  },
+  "Panchthar|Miklajung": {
+   "ne": "मिक्लाजुङ गाउँपालिका",
+   "qid": "Q52033887"
+  },
+  "Panchthar|Yangwarak": {
+   "ne": "याङवरक गाउँपालिका",
+   "qid": "Q52026915"
+  },
+  "Panchthar|Hilihang": {
+   "ne": "हिलिहाङ गाउँपालिका",
+   "qid": "Q52006469"
   },
   "Ilam|Illam": {
    "ne": "इलाम नगरपालिका",
    "qid": "Q950072"
   },
+  "Ilam|Chulachuli": {
+   "ne": "चुलाचुली गाउँपालिका",
+   "qid": "Q2018601"
+  },
+  "Ilam|Deumai": {
+   "ne": "देउमाई नगरपालिका",
+   "qid": "Q20809760"
+  },
+  "Ilam|Fakphokthum": {
+   "ne": "फाकफोकथुम गाउँपालिका"
+  },
   "Ilam|Mai": {
    "ne": "माई नगरपालिका",
    "qid": "Q42722744"
-  },
-  "Ilam|Suryodaya": {
-   "ne": "सूर्योदय नगरपालिका",
-   "qid": "Q16918408"
-  },
-  "Ilam|Chulachuli": {
-   "ne": "चुलाचुली",
-   "qid": "Q2018601"
   },
   "Ilam|Maijogmai": {
    "ne": "माईजोगमाई गाउँपालिका",
@@ -874,57 +104,41 @@
    "ne": "सन्दकपुर गाउँपालिका",
    "qid": "Q51883859"
   },
-  "Jajarkot|Bheri": {
-   "ne": "भेरीमालिका नगरपालिका",
-   "qid": "Q21055989"
-  },
-  "Jajarkot|Chhedagad": {
-   "ne": "छेडागाड नगरपालिका",
-   "qid": "Q55619122"
-  },
-  "Jajarkot|Barekot": {
-   "ne": "बारेकोट गाउँपालिका",
-   "qid": "Q55887786"
-  },
-  "Jajarkot|Junichande": {
-   "ne": "जुनीचाँदे",
-   "qid": "Q55887964"
-  },
-  "Jajarkot|Kuse": {
-   "ne": "कुसे गाउँपालिका",
-   "qid": "Q55887950"
-  },
-  "Jajarkot|Shiwalaya": {
-   "ne": "शिवालय गाउँपालिका",
-   "qid": "Q55888214"
+  "Ilam|Suryodaya": {
+   "ne": "सूर्योदय नगरपालिका",
+   "qid": "Q16918408"
   },
   "Jhapa|Arjundhara": {
    "ne": "अर्जुनधारा नगरपालिका",
    "qid": "Q30621468"
   },
-  "Jhapa|Bhadrapur": {
-   "ne": "भद्रपुर नगरपालिका",
-   "qid": "Q1751446"
-  },
-  "Jhapa|Birtamod": {
-   "ne": "बिर्तामोड",
-   "qid": "Q4916985"
-  },
-  "Jhapa|Damak": {
-   "ne": "दमक नगरपालिका",
-   "qid": "Q1458001"
-  },
-  "Jhapa|Gauradhaha": {
-   "ne": "गौरादह",
-   "qid": "Q3417479"
+  "Jhapa|Kachankawal": {
+   "ne": "कचनकवल गाउँपालिका",
+   "qid": "Q32729518"
   },
   "Jhapa|Kankai": {
    "ne": "कन्काई नगरपालिका",
    "qid": "Q16920770"
   },
-  "Jhapa|Mechinagar": {
-   "ne": "मेचीनगर नगरपालिका",
-   "qid": "Q1520560"
+  "Jhapa|Kamal": {
+   "ne": "कमल गाउँपालिका",
+   "qid": "Q32775071"
+  },
+  "Jhapa|Gauradhaha": {
+   "ne": "गौरादह नगरपालिका",
+   "qid": "Q3417479"
+  },
+  "Jhapa|Gauriganj": {
+   "ne": "गौरीगंज गाउँपालिका",
+   "qid": "Q32855071"
+  },
+  "Jhapa|Jhapa": {
+   "ne": "झापा गाउँपालिका",
+   "qid": "Q32958946"
+  },
+  "Jhapa|Damak": {
+   "ne": "दमक नगरपालिका",
+   "qid": "Q1458001"
   },
   "Jhapa|Barhadashi": {
    "ne": "बाह्रदशी गाउँपालिका",
@@ -934,57 +148,815 @@
    "ne": "बुद्धशान्ति गाउँपालिका",
    "qid": "Q32963302"
   },
-  "Jhapa|Gauriganj": {
-   "ne": "गौरीगञ्ज गाउँपालिका",
-   "qid": "Q32855071"
+  "Jhapa|Bhadrapur": {
+   "ne": "भद्रपुर नगरपालिका",
+   "qid": "Q1751446"
+  },
+  "Jhapa|Mechinagar": {
+   "ne": "मेची नगर नगरपालिका",
+   "qid": "Q1520560"
+  },
+  "Jhapa|Birtamod": {
+   "ne": "विर्तामोड नगरपालिका",
+   "qid": "Q4916985"
+  },
+  "Jhapa|Shivasataxi": {
+   "ne": "शिवसताक्षि नगरपालिका"
   },
   "Jhapa|Haldibari": {
-   "ne": "हल्दीबारी गाउँपालिका",
+   "ne": "हल्दीवारी गाउँपालिका",
    "qid": "Q32955845"
   },
-  "Jhapa|Jhapa": {
-   "ne": "झापा गाउँपालिका",
-   "qid": "Q32958946"
+  "Sankhuwasabha|Khandbari": {
+   "ne": "खाँदवारी नगरपालिका",
+   "qid": "Q1740554"
   },
-  "Jhapa|Kachankawal": {
-   "ne": "कचनकवल गाउँपालिका",
-   "qid": "Q32729518"
+  "Sankhuwasabha|Chichila": {
+   "ne": "चिचिला गाउँपालिका",
+   "qid": "Q55607299"
   },
-  "Jhapa|Kamal": {
-   "ne": "कमल गाउँपालिका",
-   "qid": "Q32775071"
+  "Sankhuwasabha|Chainpur": {
+   "ne": "चैनपुर नगरपालिका",
+   "qid": "Q11689888"
   },
-  "Jumla|Chandannath": {
-   "ne": "चन्दन नाथ",
-   "qid": "Q3413942"
+  "Sankhuwasabha|Dharmadevi": {
+   "ne": "धर्मदेवी नगरपालिका",
+   "qid": "Q55609494"
   },
-  "Jumla|Guthichaur": {
-   "ne": "गुठीचौर",
-   "qid": "Q5587889"
+  "Sankhuwasabha|Panchakhapan": {
+   "ne": "पाँचखपन नगरपालिका",
+   "qid": "Q55628506"
   },
-  "Jumla|Hima": {
-   "ne": "हिमा गाउँपालिका",
-   "qid": "Q60764898"
+  "Sankhuwasabha|Bhotkhola": {
+   "ne": "भोटखोला गाउँपालिका",
+   "qid": "Q55075127"
   },
-  "Jumla|Kanakasundari": {
-   "ne": "कनकासुन्दरी",
-   "qid": "Q922588"
+  "Sankhuwasabha|Makalu": {
+   "ne": "मकालु गाउँपालिका",
+   "qid": "Q55075125"
   },
-  "Jumla|Sinja": {
-   "ne": "सिंजा गाउँपालिका",
-   "qid": "Q55888221"
+  "Sankhuwasabha|Madi": {
+   "ne": "मादी नगरपालिका"
   },
-  "Jumla|Tatopani": {
-   "ne": "तातोपानी, जुम्ला",
-   "qid": "Q7210848"
+  "Sankhuwasabha|Sabhapokhari": {
+   "ne": "सभापोखरी गाउँपालिका",
+   "qid": "Q55632633"
   },
-  "Jumla|Tila": {
-   "ne": "तिला गाउँपालिका",
-   "qid": "Q60764897"
+  "Sankhuwasabha|Silichong": {
+   "ne": "सिलीचोङ गाउँपालिका",
+   "qid": "Q55075126"
   },
-  "Kabhrepalanchok|Banepa": {
-   "ne": "बनेपा नगरपालिका",
-   "qid": "Q1760422"
+  "Terhathum|Aathrai": {
+   "ne": "आठराई गाउँपालिका",
+   "qid": "Q52138349"
+  },
+  "Terhathum|Chhathar": {
+   "ne": "छथर गाउँपालिका",
+   "qid": "Q52141021"
+  },
+  "Terhathum|Phedap": {
+   "ne": "फेदाप गाउँपालिका",
+   "qid": "Q52143923"
+  },
+  "Terhathum|Menchayam": {
+   "ne": "मेन्छयायेम गाउँपालिका"
+  },
+  "Terhathum|Myanglung": {
+   "ne": "म्याङलुङ नगरपालिका",
+   "qid": "Q3413763"
+  },
+  "Terhathum|Laligurans": {
+   "ne": "लालिगुँरास नगरपालिका",
+   "qid": "Q21034583"
+  },
+  "Bhojpur|Arun": {
+   "ne": "अरुण गाउँपालिका",
+   "qid": "Q51532039"
+  },
+  "Bhojpur|Aamchowk": {
+   "ne": "आमचोक गाउँपालिका",
+   "qid": "Q55075080"
+  },
+  "Bhojpur|Tyamkemaiyung": {
+   "ne": "टेम्केमैयुङ गाउँपालिका",
+   "qid": "Q50961915"
+  },
+  "Bhojpur|Pauwadungma": {
+   "ne": "पौवादुङमा गाउँपालिका",
+   "qid": "Q51551586"
+  },
+  "Bhojpur|Bhojpur": {
+   "ne": "भोजपुर नगरपालिका",
+   "qid": "Q2900702"
+  },
+  "Bhojpur|Ramprasad Rai": {
+   "ne": "रामप्रसाद राई गाउँपालिका",
+   "qid": "Q55075058"
+  },
+  "Bhojpur|Shadananda": {
+   "ne": "षडानन्द नगरपालिका",
+   "qid": "Q21043148"
+  },
+  "Bhojpur|Salpasilichho": {
+   "ne": "साल्पासिलिछो गाउँपालिका",
+   "qid": "Q55075097"
+  },
+  "Bhojpur|Hatuwagadhi": {
+   "ne": "हतुवागढी गाउँपालिका",
+   "qid": "Q55075056"
+  },
+  "Dhankuta|Shahidbhumi": {
+   "ne": "सहिदभूमि गाउँपालिका"
+  },
+  "Dhankuta|Chaubise": {
+   "ne": "चौविसे गाउँपालिका",
+   "qid": "Q51816454"
+  },
+  "Dhankuta|Chhathar Jorpati": {
+   "ne": "छथर जोरपाटी गाउँपालिका",
+   "qid": "Q51822366"
+  },
+  "Dhankuta|Dhankuta": {
+   "ne": "धनकुटा नगरपालिका",
+   "qid": "Q1530717"
+  },
+  "Dhankuta|Pakhribas": {
+   "ne": "पाख्रिवास नगरपालिका",
+   "qid": "Q3414697"
+  },
+  "Dhankuta|Mahalaxmi": {
+   "ne": "महालक्ष्मी नगरपालिका",
+   "qid": "Q55621751"
+  },
+  "Dhankuta|Sangurigadhi": {
+   "ne": "सागुरीगढी गाउँपालिका",
+   "qid": "Q51816500"
+  },
+  "Morang|Uralabari": {
+   "ne": "उर्लावारी नगरपालिका",
+   "qid": "Q3427844"
+  },
+  "Morang|Katahari": {
+   "ne": "कटहरी गाउँपालिका",
+   "qid": "Q43280386"
+  },
+  "Morang|Kanepokhari": {
+   "ne": "कानेपोखरी गाउँपालिका",
+   "qid": "Q43280618"
+  },
+  "Morang|Kerabari": {
+   "ne": "केरावारी गाउँपालिका",
+   "qid": "Q43280174"
+  },
+  "Morang|Gramthan": {
+   "ne": "ग्रामथान गाउँपालिका",
+   "qid": "Q43280938"
+  },
+  "Morang|Jahada": {
+   "ne": "जहदा गाउँपालिका",
+   "qid": "Q43280792"
+  },
+  "Morang|Dhanpalthan": {
+   "ne": "धनपालथान गाउँपालिका",
+   "qid": "Q43281268"
+  },
+  "Morang|Patahrishanishchare": {
+   "ne": "पथरी शनिश्चरे नगरपालिका",
+   "qid": "Q7144719"
+  },
+  "Morang|Budhiganga": {
+   "ne": "बुढीगंगा गाउँपालिका"
+  },
+  "Morang|Belbari": {
+   "ne": "बेलवारी नगरपालिका",
+   "qid": "Q4882023"
+  },
+  "Morang|Miklajung": {
+   "ne": "मिक्लाजुङ गाउँपालिका",
+   "qid": "Q43256276"
+  },
+  "Morang|Rangeli": {
+   "ne": "रंगेली नगरपालिका",
+   "qid": "Q12448556"
+  },
+  "Morang|Ratuwamai": {
+   "ne": "रतुवामाई नगरपालिका",
+   "qid": "Q43370617"
+  },
+  "Morang|Letang": {
+   "ne": "लेटाङ नगरपालिका",
+   "qid": "Q3423321"
+  },
+  "Morang|Biratnagar": {
+   "ne": "विराटनगर महानगरपालिका"
+  },
+  "Morang|Sunwarshi": {
+   "ne": "सुनवर्षी नगरपालिका",
+   "qid": "Q43370734"
+  },
+  "Morang|Sundarharaicha": {
+   "ne": "सुन्दरहरैंचा नगरपालिका",
+   "qid": "Q43370745"
+  },
+  "Sunsari|Itahari": {
+   "ne": "ईटहरी उपमहानगरपालिका",
+   "qid": "Q1675026"
+  },
+  "Sunsari|Inaruwa": {
+   "ne": "ईनरुवा नगरपालिका",
+   "qid": "Q2465447"
+  },
+  "Sunsari|Koshi": {
+   "ne": "कोशी गाउँपालिका",
+   "qid": "Q42895978"
+  },
+  "Sunsari|Gadhi": {
+   "ne": "गढी गाउँपालिका",
+   "qid": "Q42896028"
+  },
+  "Sunsari|Duhabi": {
+   "ne": "दुहवी नगरपालिका",
+   "qid": "Q5312602"
+  },
+  "Sunsari|Dewanganj": {
+   "ne": "देवानगन्ज गाउँपालिका",
+   "qid": "Q42895890"
+  },
+  "Sunsari|Dharan": {
+   "ne": "धरान उपमहानगरपालिका",
+   "qid": "Q8254"
+  },
+  "Sunsari|Barah": {
+   "ne": "बराहक्षेत्र नगरपालिका",
+   "qid": "Q43015434"
+  },
+  "Sunsari|Barju": {
+   "ne": "बर्जु गाउँपालिका",
+   "qid": "Q42896116"
+  },
+  "Sunsari|Bhokraha Narsingh": {
+   "ne": "भोक्राहा नरसिंह गाउँपालिका"
+  },
+  "Sunsari|Ramdhuni": {
+   "ne": "रामधुनी नगरपालिका"
+  },
+  "Sunsari|Harinagar": {
+   "ne": "हरिनगर गाउँपालिका",
+   "qid": "Q42896767"
+  },
+  "Solukhumbu|Khumbupasanglahmu": {
+   "ne": "खुम्वु पासाङल्हमु गाउँपालिका",
+   "qid": "Q32572193"
+  },
+  "Solukhumbu|Dudhkoshi": {
+   "ne": "माप्य दुधकोशी गाउँपालिका",
+   "qid": "Q32572884"
+  },
+  "Solukhumbu|Thulung Dudhkoshi": {
+   "ne": "थुलुङ दुधकोशी गाउँपालिका"
+  },
+  "Solukhumbu|Nechasalyan": {
+   "ne": "नेचासल्यान गाउँपालिका",
+   "qid": "Q30168816"
+  },
+  "Solukhumbu|Mahakulung": {
+   "ne": "महाकुलुङ गाउँपालिका",
+   "qid": "Q32569649"
+  },
+  "Solukhumbu|Likhupike": {
+   "ne": "लिखु पिके गाउँपालिका",
+   "qid": "Q32568899"
+  },
+  "Solukhumbu|Sotang": {
+   "ne": "सोताङ गाउँपालिका"
+  },
+  "Solukhumbu|Solududhakunda": {
+   "ne": "सोलु दुधकुण्ड नगरपालिका",
+   "qid": "Q21035952"
+  },
+  "Khotang|Ainselukhark": {
+   "ne": "ऐसेलुखर्क गाउँपालिका"
+  },
+  "Khotang|Kepilasagadhi": {
+   "ne": "केपिलासगढी गाउँपालिका",
+   "qid": "Q55075110"
+  },
+  "Khotang|Khotehang": {
+   "ne": "खोटेहाङ गाउँपालिका",
+   "qid": "Q31767209"
+  },
+  "Khotang|Jantedhunga": {
+   "ne": "जन्तेढुंगा गाउँपालिका",
+   "qid": "Q55075109"
+  },
+  "Khotang|Diprung": {
+   "ne": "दिप्रुङ चुइचुम्मा गाउँपालिका",
+   "qid": "Q55075107"
+  },
+  "Khotang|Barahapokhari": {
+   "ne": "बराहपोखरी गाउँपालिका",
+   "qid": "Q55604880"
+  },
+  "Khotang|Rupakot Majhuwagadhi": {
+   "ne": "दिक्तेल रुपाकोट मझुवागढी नगरपालिका"
+  },
+  "Khotang|Rawa Besi": {
+   "ne": "रावा बेसी गाउँपालिका"
+  },
+  "Khotang|Sakela": {
+   "ne": "साकेला गाउँपालिका",
+   "qid": "Q55075113"
+  },
+  "Khotang|Halesi Tuwachung": {
+   "ne": "हलेसी तुवाचुङ नगरपालिका",
+   "qid": "Q31766858"
+  },
+  "Okhaldhunga|Khijidemba": {
+   "ne": "खिजिदेम्वा गाउँपालिका",
+   "qid": "Q55075119"
+  },
+  "Okhaldhunga|Champadevi": {
+   "ne": "चम्पादेवी गाउँपालिका",
+   "qid": "Q55075117"
+  },
+  "Okhaldhunga|Chisankhugadhi": {
+   "ne": "चिशंखुगढी गाउँपालिका",
+   "qid": "Q30168352"
+  },
+  "Okhaldhunga|Manebhanjyang": {
+   "ne": "मानेभञ्ज्याङ गाउँपालिका",
+   "qid": "Q55075116"
+  },
+  "Okhaldhunga|Molung": {
+   "ne": "मोलुङ गाउँपालिका",
+   "qid": "Q55075115"
+  },
+  "Okhaldhunga|Likhu": {
+   "ne": "लिखु गाउँपालिका"
+  },
+  "Okhaldhunga|Siddhicharan": {
+   "ne": "सिद्दिचरण नगरपालिका",
+   "qid": "Q16946696"
+  },
+  "Okhaldhunga|Sunkoshi": {
+   "ne": "सुनकोशी गाउँपालिका",
+   "qid": "Q47467308"
+  },
+  "Udayapur|Udayapurgadhi": {
+   "ne": "उदयपुरगढी गाउँपालिका",
+   "qid": "Q30301446"
+  },
+  "Udayapur|Katari": {
+   "ne": "कटारी नगरपालिका",
+   "qid": "Q2001663"
+  },
+  "Udayapur|Chaudandigadhi": {
+   "ne": "चौदण्डीगढी नगरपालिका",
+   "qid": "Q31767035"
+  },
+  "Udayapur|Tapli": {
+   "ne": "ताप्ली गाउँपालिका",
+   "qid": "Q30301455"
+  },
+  "Udayapur|Triyuga": {
+   "ne": "त्रियुगा नगरपालिका",
+   "qid": "Q1457919"
+  },
+  "Udayapur|Rautamai": {
+   "ne": "रौतामाई गाउँपालिका",
+   "qid": "Q30301465"
+  },
+  "Udayapur|Belaka": {
+   "ne": "वेलका नगरपालिका",
+   "qid": "Q31767037"
+  },
+  "Udayapur|Sunkoshi": {
+   "ne": "लिम्चुङ्बुङ गाउँपालिका",
+   "qid": "Q30317099"
+  },
+  "Siraha|Arnama": {
+   "ne": "अर्नमा गाउँपालिका",
+   "qid": "Q41552057"
+  },
+  "Siraha|Aurahi": {
+   "ne": "औरही गाउँपालिका"
+  },
+  "Siraha|Kalyanpur": {
+   "ne": "कल्याणपुर नगरपालिका",
+   "qid": "Q60751137"
+  },
+  "Siraha|Golbazar": {
+   "ne": "गोलबजार नगरपालिका"
+  },
+  "Siraha|Dhangadhimai": {
+   "ne": "धनगढीमाई नगरपालिका",
+   "qid": "Q21034659"
+  },
+  "Siraha|Naraha": {
+   "ne": "नरहा गाउँपालिका",
+   "qid": "Q60760533"
+  },
+  "Siraha|Nawarajpur": {
+   "ne": "नवराजपुर गाउँपालिका",
+   "qid": "Q3427791"
+  },
+  "Siraha|Bariyarpatti": {
+   "ne": "बरियारपट्टी गाउँपालिका",
+   "qid": "Q4860836"
+  },
+  "Siraha|Bhagawanpur": {
+   "ne": "भगवानपुर गाउँपालिका",
+   "qid": "Q60760524"
+  },
+  "Siraha|Mirchaiya": {
+   "ne": "मिर्चैया नगरपालिका"
+  },
+  "Siraha|Laxmipur Patari": {
+   "ne": "लक्ष्मीपुर पतारी गाउँपालिका",
+   "qid": "Q3419247"
+  },
+  "Siraha|Lahan": {
+   "ne": "लहान नगरपालिका",
+   "qid": "Q1748922"
+  },
+  "Siraha|Bishnupur": {
+   "ne": "विष्णुपुर गाउँपालिका",
+   "qid": "Q60760529"
+  },
+  "Siraha|Sakhuwanankarkatti": {
+   "ne": "सखुवानान्कारकट्टी गाउँपालिका",
+   "qid": "Q65397443"
+  },
+  "Siraha|Siraha": {
+   "ne": "सिराहा नगरपालिका",
+   "qid": "Q1930452"
+  },
+  "Siraha|Sukhipur": {
+   "ne": "सुखीपुर नगरपालिका",
+   "qid": "Q3423716"
+  },
+  "Dolakha|Kalinchok": {
+   "ne": "कालिन्चोक गाउँपालिका",
+   "qid": "Q3426793"
+  },
+  "Dolakha|Gaurishankar": {
+   "ne": "गौरिशंकर गाउँपालिका",
+   "qid": "Q48965752"
+  },
+  "Dolakha|Jiri": {
+   "ne": "जिरी नगरपालिका",
+   "qid": "Q1689637"
+  },
+  "Dolakha|Tamakoshi": {
+   "ne": "तामाकोशी गाउँपालिका",
+   "qid": "Q104902260"
+  },
+  "Dolakha|Bhimeshwor": {
+   "ne": "भिमेश्वर नगरपालिका",
+   "qid": "Q1590869"
+  },
+  "Dolakha|Melung": {
+   "ne": "मेलुङ गाउँपालिका",
+   "qid": "Q3415316"
+  },
+  "Dolakha|Bigu": {
+   "ne": "विगु गाउँपालिका",
+   "qid": "Q3412219"
+  },
+  "Dolakha|Baiteshwor": {
+   "ne": "वैतेश्वर गाउँपालिका",
+   "qid": "Q65396532"
+  },
+  "Dolakha|Sailung": {
+   "ne": "शैलुङ गाउँपालिका",
+   "qid": "Q104902258"
+  },
+  "Ramechhap|Umakunda": {
+   "ne": "उमाकुण्ड गाउँपालिका",
+   "qid": "Q65413852"
+  },
+  "Ramechhap|Khadadevi": {
+   "ne": "खाँडादेवी गाउँपालिका",
+   "qid": "Q65413858"
+  },
+  "Ramechhap|Gokulganga": {
+   "ne": "गोकुलगङ्गा गाउँपालिका",
+   "qid": "Q55075103"
+  },
+  "Ramechhap|Doramba": {
+   "ne": "दोरम्बा शैलुङ्ग गाउँपालिका",
+   "qid": "Q104830764"
+  },
+  "Ramechhap|Manthali": {
+   "ne": "मन्थली नगरपालिका",
+   "qid": "Q7129748"
+  },
+  "Ramechhap|Ramechhap": {
+   "ne": "रामेछाप नगरपालिका",
+   "qid": "Q2224286"
+  },
+  "Ramechhap|Likhu Tamakoshi": {
+   "ne": "लिखु तामाकोशी गाउँपालिका",
+   "qid": "Q65398742"
+  },
+  "Ramechhap|Sunapati": {
+   "ne": "सुनापती गाउँपालिका",
+   "qid": "Q104830704"
+  },
+  "Sindhuli|Kamalamai": {
+   "ne": "कमलामाई नगरपालिका",
+   "qid": "Q2477040"
+  },
+  "Sindhuli|Golanjor": {
+   "ne": "गोलन्जोर गाउँपालिका",
+   "qid": "Q19672068"
+  },
+  "Sindhuli|Ghanglekh": {
+   "ne": "घ्याङलेख गाउँपालिका",
+   "qid": "Q65413868"
+  },
+  "Sindhuli|Tinpatan": {
+   "ne": "तिनपाटन गाउँपालिका",
+   "qid": "Q65413887"
+  },
+  "Sindhuli|Dudhouli": {
+   "ne": "दुधौली नगरपालिका",
+   "qid": "Q3410411"
+  },
+  "Sindhuli|Phikkal": {
+   "ne": "फिक्कल गाउँपालिका",
+   "qid": "Q65413903"
+  },
+  "Sindhuli|Marin": {
+   "ne": "मरिण गाउँपालिका",
+   "qid": "Q65413908"
+  },
+  "Sindhuli|Sunkoshi": {
+   "ne": "सुनकोशी गाउँपालिका",
+   "qid": "Q55634218"
+  },
+  "Sindhuli|Hariharpurgadhi": {
+   "ne": "हरिहरपुरगढी गाउँपालिका",
+   "qid": "Q3422367"
+  },
+  "Mahottari|Gaushala": {
+   "ne": "गौशाला नगरपालिका",
+   "qid": "Q5527813"
+  },
+  "Mahottari|Jaleswor": {
+   "ne": "जलेश्वर नगरपालिका",
+   "qid": "Q2514515"
+  },
+  "Mahottari|Pipra": {
+   "ne": "पिपरा गाउँपालिका",
+   "qid": "Q7197505"
+  },
+  "Mahottari|Mahottari": {
+   "ne": "महोत्तरी गाउँपालिका",
+   "qid": "Q60753786"
+  },
+  "Mahottari|Samsi": {
+   "ne": "साम्सी गाउँपालिका",
+   "qid": "Q60761575"
+  },
+  "Mahottari|Sonama": {
+   "ne": "सोनमा गाउँपालिका",
+   "qid": "Q60761577"
+  },
+  "Sarlahi|Ishworpur": {
+   "ne": "ईश्वरपुर नगरपालिका",
+   "qid": "Q3422734"
+  },
+  "Sarlahi|Chandranagar": {
+   "ne": "चन्द्रनगर गाउँपालिका",
+   "qid": "Q3412946"
+  },
+  "Sarlahi|Barahathawa": {
+   "ne": "बरहथवा नगरपालिका",
+   "qid": "Q21044453"
+  },
+  "Sarlahi|Bagmati": {
+   "ne": "बागमती नगरपालिका"
+  },
+  "Sarlahi|Malangawa": {
+   "ne": "मलंगवा नगरपालिका",
+   "qid": "Q1923693"
+  },
+  "Sarlahi|Lalbandi": {
+   "ne": "लालबन्दी नगरपालिका",
+   "qid": "Q3421873"
+  },
+  "Sarlahi|Hariwan": {
+   "ne": "हरिवन नगरपालिका"
+  },
+  "Rasuwa|Uttargaya": {
+   "ne": "उत्तरगया गाउँपालिका",
+   "qid": "Q65396646"
+  },
+  "Rasuwa|Kalika": {
+   "ne": "कालिका गाउँपालिका",
+   "qid": "Q65397085"
+  },
+  "Rasuwa|Gosaikunda": {
+   "ne": "गोसाईकुण्ड गाउँपालिका",
+   "qid": "Q65068016"
+  },
+  "Rasuwa|Naukunda": {
+   "ne": "नौकुण्ड गाउँपालिका",
+   "qid": "Q65396762"
+  },
+  "Rasuwa|Parbati Kunda": {
+   "ne": "आमाछोदिङमो गाउँपालिका"
+  },
+  "Dhading|Khaniyabash": {
+   "ne": "खनियाबास गाउँपालिका",
+   "qid": "Q30625428"
+  },
+  "Dhading|Gangajamuna": {
+   "ne": "गङ्गाजमुना गाउँपालिका",
+   "qid": "Q30625434"
+  },
+  "Dhading|Gajuri": {
+   "ne": "गजुरी गाउँपालिका",
+   "qid": "Q3412433"
+  },
+  "Dhading|Galchi": {
+   "ne": "गल्छी गाउँपालिका",
+   "qid": "Q30625429"
+  },
+  "Dhading|Jwalamukhi": {
+   "ne": "ज्वालामूखी गाउँपालिका",
+   "qid": "Q30625433"
+  },
+  "Dhading|Tripura Sundari": {
+   "ne": "त्रिपुरासुन्दरी गाउँपालिका",
+   "qid": "Q104902252"
+  },
+  "Dhading|Thakre": {
+   "ne": "थाक्रे गाउँपालिका",
+   "qid": "Q31767300"
+  },
+  "Dhading|Dhunibesi": {
+   "ne": "धुनीबेंशी नगरपालिका",
+   "qid": "Q104871391"
+  },
+  "Dhading|Nilakantha": {
+   "ne": "निलकण्ठ नगरपालिका",
+   "qid": "Q7090066"
+  },
+  "Dhading|Netrawati Dabjong": {
+   "ne": "नेत्रावती डबजोङ गाउँपालिका",
+   "qid": "Q85788327"
+  },
+  "Dhading|Benighat Rorang": {
+   "ne": "बेनीघाट रोराङ्ग गाउँपालिका",
+   "qid": "Q104870678"
+  },
+  "Dhading|Rubi Valley": {
+   "ne": "रुवी भ्याली गाउँपालिका",
+   "qid": "Q97262057"
+  },
+  "Dhading|Siddhalek": {
+   "ne": "सिद्धलेक गाउँपालिका",
+   "qid": "Q104871378"
+  },
+  "Nuwakot|Kakani": {
+   "ne": "ककनी गाउँपालिका",
+   "qid": "Q3418337"
+  },
+  "Nuwakot|Kispang": {
+   "ne": "किस्पाङ गाउँपालिका",
+   "qid": "Q65413854"
+  },
+  "Nuwakot|Tadi": {
+   "ne": "तादी गाउँपालिका",
+   "qid": "Q104835049"
+  },
+  "Nuwakot|Tarkeshwar": {
+   "ne": "तारकेश्वर गाउँपालिका",
+   "qid": "Q65413879"
+  },
+  "Nuwakot|Dupcheshwar": {
+   "ne": "दुप्चेश्वर गाउँपालिका",
+   "qid": "Q31767310"
+  },
+  "Nuwakot|Panchakanya": {
+   "ne": "पञ्चकन्या गाउँपालिका",
+   "qid": "Q3421053"
+  },
+  "Nuwakot|Belkotgadhi": {
+   "ne": "बेलकोटगढी नगरपालिका",
+   "qid": "Q104880144"
+  },
+  "Nuwakot|Meghang": {
+   "ne": "म्यागङ गाउँपालिका"
+  },
+  "Nuwakot|Likhu": {
+   "ne": "लिखु गाउँपालिका",
+   "qid": "Q6547301"
+  },
+  "Nuwakot|Bidur": {
+   "ne": "विदुर नगरपालिका",
+   "qid": "Q1844478"
+  },
+  "Nuwakot|Shivapuri": {
+   "ne": "शिवपुरी गाउँपालिका",
+   "qid": "Q65413937"
+  },
+  "Nuwakot|Suryagadhi": {
+   "ne": "सुर्यगढी गाउँपालिका",
+   "qid": "Q104834874"
+  },
+  "Kathmandu|Kageshwori Manahora": {
+   "ne": "कागेश्वरी मनोहरा नगरपालिका",
+   "qid": "Q20809750"
+  },
+  "Kathmandu|Kathmandu": {
+   "ne": "काठमाण्डौ महानगरपालिका"
+  },
+  "Kathmandu|Kirtipur": {
+   "ne": "किर्तिपुर नगरपालिका",
+   "qid": "Q1517030"
+  },
+  "Kathmandu|Gokarneshwor": {
+   "ne": "गोकर्णेश्वर नगरपालिका",
+   "qid": "Q20809757"
+  },
+  "Kathmandu|Chandragiri": {
+   "ne": "चन्द्रागिरी नगरपालिका",
+   "qid": "Q20809754"
+  },
+  "Kathmandu|Tokha": {
+   "ne": "टोखा नगरपालिका",
+   "qid": "Q20809741"
+  },
+  "Kathmandu|Tarakeshwor": {
+   "ne": "तारकेश्वर नगरपालिका",
+   "qid": "Q20809830"
+  },
+  "Kathmandu|Dakshinkali": {
+   "ne": "दक्षिणकाली नगरपालिका",
+   "qid": "Q3415703"
+  },
+  "Kathmandu|Nagarjun": {
+   "ne": "नागार्जुन नगरपालिका",
+   "qid": "Q20809745"
+  },
+  "Kathmandu|Budhanilakantha": {
+   "ne": "बुढानिलकण्ठ नगरपालिका",
+   "qid": "Q2385194"
+  },
+  "Kathmandu|Shankharapur": {
+   "ne": "शङ्खरापुर नगरपालिका",
+   "qid": "Q7488720"
+  },
+  "Bhaktapur|Changunarayan": {
+   "ne": "चाँगुनारायण नगरपालिका"
+  },
+  "Bhaktapur|Bhaktapur": {
+   "ne": "भक्तपुर नगरपालिका",
+   "qid": "Q843138"
+  },
+  "Bhaktapur|Madhyapur Thimi": {
+   "ne": "मध्यपुर थिमी नगरपालिका",
+   "qid": "Q1457909"
+  },
+  "Bhaktapur|Suryabinayak": {
+   "ne": "सूर्यविनायक नगरपालिका",
+   "qid": "Q21001381"
+  },
+  "Lalitpur|Konjyosom": {
+   "ne": "कोन्ज्योसोम गाउँपालिका",
+   "qid": "Q48836550"
+  },
+  "Lalitpur|Godawari": {
+   "ne": "गोदावरी नगरपालिका"
+  },
+  "Lalitpur|Bagmati": {
+   "ne": "बाग्मती गाउँपालिका",
+   "qid": "Q97260551"
+  },
+  "Lalitpur|Mahankal": {
+   "ne": "महाङ्काल गाउँपालिका",
+   "qid": "Q48836562"
+  },
+  "Lalitpur|Mahalaxmi": {
+   "ne": "महालक्ष्मी नगरपालिका"
+  },
+  "Lalitpur|Lalitpur": {
+   "ne": "ललितपुर महानगरपालिका"
+  },
+  "Kabhrepalanchok|Khanikhola": {
+   "ne": "खानीखोला गाउँपालिका",
+   "qid": "Q104879014"
+  },
+  "Kabhrepalanchok|Chaurideurali": {
+   "ne": "चौंरीदेउराली गाउँपालिका",
+   "qid": "Q104879002"
+  },
+  "Kabhrepalanchok|Temal": {
+   "ne": "तेमाल गाउँपालिका",
+   "qid": "Q104878996"
   },
   "Kabhrepalanchok|Dhulikhel": {
    "ne": "धुलिखेल नगरपालिका",
@@ -999,8 +971,12 @@
    "qid": "Q2049147"
   },
   "Kabhrepalanchok|Panchkhal": {
-   "ne": "पाँचखाल",
+   "ne": "पाँचखाल नगरपालिका",
    "qid": "Q3413519"
+  },
+  "Kabhrepalanchok|Banepa": {
+   "ne": "बनेपा नगरपालिका",
+   "qid": "Q1760422"
   },
   "Kabhrepalanchok|Bethanchowk": {
    "ne": "बेथानचोक गाउँपालिका",
@@ -1010,361 +986,85 @@
    "ne": "भुम्लु गाउँपालिका",
    "qid": "Q30301528"
   },
-  "Kabhrepalanchok|Chaurideurali": {
-   "ne": "चौरीदेउराली गाउँपालिका",
-   "qid": "Q104879002"
+  "Kabhrepalanchok|Mandandeupur": {
+   "ne": "मण्डनदेउपुर नगरपालिका"
   },
-  "Kabhrepalanchok|Khanikhola": {
-   "ne": "खानीखोला गाउँपालिका",
-   "qid": "Q104879014"
+  "Kabhrepalanchok|Mahabharat": {
+   "ne": "महाभारत गाउँपालिका"
   },
   "Kabhrepalanchok|Roshi": {
    "ne": "रोशी गाउँपालिका",
    "qid": "Q30301572"
   },
-  "Kabhrepalanchok|Temal": {
-   "ne": "तेमाल गाउँपालिका",
-   "qid": "Q104878996"
-  },
-  "Kailali|Dhangadhi": {
-   "ne": "धनगढी नगरपालिका",
-   "qid": "Q1446993"
-  },
-  "Kailali|Bhajani": {
-   "ne": "भजनी-त्रिशक्ति नगरपालिका",
-   "qid": "Q20984314"
-  },
-  "Kailali|Ghodaghodi": {
-   "ne": "घोडाघोडी नगरपालिका",
-   "qid": "Q20984325"
-  },
-  "Kailali|Godawari": {
-   "ne": "गोदावरी, कैलाली",
-   "qid": "Q7238339"
-  },
-  "Kailali|Tikapur": {
-   "ne": "टीकापुर नगरपालिका",
-   "qid": "Q1659926"
-  },
-  "Kailali|Bardagoriya": {
-   "ne": "बर्दगोरिया",
-   "qid": "Q65081829"
-  },
-  "Kailali|Chure": {
-   "ne": "चुरे गाउँपालिका",
-   "qid": "Q97167721"
-  },
-  "Kailali|Janaki": {
-   "ne": "जानकी गाउँपालिका, कैलाली",
-   "qid": "Q112567438"
-  },
-  "Kailali|Joshipur": {
-   "ne": "जोशीपुर",
-   "qid": "Q3417937"
-  },
-  "Kailali|Kailari": {
-   "ne": "कैलारी",
-   "qid": "Q65060725"
-  },
-  "Kailali|Mohanyal": {
-   "ne": "मोहन्याल",
-   "qid": "Q3420400"
-  },
-  "Kalikot|Khandachakra": {
-   "ne": "खाँडाचक्र",
-   "qid": "Q55887312"
-  },
-  "Kalikot|Raskot": {
-   "ne": "रास्कोट नगरपालिका",
-   "qid": "Q55887576"
-  },
-  "Kalikot|Tilagufa": {
-   "ne": "तिलागुफा",
-   "qid": "Q55887588"
-  },
-  "Kalikot|Mahawai": {
-   "ne": "महावै गाउँपालिका",
-   "qid": "Q56276875"
-  },
-  "Kalikot|Naraharinath": {
-   "ne": "नरहरिनाथ गाउँपालिका",
-   "qid": "Q56276860"
-  },
-  "Kalikot|Pachaljharana": {
-   "ne": "पचालझरना गाउँपालिका",
-   "qid": "Q65396301"
-  },
-  "Kalikot|Palata": {
-   "ne": "पलाँता गाउँपालिका",
-   "qid": "Q56276745"
-  },
-  "Kalikot|Sanni Tribeni": {
-   "ne": "सान्नी त्रिवेणी गाउँपालिका",
-   "qid": "Q56276844"
-  },
-  "Kanchanpur|Bedkot": {
-   "ne": "बेदकोट नगरपालिका",
-   "qid": "Q23067975"
-  },
-  "Kanchanpur|Bhimdatta": {
-   "ne": "महेन्द्रनगर",
-   "qid": "Q1447167"
-  },
-  "Kanchanpur|Krishnapur": {
-   "ne": "कृष्णपुर",
-   "qid": "Q6437589"
-  },
-  "Kanchanpur|Punarbas": {
-   "ne": "पुनर्वास नगरपालिका",
-   "qid": "Q7238073"
-  },
-  "Kanchanpur|Shuklaphanta": {
-   "ne": "शुक्लाफाँटा नगरपालिका",
-   "qid": "Q56279262"
-  },
-  "Kanchanpur|Beldandi": {
-   "ne": "बेलडाँडी गाउँपालिका",
-   "qid": "Q65410481"
-  },
-  "Kanchanpur|Laljhadi": {
-   "ne": "लालझाडी गाउँपालिका",
-   "qid": "Q65410610"
-  },
-  "Kapilbastu|Banganga": {
-   "ne": "वाणगंगा नगरपालिका",
-   "qid": "Q4855092"
-  },
-  "Kapilbastu|Kapilbastu": {
-   "ne": "बाणगंङ्गा",
-   "qid": "Q955882"
-  },
-  "Kapilbastu|Krishnanagar": {
-   "ne": "कृष्णनगर नगरपालिका",
-   "qid": "Q6437564"
-  },
-  "Kapilbastu|Maharajgunj": {
-   "ne": "महाराजगञ्ज नगरपालिका",
-   "qid": "Q6733270"
-  },
-  "Kapilbastu|Bijayanagar": {
-   "ne": "विजयनगर",
-   "qid": "Q97167617"
-  },
-  "Kapilbastu|Mayadevi": {
-   "ne": "मायादेवी गाउँपालिका, कपिलवस्तु",
-   "qid": "Q104822371"
-  },
-  "Kapilbastu|Yashodhara": {
-   "ne": "यशोधरा गाउँपालिका",
-   "qid": "Q97169547"
-  },
-  "Kaski|Annapurna": {
-   "ne": "अन्नपूर्ण गाउँपालिका, कास्की",
-   "qid": "Q31767683"
-  },
-  "Kaski|Machhapuchchhre": {
-   "ne": "माछापुच्छ्रे गाउँपालिका",
-   "qid": "Q592998"
-  },
-  "Kaski|Rupa": {
-   "ne": "रूपा गाउँपालिका",
-   "qid": "Q31767335"
-  },
-  "Kathmandu|Budhanilakantha": {
-   "ne": "बूढानीलकण्ठ",
-   "qid": "Q2385194"
-  },
-  "Kathmandu|Chandragiri": {
-   "ne": "चन्द्रागिरी नगरपालिका",
-   "qid": "Q20809754"
-  },
-  "Kathmandu|Dakshinkali": {
-   "ne": "दक्षिणकाली",
-   "qid": "Q3415703"
-  },
-  "Kathmandu|Gokarneshwor": {
-   "ne": "गोकर्णेश्वर नगरपालिका",
-   "qid": "Q20809757"
-  },
-  "Kathmandu|Kageshwori Manahora": {
-   "ne": "कागेश्वरी–मनोहरा नगरपालिका",
-   "qid": "Q20809750"
-  },
-  "Kathmandu|Kirtipur": {
-   "ne": "कीर्तिपुर नगरपालिका",
-   "qid": "Q1517030"
-  },
-  "Kathmandu|Nagarjun": {
-   "ne": "नागार्जुन नगरपालिका",
-   "qid": "Q20809745"
-  },
-  "Kathmandu|Shankharapur": {
-   "ne": "शंखरापुर नगरपालिका",
-   "qid": "Q7488720"
-  },
-  "Kathmandu|Tarakeshwor": {
-   "ne": "तारकेश्वर नगरपालिका",
-   "qid": "Q20809830"
-  },
-  "Kathmandu|Tokha": {
-   "ne": "टोखा नगरपालिका",
-   "qid": "Q20809741"
-  },
-  "Khotang|Halesi Tuwachung": {
-   "ne": "हलेसी तुवाचुङ नगरपालिका",
-   "qid": "Q31766858"
-  },
-  "Khotang|Barahapokhari": {
-   "ne": "बराहपोखरी गाउँपालिका",
-   "qid": "Q55604880"
-  },
-  "Khotang|Diprung": {
-   "ne": "दिप्रुङ गाउँपालिका",
-   "qid": "Q55075107"
-  },
-  "Khotang|Jantedhunga": {
-   "ne": "जन्तेढुङ्गा",
-   "qid": "Q55075109"
-  },
-  "Khotang|Kepilasagadhi": {
-   "ne": "केपिलासगढी",
-   "qid": "Q55075110"
-  },
-  "Khotang|Khotehang": {
-   "ne": "खोटेहाङ गाउँपालिका",
-   "qid": "Q31767209"
-  },
-  "Khotang|Sakela": {
-   "ne": "साकेला गाउँपालिका",
-   "qid": "Q55075113"
-  },
-  "Lalitpur|Bagmati": {
-   "ne": "वाग्मती गाउँपालिका, ललितपुर",
-   "qid": "Q97260551"
-  },
-  "Lalitpur|Konjyosom": {
-   "ne": "कोन्ज्योसोम गाउँपालिका",
-   "qid": "Q48836550"
-  },
-  "Lalitpur|Mahankal": {
-   "ne": "महाङ्काल गाउँपालिका",
-   "qid": "Q48836562"
-  },
-  "Lamjung|Besishahar": {
-   "ne": "बेसीसहर",
-   "qid": "Q829880"
-  },
-  "Lamjung|MadhyaNepal": {
-   "ne": "मध्यनेपाल नगरपालिका",
-   "qid": "Q21055275"
-  },
-  "Lamjung|Rainas": {
-   "ne": "राईनास नगरपालिका",
-   "qid": "Q21055049"
-  },
-  "Lamjung|Sundarbazar": {
-   "ne": "सुन्दरबजार",
-   "qid": "Q3428573"
-  },
-  "Lamjung|Dordi": {
-   "ne": "दोर्दी गाउँपालिका",
-   "qid": "Q30672621"
-  },
-  "Lamjung|Dudhpokhari": {
-   "ne": "दूधपोखरी गाउँपालिका",
-   "qid": "Q30330211"
-  },
-  "Lamjung|Marsyangdi": {
-   "ne": "मर्स्याङ्दी गाउँपालिका",
-   "qid": "Q30715700"
-  },
-  "Mahottari|Aurahi": {
-   "ne": "औरही, महोत्तरी",
-   "qid": "Q4822071"
-  },
-  "Mahottari|Balwa": {
-   "ne": "बलवा नगरपालिका",
-   "qid": "Q60761460"
-  },
-  "Mahottari|Bardibas": {
-   "ne": "बर्दिबास नगरपालिका",
-   "qid": "Q4860158"
-  },
-  "Mahottari|Bhangaha": {
-   "ne": "सितापुर भङ्गाह",
-   "qid": "Q7002781"
-  },
-  "Mahottari|Gaushala": {
-   "ne": "गौशाला नगरपालिका",
-   "qid": "Q5527813"
-  },
-  "Mahottari|Jaleswor": {
-   "ne": "जलेश्वर नगरपालिका",
-   "qid": "Q2514515"
-  },
-  "Mahottari|Loharpatti": {
-   "ne": "लोहारपट्टी",
-   "qid": "Q3416713"
-  },
-  "Mahottari|Manra Siswa": {
-   "ne": "मनरा शिसवा नगरपालिका",
-   "qid": "Q60761549"
-  },
-  "Mahottari|Matihani": {
-   "ne": "मटिहानी",
-   "qid": "Q6787452"
-  },
-  "Mahottari|Ramgopalpur": {
-   "ne": "रामगोपालपुर",
-   "qid": "Q3417544"
-  },
-  "Mahottari|Ekdanra": {
-   "ne": "एकडारा गाउँपालिका",
-   "qid": "Q60761567"
-  },
-  "Mahottari|Mahottari": {
-   "ne": "महोत्तरी गाउँपालिका",
-   "qid": "Q60753786"
-  },
-  "Mahottari|Pipra": {
-   "ne": "पिपरा गाउँपालिका",
-   "qid": "Q7197505"
-  },
-  "Mahottari|Samsi": {
-   "ne": "सम्सी गाउँपालिका",
-   "qid": "Q60761575"
-  },
-  "Mahottari|Sonama": {
-   "ne": "सोनमा गाउँपालिका",
-   "qid": "Q60761577"
-  },
-  "Makawanpur|Hetauda": {
-   "ne": "हेटौंडा नगरपालिका",
-   "qid": "Q11285"
-  },
-  "Makawanpur|Thaha": {
-   "ne": "थाहा नगरपालिका",
-   "qid": "Q17131553"
-  },
-  "Makawanpur|Bagmati": {
-   "ne": "बागमती गाउँपालिका, मकवानपुर",
-   "qid": "Q65410978"
-  },
-  "Makawanpur|Bakaiya": {
-   "ne": "बकैया गाउँपालिका",
-   "qid": "Q65396801"
-  },
-  "Makawanpur|Bhimphedi": {
-   "ne": "भीमफेदी गाउँपालिका",
-   "qid": "Q65410990"
+  "Sindhupalchok|Chautara SangachokGadhi": {
+   "ne": "चौतारा साँगाचोकगढी नगरपालिका"
+  },
+  "Sindhupalchok|Jugal": {
+   "ne": "जुगल गाउँपालिका",
+   "qid": "Q30309530"
+  },
+  "Sindhupalchok|Tripurasundari": {
+   "ne": "त्रिपुरासुन्दरी गाउँपालिका",
+   "qid": "Q65410922"
+  },
+  "Sindhupalchok|Panchpokhari Thangpal": {
+   "ne": "पाँचपोखरी थाङपाल गाउँपालिका",
+   "qid": "Q65410934"
+  },
+  "Sindhupalchok|Balefi": {
+   "ne": "बलेफी गाउँपालिका",
+   "qid": "Q30671924"
+  },
+  "Sindhupalchok|Bhotekoshi": {
+   "ne": "भोटेकोशी गाउँपालिका",
+   "qid": "Q65068206"
+  },
+  "Sindhupalchok|Melamchi": {
+   "ne": "मेलम्ची नगरपालिका",
+   "qid": "Q3415895"
+  },
+  "Sindhupalchok|Indrawati": {
+   "ne": "ईन्द्रावती गाउँपालिका",
+   "qid": "Q30317132"
+  },
+  "Sindhupalchok|Lisangkhu Pakhar": {
+   "ne": "लिसंखु पाखर गाउँपालिका",
+   "qid": "Q65411028"
+  },
+  "Sindhupalchok|Barhabise": {
+   "ne": "वाह्रविसे नगरपालिका",
+   "qid": "Q4860638"
+  },
+  "Sindhupalchok|Sunkoshi": {
+   "ne": "सुनकोशी गाउँपालिका"
+  },
+  "Sindhupalchok|Helambu": {
+   "ne": "हेलम्बु गाउँपालिका",
+   "qid": "Q65411072"
   },
   "Makawanpur|Indrasarowar": {
-   "ne": "इन्द्रसरोवर गाउँपालिका",
+   "ne": "ईन्द्र सरोवर गाउँपालिका",
    "qid": "Q41792188"
   },
   "Makawanpur|Kailash": {
    "ne": "कैलाश गाउँपालिका",
    "qid": "Q65410792"
+  },
+  "Makawanpur|Thaha": {
+   "ne": "थाहा नगरपालिका",
+   "qid": "Q17131553"
+  },
+  "Makawanpur|Bakaiya": {
+   "ne": "बकैया गाउँपालिका",
+   "qid": "Q65396801"
+  },
+  "Makawanpur|Bagmati": {
+   "ne": "बाग्मती गाउँपालिका",
+   "qid": "Q65410978"
+  },
+  "Makawanpur|Bhimphedi": {
+   "ne": "भीमफेदी गाउँपालिका",
+   "qid": "Q65410990"
   },
   "Makawanpur|Makawanpurgadhi": {
    "ne": "मकवानपुरगढी गाउँपालिका",
@@ -1378,361 +1078,59 @@
    "ne": "राक्सिराङ्ग गाउँपालिका",
    "qid": "Q3427111"
   },
-  "Manang|Chame": {
-   "ne": "चामे गाउँपालिका",
-   "qid": "Q31732799"
-  },
-  "Manang|Narphu": {
-   "ne": "नार्फु गाउँपालिका",
-   "qid": "Q31732401"
-  },
-  "Manang|Nashong": {
-   "ne": "नाशोङ गाउँपालिका",
-   "qid": "Q31731898"
-  },
-  "Manang|Neshyang": {
-   "ne": "मनाङ ङिस्याङ",
-   "qid": "Q31731206"
-  },
-  "Morang|Belbari": {
-   "ne": "बेलवारी नगरपालिका",
-   "qid": "Q4882023"
-  },
-  "Morang|Letang": {
-   "ne": "लेटाङ-भोगटेनी नगरपालिका",
-   "qid": "Q3423321"
-  },
-  "Morang|Patahrishanishchare": {
-   "ne": "पथरी शनिश्चरे नगरपालिका",
-   "qid": "Q7144719"
-  },
-  "Morang|Rangeli": {
-   "ne": "रंगेली",
-   "qid": "Q12448556"
-  },
-  "Morang|Ratuwamai": {
-   "ne": "रतुवामाई नगरपालिका",
-   "qid": "Q43370617"
-  },
-  "Morang|Sundarharaicha": {
-   "ne": "सुन्दरहरैचा नगरपालिका",
-   "qid": "Q43370745"
-  },
-  "Morang|Sunwarshi": {
-   "ne": "सुनवर्षि नगरपालिका",
-   "qid": "Q43370734"
-  },
-  "Morang|Uralabari": {
-   "ne": "उर्लाबारी नगरपालिका",
-   "qid": "Q3427844"
-  },
-  "Morang|Dhanpalthan": {
-   "ne": "धनपालथान गाउँपालिका",
-   "qid": "Q43281268"
-  },
-  "Morang|Gramthan": {
-   "ne": "ग्रामथान गाउँपालिका",
-   "qid": "Q43280938"
-  },
-  "Morang|Jahada": {
-   "ne": "जहदा गाउँपालिका",
-   "qid": "Q43280792"
-  },
-  "Morang|Kanepokhari": {
-   "ne": "कानेपोखरी गाउँपालिका",
-   "qid": "Q43280618"
-  },
-  "Morang|Katahari": {
-   "ne": "कटहरी गाउँपालिका",
-   "qid": "Q43280386"
-  },
-  "Morang|Kerabari": {
-   "ne": "केराबारी गाउँपालिका",
-   "qid": "Q43280174"
-  },
-  "Morang|Miklajung": {
-   "ne": "मिक्लाजुङ गाउँपालिका, मोरङ",
-   "qid": "Q43256276"
-  },
-  "Mugu|Chhayanath Rara": {
-   "ne": "छायाँनाथ रारा नगरपालिका",
-   "qid": "Q55887536"
-  },
-  "Mugu|Khatyad": {
-   "ne": "खत्याड गाउँपालिका",
-   "qid": "Q60765430"
-  },
-  "Mugu|Mugum Karmarong": {
-   "ne": "मुगूम कार्मारोङ गाउँपालिका",
-   "qid": "Q60765419"
-  },
-  "Mugu|Soru": {
-   "ne": "सोरु गाउँपालिका",
-   "qid": "Q60765423"
-  },
-  "Mustang|Dalome": {
-   "ne": "दालोमे गाउँपालिका",
-   "qid": "Q31286063"
-  },
-  "Mustang|Gharapjhong": {
-   "ne": "घरपझोङ गाउँपालिका",
-   "qid": "Q97176214"
-  },
-  "Mustang|Lomanthang": {
-   "ne": "लोमान्थाङ गाउँपालिका",
-   "qid": "Q31172652"
-  },
-  "Mustang|Thasang": {
-   "ne": "थासाङ गाउँपालिका",
-   "qid": "Q97177107"
-  },
-  "Myagdi|Beni": {
-   "ne": "बेनी",
-   "qid": "Q2096921"
-  },
-  "Myagdi|Annapurna": {
-   "ne": "अन्नपूर्ण गाउँपालिका, म्याग्दी",
-   "qid": "Q97174139"
-  },
-  "Myagdi|Dhaulagiri": {
-   "ne": "धवलागिरी गाउँपालिका",
-   "qid": "Q33125355"
-  },
-  "Myagdi|Mangala": {
-   "ne": "मंगला गाउँपालिका",
-   "qid": "Q33125350"
-  },
-  "Myagdi|Raghuganga": {
-   "ne": "रघुगंगा गाउँपालिका",
-   "qid": "Q33125341"
-  },
-  "Nawalparasi East|Devchuli": {
-   "ne": "देवचुली",
-   "qid": "Q3412583"
-  },
-  "Nawalparasi East|Gaidakot": {
-   "ne": "गैँडाकोट नगरपालिका",
-   "qid": "Q4382922"
-  },
-  "Nawalparasi East|Kawasoti": {
-   "ne": "कावासोती",
-   "qid": "Q6379875"
-  },
-  "Nawalparasi East|Madhyabindu": {
-   "ne": "मध्यबिन्दु नगरपालिका",
-   "qid": "Q21045646"
-  },
-  "Nawalparasi East|Binayee Tribeni": {
-   "ne": "विनयी त्रिवेणी गाउँपालिका",
-   "qid": "Q30277233"
-  },
-  "Nawalparasi East|Hupsekot": {
-   "ne": "हुप्सेकोट गाउँपालिका",
-   "qid": "Q30277283"
-  },
-  "Nawalparasi West|Bardaghat": {
-   "ne": "बर्दघाट",
-   "qid": "Q18002954"
-  },
-  "Nawalparasi West|Ramgram": {
-   "ne": "रामग्राम नगरपालिका",
-   "qid": "Q1711612"
-  },
-  "Nawalparasi West|Sunwal": {
-   "ne": "सुनवल नगरपालिका",
-   "qid": "Q3416696"
-  },
-  "Nawalparasi West|Palhi Nandan": {
-   "ne": "पाल्हीनन्दन गाउँपालिका",
-   "qid": "Q105085753"
-  },
-  "Nawalparasi West|Pratappur": {
-   "ne": "प्रतापपुर गाउँपालिका",
-   "qid": "Q105227703"
-  },
-  "Nawalparasi West|Susta": {
-   "ne": "सुस्ता गाउँपालिका",
-   "qid": "Q7649524"
-  },
-  "Nuwakot|Belkotgadhi": {
-   "ne": "बेलकोटगढी नगरपालिका",
-   "qid": "Q104880144"
-  },
-  "Nuwakot|Bidur": {
-   "ne": "बिदुर नगरपालिका",
-   "qid": "Q1844478"
-  },
-  "Nuwakot|Dupcheshwar": {
-   "ne": "दुप्चेश्वर गाउँपालिका",
-   "qid": "Q31767310"
-  },
-  "Nuwakot|Kakani": {
-   "ne": "ककनी",
-   "qid": "Q3418337"
-  },
-  "Nuwakot|Kispang": {
-   "ne": "किस्पाङ गाउँपालिका",
-   "qid": "Q65413854"
-  },
-  "Nuwakot|Likhu": {
-   "ne": "लिखु, नुवाकोट",
-   "qid": "Q6547301"
-  },
-  "Nuwakot|Panchakanya": {
-   "ne": "पञ्चकन्या, नुवाकोट",
-   "qid": "Q3421053"
-  },
-  "Nuwakot|Shivapuri": {
-   "ne": "शिवपुरी गाउँपालिका",
-   "qid": "Q65413937"
-  },
-  "Nuwakot|Suryagadhi": {
-   "ne": "सूर्यगढी",
-   "qid": "Q104834874"
-  },
-  "Nuwakot|Tadi": {
-   "ne": "तादी",
-   "qid": "Q104835049"
-  },
-  "Nuwakot|Tarkeshwar": {
-   "ne": "तारकेश्वर गाउँपालिका",
-   "qid": "Q65413879"
-  },
-  "Okhaldhunga|Siddhicharan": {
-   "ne": "सिद्धिचरण नगरपालिका",
-   "qid": "Q16946696"
-  },
-  "Okhaldhunga|Champadevi": {
-   "ne": "चम्पादेवी गाउँपालिका",
-   "qid": "Q55075117"
-  },
-  "Okhaldhunga|Chisankhugadhi": {
-   "ne": "चिशंखुगढी गाउँपालिका",
-   "qid": "Q30168352"
-  },
-  "Okhaldhunga|Khijidemba": {
-   "ne": "खिजीदेम्वा गाउँपालिका",
-   "qid": "Q55075119"
-  },
-  "Okhaldhunga|Manebhanjyang": {
-   "ne": "मानेभञ्ज्याङ गाउँपालिका",
-   "qid": "Q55075116"
-  },
-  "Okhaldhunga|Molung": {
-   "ne": "मोलुङ गाउँपालिका",
-   "qid": "Q55075115"
-  },
-  "Okhaldhunga|Sunkoshi": {
-   "ne": "सुनकोशी गाउँपालिका, ओखलढुङ्गा",
-   "qid": "Q47467308"
-  },
-  "Palpa|Rampur": {
-   "ne": "रामपुर, पाल्पा",
-   "qid": "Q7290057"
-  },
-  "Palpa|Tansen": {
-   "ne": "तानसेन नगरपालिका",
-   "qid": "Q1499762"
-  },
-  "Palpa|Bagnaskali": {
-   "ne": "बगनासकाली गाउँपालिका",
-   "qid": "Q30307535"
-  },
-  "Palpa|Mathagadhi": {
-   "ne": "माथागढी गाउँपालिका",
-   "qid": "Q97170819"
-  },
-  "Palpa|Nisdi": {
-   "ne": "निस्दी गाउँपालिका",
-   "qid": "Q30097802"
-  },
-  "Palpa|Purbakhola": {
-   "ne": "पूर्वखोला गाउँपालिका",
-   "qid": "Q30302752"
-  },
-  "Palpa|Rainadevi Chhahara": {
-   "ne": "रैनादेवी छहरा गाउँपालिका",
-   "qid": "Q30307733"
-  },
-  "Palpa|Ribdikot": {
-   "ne": "रिब्दीकोट गाउँपालिका",
-   "qid": "Q30307672"
-  },
-  "Palpa|Tinau": {
-   "ne": "तिनाउ गाउँपालिका",
-   "qid": "Q30095137"
-  },
-  "Panchthar|Phidim": {
-   "ne": "फिदिम",
-   "qid": "Q3423893"
-  },
-  "Panchthar|Falelung": {
-   "ne": "फालेलुङ गाउँपालिका",
-   "qid": "Q52024781"
-  },
-  "Panchthar|Falgunanda": {
-   "ne": "फाल्गुनन्द गाउँपालिका",
-   "qid": "Q51977391"
-  },
-  "Panchthar|Hilihang": {
-   "ne": "हिलिहाङ गाउँपालिका",
-   "qid": "Q52006469"
-  },
-  "Panchthar|Kummayak": {
-   "ne": "कुम्मायक गाउँपालिका",
-   "qid": "Q30596092"
-  },
-  "Panchthar|Miklajung": {
-   "ne": "मिक्लाजुङ गाउँपालिका, पाँचथर",
-   "qid": "Q52033887"
-  },
-  "Panchthar|Tumbewa": {
-   "ne": "तुम्बेवा गाउँपालिका",
-   "qid": "Q52037319"
-  },
-  "Panchthar|Yangwarak": {
-   "ne": "याङवरक गाउँपालिका, पाँचथर",
-   "qid": "Q52026915"
-  },
-  "Parbat|Kushma": {
-   "ne": "कुश्मा",
-   "qid": "Q3429735"
-  },
-  "Parbat|Phalebas": {
-   "ne": "फलेवास नगरपालिका",
-   "qid": "Q104880151"
-  },
-  "Parbat|Bihadi": {
-   "ne": "विहादी गाउँपालिका",
-   "qid": "Q32945462"
-  },
-  "Parbat|Jaljala": {
-   "ne": "जलजला गाउँपालिका",
-   "qid": "Q32945486"
-  },
-  "Parbat|Mahashila": {
-   "ne": "महाशिला गाउँपालिका",
-   "qid": "Q32945477"
-  },
-  "Parbat|Modi": {
-   "ne": "मोदी गाउँपालिका",
-   "qid": "Q32945470"
-  },
-  "Parsa|Bahudaramai": {
-   "ne": "बहुदरमाई नगरपालिका",
-   "qid": "Q60774420"
-  },
-  "Parsa|Parsagadhi": {
-   "ne": "पर्सागढी नगरपालिका",
-   "qid": "Q60772853"
-  },
-  "Parsa|Pokhariya": {
-   "ne": "पोखरीया",
-   "qid": "Q7208654"
-  },
-  "Parsa|Bindabasini": {
-   "ne": "बिन्दवासनी",
-   "qid": "Q3410689"
+  "Makawanpur|Hetauda": {
+   "ne": "हेटौडा उपमहानगरपालिका",
+   "qid": "Q11285"
+  },
+  "Rautahat|Garuda": {
+   "ne": "गरुडा नगरपालिका"
+  },
+  "Rautahat|Chandrapur": {
+   "ne": "चन्द्रपुर नगरपालिका"
+  },
+  "Bara|Adarshkotwal": {
+   "ne": "आदर्श कोटवाल गाउँपालिका",
+   "qid": "Q60765686"
+  },
+  "Bara|Karaiyamai": {
+   "ne": "करैयामाई गाउँपालिका",
+   "qid": "Q60765698"
+  },
+  "Bara|Kalaiya": {
+   "ne": "कलैया उपमहानगरपालिका",
+   "qid": "Q2506989"
+  },
+  "Bara|Kolhabi": {
+   "ne": "कोल्हवी नगरपालिका",
+   "qid": "Q3421909"
+  },
+  "Bara|Jitpur Simara": {
+   "ne": "जीतपुरसिमरा उपमहानगरपालिका",
+   "qid": "Q6173006"
+  },
+  "Bara|Devtal": {
+   "ne": "देवताल गाउँपालिका",
+   "qid": "Q60766134"
+  },
+  "Bara|Nijgadh": {
+   "ne": "निजगढ नगरपालिका",
+   "qid": "Q3425003"
+  },
+  "Bara|Baragadhi": {
+   "ne": "बारागढी गाउँपालिका",
+   "qid": "Q60766144"
+  },
+  "Bara|Mahagadhimai": {
+   "ne": "महागढीमाई नगरपालिका",
+   "qid": "Q21013584"
+  },
+  "Bara|Simraungadh": {
+   "ne": "सिम्रौनगढ नगरपालिका",
+   "qid": "Q21013701"
+  },
+  "Bara|Suwarna": {
+   "ne": "सुवर्ण गाउँपालिका",
+   "qid": "Q60766146"
   },
   "Parsa|Chhipaharmai": {
    "ne": "छिपहरमाई गाउँपालिका",
@@ -1742,149 +1140,654 @@
    "ne": "जगरनाथपुर गाउँपालिका",
    "qid": "Q60774424"
   },
-  "Parsa|Jirabhawani": {
-   "ne": "जिराभवानी",
-   "qid": "Q60774427"
-  },
-  "Parsa|Kalikamai": {
-   "ne": "कालिकामाई",
-   "qid": "Q60774428"
+  "Parsa|Dhobini": {
+   "ne": "धोबीनी गाउँपालिका"
   },
   "Parsa|Pakahamainpur": {
-   "ne": "पकहाँ मैनपुर",
+   "ne": "पकाहा मैनपुर गाउँपालिका",
    "qid": "Q60774433"
   },
-  "Parsa|Paterwasugauli": {
-   "ne": "सुगौली पटेर्वा",
-   "qid": "Q7144609"
+  "Parsa|Bindabasini": {
+   "ne": "बिन्दबासिनी गाउँपालिका",
+   "qid": "Q3410689"
   },
   "Parsa|SakhuwaPrasauni": {
-   "ne": "सखुवा पर्सौनी",
+   "ne": "सखुवा प्रसौनी गाउँपालिका",
    "qid": "Q3425232"
   },
-  "Parsa|Thori": {
-   "ne": "ठोरी",
-   "qid": "Q3419631"
+  "Chitawan|Ichchhyakamana": {
+   "ne": "इच्छाकामना गाउँपालिका",
+   "qid": "Q30317034"
   },
-  "Pyuthan|Gaumukhi": {
-   "ne": "गौमुखी",
-   "qid": "Q105102534"
+  "Chitawan|Kalika": {
+   "ne": "कालिका नगरपालिका"
   },
-  "Pyuthan|Jhimruk": {
-   "ne": "झिमरुक",
-   "qid": "Q105085992"
+  "Chitawan|Khairahani": {
+   "ne": "खैरहनी नगरपालिका",
+   "qid": "Q6399052"
   },
-  "Pyuthan|Mallarani": {
-   "ne": "मल्लरानी",
-   "qid": "Q105102543"
+  "Chitawan|Bharatpur": {
+   "ne": "भरतपुर महानगरपालिका"
   },
-  "Pyuthan|Mandavi": {
-   "ne": "माण्डवी गाउँपालिका",
-   "qid": "Q65398946"
+  "Chitawan|Madi": {
+   "ne": "माडी नगरपालिका"
   },
-  "Pyuthan|Naubahini": {
-   "ne": "नौवहिनी",
-   "qid": "Q105085946"
+  "Chitawan|Ratnanagar": {
+   "ne": "रत्ननगर नगरपालिका",
+   "qid": "Q1844084"
   },
-  "Pyuthan|Sarumarani": {
-   "ne": "सरुमारानी गाउँपालिका",
-   "qid": "Q65410674"
+  "Chitawan|Rapti": {
+   "ne": "राप्ती नगरपालिका"
   },
-  "Ramechhap|Manthali": {
-   "ne": "मन्थली नगरपालिका",
-   "qid": "Q7129748"
+  "Gorkha|Ajirkot": {
+   "ne": "अजिरकोट गाउँपालिका",
+   "qid": "Q30277170"
   },
-  "Ramechhap|Ramechhap": {
-   "ne": "रामेछाप गाविस",
-   "qid": "Q2224286"
+  "Gorkha|Aarughat": {
+   "ne": "आरूघाट गाउँपालिका",
+   "qid": "Q30277208"
   },
-  "Ramechhap|Doramba": {
-   "ne": "दोरम्बा शैलुङ गाउँपालिका",
-   "qid": "Q104830764"
+  "Gorkha|Gandaki": {
+   "ne": "गण्डकी गाउँपालिका",
+   "qid": "Q30277468"
   },
-  "Ramechhap|Gokulganga": {
-   "ne": "गोकुलगंगा गाउँपालिका",
-   "qid": "Q55075103"
+  "Gorkha|Gorkha": {
+   "ne": "गोरखा नगरपालिका",
+   "qid": "Q262223"
   },
-  "Ramechhap|Khadadevi": {
-   "ne": "खाँडादेवी गाउँपालिका",
-   "qid": "Q65413858"
+  "Gorkha|Chum Nubri": {
+   "ne": "चुम नुव्री गाउँपालिका"
   },
-  "Ramechhap|Likhu Tamakoshi": {
-   "ne": "लिखु गाउँपालिका",
-   "qid": "Q65398742"
+  "Gorkha|Dharche": {
+   "ne": "धार्चे गाउँपालिका",
+   "qid": "Q30317339"
   },
-  "Ramechhap|Sunapati": {
-   "ne": "सुनापती गाउँपालिका",
-   "qid": "Q104830704"
+  "Gorkha|Palungtar": {
+   "ne": "पालुङटार नगरपालिका",
+   "qid": "Q20986768"
   },
-  "Ramechhap|Umakunda": {
-   "ne": "उमाकुण्ड गाउँपालिका",
-   "qid": "Q65413852"
+  "Gorkha|Bhimsen": {
+   "ne": "भिमसेनथापा गाउँपालिका"
   },
-  "Rasuwa|Gosaikunda": {
-   "ne": "गोसाइँकुण्ड गाउँपालिका",
-   "qid": "Q65068016"
+  "Gorkha|Sahid Lakhan": {
+   "ne": "शहिद लखन गाउँपालिका",
+   "qid": "Q30317282"
   },
-  "Rasuwa|Kalika": {
-   "ne": "कालिका गाउँपालिका, रसुवा",
-   "qid": "Q65397085"
+  "Gorkha|Siranchok": {
+   "ne": "सिरानचोक गाउँपालिका",
+   "qid": "Q30317206"
   },
-  "Rasuwa|Naukunda": {
-   "ne": "नौकुण्ड गाउँपालिका",
-   "qid": "Q65396762"
+  "Gorkha|Sulikot": {
+   "ne": "बारपाक सुलीकोट गाउँपालिका"
   },
-  "Rasuwa|Uttargaya": {
-   "ne": "उत्तरगया गाउँपालिका",
-   "qid": "Q65396646"
+  "Manang|Chame": {
+   "ne": "चामे गाउँपालिका",
+   "qid": "Q31732799"
   },
-  "Rautahat|Baudhimai": {
-   "ne": "बौधीमाई नगरपालिका",
-   "qid": "Q60762516"
+  "Manang|Narphu": {
+   "ne": "नार्पा भूमि गाउँपालिका",
+   "qid": "Q31732401"
   },
-  "Rautahat|Brindaban": {
-   "ne": "वृन्दावन नगरपालिका",
-   "qid": "Q60762527"
+  "Manang|Nashong": {
+   "ne": "नासोँ गाउँपालिका",
+   "qid": "Q31731898"
   },
-  "Rautahat|Dewahhi Gonahi": {
-   "ne": "देवाही गोनाही नगरपालिका",
-   "qid": "Q60763155"
+  "Manang|Neshyang": {
+   "ne": "मनाङ ङिस्याङ गाउँपालिका",
+   "qid": "Q31731206"
   },
-  "Rautahat|Gaur": {
-   "ne": "गौर नगरपालिका",
-   "qid": "Q740050"
+  "Lamjung|Kwholasothar": {
+   "ne": "क्व्होलासोथार गाउँपालिका"
   },
-  "Rautahat|Ishanath": {
-   "ne": "ईशनाथ नगरपालिका",
-   "qid": "Q60763182"
+  "Lamjung|Dudhpokhari": {
+   "ne": "दूधपोखरी गाउँपालिका",
+   "qid": "Q30330211"
   },
-  "Rautahat|Madhav Narayan": {
-   "ne": "माधव नारायण नगरपालिका",
-   "qid": "Q60763191"
+  "Lamjung|Dordi": {
+   "ne": "दोर्दी गाउँपालिका",
+   "qid": "Q30672621"
   },
-  "Rautahat|Maulapur": {
-   "ne": "मौलापुर नगरपालिका",
-   "qid": "Q60763203"
+  "Lamjung|Besishahar": {
+   "ne": "बेसीशहर नगरपालिका",
+   "qid": "Q829880"
   },
-  "Rautahat|Paroha": {
-   "ne": "परोहा नगरपालिका",
-   "qid": "Q60763418"
+  "Lamjung|MadhyaNepal": {
+   "ne": "मध्यनेपाल नगरपालिका",
+   "qid": "Q21055275"
   },
-  "Rautahat|Phatuwa Bijayapur": {
-   "ne": "फतुवा बिजयपुर नगरपालिका",
-   "qid": "Q60763416"
+  "Lamjung|Marsyangdi": {
+   "ne": "मर्स्याङदी गाउँपालिका",
+   "qid": "Q30715700"
   },
-  "Rautahat|Rajdevi": {
-   "ne": "राजदेवी",
-   "qid": "Q3420421"
+  "Lamjung|Rainas": {
+   "ne": "रार्इनास नगरपालिका",
+   "qid": "Q21055049"
   },
-  "Rautahat|Durga Bhagwati": {
-   "ne": "दुर्गा भगवती गाउँपालिका",
-   "qid": "Q60763542"
+  "Lamjung|Sundarbazar": {
+   "ne": "सुन्दरबजार नगरपालिका",
+   "qid": "Q3428573"
   },
-  "Rautahat|Yemunamai": {
-   "ne": "यमुनामाई गाउँपालिका",
-   "qid": "Q60763543"
+  "Kaski|Annapurna": {
+   "ne": "अन्नपुर्ण गाउँपालिका",
+   "qid": "Q31767683"
+  },
+  "Kaski|Pokhara Lekhnath": {
+   "ne": "पोखरा महानगरपालिका"
+  },
+  "Kaski|Machhapuchchhre": {
+   "ne": "माछापुछ्रे गाउँपालिका",
+   "qid": "Q592998"
+  },
+  "Kaski|Madi": {
+   "ne": "मादी गाउँपालिका"
+  },
+  "Kaski|Rupa": {
+   "ne": "रूपा गाउँपालिका",
+   "qid": "Q31767335"
+  },
+  "Tanahu|Anbukhaireni": {
+   "ne": "आँबुखैरेनी गाउँपालिका",
+   "qid": "Q4741936"
+  },
+  "Tanahu|Rhishing": {
+   "ne": "ऋषिङ्ग गाउँपालिका",
+   "qid": "Q29579820"
+  },
+  "Tanahu|Ghiring": {
+   "ne": "घिरिङ गाउँपालिका",
+   "qid": "Q29579619"
+  },
+  "Tanahu|Devghat": {
+   "ne": "देवघाट गाउँपालिका",
+   "qid": "Q105227665"
+  },
+  "Tanahu|Bandipur": {
+   "ne": "बन्दिपुर गाउँपालिका",
+   "qid": "Q806327"
+  },
+  "Tanahu|Bhanu": {
+   "ne": "भानु नगरपालिका",
+   "qid": "Q21055683"
+  },
+  "Tanahu|Bhimad": {
+   "ne": "भिमाद नगरपालिका"
+  },
+  "Tanahu|Myagde": {
+   "ne": "म्याग्दे गाउँपालिका",
+   "qid": "Q29580595"
+  },
+  "Tanahu|Byas": {
+   "ne": "व्यास नगरपालिका"
+  },
+  "Tanahu|Shuklagandaki": {
+   "ne": "शुक्लागण्डकी नगरपालिका",
+   "qid": "Q17149029"
+  },
+  "Syangja|Arjunchaupari": {
+   "ne": "अर्जुन चौपारी गाउँपालिका",
+   "qid": "Q3416065"
+  },
+  "Syangja|Aandhikhola": {
+   "ne": "आँधीखोला गाउँपालिका",
+   "qid": "Q29358770"
+  },
+  "Syangja|Kaligandagi": {
+   "ne": "कालीगण्डकी गाउँपालिका"
+  },
+  "Syangja|Galyang": {
+   "ne": "गल्याङ नगरपालिका",
+   "qid": "Q29299634"
+  },
+  "Syangja|Chapakot": {
+   "ne": "चापाकोट नगरपालिका",
+   "qid": "Q5072905"
+  },
+  "Syangja|Putalibazar": {
+   "ne": "पुतलीबजार नगरपालिका",
+   "qid": "Q1748919"
+  },
+  "Syangja|Phedikhola": {
+   "ne": "फेदीखोला गाउँपालिका",
+   "qid": "Q3410762"
+  },
+  "Syangja|Bhirkot": {
+   "ne": "भिरकोट नगरपालिका",
+   "qid": "Q21014692"
+  },
+  "Syangja|Waling": {
+   "ne": "वालिङ नगरपालिका",
+   "qid": "Q1835785"
+  },
+  "Syangja|Biruwa": {
+   "ne": "विरुवा गाउँपालिका",
+   "qid": "Q29360037"
+  },
+  "Syangja|Harinas": {
+   "ne": "हरीनास गाउँपालिका",
+   "qid": "Q29296405"
+  },
+  "Gulmi|Isma": {
+   "ne": "ईस्मा गाउँपालिका",
+   "qid": "Q65410133"
+  },
+  "Gulmi|Kaligandaki": {
+   "ne": "कालीगण्डकी गाउँपालिका",
+   "qid": "Q65410162"
+  },
+  "Gulmi|Gulmidarbar": {
+   "ne": "गुल्मीदरवार गाउँपालिका",
+   "qid": "Q65410209"
+  },
+  "Gulmi|Chandrakot": {
+   "ne": "चन्द्रकोट गाउँपालिका",
+   "qid": "Q65410236"
+  },
+  "Gulmi|Chatrakot": {
+   "ne": "छत्रकोट गाउँपालिका",
+   "qid": "Q65410263"
+  },
+  "Gulmi|Dhurkot": {
+   "ne": "धुर्कोट गाउँपालिका",
+   "qid": "Q65410391"
+  },
+  "Gulmi|Madane": {
+   "ne": "मदाने गाउँपालिका",
+   "qid": "Q65410517"
+  },
+  "Gulmi|Malika": {
+   "ne": "मालिका गाउँपालिका",
+   "qid": "Q65410547"
+  },
+  "Gulmi|Musikot": {
+   "ne": "मुसिकोट नगरपालिका"
+  },
+  "Gulmi|Ruru": {
+   "ne": "रुरुक्षेत्र गाउँपालिका"
+  },
+  "Gulmi|Resunga": {
+   "ne": "रेसुङ्गा नगरपालिका",
+   "qid": "Q20669600"
+  },
+  "Gulmi|Satyawati": {
+   "ne": "सत्यवती गाउँपालिका",
+   "qid": "Q65410659"
+  },
+  "Palpa|Tansen": {
+   "ne": "तानसेन नगरपालिका",
+   "qid": "Q1499762"
+  },
+  "Palpa|Tinau": {
+   "ne": "तिनाउ गाउँपालिका",
+   "qid": "Q30095137"
+  },
+  "Palpa|Nisdi": {
+   "ne": "निस्दी गाउँपालिका",
+   "qid": "Q30097802"
+  },
+  "Palpa|Purbakhola": {
+   "ne": "पूर्वखोला गाउँपालिका",
+   "qid": "Q30302752"
+  },
+  "Palpa|Bagnaskali": {
+   "ne": "बगनासकाली गाउँपालिका",
+   "qid": "Q30307535"
+  },
+  "Palpa|Mathagadhi": {
+   "ne": "माथागढी गाउँपालिका",
+   "qid": "Q97170819"
+  },
+  "Palpa|Rambha": {
+   "ne": "रम्भा गाउँपालिका"
+  },
+  "Palpa|Rampur": {
+   "ne": "रामपुर नगरपालिका",
+   "qid": "Q7290057"
+  },
+  "Palpa|Ribdikot": {
+   "ne": "रिब्दिकोट गाउँपालिका",
+   "qid": "Q30307672"
+  },
+  "Palpa|Rainadevi Chhahara": {
+   "ne": "रैनादेवी छहरा गाउँपालिका",
+   "qid": "Q30307733"
+  },
+  "Arghakhanchi|Chhatradev": {
+   "ne": "छत्रदेव गाउँपालिका",
+   "qid": "Q33062078"
+  },
+  "Arghakhanchi|Panini": {
+   "ne": "पाणिनी गाउँपालिका",
+   "qid": "Q31767293"
+  },
+  "Arghakhanchi|Bhumekasthan": {
+   "ne": "भूमिकास्थान नगरपालिका",
+   "qid": "Q33062189"
+  },
+  "Arghakhanchi|Malarani": {
+   "ne": "मालारानी गाउँपालिका",
+   "qid": "Q33062080"
+  },
+  "Arghakhanchi|Sandhikharka": {
+   "ne": "सन्धिखर्क नगरपालिका",
+   "qid": "Q3091584"
+  },
+  "Arghakhanchi|Sitganga": {
+   "ne": "सितगंगा नगरपालिका",
+   "qid": "Q33062151"
+  },
+  "Nawalparasi East|Kawasoti": {
+   "ne": "कावासोती नगरपालिका",
+   "qid": "Q6379875"
+  },
+  "Nawalparasi East|Gaidakot": {
+   "ne": "गैडाकोट नगरपालिका",
+   "qid": "Q4382922"
+  },
+  "Nawalparasi West|Susta": {
+   "ne": "सुस्ता गाउँपालिका",
+   "qid": "Q7649524"
+  },
+  "Nawalparasi East|Devchuli": {
+   "ne": "देवचुली नगरपालिका",
+   "qid": "Q3412583"
+  },
+  "Nawalparasi West|Palhi Nandan": {
+   "ne": "पाल्हीनन्दन गाउँपालिका",
+   "qid": "Q105085753"
+  },
+  "Nawalparasi West|Pratappur": {
+   "ne": "प्रतापपुर गाउँपालिका",
+   "qid": "Q105227703"
+  },
+  "Nawalparasi West|Bardaghat": {
+   "ne": "बर्दघाट नगरपालिका",
+   "qid": "Q18002954"
+  },
+  "Nawalparasi East|Bungdikali": {
+   "ne": "बौदीकाली गाउँपालिका"
+  },
+  "Nawalparasi East|Bulingtar": {
+   "ne": "बुलिङटार गाउँपालिका"
+  },
+  "Nawalparasi East|Madhyabindu": {
+   "ne": "मध्यविन्दु नगरपालिका",
+   "qid": "Q21045646"
+  },
+  "Nawalparasi West|Ramgram": {
+   "ne": "रामग्राम नगरपालिका",
+   "qid": "Q1711612"
+  },
+  "Nawalparasi East|Binayee Tribeni": {
+   "ne": "विनयी त्रिवेणी गाउँपालिका",
+   "qid": "Q30277233"
+  },
+  "Nawalparasi West|Sarawal": {
+   "ne": "सरावल गाउँपालिका"
+  },
+  "Nawalparasi West|Sunwal": {
+   "ne": "सुनवल नगरपालिका",
+   "qid": "Q3416696"
+  },
+  "Nawalparasi East|Hupsekot": {
+   "ne": "हुप्सेकोट गाउँपालिका",
+   "qid": "Q30277283"
+  },
+  "Rupandehi|Omsatiya": {
+   "ne": "ओमसतिया गाउँपालिका",
+   "qid": "Q34447922"
+  },
+  "Rupandehi|Kanchan": {
+   "ne": "कंचन गाउँपालिका",
+   "qid": "Q65410141"
+  },
+  "Rupandehi|Kotahimai": {
+   "ne": "कोटहीमाई गाउँपालिका",
+   "qid": "Q97168198"
+  },
+  "Rupandehi|Gaidahawa": {
+   "ne": "गैडहवा गाउँपालिका",
+   "qid": "Q65410218"
+  },
+  "Rupandehi|Tillotama": {
+   "ne": "तिलोत्तमा नगरपालिका"
+  },
+  "Rupandehi|Devdaha": {
+   "ne": "देवदह नगरपालिका",
+   "qid": "Q18396573"
+  },
+  "Rupandehi|Butwal": {
+   "ne": "बुटवल उपमहानगरपालिका",
+   "qid": "Q11283"
+  },
+  "Rupandehi|Marchawari": {
+   "ne": "मर्चवारी गाउँपालिका",
+   "qid": "Q97168419"
+  },
+  "Rupandehi|Mayadevi": {
+   "ne": "मायादेवी गाउँपालिका",
+   "qid": "Q104845362"
+  },
+  "Rupandehi|Rohini": {
+   "ne": "रोहिणी गाउँपालिका",
+   "qid": "Q65410606"
+  },
+  "Rupandehi|Lumbini Sanskritik": {
+   "ne": "लुम्बिनी सांस्कृतिक नगरपालिका"
+  },
+  "Rupandehi|Sudhdhodhan": {
+   "ne": "शुद्धोधन गाउँपालिका"
+  },
+  "Rupandehi|Sammarimai": {
+   "ne": "सम्मरीमाई गाउँपालिका",
+   "qid": "Q97169147"
+  },
+  "Rupandehi|Siddharthanagar": {
+   "ne": "सिद्धार्थनगर नगरपालिका",
+   "qid": "Q1530936"
+  },
+  "Rupandehi|Siyari": {
+   "ne": "सियारी गाउँपालिका",
+   "qid": "Q65410700"
+  },
+  "Rupandehi|Sainamaina": {
+   "ne": "सैनामैना नगरपालिका",
+   "qid": "Q18002961"
+  },
+  "Kapilbastu|Kapilbastu": {
+   "ne": "कपिलवस्तु नगरपालिका",
+   "qid": "Q955882"
+  },
+  "Kapilbastu|Krishnanagar": {
+   "ne": "कृष्णनगर नगरपालिका",
+   "qid": "Q6437564"
+  },
+  "Kapilbastu|Banganga": {
+   "ne": "बाणगंगा नगरपालिका",
+   "qid": "Q4855092"
+  },
+  "Kapilbastu|Buddhabhumi": {
+   "ne": "बुद्धभूमी नगरपालिका"
+  },
+  "Kapilbastu|Maharajgunj": {
+   "ne": "महाराजगंज नगरपालिका",
+   "qid": "Q6733270"
+  },
+  "Kapilbastu|Mayadevi": {
+   "ne": "मायादेवी गाउँपालिका",
+   "qid": "Q104822371"
+  },
+  "Kapilbastu|Yashodhara": {
+   "ne": "यसोधरा गाउँपालिका",
+   "qid": "Q97169547"
+  },
+  "Kapilbastu|Bijayanagar": {
+   "ne": "विजयनगर गाउँपालिका",
+   "qid": "Q97167617"
+  },
+  "Kapilbastu|Shivaraj": {
+   "ne": "शिवराज नगरपालिका"
+  },
+  "Kapilbastu|Suddhodhan": {
+   "ne": "शुद्धोधन गाउँपालिका"
+  },
+  "Mustang|Gharapjhong": {
+   "ne": "घरपझोङ गाउँपालिका",
+   "qid": "Q97176214"
+  },
+  "Mustang|Thasang": {
+   "ne": "थासाङ गाउँपालिका",
+   "qid": "Q97177107"
+  },
+  "Mustang|Dalome": {
+   "ne": "लो-घेकर दामोदरकुण्ड गाउँपालिका",
+   "qid": "Q31286063"
+  },
+  "Mustang|Barhagaun Muktikhsetra": {
+   "ne": "वारागुङ मुक्तिक्षेत्र गाउँपालिका"
+  },
+  "Mustang|Lomanthang": {
+   "ne": "लोमन्थाङ गाउँपालिका",
+   "qid": "Q31172652"
+  },
+  "Myagdi|Annapurna": {
+   "ne": "अन्नपूर्ण गाउँपालिका",
+   "qid": "Q97174139"
+  },
+  "Myagdi|Dhaulagiri": {
+   "ne": "धवलागिरी गाउँपालिका",
+   "qid": "Q33125355"
+  },
+  "Myagdi|Beni": {
+   "ne": "बेनी नगरपालिका",
+   "qid": "Q2096921"
+  },
+  "Myagdi|Mangala": {
+   "ne": "मंगला गाउँपालिका",
+   "qid": "Q33125350"
+  },
+  "Myagdi|Malika": {
+   "ne": "मालिका गाउँपालिका"
+  },
+  "Myagdi|Raghuganga": {
+   "ne": "रघुगंगा गाउँपालिका",
+   "qid": "Q33125341"
+  },
+  "Baglung|Kanthekhola": {
+   "ne": "काठेखोला गाउँपालिका",
+   "qid": "Q33094981"
+  },
+  "Baglung|Galkot": {
+   "ne": "गल्कोट नगरपालिका",
+   "qid": "Q25110677"
+  },
+  "Baglung|Jaimuni": {
+   "ne": "जैमुनी नगरपालिका",
+   "qid": "Q33106611"
+  },
+  "Baglung|Dhorpatan": {
+   "ne": "ढोरपाटन नगरपालिका",
+   "qid": "Q5269781"
+  },
+  "Baglung|Taman Khola": {
+   "ne": "तमानखोला गाउँपालिका",
+   "qid": "Q33096141"
+  },
+  "Baglung|Tara Khola": {
+   "ne": "ताराखोला गाउँपालिका",
+   "qid": "Q33096718"
+  },
+  "Baglung|Nisikhola": {
+   "ne": "निसीखोला गाउँपालिका",
+   "qid": "Q33097194"
+  },
+  "Baglung|Baglung": {
+   "ne": "बागलुङ नगरपालिका",
+   "qid": "Q1659597"
+  },
+  "Baglung|Badigad": {
+   "ne": "वडिगाड गाउँपालिका",
+   "qid": "Q97175896"
+  },
+  "Baglung|Bareng": {
+   "ne": "वरेङ गाउँपालिका",
+   "qid": "Q33097654"
+  },
+  "Parbat|Kushma": {
+   "ne": "कुश्मा नगरपालिका",
+   "qid": "Q3429735"
+  },
+  "Parbat|Jaljala": {
+   "ne": "जलजला गाउँपालिका",
+   "qid": "Q32945486"
+  },
+  "Parbat|Painyu": {
+   "ne": "पैयूं गाउँपालिका"
+  },
+  "Parbat|Phalebas": {
+   "ne": "फलेवास नगरपालिका",
+   "qid": "Q104880151"
+  },
+  "Parbat|Mahashila": {
+   "ne": "महाशिला गाउँपालिका",
+   "qid": "Q32945477"
+  },
+  "Parbat|Modi": {
+   "ne": "मोदी गाउँपालिका",
+   "qid": "Q32945470"
+  },
+  "Parbat|Bihadi": {
+   "ne": "विहादी गाउँपालिका",
+   "qid": "Q32945462"
+  },
+  "Rukum West|Aathbiskot": {
+   "ne": "आठबिसकोट नगरपालिका",
+   "qid": "Q3423389"
+  },
+  "Rukum West|Chaurjahari": {
+   "ne": "चौरजहारी नगरपालिका",
+   "qid": "Q3412638"
+  },
+  "Rukum West|Tribeni": {
+   "ne": "त्रिवेणी गाउँपालिका"
+  },
+  "Rukum East|Putha Uttarganga": {
+   "ne": "पुथा उत्तरगंगा गाउँपालिका",
+   "qid": "Q96400505"
+  },
+  "Rukum West|Banfikot": {
+   "ne": "बाँफिकोट गाउँपालिका",
+   "qid": "Q65396812"
+  },
+  "Rukum East|Bhume": {
+   "ne": "भूमे गाउँपालिका",
+   "qid": "Q65410500"
+  },
+  "Rukum West|Musikot": {
+   "ne": "मुसिकोट नगरपालिका"
+  },
+  "Rukum West|Sani Bheri": {
+   "ne": "सानीभेरी गाउँपालिका",
+   "qid": "Q60765483"
+  },
+  "Rukum East|Sisne": {
+   "ne": "सिस्ने गाउँपालिका",
+   "qid": "Q96405777"
+  },
+  "Rolpa|Tribeni": {
+   "ne": "त्रिवेणी गाउँपालिका"
+  },
+  "Rolpa|Thawang": {
+   "ne": "थवाङ गाउँपालिका"
+  },
+  "Rolpa|Duikholi": {
+   "ne": "परिवर्तन गाउँपालिका"
+  },
+  "Rolpa|Madi": {
+   "ne": "माडी गाउँपालिका"
+  },
+  "Rolpa|Runtigadi": {
+   "ne": "रुन्टीगढी गाउँपालिका",
+   "qid": "Q65410594"
   },
   "Rolpa|Rolpa": {
    "ne": "रोल्पा नगरपालिका",
@@ -1894,485 +1797,348 @@
    "ne": "लुङग्री गाउँपालिका",
    "qid": "Q105102525"
   },
-  "Rolpa|Runtigadi": {
-   "ne": "रुन्टीगढी गाउँपालिका",
-   "qid": "Q65410594"
+  "Rolpa|Sukidaha": {
+   "ne": "गंगादेव गाउँपालिका"
   },
   "Rolpa|Sunchhahari": {
    "ne": "सुनछहरी गाउँपालिका",
    "qid": "Q65397456"
   },
-  "Rukum East|Bhume": {
-   "ne": "भूमे गाउँपालिका",
-   "qid": "Q65410500"
+  "Rolpa|Suwarnabati": {
+   "ne": "सुनिल स्मृति गाउँपालिका"
   },
-  "Rukum East|Putha Uttarganga": {
-   "ne": "पुथा उत्तरगङ्गा गाउँपालिका",
-   "qid": "Q96400505"
+  "Pyuthan|Ayirabati": {
+   "ne": "ऐरावती गाउँपालिका"
   },
-  "Rukum East|Sisne": {
-   "ne": "सिस्ने गाउँपालिका",
-   "qid": "Q96405777"
+  "Pyuthan|Gaumukhi": {
+   "ne": "गौमुखी गाउँपालिका",
+   "qid": "Q105102534"
   },
-  "Rukum West|Aathbiskot": {
-   "ne": "आठबीसकोट",
-   "qid": "Q3423389"
+  "Pyuthan|Jhimruk": {
+   "ne": "झिमरुक गाउँपालिका",
+   "qid": "Q105085992"
   },
-  "Rukum West|Chaurjahari": {
-   "ne": "चौरजहरी",
-   "qid": "Q3412638"
+  "Pyuthan|Naubahini": {
+   "ne": "नौवहिनी गाउँपालिका",
+   "qid": "Q105085946"
   },
-  "Rukum West|Banfikot": {
-   "ne": "बाँफिकोट गाउँपालिका",
-   "qid": "Q65396812"
+  "Pyuthan|Pyuthan": {
+   "ne": "प्यूठान नगरपालिका"
   },
-  "Rukum West|Sani Bheri": {
-   "ne": "सानीभेरी गाउँपालिका",
-   "qid": "Q60765483"
+  "Pyuthan|Mallarani": {
+   "ne": "मल्लरानी गाउँपालिका",
+   "qid": "Q105102543"
   },
-  "Rupandehi|Butwal": {
-   "ne": "बुटवल",
-   "qid": "Q11283"
+  "Pyuthan|Mandavi": {
+   "ne": "माण्डवी गाउँपालिका",
+   "qid": "Q65398946"
   },
-  "Rupandehi|Devdaha": {
-   "ne": "देवदह नगरपालिका",
-   "qid": "Q18396573"
+  "Pyuthan|Sarumarani": {
+   "ne": "सरुमारानी गाउँपालिका",
+   "qid": "Q65410674"
   },
-  "Rupandehi|Sainamaina": {
-   "ne": "सैनामैना नगरपालिका",
-   "qid": "Q18002961"
-  },
-  "Rupandehi|Siddharthanagar": {
-   "ne": "सिद्धार्थनगर नगरपालिका",
-   "qid": "Q1530936"
-  },
-  "Rupandehi|Gaidahawa": {
-   "ne": "गैडहवा गाउँपालिका",
-   "qid": "Q65410218"
-  },
-  "Rupandehi|Kanchan": {
-   "ne": "कञ्चन गाउँपालिका",
-   "qid": "Q65410141"
-  },
-  "Rupandehi|Kotahimai": {
-   "ne": "कोटहीमाई गाउँपालिका",
-   "qid": "Q97168198"
-  },
-  "Rupandehi|Marchawari": {
-   "ne": "मर्चवारी गाउँपालिका",
-   "qid": "Q97168419"
-  },
-  "Rupandehi|Mayadevi": {
-   "ne": "मायादेवी गाउँपालिका, रुपन्देही",
-   "qid": "Q104845362"
-  },
-  "Rupandehi|Omsatiya": {
-   "ne": "ओमसतिया गाउँपालिका",
-   "qid": "Q34447922"
-  },
-  "Rupandehi|Rohini": {
-   "ne": "रोहिणी गाउँपालिका",
-   "qid": "Q65410606"
-  },
-  "Rupandehi|Sammarimai": {
-   "ne": "सम्मरीमाई गाउँपालिका",
-   "qid": "Q97169147"
-  },
-  "Rupandehi|Siyari": {
-   "ne": "सियारी गाउँपालिका",
-   "qid": "Q65410700"
-  },
-  "Salyan|Bagchaur": {
-   "ne": "बागचौर नगरपालिका",
-   "qid": "Q21065995"
-  },
-  "Salyan|Bangad Kupinde": {
-   "ne": "बनगाड कुपिण्डे नगरपालिका",
-   "qid": "Q55639263"
-  },
-  "Salyan|Sharada": {
-   "ne": "शारदा नगरपालिका",
-   "qid": "Q18016527"
-  },
-  "Salyan|Chhatreshwori": {
-   "ne": "छत्रेश्वरी गाउँपालिका",
-   "qid": "Q65410266"
-  },
-  "Salyan|Darma": {
-   "ne": "दार्मा गाउँपालिका",
-   "qid": "Q65398899"
-  },
-  "Salyan|Kalimati": {
-   "ne": "कालीमाटी गाउँपालिका",
-   "qid": "Q60767726"
+  "Pyuthan|Sworgadwary": {
+   "ne": "स्वर्गद्वारी नगरपालिका"
   },
   "Salyan|Kapurkot": {
    "ne": "कपुरकोट गाउँपालिका",
    "qid": "Q60771137"
   },
-  "Sankhuwasabha|Chainpur": {
-   "ne": "चैनपुर",
-   "qid": "Q11689888"
-  },
-  "Sankhuwasabha|Dharmadevi": {
-   "ne": "धर्मदेवी नगरपालिका",
-   "qid": "Q55609494"
-  },
-  "Sankhuwasabha|Khandbari": {
-   "ne": "खाँदबारी नगरपालिका",
-   "qid": "Q1740554"
-  },
-  "Sankhuwasabha|Panchakhapan": {
-   "ne": "पाँचखपन नगरपालिका",
-   "qid": "Q55628506"
-  },
-  "Sankhuwasabha|Bhotkhola": {
-   "ne": "भोटखोला गाउँपालिका",
-   "qid": "Q55075127"
-  },
-  "Sankhuwasabha|Chichila": {
-   "ne": "चिचिला गाउँपालिका",
-   "qid": "Q55607299"
-  },
-  "Sankhuwasabha|Makalu": {
-   "ne": "मकालु गाउँपालिका",
-   "qid": "Q55075125"
-  },
-  "Sankhuwasabha|Sabhapokhari": {
-   "ne": "सभापोखरी गाउँपालिका",
-   "qid": "Q55632633"
-  },
-  "Sankhuwasabha|Silichong": {
-   "ne": "सिलिचोङ गाउँपालिका",
-   "qid": "Q55075126"
-  },
-  "Saptari|Bode Barsain": {
-   "ne": "बोदेबरसाइन नगरपालिका",
-   "qid": "Q3414296"
-  },
-  "Saptari|Dakneshwori": {
-   "ne": "डाक्नेश्वरी",
-   "qid": "Q56286947"
-  },
-  "Saptari|Hanumannagar Kankalini": {
-   "ne": "हनुमाननगर कङ्कालिनी नगरपालिका",
-   "qid": "Q55613368"
-  },
-  "Saptari|Khadak": {
-   "ne": "खडक नगरपालिका",
-   "qid": "Q57018376"
-  },
-  "Saptari|Rajbiraj": {
-   "ne": "राजविराज नगरपालिका",
-   "qid": "Q2463109"
-  },
-  "Saptari|Saptakoshi": {
-   "ne": "सप्तकोशी नगरपालिका",
-   "qid": "Q21036175"
-  },
-  "Saptari|Shambhunath": {
-   "ne": "शम्भुनाथ नगरपालिका",
-   "qid": "Q18027853"
-  },
-  "Saptari|Surunga": {
-   "ne": "सुरुङ्गा नगरपालिका",
-   "qid": "Q57108922"
-  },
-  "Saptari|Agnisair Krishna Savaran": {
-   "ne": "अग्नीसाइर कृष्णासवरन गाउँपालिका",
-   "qid": "Q57108463"
-  },
-  "Saptari|Balan Bihul": {
-   "ne": "वलान-विहुल गाउँपालिका",
-   "qid": "Q57230341"
-  },
-  "Saptari|Chhinnamasta": {
-   "ne": "छिन्नमस्ता(सप्तरी)",
-   "qid": "Q3420413"
-  },
-  "Saptari|Mahadeva": {
-   "ne": "महादेवा",
-   "qid": "Q6732767"
-  },
-  "Saptari|Rupani": {
-   "ne": "रुपनी गाउँपालिका",
-   "qid": "Q57107199"
-  },
-  "Saptari|Tilathi Koiladi": {
-   "ne": "तिलाठी कोईलाडी गाउँपालिका",
-   "qid": "Q57107944"
-  },
-  "Saptari|Tirahut": {
-   "ne": "तिरहुत गाउँपालिका",
-   "qid": "Q57108077"
-  },
-  "Sarlahi|Barahathawa": {
-   "ne": "बरहथवा नगरपालिका",
-   "qid": "Q21044453"
-  },
-  "Sarlahi|Haripur": {
-   "ne": "हरिपुर नगरपालिका",
-   "qid": "Q60761932"
-  },
-  "Sarlahi|Haripurwa": {
-   "ne": "हरिपुर्वा",
-   "qid": "Q3423165"
-  },
-  "Sarlahi|Ishworpur": {
-   "ne": "ईश्वरपुर नगरपालिका",
-   "qid": "Q3422734"
-  },
-  "Sarlahi|Kabilasi": {
-   "ne": "कबिलासी",
-   "qid": "Q11733126"
-  },
-  "Sarlahi|Lalbandi": {
-   "ne": "लालबन्दी नगरपालिका",
-   "qid": "Q3421873"
-  },
-  "Sarlahi|Malangawa": {
-   "ne": "मलंगवा नगरपालिका",
-   "qid": "Q1923693"
-  },
-  "Sarlahi|Basbariya": {
-   "ne": "बसवरिया",
-   "qid": "Q60761927"
-  },
-  "Sarlahi|Bishnu": {
-   "ne": "विष्णु गाउँपालिका",
-   "qid": "Q60762043"
-  },
-  "Sarlahi|Bramhapuri": {
-   "ne": "ब्रह्मपुरी, सर्लाही",
-   "qid": "Q4955581"
-  },
-  "Sarlahi|Chakraghatta": {
-   "ne": "चक्रघट्टा गाउँपालिका",
-   "qid": "Q60762048"
-  },
-  "Sarlahi|Chandranagar": {
-   "ne": "चन्द्र नगर",
-   "qid": "Q3412946"
-  },
-  "Sarlahi|Dhankaul": {
-   "ne": "धनकौल गाउँपालिका",
-   "qid": "Q60762257"
-  },
-  "Sarlahi|Parsa": {
-   "ne": "पर्सा, सर्लाही",
-   "qid": "Q7139925"
-  },
-  "Sindhuli|Dudhouli": {
-   "ne": "दुधौली",
-   "qid": "Q3410411"
-  },
-  "Sindhuli|Kamalamai": {
-   "ne": "कमलामाई नगरपालिका",
-   "qid": "Q2477040"
-  },
-  "Sindhuli|Ghanglekh": {
-   "ne": "घ्याङलेख गाउँपालिका",
-   "qid": "Q65413868"
-  },
-  "Sindhuli|Golanjor": {
-   "ne": "गोलन्जोर",
-   "qid": "Q19672068"
-  },
-  "Sindhuli|Hariharpurgadhi": {
-   "ne": "हरिहरपुरगढी",
-   "qid": "Q3422367"
-  },
-  "Sindhuli|Marin": {
-   "ne": "मरिण गाउँपालिका",
-   "qid": "Q65413908"
-  },
-  "Sindhuli|Phikkal": {
-   "ne": "फिक्कल गाउँपालिका",
-   "qid": "Q65413903"
-  },
-  "Sindhuli|Sunkoshi": {
-   "ne": "सुनकोशी गाउँपालिका, सिन्धुली",
-   "qid": "Q55634218"
-  },
-  "Sindhuli|Tinpatan": {
-   "ne": "तीनपाटन गाउँपालिका",
-   "qid": "Q65413887"
-  },
-  "Sindhupalchok|Barhabise": {
-   "ne": "बाह्रबिसे, सिन्धुपाल्चोक",
-   "qid": "Q4860638"
-  },
-  "Sindhupalchok|Melamchi": {
-   "ne": "मेलम्ची",
-   "qid": "Q3415895"
-  },
-  "Sindhupalchok|Balefi": {
-   "ne": "बलेफी गाउँपालिका",
-   "qid": "Q30671924"
-  },
-  "Sindhupalchok|Bhotekoshi": {
-   "ne": "भोटेकोशी गाउँपालिका",
-   "qid": "Q65068206"
-  },
-  "Sindhupalchok|Helambu": {
-   "ne": "हेलम्बु गाउँपालिका",
-   "qid": "Q65411072"
-  },
-  "Sindhupalchok|Indrawati": {
-   "ne": "ईन्द्रावती गाउँपालिका",
-   "qid": "Q30317132"
-  },
-  "Sindhupalchok|Jugal": {
-   "ne": "जुगल गाउँपालिका",
-   "qid": "Q30309530"
-  },
-  "Sindhupalchok|Lisangkhu Pakhar": {
-   "ne": "लिसंखु पाखर गाउँपालिका",
-   "qid": "Q65411028"
-  },
-  "Sindhupalchok|Panchpokhari Thangpal": {
-   "ne": "पाँचपोखरी थाङपाल गाउँपालिका",
-   "qid": "Q65410934"
-  },
-  "Sindhupalchok|Tripurasundari": {
-   "ne": "त्रिपुरासुन्दरी गाउँपालिका, सिन्धुपाल्चोक",
-   "qid": "Q65410922"
-  },
-  "Siraha|Dhangadhimai": {
-   "ne": "धनगढीमाई नगरपालिका",
-   "qid": "Q21034659"
-  },
-  "Siraha|Kalyanpur": {
-   "ne": "कल्याणपुर नगरपालिका",
-   "qid": "Q60751137"
-  },
-  "Siraha|Karjanha": {
-   "ne": "कर्जन्हा",
-   "qid": "Q3428984"
-  },
-  "Siraha|Lahan": {
-   "ne": "लहान नगरपालिका",
-   "qid": "Q1748922"
-  },
-  "Siraha|Siraha": {
-   "ne": "सिराहा नगरपालिका",
-   "qid": "Q1930452"
-  },
-  "Siraha|Sukhipur": {
-   "ne": "सुखीपुर नगरपालिका",
-   "qid": "Q3423716"
-  },
-  "Siraha|Arnama": {
-   "ne": "अर्नमा गाउँपालिका",
-   "qid": "Q41552057"
-  },
-  "Siraha|Bariyarpatti": {
-   "ne": "बरियारपट्टी गाउँपालिका",
-   "qid": "Q4860836"
-  },
-  "Siraha|Bhagawanpur": {
-   "ne": "भगवानपुर गाउँपालिका",
-   "qid": "Q60760524"
-  },
-  "Siraha|Bishnupur": {
-   "ne": "विष्णुपुर गाउँपालिका, सिराहा",
-   "qid": "Q60760529"
-  },
-  "Siraha|Laxmipur Patari": {
-   "ne": "लक्ष्मीपुर पतारी गाउँपालिका",
-   "qid": "Q3419247"
-  },
-  "Siraha|Naraha": {
-   "ne": "नरहा गाउँपालिका",
-   "qid": "Q60760533"
-  },
-  "Siraha|Nawarajpur": {
-   "ne": "नवराजपुर",
-   "qid": "Q3427791"
-  },
-  "Siraha|Sakhuwanankarkatti": {
-   "ne": "सखुवानान्कारकट्टी गाउँपालिका",
-   "qid": "Q65397443"
-  },
-  "Solukhumbu|Solududhakunda": {
-   "ne": "दूधकुण्ड नगरपालिका",
-   "qid": "Q21035952"
-  },
-  "Solukhumbu|Dudhkoshi": {
-   "ne": "दुधकोशी गाउँपालिका",
-   "qid": "Q32572884"
-  },
-  "Solukhumbu|Khumbupasanglahmu": {
-   "ne": "खुम्बु पासाङल्हामु गाउँपालिका",
-   "qid": "Q32572193"
-  },
-  "Solukhumbu|Likhupike": {
-   "ne": "लिखु पिके गाउँपालिका",
-   "qid": "Q32568899"
-  },
-  "Solukhumbu|Mahakulung": {
-   "ne": "माहाकुलुङ गाउँपालिका",
-   "qid": "Q32569649"
-  },
-  "Solukhumbu|Nechasalyan": {
-   "ne": "नेचासल्यान गाउँपालिका",
-   "qid": "Q30168816"
-  },
-  "Sunsari|Dharan": {
-   "ne": "धरान",
-   "qid": "Q8254"
-  },
-  "Sunsari|Itahari": {
-   "ne": "इटहरी",
-   "qid": "Q1675026"
-  },
-  "Sunsari|Barah": {
-   "ne": "बराह नगरपालिका",
-   "qid": "Q43015434"
-  },
-  "Sunsari|Duhabi": {
-   "ne": "दुहवी-भलुवा नगरपालिका",
-   "qid": "Q5312602"
-  },
-  "Sunsari|Inaruwa": {
-   "ne": "इनरूवा नगरपालिका",
-   "qid": "Q2465447"
-  },
-  "Sunsari|Barju": {
-   "ne": "बर्जु गाउँपालिका",
-   "qid": "Q42896116"
-  },
-  "Sunsari|Dewanganj": {
-   "ne": "देवानगञ्ज गाउँपालिका",
-   "qid": "Q42895890"
-  },
-  "Sunsari|Gadhi": {
-   "ne": "गढी गाउँपालिका",
-   "qid": "Q42896028"
-  },
-  "Sunsari|Harinagar": {
-   "ne": "हरिनगरा गाउँपालिका",
-   "qid": "Q42896767"
-  },
-  "Sunsari|Koshi": {
-   "ne": "कोशी गाउँपालिका",
-   "qid": "Q42895978"
-  },
-  "Surkhet|Bheriganga": {
-   "ne": "भेरीगंगा नगरपालिका",
-   "qid": "Q19682091"
-  },
-  "Surkhet|Birendranagar": {
-   "ne": "वीरेन्द्रनगर नगरपालिका",
-   "qid": "Q865146"
+  "Salyan|Kalimati": {
+   "ne": "कालीमाटी गाउँपालिका",
+   "qid": "Q60767726"
+  },
+  "Salyan|Dhorchaur": {
+   "ne": "कुमाख गाउँपालिका"
+  },
+  "Salyan|Chhatreshwori": {
+   "ne": "छत्रेश्वरी गाउँपालिका",
+   "qid": "Q65410266"
+  },
+  "Salyan|Kumakhmalika": {
+   "ne": "सिद्ध कुमाख गाउँपालिका"
+  },
+  "Salyan|Tribeni": {
+   "ne": "त्रिवेणी गाउँपालिका"
+  },
+  "Salyan|Darma": {
+   "ne": "दार्मा गाउँपालिका",
+   "qid": "Q65398899"
+  },
+  "Salyan|Bangad Kupinde": {
+   "ne": "बनगाड कुपिण्डे नगरपालिका",
+   "qid": "Q55639263"
+  },
+  "Salyan|Bagchaur": {
+   "ne": "बागचौर नगरपालिका",
+   "qid": "Q21065995"
+  },
+  "Salyan|Sharada": {
+   "ne": "शारदा नगरपालिका",
+   "qid": "Q18016527"
+  },
+  "Dang|Gadhawa": {
+   "ne": "गढवा गाउँपालिका",
+   "qid": "Q56276418"
+  },
+  "Dang|Ghorahi": {
+   "ne": "घोराही उपमहानगरपालिका",
+   "qid": "Q1447290"
+  },
+  "Dang|Tulsipur": {
+   "ne": "तुल्सिपुर उपमहानगरपालिका",
+   "qid": "Q1766076"
+  },
+  "Dang|Dangisharan": {
+   "ne": "दंगीशरण गाउँपालिका",
+   "qid": "Q97170343"
+  },
+  "Dang|Banglachuli": {
+   "ne": "बंगलाचुली गाउँपालिका",
+   "qid": "Q97170119"
+  },
+  "Dang|Babai": {
+   "ne": "बबई गाउँपालिका",
+   "qid": "Q65410463"
+  },
+  "Dang|Rajpur": {
+   "ne": "राजपुर गाउँपालिका"
+  },
+  "Dang|Rapti": {
+   "ne": "राप्ती गाउँपालिका"
+  },
+  "Dang|Lamahi": {
+   "ne": "लमही नगरपालिका",
+   "qid": "Q20985730"
+  },
+  "Dang|Shantinagar": {
+   "ne": "शान्तिनगर गाउँपालिका",
+   "qid": "Q6973512"
+  },
+  "Dolpa|Kaike": {
+   "ne": "काईके गाउँपालिका",
+   "qid": "Q60746702"
+  },
+  "Dolpa|Chharka Tangsong": {
+   "ne": "छार्का ताङसोङ गाउँपालिका",
+   "qid": "Q60746707"
+  },
+  "Dolpa|Jagadulla": {
+   "ne": "जगदुल्ला गाउँपालिका",
+   "qid": "Q60746506"
+  },
+  "Dolpa|Thuli Bheri": {
+   "ne": "ठूली भेरी नगरपालिका",
+   "qid": "Q55887648"
+  },
+  "Dolpa|Dolpo Buddha": {
+   "ne": "डोल्पो बुद्ध गाउँपालिका",
+   "qid": "Q60746503"
+  },
+  "Dolpa|Tripurasundari": {
+   "ne": "त्रिपुरासुन्दरी नगरपालिका",
+   "qid": "Q55887593"
+  },
+  "Dolpa|Mudkechula": {
+   "ne": "मुड्केचुला गाउँपालिका",
+   "qid": "Q60746698"
+  },
+  "Dolpa|Shey Phoksundo": {
+   "ne": "शे फोक्सुन्डो गाउँपालिका",
+   "qid": "Q60746504"
+  },
+  "Mugu|Khatyad": {
+   "ne": "खत्याड गाउँपालिका",
+   "qid": "Q60765430"
+  },
+  "Mugu|Chhayanath Rara": {
+   "ne": "छायाँनाथ रारा नगरपालिका",
+   "qid": "Q55887536"
+  },
+  "Mugu|Mugum Karmarong": {
+   "ne": "मुगुम कार्मारोंग गाउँपालिका",
+   "qid": "Q60765419"
+  },
+  "Mugu|Soru": {
+   "ne": "सोरु गाउँपालिका",
+   "qid": "Q60765423"
+  },
+  "Jumla|Kanakasundari": {
+   "ne": "कनकासुन्दरी गाउँपालिका",
+   "qid": "Q922588"
+  },
+  "Jumla|Guthichaur": {
+   "ne": "गुठिचौर गाउँपालिका",
+   "qid": "Q5587889"
+  },
+  "Jumla|Chandannath": {
+   "ne": "चन्दननाथ नगरपालिका",
+   "qid": "Q3413942"
+  },
+  "Jumla|Tatopani": {
+   "ne": "तातोपानी गाउँपालिका",
+   "qid": "Q7210848"
+  },
+  "Jumla|Tila": {
+   "ne": "तिला गाउँपालिका",
+   "qid": "Q60764897"
+  },
+  "Jumla|Patrasi": {
+   "ne": "पातारासी गाउँपालिका"
+  },
+  "Jumla|Sinja": {
+   "ne": "सिंजा गाउँपालिका",
+   "qid": "Q55888221"
+  },
+  "Jumla|Hima": {
+   "ne": "हिमा गाउँपालिका",
+   "qid": "Q60764898"
+  },
+  "Kalikot|Kalika": {
+   "ne": "शुभ कालीका गाउँपालिका"
+  },
+  "Kalikot|Khandachakra": {
+   "ne": "खाँडाचक्र नगरपालिका",
+   "qid": "Q55887312"
+  },
+  "Kalikot|Tilagufa": {
+   "ne": "तिलागुफा नगरपालिका",
+   "qid": "Q55887588"
+  },
+  "Kalikot|Naraharinath": {
+   "ne": "नरहरिनाथ गाउँपालिका",
+   "qid": "Q56276860"
+  },
+  "Kalikot|Pachaljharana": {
+   "ne": "पचालझरना गाउँपालिका",
+   "qid": "Q65396301"
+  },
+  "Kalikot|Palata": {
+   "ne": "पलाता गाउँपालिका",
+   "qid": "Q56276745"
+  },
+  "Kalikot|Mahawai": {
+   "ne": "महावै गाउँपालिका",
+   "qid": "Q56276875"
+  },
+  "Kalikot|Raskot": {
+   "ne": "रास्कोट नगरपालिका",
+   "qid": "Q55887576"
+  },
+  "Kalikot|Sanni Tribeni": {
+   "ne": "सान्नी त्रिवेणी गाउँपालिका",
+   "qid": "Q56276844"
+  },
+  "Humla|Adanchuli": {
+   "ne": "अदानचुली गाउँपालिका",
+   "qid": "Q60747056"
+  },
+  "Humla|Kharpunath": {
+   "ne": "खार्पुनाथ गाउँपालिका",
+   "qid": "Q65395620"
+  },
+  "Humla|Chankheli": {
+   "ne": "चंखेली गाउँपालिका",
+   "qid": "Q60746738"
+  },
+  "Humla|Tanjakot": {
+   "ne": "ताँजाकोट गाउँपालिका",
+   "qid": "Q60747060"
+  },
+  "Humla|Namkha": {
+   "ne": "नाम्खा गाउँपालिका",
+   "qid": "Q56640437"
+  },
+  "Humla|Sarkegad": {
+   "ne": "सर्केगाड गाउँपालिका",
+   "qid": "Q65410679"
+  },
+  "Humla|Simkot": {
+   "ne": "सिमकोट गाउँपालिका",
+   "qid": "Q65410692"
+  },
+  "Jajarkot|Kuse": {
+   "ne": "कुसे गाउँपालिका",
+   "qid": "Q55887950"
+  },
+  "Jajarkot|Chhedagad": {
+   "ne": "छेडागाड नगरपालिका",
+   "qid": "Q55619122"
+  },
+  "Jajarkot|Junichande": {
+   "ne": "जुनीचाँदे गाउँपालिका",
+   "qid": "Q55887964"
+  },
+  "Jajarkot|Tribeni Nalagad": {
+   "ne": "नलगाड नगरपालिका"
+  },
+  "Jajarkot|Barekot": {
+   "ne": "बारेकोट गाउँपालिका",
+   "qid": "Q55887786"
+  },
+  "Jajarkot|Bheri": {
+   "ne": "भेरी नगरपालिका",
+   "qid": "Q21055989"
+  },
+  "Jajarkot|Shiwalaya": {
+   "ne": "शिवालय गाउँपालिका",
+   "qid": "Q55888214"
+  },
+  "Dailekh|Aathabis": {
+   "ne": "आठबीस नगरपालिका",
+   "qid": "Q55840414"
+  },
+  "Dailekh|Gurans": {
+   "ne": "गुराँस गाउँपालिका",
+   "qid": "Q55888069"
+  },
+  "Dailekh|Chamunda Bindrasaini": {
+   "ne": "चामुण्डा विन्द्रासैनी नगरपालिका",
+   "qid": "Q55886489"
+  },
+  "Dailekh|Thantikandh": {
+   "ne": "ठाँटीकाँध गाउँपालिका",
+   "qid": "Q56276789"
+  },
+  "Dailekh|Dungeshwor": {
+   "ne": "डुंगेश्वर गाउँपालिका",
+   "qid": "Q56276930"
+  },
+  "Dailekh|Dullu": {
+   "ne": "दुल्लु नगरपालिका",
+   "qid": "Q3411696"
+  },
+  "Dailekh|Narayan": {
+   "ne": "नारायण नगरपालिका",
+   "qid": "Q1590553"
+  },
+  "Dailekh|Naumule": {
+   "ne": "नौमुले गाउँपालिका",
+   "qid": "Q55887673"
+  },
+  "Dailekh|Bhagawatimai": {
+   "ne": "भगवतीमाई गाउँपालिका",
+   "qid": "Q56276796"
+  },
+  "Dailekh|Bhairabi": {
+   "ne": "भैरवी गाउँपालिका",
+   "qid": "Q55888163"
+  },
+  "Dailekh|Mahabu": {
+   "ne": "महावु गाउँपालिका",
+   "qid": "Q56276718"
   },
   "Surkhet|Gurbhakot": {
-   "ne": "शुभाघाट गंगामाला नगरपालिका",
+   "ne": "गुर्भाकोट नगरपालिका",
    "qid": "Q21064862"
   },
-  "Surkhet|Lekbeshi": {
-   "ne": "लेकबेसी नगरपालिका",
-   "qid": "Q55886352"
+  "Surkhet|Chingad": {
+   "ne": "चिङ्गाड गाउँपालिका",
+   "qid": "Q65410245"
+  },
+  "Surkhet|Chaukune": {
+   "ne": "चौकुने गाउँपालिका",
+   "qid": "Q65410255"
   },
   "Surkhet|Panchpuri": {
    "ne": "पञ्चपुरी नगरपालिका",
@@ -2382,173 +2148,755 @@
    "ne": "बराहताल गाउँपालिका",
    "qid": "Q65395820"
   },
-  "Surkhet|Chaukune": {
-   "ne": "चौकुने गाउँपालिका",
-   "qid": "Q65410255"
+  "Surkhet|Birendranagar": {
+   "ne": "बीरेन्द्रनगर नगरपालिका",
+   "qid": "Q865146"
   },
-  "Surkhet|Chingad": {
-   "ne": "चिङ्गाड गाउँपालिका",
-   "qid": "Q65410245"
+  "Surkhet|Bheriganga": {
+   "ne": "भेरीगंगा नगरपालिका",
+   "qid": "Q19682091"
+  },
+  "Surkhet|Lekbeshi": {
+   "ne": "लेकबेशी नगरपालिका",
+   "qid": "Q55886352"
   },
   "Surkhet|Simta": {
    "ne": "सिम्ता गाउँपालिका",
    "qid": "Q65396007"
   },
-  "Syangja|Bhirkot": {
-   "ne": "भीरकोट नगरपालिका",
-   "qid": "Q21014692"
+  "Banke|Kohalpur": {
+   "ne": "कोहलपुर नगरपालिका",
+   "qid": "Q3416596"
   },
-  "Syangja|Chapakot": {
-   "ne": "चापाकोट",
-   "qid": "Q5072905"
+  "Banke|Khajura": {
+   "ne": "खजुरा गाउँपालिका"
   },
-  "Syangja|Galyang": {
-   "ne": "गल्याङ्ग नगरपालिका",
-   "qid": "Q29299634"
+  "Banke|Janki": {
+   "ne": "जानकी गाउँपालिका",
+   "qid": "Q65410283"
   },
-  "Syangja|Putalibazar": {
-   "ne": "पुतलीबजार नगरपालिका",
-   "qid": "Q1748919"
+  "Banke|Duduwa": {
+   "ne": "डुडुवा गाउँपालिका",
+   "qid": "Q65410318"
   },
-  "Syangja|Waling": {
-   "ne": "वालिङ नगरपालिका",
-   "qid": "Q1835785"
+  "Banke|Narainapur": {
+   "ne": "नरैनापुर गाउँपालिका",
+   "qid": "Q13182532"
   },
-  "Syangja|Aandhikhola": {
-   "ne": "आँधीखोला गाउँपालिका",
-   "qid": "Q29358770"
+  "Banke|Nepalgunj": {
+   "ne": "नेपालगंज उपमहानगरपालिका",
+   "qid": "Q1025462"
   },
-  "Syangja|Arjunchaupari": {
-   "ne": "अर्जुनचौपारी",
-   "qid": "Q3416065"
+  "Banke|Baijanath": {
+   "ne": "बैजनाथ गाउँपालिका",
+   "qid": "Q65410483"
   },
-  "Syangja|Biruwa": {
-   "ne": "बिरुवा गाउँपालिका",
-   "qid": "Q29360037"
+  "Banke|Rapti Sonari": {
+   "ne": "राप्ती सोनारी गाउँपालिका",
+   "qid": "Q65410583"
   },
-  "Syangja|Harinas": {
-   "ne": "हरिनास गाउँपालिका",
-   "qid": "Q29296405"
+  "Bardiya|Gulariya": {
+   "ne": "गुलरिया नगरपालिका",
+   "qid": "Q1765809"
   },
-  "Syangja|Phedikhola": {
-   "ne": "फेदीखोला गाउँपालिका",
-   "qid": "Q3410762"
+  "Bardiya|Geruwa": {
+   "ne": "गेरुवा गाउँपालिका",
+   "qid": "Q104856890"
   },
-  "Tanahu|Bhanu": {
-   "ne": "भानु नगरपालिका",
-   "qid": "Q21055683"
+  "Bardiya|Thakurbaba": {
+   "ne": "ठाकुरबाबा नगरपालिका",
+   "qid": "Q65410304"
   },
-  "Tanahu|Shuklagandaki": {
-   "ne": "शुक्लगण्डकी नगरपालिका",
-   "qid": "Q17149029"
+  "Bardiya|Badhaiyatal": {
+   "ne": "बढैयाताल गाउँपालिका",
+   "qid": "Q65410459"
   },
-  "Tanahu|Anbukhaireni": {
-   "ne": "आँबुखैरेनी नगरपालिका",
-   "qid": "Q4741936"
+  "Bardiya|Barbardiya": {
+   "ne": "बारबर्दिया नगरपालिका",
+   "qid": "Q65410472"
   },
-  "Tanahu|Bandipur": {
-   "ne": "बन्दिपुर गाउँपालिका",
-   "qid": "Q806327"
+  "Bardiya|Bansagadhi": {
+   "ne": "बासगढी नगरपालिका",
+   "qid": "Q20984820"
   },
-  "Tanahu|Devghat": {
-   "ne": "देवघाट गाउँपालिका",
-   "qid": "Q105227665"
+  "Bardiya|Madhuwan": {
+   "ne": "मधुवन नगरपालिका",
+   "qid": "Q20984797"
   },
-  "Tanahu|Ghiring": {
-   "ne": "घिरिङ गाउँपालिका",
-   "qid": "Q29579619"
+  "Bardiya|Rajapur": {
+   "ne": "राजापुर नगरपालिका",
+   "qid": "Q6650810"
   },
-  "Tanahu|Myagde": {
-   "ne": "म्याग्दे गाउँपालिका",
-   "qid": "Q29580595"
+  "Bajura|Gaumul": {
+   "ne": "गौमुल गाउँपालिका",
+   "qid": "Q65410230"
   },
-  "Tanahu|Rhishing": {
-   "ne": "ऋषिङ गाउँपालिका",
-   "qid": "Q29579820"
+  "Bajura|Chhededaha": {
+   "ne": "खप्तड छेडेदह गाउँपालिका"
   },
-  "Taplejung|Phungling": {
-   "ne": "फुङ्लिङ नगरपालिका",
-   "qid": "Q668851"
+  "Bajura|Tribeni": {
+   "ne": "त्रिवेणी नगरपालिका"
   },
-  "Taplejung|Aathrai Tribeni": {
-   "ne": "आठराई त्रिवेणी गाउँपालिका",
-   "qid": "Q30626088"
+  "Bajura|Pandav Gupha": {
+   "ne": "जगन्नाथ गाउँपालिका"
   },
-  "Taplejung|Maiwakhola": {
-   "ne": "मैवाखोला गाउँपालिका",
-   "qid": "Q30626174"
+  "Bajura|Badimalika": {
+   "ne": "बडीमालिका नगरपालिका",
+   "qid": "Q20822699"
   },
-  "Taplejung|Meringden": {
-   "ne": "मेरिङ्देन गाउँपालिका",
-   "qid": "Q30626171"
+  "Bajura|Budhiganga": {
+   "ne": "बुढीगंगा नगरपालिका"
   },
-  "Taplejung|Mikwakhola": {
-   "ne": "मिक्वाखोला गाउँपालिका",
-   "qid": "Q30626098"
+  "Bajura|Budhinanda": {
+   "ne": "बुढीनन्दा नगरपालिका",
+   "qid": "Q85749365"
   },
-  "Taplejung|Phaktanglung": {
-   "ne": "फक्ताङलुङ गाउँपालिका",
-   "qid": "Q30626095"
+  "Bajura|Swami Kartik": {
+   "ne": "स्वामीकार्तिक खापर गाउँपालिका"
   },
-  "Taplejung|Sidingba": {
-   "ne": "सिदिङ्वा गाउँपालिका",
-   "qid": "Q30626091"
+  "Bajura|Himali": {
+   "ne": "हिमाली गाउँपालिका",
+   "qid": "Q65410742"
   },
-  "Taplejung|Sirijangha": {
-   "ne": "सिरिजङ्घा गाउँपालिका",
-   "qid": "Q30626178"
+  "Achham|Kamalbazar": {
+   "ne": "कमलबजार नगरपालिका",
+   "qid": "Q21064753"
   },
-  "Terhathum|Laligurans": {
-   "ne": "लालीगुराँस नगरपालिका",
-   "qid": "Q21034583"
+  "Achham|Chaurpati": {
+   "ne": "चौरपाटी गाउँपालिका",
+   "qid": "Q65410259"
   },
-  "Terhathum|Myanglung": {
-   "ne": "म्याङ्लुङ नगरपालिका",
-   "qid": "Q3413763"
+  "Achham|Dhakari": {
+   "ne": "ढकारी गाउँपालिका",
+   "qid": "Q65410327"
   },
-  "Terhathum|Aathrai": {
-   "ne": "आठराई गाउँपालिका",
-   "qid": "Q52138349"
+  "Achham|Turmakhad": {
+   "ne": "तुर्माखाँद गाउँपालिका",
+   "qid": "Q65410357"
   },
-  "Terhathum|Chhathar": {
-   "ne": "छथर गाउँपालिका",
-   "qid": "Q52141021"
+  "Achham|Panchadewal Binayak": {
+   "ne": "पञ्चदेवल विनायक नगरपालिका",
+   "qid": "Q65410424"
   },
-  "Terhathum|Phedap": {
-   "ne": "फेदाप गाउँपालिका",
-   "qid": "Q52143923"
+  "Achham|Bannigadhi Jayagadh": {
+   "ne": "बान्नीगढी जयगढ गाउँपालिका",
+   "qid": "Q65396816"
   },
-  "Udayapur|Belaka": {
-   "ne": "बेलका नगरपालिका",
-   "qid": "Q31767037"
+  "Achham|Mangalsen": {
+   "ne": "मंगलसेन नगरपालिका",
+   "qid": "Q2481200"
   },
-  "Udayapur|Chaudandigadhi": {
-   "ne": "चौदण्डीगढी नगरपालिका",
-   "qid": "Q31767035"
+  "Achham|Mellekh": {
+   "ne": "मेल्लेख गाउँपालिका",
+   "qid": "Q65410566"
   },
-  "Udayapur|Katari": {
-   "ne": "कटारी",
-   "qid": "Q2001663"
+  "Achham|Ramaroshan": {
+   "ne": "रामारोशन गाउँपालिका",
+   "qid": "Q65410585"
   },
-  "Udayapur|Triyuga": {
-   "ne": "त्रियुगा नगरपालिका",
-   "qid": "Q1457919"
+  "Achham|Sanphebagar": {
+   "ne": "साफेबगर नगरपालिका",
+   "qid": "Q7418908"
   },
-  "Udayapur|Rautamai": {
-   "ne": "रौतामाई गाउँपालिका",
-   "qid": "Q30301465"
+  "Bajhang|Kanda": {
+   "ne": "साइपाल गाउँपालिका"
   },
-  "Udayapur|Sunkoshi": {
-   "ne": "सुनकोशी गाउँपालिका, उदयपुर",
-   "qid": "Q30317099"
+  "Bajhang|Kedarseu": {
+   "ne": "केदारस्युँ गाउँपालिका",
+   "qid": "Q97159736"
   },
-  "Udayapur|Tapli": {
-   "ne": "ताप्ली गाउँपालिका",
-   "qid": "Q30301455"
+  "Bajhang|Khaptadchhanna": {
+   "ne": "खप्तडछान्ना गाउँपालिका"
   },
-  "Udayapur|Udayapurgadhi": {
-   "ne": "उदयपुरगढी गाउँपालिका",
-   "qid": "Q30301446"
+  "Bajhang|Chabispathivera": {
+   "ne": "छबिसपाथिभेरा गाउँपालिका",
+   "qid": "Q97159466"
+  },
+  "Bajhang|JayaPrithivi": {
+   "ne": "जयपृथ्वी नगरपालिका",
+   "qid": "Q17870386"
+  },
+  "Bajhang|Talkot": {
+   "ne": "तलकोट गाउँपालिका",
+   "qid": "Q97160669"
+  },
+  "Bajhang|Thalara": {
+   "ne": "थलारा गाउँपालिका",
+   "qid": "Q97160692"
+  },
+  "Bajhang|Durgathali": {
+   "ne": "दुर्गाथली गाउँपालिका",
+   "qid": "Q97159479"
+  },
+  "Bajhang|Bungal": {
+   "ne": "बुंगल नगरपालिका",
+   "qid": "Q85749520"
+  },
+  "Bajhang|Masta": {
+   "ne": "मष्टा गाउँपालिका",
+   "qid": "Q97160022"
+  },
+  "Bajhang|Bithadchir": {
+   "ne": "वित्थडचिर गाउँपालिका",
+   "qid": "Q97159457"
+  },
+  "Bajhang|Surma": {
+   "ne": "सूर्मा गाउँपालिका",
+   "qid": "Q97160592"
+  },
+  "Doti|Adharsha": {
+   "ne": "आदर्श गाउँपालिका",
+   "qid": "Q65410124"
+  },
+  "Doti|K I Singh": {
+   "ne": "के.आई.सिं. गाउँपालिका",
+   "qid": "Q104846208"
+  },
+  "Doti|Jorayal": {
+   "ne": "जोरायल गाउँपालिका",
+   "qid": "Q65410292"
+  },
+  "Doti|Dipayal Silgadi": {
+   "ne": "दिपायल सिलगढी नगरपालिका",
+   "qid": "Q2514694"
+  },
+  "Doti|Purbichauki": {
+   "ne": "पूर्वीचौकी गाउँपालिका",
+   "qid": "Q65410448"
+  },
+  "Doti|Badikedar": {
+   "ne": "बडीकेदार गाउँपालिका",
+   "qid": "Q65410456"
+  },
+  "Doti|Bogtan": {
+   "ne": "बोगटान फुड्सिल गाउँपालिका"
+  },
+  "Doti|Shikhar": {
+   "ne": "शिखर नगरपालिका",
+   "qid": "Q65410638"
+  },
+  "Doti|Sayal": {
+   "ne": "सायल गाउँपालिका",
+   "qid": "Q65410687"
+  },
+  "Kailali|Kailari": {
+   "ne": "कैलारी गाउँपालिका",
+   "qid": "Q65060725"
+  },
+  "Kailali|Godawari": {
+   "ne": "गोदावरी नगरपालिका",
+   "qid": "Q7238339"
+  },
+  "Kailali|Gauriganga": {
+   "ne": "गौरीगंगा नगरपालिका"
+  },
+  "Kailali|Ghodaghodi": {
+   "ne": "घोडाघोडी नगरपालिका",
+   "qid": "Q20984325"
+  },
+  "Kailali|Chure": {
+   "ne": "चुरे गाउँपालिका",
+   "qid": "Q97167721"
+  },
+  "Kailali|Janaki": {
+   "ne": "जानकी गाउँपालिका",
+   "qid": "Q112567438"
+  },
+  "Kailali|Joshipur": {
+   "ne": "जोशीपुर गाउँपालिका",
+   "qid": "Q3417937"
+  },
+  "Kailali|Tikapur": {
+   "ne": "टिकापुर नगरपालिका",
+   "qid": "Q1659926"
+  },
+  "Kailali|Dhangadhi": {
+   "ne": "धनगढी उपमहानगरपालिका",
+   "qid": "Q1446993"
+  },
+  "Kailali|Bardagoriya": {
+   "ne": "बर्दगोरीया गाउँपालिका",
+   "qid": "Q65081829"
+  },
+  "Kailali|Bhajani": {
+   "ne": "भजनी नगरपालिका",
+   "qid": "Q20984314"
+  },
+  "Kailali|Mohanyal": {
+   "ne": "मोहन्याल गाउँपालिका",
+   "qid": "Q3420400"
+  },
+  "Kailali|Lamkichuha": {
+   "ne": "लम्की चुहा नगरपालिका"
+  },
+  "Darchula|Apihimal": {
+   "ne": "अपिहिमाल गाउँपालिका",
+   "qid": "Q65410115"
+  },
+  "Darchula|Dunhu": {
+   "ne": "दुहुँ गाउँपालिका",
+   "qid": "Q104855629"
+  },
+  "Darchula|Naugad": {
+   "ne": "नौगाड गाउँपालिका"
+  },
+  "Darchula|Byas": {
+   "ne": "ब्यास गाउँपालिका"
+  },
+  "Darchula|Mahakali": {
+   "ne": "महाकाली नगरपालिका"
+  },
+  "Darchula|Marma": {
+   "ne": "मार्मा गाउँपालिका",
+   "qid": "Q104846115"
+  },
+  "Darchula|Malikaarjun": {
+   "ne": "मालिकार्जुन गाउँपालिका",
+   "qid": "Q104846104"
+  },
+  "Darchula|Lekam": {
+   "ne": "लेकम गाउँपालिका",
+   "qid": "Q104846117"
+  },
+  "Darchula|Shailyashikhar": {
+   "ne": "शैल्यशिखर नगरपालिका",
+   "qid": "Q65410655"
+  },
+  "Baitadi|Dilasaini": {
+   "ne": "डीलासैनी गाउँपालिका",
+   "qid": "Q97167778"
+  },
+  "Baitadi|Dasharathchanda": {
+   "ne": "दशरथचन्द नगरपालिका",
+   "qid": "Q1564243"
+  },
+  "Baitadi|Dogadakedar": {
+   "ne": "दोगडाकेदार गाउँपालिका",
+   "qid": "Q97167787"
+  },
+  "Baitadi|Pancheshwar": {
+   "ne": "पन्चेश्वर गाउँपालिका",
+   "qid": "Q97168679"
+  },
+  "Baitadi|Patan": {
+   "ne": "पाटन नगरपालिका",
+   "qid": "Q6628057"
+  },
+  "Baitadi|Purchaudi": {
+   "ne": "पुर्चौडी नगरपालिका",
+   "qid": "Q85795056"
+  },
+  "Baitadi|Melauli": {
+   "ne": "मेलौली नगरपालिका",
+   "qid": "Q3414856"
+  },
+  "Baitadi|Shivanath": {
+   "ne": "शिवनाथ गाउँपालिका",
+   "qid": "Q97160493"
+  },
+  "Baitadi|Sigas": {
+   "ne": "सिगास गाउँपालिका",
+   "qid": "Q97169178"
+  },
+  "Baitadi|Surnaya": {
+   "ne": "सुर्नया गाउँपालिका",
+   "qid": "Q65397459"
+  },
+  "Dadeldhura|Ajaymeru": {
+   "ne": "अजयमेरु गाउँपालिका"
+  },
+  "Dadeldhura|Amargadhi": {
+   "ne": "अमरगढी नगरपालिका",
+   "qid": "Q3428727"
+  },
+  "Dadeldhura|Alital": {
+   "ne": "आलिताल गाउँपालिका",
+   "qid": "Q65410129"
+  },
+  "Dadeldhura|Ganayapdhura": {
+   "ne": "गन्यापधुरा गाउँपालिका"
+  },
+  "Dadeldhura|Nawadurga": {
+   "ne": "नवदुर्गा गाउँपालिका",
+   "qid": "Q65410402"
+  },
+  "Dadeldhura|Parashuram": {
+   "ne": "परशुराम नगरपालिका",
+   "qid": "Q19680051"
+  },
+  "Dadeldhura|Bhageshwar": {
+   "ne": "भागेश्वर गाउँपालिका",
+   "qid": "Q65410494"
+  },
+  "Kanchanpur|Krishnapur": {
+   "ne": "कृष्णपुर नगरपालिका",
+   "qid": "Q6437589"
+  },
+  "Kanchanpur|Punarbas": {
+   "ne": "पुनर्वास नगरपालिका",
+   "qid": "Q7238073"
+  },
+  "Kanchanpur|Beldandi": {
+   "ne": "बेलडाडी गाउँपालिका",
+   "qid": "Q65410481"
+  },
+  "Kanchanpur|Belauri": {
+   "ne": "बेलौरी नगरपालिका"
+  },
+  "Kanchanpur|Bhimdatta": {
+   "ne": "भीमदत्त नगरपालिका",
+   "qid": "Q1447167"
+  },
+  "Kanchanpur|Mahakali": {
+   "ne": "दोधारा चाँदनी नगरपालिका"
+  },
+  "Kanchanpur|Laljhadi": {
+   "ne": "लालझाँडी गाउँपालिका",
+   "qid": "Q65410610"
+  },
+  "Kanchanpur|Bedkot": {
+   "ne": "वेदकोट नगरपालिका",
+   "qid": "Q23067975"
+  },
+  "Kanchanpur|Shuklaphanta": {
+   "ne": "सुक्लाफाँटा नगरपालिका",
+   "qid": "Q56279262"
+  },
+  "Saptari|Agnisair Krishna Savaran": {
+   "ne": "अग्नीसाइर कृष्णासवरन गाउँपालिका",
+   "qid": "Q57108463"
+  },
+  "Saptari|Kanchanrup": {
+   "ne": "कञ्चनरुप नगरपालिका"
+  },
+  "Saptari|Khadak": {
+   "ne": "खडक नगरपालिका",
+   "qid": "Q57018376"
+  },
+  "Saptari|Chhinnamasta": {
+   "ne": "छिन्नमस्ता गाउँपालिका",
+   "qid": "Q3420413"
+  },
+  "Saptari|Dakneshwori": {
+   "ne": "डाक्नेश्वरी नगरपालिका",
+   "qid": "Q56286947"
+  },
+  "Saptari|Tirahut": {
+   "ne": "तिरहुत गाउँपालिका",
+   "qid": "Q57108077"
+  },
+  "Saptari|Tilathi Koiladi": {
+   "ne": "तिलाठी कोईलाडी गाउँपालिका",
+   "qid": "Q57107944"
+  },
+  "Saptari|Belhi Chapena": {
+   "ne": "राजगढ गाउँपालिका"
+  },
+  "Saptari|Bode Barsain": {
+   "ne": "बोदे बरसाइन नगरपालिका",
+   "qid": "Q3414296"
+  },
+  "Saptari|Mahadeva": {
+   "ne": "महादेवा गाउँपालिका",
+   "qid": "Q6732767"
+  },
+  "Saptari|Rajbiraj": {
+   "ne": "राजविराज नगरपालिका",
+   "qid": "Q2463109"
+  },
+  "Saptari|Rupani": {
+   "ne": "रुपनी गाउँपालिका",
+   "qid": "Q57107199"
+  },
+  "Saptari|Balan Bihul": {
+   "ne": "वलान-विहुल गाउँपालिका",
+   "qid": "Q57230341"
+  },
+  "Saptari|Bishnupur": {
+   "ne": "विष्णुपुर गाउँपालिका"
+  },
+  "Saptari|Shambhunath": {
+   "ne": "शम्भुनाथ नगरपालिका",
+   "qid": "Q18027853"
+  },
+  "Saptari|Saptakoshi": {
+   "ne": "सप्तकोशी नगरपालिका",
+   "qid": "Q21036175"
+  },
+  "Saptari|Surunga": {
+   "ne": "सुरुङ्गा नगरपालिका",
+   "qid": "Q57108922"
+  },
+  "Saptari|Hanumannagar Kankalini": {
+   "ne": "हनुमाननगर कङ्कालिनी नगरपालिका",
+   "qid": "Q55613368"
+  },
+  "Siraha|Karjanha": {
+   "ne": "कर्जन्हा नगरपालिका",
+   "qid": "Q3428984"
+  },
+  "Dhanusha|Aaurahi": {
+   "ne": "औरही गाउँपालिका",
+   "qid": "Q4822068"
+  },
+  "Dhanusha|Kamala": {
+   "ne": "कमला नगरपालिका",
+   "qid": "Q60761277"
+  },
+  "Dhanusha|Chhireshwornath": {
+   "ne": "क्षिरेश्वरनाथ नगरपालिका",
+   "qid": "Q17633948"
+  },
+  "Dhanusha|Ganeshman Charnath": {
+   "ne": "गणेशमान चारनाथ नगरपालिका",
+   "qid": "Q20096760"
+  },
+  "Dhanusha|Janaknandani": {
+   "ne": "जनकनन्दिनी गाउँपालिका",
+   "qid": "Q60761157"
+  },
+  "Dhanusha|Janakpur": {
+   "ne": "जनकपुरधाम उपमहानगरपालिका",
+   "qid": "Q378649"
+  },
+  "Dhanusha|Dhanusadham": {
+   "ne": "धनुषाधाम नगरपालिका"
+  },
+  "Dhanusha|Dhanauji": {
+   "ne": "धनौजी गाउँपालिका",
+   "qid": "Q3412694"
+  },
+  "Dhanusha|Nagarain": {
+   "ne": "नगराइन नगरपालिका"
+  },
+  "Dhanusha|Bateshwor": {
+   "ne": "बटेश्वर गाउँपालिका"
+  },
+  "Dhanusha|Mithila": {
+   "ne": "मिथिला नगरपालिका",
+   "qid": "Q20750552"
+  },
+  "Dhanusha|Mithila Bihari": {
+   "ne": "मिथिला बिहारी नगरपालिका",
+   "qid": "Q60761141"
+  },
+  "Dhanusha|Mukhiyapatti Musarmiya": {
+   "ne": "मुखियापट्टी मुसहरमिया गाउँपालिका",
+   "qid": "Q6933480"
+  },
+  "Dhanusha|Lakshminiya": {
+   "ne": "लक्ष्मीनिया गाउँपालिका",
+   "qid": "Q60761269"
+  },
+  "Dhanusha|Bideha": {
+   "ne": "विदेह नगरपालिका",
+   "qid": "Q60761134"
+  },
+  "Dhanusha|Sahidnagar": {
+   "ne": "शहीदनगर नगरपालिका",
+   "qid": "Q60761142"
+  },
+  "Dhanusha|Sabaila": {
+   "ne": "सबैला नगरपालिका"
+  },
+  "Dhanusha|Hansapur": {
+   "ne": "हंसपुर नगरपालिका",
+   "qid": "Q60761145"
+  },
+  "Mahottari|Ekdanra": {
+   "ne": "एकडारा गाउँपालिका",
+   "qid": "Q60761567"
+  },
+  "Mahottari|Aurahi": {
+   "ne": "औरही नगरपालिका",
+   "qid": "Q4822071"
+  },
+  "Mahottari|Bardibas": {
+   "ne": "बर्दिबास नगरपालिका",
+   "qid": "Q4860158"
+  },
+  "Mahottari|Balwa": {
+   "ne": "बलवा नगरपालिका",
+   "qid": "Q60761460"
+  },
+  "Mahottari|Bhangaha": {
+   "ne": "भँगाहा नगरपालिका",
+   "qid": "Q7002781"
+  },
+  "Mahottari|Matihani": {
+   "ne": "मटिहानी नगरपालिका",
+   "qid": "Q6787452"
+  },
+  "Mahottari|Manra Siswa": {
+   "ne": "मनरा शिसवा नगरपालिका",
+   "qid": "Q60761549"
+  },
+  "Mahottari|Ramgopalpur": {
+   "ne": "रामगोपालपुर नगरपालिका",
+   "qid": "Q3417544"
+  },
+  "Mahottari|Loharpatti": {
+   "ne": "लोहरपट्टी नगरपालिका",
+   "qid": "Q3416713"
+  },
+  "Sarlahi|Kabilasi": {
+   "ne": "कविलासी नगरपालिका",
+   "qid": "Q11733126"
+  },
+  "Sarlahi|Kaudena": {
+   "ne": "कौडेना गाउँपालिका"
+  },
+  "Sarlahi|Godaita": {
+   "ne": "गोडैटा नगरपालिका"
+  },
+  "Sarlahi|Chakraghatta": {
+   "ne": "चक्रघट्टा गाउँपालिका",
+   "qid": "Q60762048"
+  },
+  "Sarlahi|Dhankaul": {
+   "ne": "धनकौल गाउँपालिका",
+   "qid": "Q60762257"
+  },
+  "Sarlahi|Parsa": {
+   "ne": "पर्सा गाउँपालिका",
+   "qid": "Q7139925"
+  },
+  "Sarlahi|Balara": {
+   "ne": "बलरा नगरपालिका"
+  },
+  "Sarlahi|Basbariya": {
+   "ne": "बसबरिया गाउँपालिका",
+   "qid": "Q60761927"
+  },
+  "Sarlahi|Bramhapuri": {
+   "ne": "ब्रह्मपुरी गाउँपालिका",
+   "qid": "Q4955581"
+  },
+  "Sarlahi|Ramnagar": {
+   "ne": "रामनगर गाउँपालिका"
+  },
+  "Sarlahi|Bishnu": {
+   "ne": "विष्णु गाउँपालिका",
+   "qid": "Q60762043"
+  },
+  "Sarlahi|Haripur": {
+   "ne": "हरिपुर नगरपालिका",
+   "qid": "Q60761932"
+  },
+  "Sarlahi|Haripurwa": {
+   "ne": "हरिपुर्वा नगरपालिका",
+   "qid": "Q3423165"
+  },
+  "Rautahat|Ishanath": {
+   "ne": "ईशनाथ नगरपालिका",
+   "qid": "Q60763182"
+  },
+  "Rautahat|Katahariya": {
+   "ne": "कटहरिया नगरपालिका"
+  },
+  "Rautahat|Gadhimai": {
+   "ne": "गढीमाई नगरपालिका"
+  },
+  "Rautahat|Gujara": {
+   "ne": "गुजरा नगरपालिका"
+  },
+  "Rautahat|Gaur": {
+   "ne": "गौर नगरपालिका",
+   "qid": "Q740050"
+  },
+  "Rautahat|Durga Bhagwati": {
+   "ne": "दुर्गा भगवती गाउँपालिका",
+   "qid": "Q60763542"
+  },
+  "Rautahat|Dewahhi Gonahi": {
+   "ne": "देवाही गोनाही नगरपालिका",
+   "qid": "Q60763155"
+  },
+  "Rautahat|Paroha": {
+   "ne": "परोहा नगरपालिका",
+   "qid": "Q60763418"
+  },
+  "Rautahat|Phatuwa Bijayapur": {
+   "ne": "फतुवा बिजयपुर नगरपालिका",
+   "qid": "Q60763416"
+  },
+  "Rautahat|Baudhimai": {
+   "ne": "बौधीमाई नगरपालिका",
+   "qid": "Q60762516"
+  },
+  "Rautahat|Madhav Narayan": {
+   "ne": "माधव नारायण नगरपालिका",
+   "qid": "Q60763191"
+  },
+  "Rautahat|Maulapur": {
+   "ne": "मौलापुर नगरपालिका",
+   "qid": "Q60763203"
+  },
+  "Rautahat|Yemunamai": {
+   "ne": "यमुनामाई गाउँपालिका",
+   "qid": "Q60763543"
+  },
+  "Rautahat|Rajdevi": {
+   "ne": "राजदेवी नगरपालिका",
+   "qid": "Q3420421"
+  },
+  "Rautahat|Rajpur": {
+   "ne": "राजपुर नगरपालिका"
+  },
+  "Rautahat|Brindaban": {
+   "ne": "वृन्दावन नगरपालिका",
+   "qid": "Q60762527"
+  },
+  "Bara|Pacharauta": {
+   "ne": "पचरौता नगरपालिका",
+   "qid": "Q60765640"
+  },
+  "Bara|Parwanipur": {
+   "ne": "परवानीपुर गाउँपालिका",
+   "qid": "Q60766139"
+  },
+  "Bara|Prasauni": {
+   "ne": "प्रसौनी गाउँपालिक",
+   "qid": "Q3418227"
+  },
+  "Bara|Pheta": {
+   "ne": "फेटा गाउँपालिका",
+   "qid": "Q3424520"
+  },
+  "Bara|Bishrampur": {
+   "ne": "विश्रामपुर गाउँपालिका",
+   "qid": "Q4918138"
+  },
+  "Parsa|Kalikamai": {
+   "ne": "कालिकामाई गाउँपालिका",
+   "qid": "Q60774428"
+  },
+  "Parsa|Jirabhawani": {
+   "ne": "जिराभवानी गाउँपालिका",
+   "qid": "Q60774427"
+  },
+  "Parsa|Thori": {
+   "ne": "ठोरी गाउँपालिका",
+   "qid": "Q3419631"
+  },
+  "Parsa|Paterwasugauli": {
+   "ne": "पटेर्वा सुगौली गाउँपालिका",
+   "qid": "Q7144609"
+  },
+  "Parsa|Parsagadhi": {
+   "ne": "पर्सागढी नगरपालिका",
+   "qid": "Q60772853"
+  },
+  "Parsa|Pokhariya": {
+   "ne": "पोखरिया नगरपालिका",
+   "qid": "Q7208654"
+  },
+  "Parsa|Bahudaramai": {
+   "ne": "बहुदरमाई नगरपालिका",
+   "qid": "Q60774420"
+  },
+  "Parsa|Birgunj": {
+   "ne": "बिरगंज महानगरपालिका"
   }
  }
 }

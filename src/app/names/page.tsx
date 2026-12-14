@@ -88,8 +88,9 @@ export default async function NamesPage({ searchParams }: { searchParams: Promis
           <p>{counts.map(([k, n]) => `${n.toLocaleString('en-US')} ${k === 'place to see' ? 'places to see' : k === 'local level' ? 'local levels' : `${k}s`}`).join(', ')}. {NAME_SOURCES}</p>
           <p>
             Names are compared with capitals, spaces, punctuation and the word &ldquo;district&rdquo; set aside, and with Nepali
-            nasals written one way (कंचनपुर and कञ्चनपुर are the same). The local levels have English names only: the site does
-            not hold their Nepali names. The whole list is a table to download, <a href={CSV_URL}>nepal-place-names.csv</a>,
+            nasals written one way (कंचनपुर and कञ्चनपुर are the same). The local levels&rsquo; Nepali names are the Election
+            Commission&rsquo;s, as it wrote them for the 2022 local elections; seven renamed since the boundary maps were drawn
+            are found by their new names too. The whole list is a table to download, <a href={CSV_URL}>nepal-place-names.csv</a>,
             and an API, <a href={API_EXAMPLE}>/api/names?q=chitwan</a>. To match a whole table of district names at
             once, <Link href="/map-your-data">put your own data on the map</Link>.
           </p>
