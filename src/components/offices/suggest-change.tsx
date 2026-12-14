@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCurrentUser } from '@/hooks/use-current-user';
-import { CHANGE_NAME_MAX, CHANGE_NOTE_MAX, LEFT_REASONS, TOOK_HOW, type ChangeKind } from '@/lib/offices/changes';
+import { CHANGE_NAME_MAX, CHANGE_NOTE_MAX, LEFT_REASONS, TOOK_HOW, leftLabel, tookLabel, type ChangeKind } from '@/lib/offices/changes';
 
 interface Own { id: string; kind: ChangeKind; reason: string; personEn: string; date: string; status: 'pending' | 'approved' | 'rejected' }
 
@@ -49,7 +49,7 @@ export function SuggestChange({ office }: { office: string }) {
           <ul className="text-sm space-y-1">
             {mine.map((c) => (
               <li key={c.id}>
-                {c.kind === 'left' ? LEFT_REASONS[c.reason as keyof typeof LEFT_REASONS] : TOOK_HOW[c.reason as keyof typeof TOOK_HOW]}
+                {c.kind === 'left' ? leftLabel(c.reason) : tookLabel(c.reason)}
                 {c.personEn && <>: {c.personEn}</>}, {c.date} · <span className="text-[var(--ink-500)]">{STATUS[c.status]}</span>
                 {c.status === 'pending' && <> · <button type="button" className="underline underline-offset-4" onClick={() => void withdraw(c.id)}>Withdraw</button></>}
               </li>
