@@ -14,7 +14,8 @@ export interface DataLink {
   text: string;
   /** Its file's name, if it came from one. */
   file: string | null;
-  nameCol: number;
+  /** The district column; null to let the table's own guess stand. */
+  nameCol: number | null;
   valueCol: number | null;
   labelCol: number | null;
   k: number;
@@ -41,15 +42,40 @@ function fromBase64Url(s: string): Uint8Array | null {
   }
 }
 
-async function run(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
-  const out = new Response(new Blob([bytes as BlobPart]).stream().pipeThrough(stream));
-  return new Uint8Array(await out.arrayBuffer());
+/** The most a link's table may unpack to: a table that packs into DATA_LINK_MAX is far smaller. */
+export const DATA_LINK_UNPACKED_MAX = 4_000_000;
+
+/** Whether this browser can make and read such links (CompressionStream with deflate-raw). */
+export function dataLinksSupported(): boolean {
+  try {
+    return typeof CompressionStream === 'function' && typeof DecompressionStream === 'function' && !!new DecompressionStream('deflate-raw');
+  } catch {
+    return false;
+  }
 }
 
-/** The `data=` value for a table, or null when it would be longer than DATA_LINK_MAX. */
+/** Runs bytes through a (de)compression stream, stopping with null past `limit` bytes out. */
+async function run(bytes: Uint8Array, stream: CompressionStream | DecompressionStream, limit = Infinity): Promise<Uint8Array | null> {
+  const reader = new Blob([bytes as BlobPart]).stream().pipeThrough(stream).getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) { await reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) { out.set(p, at); at += p.length; }
+  return out;
+}
+
+/** The `data=` value for a table, or null when it would be longer than DATA_LINK_MAX. Throws where the browser cannot compress. */
 export async function packDataLink(d: DataLink): Promise<string | null> {
   const json = JSON.stringify({ v: 1, t: d.text, f: d.file, n: d.nameCol, c: d.valueCol, l: d.labelCol, k: d.k, m: d.method });
-  const packed = toBase64Url(await run(new TextEncoder().encode(json), new CompressionStream('deflate-raw')));
+  const packed = toBase64Url((await run(new TextEncoder().encode(json), new CompressionStream('deflate-raw')))!);
   return packed.length <= DATA_LINK_MAX ? packed : null;
 }
 
@@ -61,15 +87,16 @@ export async function unpackDataLink(value: string): Promise<DataLink | null> {
   const bytes = fromBase64Url(value);
   if (!bytes) return null;
   try {
-    // A link is small, but its unpacked size is not: stop reading past 20 MB.
-    const json = new TextDecoder().decode(await run(bytes, new DecompressionStream('deflate-raw')));
-    if (json.length > 20_000_000) return null;
+    // A link is small, but what it unpacks to need not be: stop reading past DATA_LINK_UNPACKED_MAX.
+    const out = await run(bytes, new DecompressionStream('deflate-raw'), DATA_LINK_UNPACKED_MAX);
+    if (!out) return null;
+    const json = new TextDecoder().decode(out);
     const o = JSON.parse(json) as Record<string, unknown>;
     if (o.v !== 1 || typeof o.t !== 'string' || !o.t.trim()) return null;
     return {
       text: o.t,
       file: typeof o.f === 'string' ? o.f.slice(0, 200) : null,
-      nameCol: int(o.n, 0, 500) ?? 0,
+      nameCol: int(o.n, 0, 500),
       valueCol: int(o.c, 0, 500),
       labelCol: int(o.l, 0, 500),
       k: int(o.k, 3, 6) ?? 5,

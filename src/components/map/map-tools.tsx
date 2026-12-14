@@ -9,6 +9,7 @@ import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDM
 import { AreaStatsPanel } from './area-stats-panel';
 import { SaveImagePanel, type ImageKey } from './save-image';
 import { RingsPanel, addRingLayers, drawRings } from './rings-panel';
+import { dataLinksSupported } from '@/lib/map/data-link';
 import { COMPARE_COLOURS, ComparePanel, addCompareLayers, districtAt, drawCompare } from './compare-panel';
 import { DEFAULT_RINGS } from '@/lib/map/rings';
 import { columnName } from '@/lib/map/my-data';
@@ -116,7 +117,7 @@ export function MapTools(props: {
     openedLink.current = true;
     void myData.openLink(props.dataLink).then((ok) => {
       if (ok) { setDataOpen(true); notify('Opened the table from the link. It stays in this browser.'); }
-      else notify('The table in that link could not be read. It may have been cut short when it was sent.');
+      else notify(dataLinksSupported() ? 'The table in that link could not be read. It may have been cut short when it was sent.' : 'This browser cannot open tables from links. Try a recent Chrome, Edge, Firefox or Safari.');
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.dataLink]);

@@ -10,7 +10,7 @@ import {
   pointsBox, readMyTable, rowDetails, MY_DATA_MAX_ROWS, isTableFile,
 } from '@/lib/map/my-data';
 import { popupNode } from './feature-popup';
-import { DATA_LINK_MAX, dataLinkUrl, packDataLink, unpackDataLink, type DataLink } from '@/lib/map/data-link';
+import { DATA_LINK_MAX, dataLinkUrl, dataLinksSupported, packDataLink, unpackDataLink, type DataLink } from '@/lib/map/data-link';
 import { loadLevels } from './level-index';
 
 type MapLibre = typeof import('maplibre-gl');
@@ -240,11 +240,12 @@ export function useMyData(map: MlMap, ml: MapLibre, clickHook: MapClickHook) {
   };
 
   /** A link to this view with the table in it, or null when the table is too large for one. */
-  const makeLink = async () => packDataLink({ text, file: fileName, nameCol, valueCol, labelCol, k, method })
-    .then((packed) => (packed ? dataLinkUrl(window.location.origin, '/map', window.location.hash, packed) : null));
+  const makeLink = async () => (!dataLinksSupported() ? Promise.reject(new Error('unsupported')) : packDataLink({ text, file: fileName, nameCol, valueCol, labelCol, k, method })
+    .then((packed) => (packed ? dataLinkUrl(window.location.origin, '/map', window.location.hash, packed) : null)));
 
   const clear = () => {
     popupRef.current?.remove();
+    pending.current = null;
     setText('');
     setFileName(null);
     fitted.current = '';
@@ -266,10 +267,17 @@ export function MyDataPanel({ api, onClose }: { api: MyDataApi; onClose: () => v
   const [linkState, setLinkState] = useState<{ text: string; note: string; url?: string } | null>(null);
   const { rows, kind, join, read, classes, table } = api;
   const shareNote = linkState && linkState.text === api.text ? linkState : null;
+  // Google's ad script, where it runs, runs in this page too: say so, and where there is none.
+  const [adsHere, setAdsHere] = useState(false);
+  useEffect(() => { setAdsHere(!!document.getElementById('adsbygoogle-js')); }, [api.text]);
 
   const share = async () => {
     const asked = api.text;
-    const url = await api.makeLink().catch(() => null);
+    let url: string | null;
+    try { url = await api.makeLink(); } catch {
+      setLinkState({ text: asked, note: 'This browser cannot make these links. Try a recent Chrome, Edge, Firefox or Safari, or send the file itself.' });
+      return;
+    }
     if (url === null) {
       setLinkState({ text: asked, note: `This table is too large to go in a link (over ${DATA_LINK_MAX.toLocaleString('en-US')} characters packed). Send the file itself instead.` });
       return;
@@ -410,7 +418,7 @@ export function MyDataPanel({ api, onClose }: { api: MyDataApi; onClose: () => v
                   {shareNote.url && shareNote.note !== 'Link copied.' && (
                     <input className="nmap-mydata-url" readOnly value={shareNote.url} aria-label="Link with your table" onFocus={(e) => e.currentTarget.select()} />
                   )}
-                  {shareNote.url && ' The link holds your whole table: anyone you give it to can read every row. It is not sent to OnNepal; it goes where you send it.'}
+                  {shareNote.url && ' The link holds your whole table: anyone you give it to can read every row, and it stays in the browser history of whoever opens it. It is not sent to OnNepal; it goes where you send it.'}
                 </p>
               )}
             </div>
@@ -418,6 +426,7 @@ export function MyDataPanel({ api, onClose }: { api: MyDataApi; onClose: () => v
 
           <p className="nmap-hint nmap-area-note">
             Your table stays in this browser: nothing is sent to OnNepal. It is gone when you leave the page.{' '}
+            {adsHere && <>This page also runs Google’s ad script; the tools linked here run none. </>}
             {kind === 'points'
               ? <>For every point’s place in a file, use <Link className="nmap-link" href="/coordinates-to-places">Coordinates to places</Link>.</>
               : <>For a map to download, use <Link className="nmap-link" href="/map-your-data">Put your data on the map</Link>.</>}

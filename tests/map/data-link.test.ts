@@ -29,6 +29,18 @@ describe('data link', () => {
     expect(back?.valueCol).toBeNull();
   });
 
+  it('lets the table guess its own district column when the link names none', async () => {
+    const back = await unpackDataLink((await packDataLink({ ...table, nameCol: null }))!);
+    expect(back?.nameCol).toBeNull();
+  });
+
+  it('stops unpacking a link that would swell past the limit', async () => {
+    // A small link that unpacks to millions of characters.
+    const bomb = await packDataLink({ ...table, text: 'a,'.repeat(3_000_000) });
+    expect(bomb).not.toBeNull();
+    expect(await unpackDataLink(bomb!)).toBeNull();
+  });
+
   it('finds, strips and writes the data part of a fragment', () => {
     expect(dataLinkFromHash('#map=7/28/84/0/0&b=streets&data=xyz')).toBe('xyz');
     expect(dataLinkFromHash('#map=7/28/84/0/0')).toBeNull();

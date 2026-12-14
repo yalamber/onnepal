@@ -10,7 +10,13 @@ export function AdsScript() {
   const path = usePathname();
   useEffect(() => {
     // The address itself, not `path`: vinext's usePathname gives "/" on the first render of any page.
-    if (!adsAllowed(window.location.pathname, window.location.hash) || document.getElementById('adsbygoogle-js')) return;
+    const loaded = document.getElementById('adsbygoogle-js');
+    if (!adsAllowed(window.location.pathname, window.location.hash)) {
+      // A script cannot be unloaded: arriving here in-app with it running, load the page afresh without it.
+      if (loaded) window.location.reload();
+      return;
+    }
+    if (loaded) return;
     const s = document.createElement('script');
     s.id = 'adsbygoogle-js';
     s.async = true;
