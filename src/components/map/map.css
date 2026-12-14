@@ -313,3 +313,4 @@
 .nmap-mydata-key li { display: inline-flex; align-items: center; gap: 6px; }
 .nmap-mydata-key i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(15, 20, 25, 0.15); }
 .nmap-mydata-key span { color: var(--ink-500); }
+.nmap-saveimg-field { display: grid; gap: 4px; font-size: 13px; color: var(--ink-700); }

@@ -9,6 +9,7 @@ export const TOOL_BUTTONS = {
   inspect: { label: 'What’s here', description: 'What’s here? Coordinates, elevation and municipality of a point' },
   import: { label: 'Import', description: 'Import a GPX, KML or GeoJSON file' },
   data: { label: 'Your data', description: 'Your data: put a table of points or figures by district on the map' },
+  image: { label: 'Save image', description: 'Save image: download the map as a PNG with its scale and credits' },
   saved: { label: 'Saved', description: 'My saved routes' },
   locate: { label: 'Locate', description: 'Locate me on the map' },
 } as const satisfies Record<string, { label: string; description: string }>;

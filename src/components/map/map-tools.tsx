@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import Link from 'next/link';
-import { Bookmark, Crosshair, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
+import { Bookmark, Crosshair, ImageDown, LocateFixed, MapPin, PenLine, Ruler, Table2, Upload } from 'lucide-react';
 import type { GeoJSONSource, Map as MlMap, MapLayerMouseEvent, MapLayerTouchEvent, MapMouseEvent, Marker, Popup } from 'maplibre-gl';
 import type { Feature } from 'geojson';
 import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDMS, toUTM, type LngLat } from '@/lib/map/geo';
 import { AreaStatsPanel } from './area-stats-panel';
+import { SaveImagePanel, type ImageKey } from './save-image';
+import { columnName } from '@/lib/map/my-data';
 import { MyDataPanel, isTableFile, useMyData, type MapClickHook } from './my-data';
 import { sampleElevations } from '@/lib/map/elevation';
 import { fetchDemRaster } from '@/lib/map/dem-raster';
@@ -102,6 +104,14 @@ export function MapTools(props: {
   /** The "Your data" panel is open in the dock (its data stays on the map when it is closed). */
   const [dataOpen, setDataOpen] = useState(false);
   const myData = useMyData(map, ml, props.clickHook);
+  /** The "Save image" panel is open in the dock. */
+  const [imageOpen, setImageOpen] = useState(false);
+  const imageKey: ImageKey | null = myData.classes && myData.valueCol !== null
+    ? {
+        title: `${columnName(myData.rows, myData.valueCol)}${myData.kind === 'districts' ? ', by district' : ''} (your data)`,
+        items: myData.classes.colours.map((colour, i) => ({ colour, label: myData.classes!.labels[i] })),
+      }
+    : null;
   /** Ids (track or saved route) with a request in flight: their buttons are disabled. */
   const [busy, setBusy] = useState<string[]>([]);
   // Ask for the member's saved routes only once the route tools are in use.
@@ -351,6 +361,9 @@ export function MapTools(props: {
     setTracks((cur) => upsertTrack(cur, track));
     setSelectedId(track.id);
     setTool(null);
+    // The routes list is in the dock: make room for it.
+    setDataOpen(false);
+    setImageOpen(false);
   };
 
   // The original stays in the list (just not drawn) while its points are
@@ -389,6 +402,7 @@ export function MapTools(props: {
       setTracks((cur) => [...cur, ...added]);
       // The routes list is in the dock: make room for it.
       if (!tables.length) setDataOpen(false);
+      setImageOpen(false);
       setSelectedId(added[0].id);
       fit(added.flatMap((t) => t.points));
     }
@@ -542,6 +556,8 @@ export function MapTools(props: {
   // Opening the list asks for it afresh: routes saved or deleted on another
   // device show up without a page reload.
   const toggleSaved = () => {
+    setImageOpen(false);
+    setDataOpen(false);
     if (!savedOpen && saved.status !== 'loading') saved.reload();
     setSavedOpen(!savedOpen);
   };
@@ -574,7 +590,7 @@ export function MapTools(props: {
   );
 
   const draftLength = useMemo(() => lineLengthMeters(closed ? [...draft, draft[0]] : draft), [draft, closed]);
-  const showDock = tool !== null || tracks.length > 0 || savedOpen || dataOpen;
+  const showDock = tool !== null || tracks.length > 0 || savedOpen || dataOpen || imageOpen;
 
   return (
     <>
@@ -583,7 +599,8 @@ export function MapTools(props: {
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
         {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
-        {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
+        {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setImageOpen(false); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
+        {toolButton('image', <ImageDown aria-hidden="true" />, () => { setTool(null); setDataOpen(false); setImageOpen(!imageOpen); }, imageOpen)}
         {toolButton('saved', <Bookmark aria-hidden="true" />, toggleSaved, savedOpen)}
         {toolButton('locate', <LocateFixed aria-hidden="true" />, locate)}
         <input
@@ -652,8 +669,9 @@ export function MapTools(props: {
           )}
 
           {tool === null && dataOpen && <MyDataPanel api={myData} onClose={() => setDataOpen(false)} />}
+          {tool === null && !dataOpen && imageOpen && <SaveImagePanel map={map} imageKey={imageKey} onClose={() => setImageOpen(false)} />}
 
-          {tool === null && !dataOpen && tracks.length > 0 && (
+          {tool === null && !dataOpen && !imageOpen && tracks.length > 0 && (
             <>
               <div className="nmap-dock-head">
                 <strong>Routes</strong>
@@ -693,7 +711,7 @@ export function MapTools(props: {
             </>
           )}
 
-          {tool === null && !dataOpen && savedOpen && (
+          {tool === null && !dataOpen && !imageOpen && savedOpen && (
             <div className={tracks.length > 0 ? 'nmap-saved-block' : undefined}>
               <div className="nmap-dock-head">
                 <strong>My saved routes</strong>
