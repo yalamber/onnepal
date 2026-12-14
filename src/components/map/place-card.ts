@@ -52,7 +52,7 @@ function loadCell(id: string): Promise<NearbyFeature[] | null> {
  * whatever the map is showing. Null when any part could not be read: a
  * partial list could call the wrong place the nearest.
  */
-async function loadNearby(lat: number, lng: number): Promise<NearbyFeature[] | null> {
+export async function loadNearby(lat: number, lng: number): Promise<NearbyFeature[] | null> {
   nearbyIndex ??= fetch(`${NEARBY_BASE}/index.json`)
     .then((r) => (r.ok ? (r.json() as Promise<{ cells?: unknown }>) : Promise.reject(new Error(String(r.status)))))
     .then((d) => new Set<string>(Array.isArray(d.cells) ? d.cells.filter((c): c is string => typeof c === 'string') : []))
