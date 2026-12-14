@@ -8,6 +8,7 @@ import { dataLinkFromHash, withoutDataLink } from '@/lib/map/data-link';
 import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, hasExplicitView, savedRouteIdFromHash, trekSlugFromHash, type BaseKey, type MapState, type OverlayKey } from '@/lib/map/hash';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
+import { NONE, OTHER, PARTY_GROUPS } from '@/lib/map/elected';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
@@ -422,6 +423,30 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
         continue;
       }
       for (const l of o.layers) if (map.getLayer(l.id)) map.setLayoutProperty(l.id, 'visibility', on ? 'visible' : 'none');
+      if (on && o.styled) {
+        const styled = o.styled;
+        const paint = (json: unknown) => {
+          for (const p of styled.paint(json)) if (map.getLayer(p.layer)) map.setPaintProperty(p.layer, p.property as never, p.value as never);
+        };
+        const cached = liveCache.current.get(styled.url);
+        if (cached && Date.now() - cached.at < LIVE_TTL_MS) { paint(cached.json); continue; }
+        setLoadingKeys((k) => [...new Set([...k, o.key])]);
+        setFailedKeys((k) => k.filter((x) => x !== o.key));
+        fetch(styled.url)
+          .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+          .then((json) => {
+            liveCache.current.set(styled.url, { at: Date.now(), json });
+            if (!stale) paint(json);
+          })
+          .catch((err) => {
+            console.warn('[map] layer colours failed', o.key, String(err).slice(0, 120));
+            if (!stale) setFailedKeys((k) => [...new Set([...k, o.key])]);
+          })
+          .finally(() => {
+            if (!stale) setLoadingKeys((k) => k.filter((x) => x !== o.key));
+          });
+        continue;
+      }
       if (!on || !o.live) continue;
       const live = o.live;
       const apply = (json: unknown) =>
@@ -596,6 +621,15 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
           <p>People per km², {POPULATION_YEAR} <span>UNFPA projection</span></p>
           <ul>
             {DENSITY_CLASSES.map((c) => <li key={c.label}><i style={{ background: c.color }} aria-hidden="true" />{c.label}</li>)}
+          </ul>
+        </div>
+      )}
+      {ready && overlays.includes('elected') && (
+        // The parties' colours on the "Elected" layer, for as long as it is on.
+        <div className="nmap-card nmap-key" role="group" aria-label="Elected mayors and chairs: what the colours mean">
+          <p>Party of the mayor or chair <span>as recorded</span></p>
+          <ul>
+            {[...PARTY_GROUPS, OTHER, NONE].map((g) => <li key={g.key}><i style={{ background: g.color }} aria-hidden="true" />{g.label}</li>)}
           </ul>
         </div>
       )}
