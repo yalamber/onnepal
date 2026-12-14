@@ -13,7 +13,8 @@ import { cleanCreditName } from '@/lib/treks/shared';
 /** What is published for a candidate: `?subject=candidate:<slug>`. Never cached, so a take-down is gone at once. */
 export async function GET(request: Request) {
   const subject = new URL(request.url).searchParams.get('subject') ?? '';
-  if (!newsSubject(subject)) return json({ news: [], note: NEWS_NOTE });
+  const about = await newsSubject(subject).catch(() => 'unknown' as const);
+  if (!about) return json({ news: [], note: NEWS_NOTE });
   return json({ news: await listApprovedNews(getDb(getD1Database()), subject), note: NEWS_NOTE });
 }
 
@@ -27,7 +28,8 @@ export async function POST(request: Request) {
     if (!body) return json({ error: 'Send it as JSON.' }, 400);
 
     const subject = typeof body.subject === 'string' ? body.subject : '';
-    const about = newsSubject(subject);
+    const about = await newsSubject(subject).catch(() => 'unreadable' as const);
+    if (about === 'unreadable') return json({ error: 'This could not be checked just now. Try again in a moment.' }, 503);
     if (!about) return json({ error: 'That page does not take news links.' }, 400);
     if (body.agreed !== true) return json({ error: 'Confirm that this can be shown publicly under your display name.' }, 400);
     const clean = cleanNews(body);

@@ -6,6 +6,7 @@ import { allPairPaths } from './distances';
 import { TREKS } from './treks';
 import { DISTRICTS, PROVINCE_LIST } from './districts';
 import { HOR, LOCAL, localHeadHref } from './elections';
+import { allOffices } from './offices';
 
 export interface SitemapPath {
   path: string;
@@ -69,11 +70,13 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     ...DISTRICTS.map((d) => ({ path: `/district/${d.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...['/elections', '/elections/house-2026', '/elections/local-2022'].map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...['/elections', '/elections/house-2026', '/elections/local-2022', '/offices'].map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...HOR.constituencies.map((c) => ({ path: `/elections/house-2026/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...LOCAL.levels.map((l) => ({ path: `/elections/local-2022/${l.slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...Object.entries(HOR.who).map(([id, [, name]]) => ({ path: `/candidates/${name || 'candidate'}-h${id}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
     ...LOCAL.levels.flatMap((l) => l.heads.map((h) => ({ path: localHeadHref(h), changeFrequency: 'monthly' as const, priority: 0.4 }))),
+    // Every office; ward chairs' own pages are reached from their office (their names are not in the worker's bundle).
+    ...allOffices().map((o) => ({ path: o.href, changeFrequency: 'monthly' as const, priority: o.ref.kind === 'ward-chair' ? 0.3 : 0.5 })),
     ...PROVINCE_LIST.map((p) => ({ path: `/province/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   ];
 }

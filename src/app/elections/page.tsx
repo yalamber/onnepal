@@ -36,6 +36,10 @@ export default function ElectionsPage() {
             Mayors and deputy mayors, chairs and vice chairs of all {LOCAL.levels.length} local levels, and the chairs of {fmt(LOCAL.levels.reduce((s, l) => s + l.wards, 0))} wards.
           </p>
         </Link>
+        <Link href="/offices" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)] md:col-span-2">
+          <h2 className="t-display" style={{ fontSize: 26 }}>Who holds office</h2>
+          <p className="mt-2 text-sm text-[var(--ink-700)]">A page for every elected office, from the House to the ward, with the person elected to it.</p>
+        </Link>
       </div>
     </main>
   );
