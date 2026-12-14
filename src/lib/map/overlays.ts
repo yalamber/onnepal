@@ -24,6 +24,7 @@ import { RAIN_CREDIT, RAIN_MAX_ZOOM, rainTiles } from './rain';
 import { sightsToGeoJSON, wikipediaUrl } from '@/lib/sights/rules';
 import { EVENT_ID, quakeDate, quakeYear } from '@/lib/big-quakes';
 import { districtSlug } from '@/lib/districts/rules';
+import { ELECTED_NOTE, NONE, electedFill, electedPopup, rememberElected, type ElectedEnvelope } from './elected';
 import { POPULATION, POPULATION_CREDIT, POPULATION_YEAR, density, densityFill, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
 
 export interface PopupContent {
@@ -63,6 +64,11 @@ export interface OverlayDef {
   layers: LayerSpecification[];
   /** Layers that answer clicks with a popup. */
   clickLayers: string[];
+  /**
+   * An overlay drawn on our own tiles with colours from an answer: the map fetches `url` when it is first shown
+   * and sets each paint property `paint` returns ("Elected": local levels by their head's party).
+   */
+  styled?: { url: string; paint: (json: unknown) => Array<{ layer: string; property: string; value: unknown }> };
   live?: {
     slug: string;
     /** Where the data is read from when it is not a dataset at /api/data/<slug>. */
@@ -379,6 +385,27 @@ export const OVERLAYS: OverlayDef[] = [
       rows: ([['Type', str(p.type)], ['District', str(p.district)], ['Province', str(p.province)]] as [string, string | null][])
         .filter((r): r is [string, string] => r[1] != null),
     }),
+  },
+  {
+    // Local levels shaded by the party of their mayor or chair, as recorded. Nothing about elections is in the tiles:
+    // the colours come from /api/map/elected, matched on district and name (`electedFill`).
+    key: 'elected', label: 'Elected: mayors and chairs', group: 'Boundaries', color: '#0072B2', dataPage: '/offices', under: true,
+    legend: `${ELECTED_NOTE} Click a local level for its head and deputy`,
+    styled: {
+      url: '/api/map/elected',
+      paint: (json) => {
+        const env = json as ElectedEnvelope;
+        rememberElected(env);
+        return [{ layer: 'ov-elected-fill', property: 'fill-color', value: electedFill(env) }];
+      },
+    },
+    layers: [
+      { id: 'ov-elected-fill', type: 'fill', ...tiles('locallevels'), paint: { 'fill-color': NONE.color, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0.78, 11, 0.45] } },
+      { id: 'ov-elected-line', type: 'line', ...tiles('locallevels'), paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.3, 11, 1.2] } },
+      adminLabel('ov-elected-label', 'locallevel', 9.3, 24, 11, '#1f2937'),
+    ],
+    clickLayers: ['ov-elected-fill'],
+    popup: (p) => electedPopup(p),
   },
   {
     key: 'protected', label: 'Protected areas', group: 'Boundaries', color: '#3b6a52',
