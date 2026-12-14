@@ -81,8 +81,9 @@ export default function RootLayout({
          *   - .ico: legacy IE/Edge, Windows pinned-taskbar
          *   - apple-touch: iOS home-screen icon
          */}
-        {/* Google AdSense site verification. In the head itself, not `metadata.other`, which a page's own `other` would replace. */}
+        {/* Google AdSense: site verification and the ad script. In the head itself, not `metadata.other`, which a page's own `other` would replace. */}
         <meta name="google-adsense-account" content="ca-pub-1607890165811292" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1607890165811292" crossOrigin="anonymous" />
         <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
         <link rel="shortcut icon" href="/favicon.ico" />
