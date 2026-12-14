@@ -217,7 +217,10 @@ export function MapSpotlight({
       setAnyInView(items.some(inView));
 
       // Read hover and focus as they are now, so a card that went away under the pointer cannot hold things up.
-      const holding = !!card && (card.matches(':hover') || card.contains(focus));
+      // Focus holds the card only when it came from the keyboard: a click on "Next" leaves focus on the button, and
+      // counting that stopped the cards for good until the reader clicked somewhere else.
+      const keyboardFocus = !!focus && !!card?.contains(focus) && focus.matches(':focus-visible');
+      const holding = !!card && (card.matches(':hover') || keyboardFocus);
       if (wasHolding.current && !holding) shownAt.current = Math.max(shownAt.current, Date.now() - DWELL_MS / 2);
       wasHolding.current = holding;
 
