@@ -19,6 +19,8 @@ export function TrendBlock({
   higherIsWorse = false,
   neutral = false,
   xLabel = 'Day',
+  thousands = false,
+  showChange = true,
 }: {
   title: string;        // e.g. "USD 1 → NPR · NRB sell"
   unit: string;         // value prefix, e.g. "रू"
@@ -27,6 +29,8 @@ export function TrendBlock({
   higherIsWorse?: boolean; // e.g. AQI: a rise is bad news, so colour it red
   neutral?: boolean;       // neither direction is good or bad news (births per woman): no green or red
   xLabel?: string;         // heading of the first column in the table of values
+  thousands?: boolean;     // group in thousands (1,162,365), not lakhs (11,62,365): counts of foreign visitors
+  showChange?: boolean;    // the first-to-last change; off where it says nothing (sixty years of growth)
 }) {
   if (points.length < 2) return null;
   const values = points.map((p) => p.value);
@@ -37,7 +41,7 @@ export function TrendBlock({
   const delta = last - first;
   const deltaPct = first !== 0 ? (delta / first) * 100 : 0;
   // A true minus sign for negative values (net migration).
-  const fmt = (v: number) => v.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).replace(/^-/, '−');
+  const fmt = (v: number) => v.toLocaleString(thousands ? 'en-US' : 'en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).replace(/^-/, '−');
 
   const W = 640;
   const H = 140;
@@ -60,10 +64,10 @@ export function TrendBlock({
             {unit} {fmt(last)}
           </div>
         </div>
-        <div className={neutral ? 'text-[var(--ink-500)]' : (delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
+        {showChange && <div className={neutral ? 'text-[var(--ink-500)]' : (delta >= 0) !== higherIsWorse ? 'text-[var(--evergreen-600)]' : 'text-[var(--crimson-600)]'} style={{ fontSize: 15 }}>
           {/* A percentage of a negative or zero start means nothing: the change alone is given. */}
           {delta >= 0 ? '▲' : '▼'} {fmt(Math.abs(delta))}{first > 0 ? ` (${deltaPct >= 0 ? '+' : ''}${deltaPct.toFixed(1)}%)` : ''} · {points[0].label} → {points[points.length - 1].label}
-        </div>
+        </div>}
       </div>
 
       <svg
