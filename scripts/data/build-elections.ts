@@ -9,6 +9,7 @@
  *   src/lib/elections/local2022.json      the 753 local levels with their heads (bundled)
  *   public/data/elections/hor2026/<slug>.json     every candidate in a constituency (read when a page needs it)
  *   public/data/elections/local2022/<slug>.json   every head candidate and ward chair in a local level
+ *   public/data/elections/local2022-ward-chairs.json   the 6,743 ward chairs elected, one row each
  *   src/lib/districts/locallevel-names.json       the Nepali name of every local level, as the Commission writes it
  *
  * What is kept of a candidate: name, party, symbol, votes, whether elected, gender, age at the election, and (2026)
@@ -207,6 +208,8 @@ const localCand = (x: RawLocalCandidate) => {
   };
 };
 const localNames: Record<string, { ne: string; qid?: string }> = {};
+/** Every ward chair elected, for their profile pages and the list of office holders: one row each, as arrays. */
+const wardChairRows: unknown[][] = [];
 const levels = heads.map((l) => {
   const ours1 = paired.get(l.ec_local_body_id);
   const renamed = ours1 ? RENAMED[`${ours1.district}|${ours1.name}`] : undefined;
@@ -220,6 +223,11 @@ const levels = heads.map((l) => {
   });
   const wardChairs = wards.filter((w) => w.ec_local_body_id === l.ec_local_body_id).sort((a, b) => a.ward - b.ward)
     .map((w) => ({ ward: w.ward, candidates: [...w.candidates].sort((a, b) => b.votes - a.votes).map(localCand) }));
+  for (const w of wardChairs) {
+    const x = w.candidates.find((c) => c.elected);
+    if (!x) { problems.push(`${name}, ward ${w.ward}: no chair elected`); continue; }
+    wardChairRows.push([x.id, slug, w.ward, x.en, x.ne, x.enByOnNepal ? 1 : 0, x.partyEn, x.partyNe, x.votes, x.unopposed ? 1 : 0, x.gender, x.age, w.candidates.length]);
+  }
   writeFileSync(`${localOut}/${slug}.json`, JSON.stringify({ slug, name, boundaryName: renamed ? ours1!.name : undefined, nameNe: clean(l.name_ne), type: ours1?.type ?? TYPE[l.type_en], district: ours1?.district ?? l.district_en, province: l.province_en, posts, wardChairs }));
   return {
     id: l.ec_local_body_id, slug, name, boundaryName: renamed ? ours1!.name : undefined, nameNe: clean(l.name_ne)!, type: ours1?.type ?? TYPE[l.type_en], district: ours1?.district ?? l.district_en,
@@ -234,12 +242,22 @@ if (levels.length !== 753) problems.push(`${levels.length} local levels, not 753
 if (new Set(levels.map((l) => l.slug)).size !== levels.length) problems.push('two local levels have the same address');
 if (Object.keys(localNames).length !== 753) problems.push(`${Object.keys(localNames).length} local levels paired with the boundary files, not 753`);
 
+if (wardChairRows.length !== 6743) problems.push(`${wardChairRows.length} ward chairs, not 6,743`);
+if (new Set(wardChairRows.map((r) => r[0])).size !== wardChairRows.length) problems.push('a ward chair id is used twice');
+// Heads and ward chairs share the address form /candidates/<name>-l<id>: an id in both would hide the ward chair.
+const headIds = new Set(levels.flatMap((l) => l.heads.map((h) => h.id)));
+for (const r of wardChairRows) if (headIds.has(r[0] as number)) problems.push(`ward chair id ${r[0]} is also a head's`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 writeFileSync('src/lib/elections/hor2026.json', `${JSON.stringify({
   built: new Date().toISOString().slice(0, 10), validVotesPr: pr.meta.valid_votes ?? null, votesCastPr: pr.meta.votes_cast ?? null,
   parties, constituencies, who: horWho,
 })}\n`);
+writeFileSync('public/data/elections/local2022-ward-chairs.json', JSON.stringify({
+  built: new Date().toISOString().slice(0, 10),
+  columns: ['id', 'level', 'ward', 'en', 'ne', 'enByOnNepal', 'partyEn', 'partyNe', 'votes', 'unopposed', 'gender', 'age', 'candidates'],
+  rows: wardChairRows,
+}));
 writeFileSync('src/lib/elections/local2022.json', `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), levels })}\n`);
 writeFileSync('src/lib/districts/locallevel-names.json', `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), source: 'Election Commission of Nepal, local election results 2079 BS (2022); Wikidata item ids (CC0) where Wikidata has the local level', names: localNames }, null, 1)}\n`);
 console.log(`House 2026: ${constituencies.length} constituencies, ${candidateCount} candidates, ${parties.length} parties, ${seats} seats.`);

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ELECTIONS_NOTE, EC_RESULTS, LOCAL_ELECTION, localHead, localHeadHref, localLevelBySlug, localLevelsIn, pct } from '@/lib/elections';
 import { readLocalLevel } from '@/lib/elections/files';
 import { districtSlug } from '@/lib/districts/rules';
+import { headOffice, wardChairHref } from '@/lib/offices';
 import { NameLink, PartyName, TableFrame, bodyRow, fmt, headRow, td, tdR, th, thR } from '@/components/elections/tables';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,6 +42,7 @@ export default async function LocalLevelPage({ params }: Props) {
               return (
                 <section key={p.post}>
                   <h2 className="t-display mb-3" style={{ fontSize: 22 }}>{p.post}</h2>
+                  {headOffice(l, p.post) && <p className="t-meta mb-2"><Link href={headOffice(l, p.post)!.href} className="underline underline-offset-4">Who holds the office of {p.post.toLowerCase()}</Link></p>}
                   <TableFrame label={`Candidates for ${p.post.toLowerCase()}`} wide={600}>
                     <thead>
                       <tr className={headRow}><th scope="col" className={th}>Candidate</th><th scope="col" className={th}>Party</th><th scope="col" className={thR}>Votes</th><th scope="col" className={thR}>Share</th></tr>
@@ -48,7 +50,7 @@ export default async function LocalLevelPage({ params }: Props) {
                     <tbody>
                       {p.candidates.map((c) => (
                         <tr key={c.id} className={bodyRow}>
-                          <th scope="row" className={`${td} font-normal`}>
+                          <th scope="row" className={`${td} font-normal text-left`}>
                             <NameLink href={c.elected && localHead(c.id) ? localHeadHref(c) : null}>{c.en}</NameLink>
                             {c.elected && <span className="ml-2 pill" style={{ fontSize: 11 }}>{c.unopposed ? 'Elected unopposed' : 'Elected'}</span>}
                             <span lang="ne" className="block text-xs text-[var(--ink-500)]">{c.ne}</span>
@@ -75,8 +77,8 @@ export default async function LocalLevelPage({ params }: Props) {
                       const win = w.candidates.find((c) => c.elected);
                       return (
                         <tr key={w.ward} className={bodyRow}>
-                          <th scope="row" className={`${td} font-normal`}>{w.ward}</th>
-                          <td className={td}>{win?.en ?? '–'}<span lang="ne" className="block text-xs text-[var(--ink-500)]">{win?.ne}</span></td>
+                          <th scope="row" className={`${td} font-normal text-left`}><Link href={`/offices/${l.slug}-ward-${w.ward}`} aria-label={`Ward ${w.ward}: who holds the office`} className="underline underline-offset-4 decoration-[var(--ink-300)]">{w.ward}</Link></th>
+                          <td className={td}>{win ? <NameLink href={wardChairHref(win)}>{win.en}</NameLink> : '–'}<span lang="ne" className="block text-xs text-[var(--ink-500)]">{win?.ne}</span></td>
                           <td className={td}>{win?.partyEn ?? '–'}</td>
                           <td className={tdR}>{win?.unopposed ? 'unopposed' : fmt(win?.votes)}</td>
                           <td className={tdR}>{w.candidates.length}</td>

@@ -14,7 +14,8 @@ export async function GET(request: Request) {
     const wanted = new URL(request.url).searchParams.get('status') as NewsStatus | null;
     const status = wanted && STATUSES.includes(wanted) ? wanted : 'pending';
     const rows = await listNewsByStatus(auth.db, status);
-    return json({ status, news: rows.map((r) => ({ ...r, about: newsSubject(r.subject) })) });
+    const abouts = await Promise.all(rows.map((r) => newsSubject(r.subject).catch(() => null)));
+    return json({ status, news: rows.map((r, i) => ({ ...r, about: abouts[i] })) });
   } catch (error) {
     if (candidateNewsMissing(error)) return json({ status: 'pending', news: [] });
     console.error('[api/admin/candidate-news] GET failed', error);

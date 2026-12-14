@@ -15,11 +15,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (!body || (body.status !== 'approved' && body.status !== 'rejected')) return json({ error: 'Send status: approved or rejected.' }, 400);
     if (body.status === 'approved') {
       const pending = await listNewsSubject(auth.db, id);
-      if (pending && !newsSubject(pending)) return json({ error: 'The page this link was sent for no longer exists, so it cannot be published.' }, 409);
+      const about = pending ? await newsSubject(pending).catch(() => 'unreadable' as const) : null;
+      if (about === 'unreadable') return json({ error: 'The page this link was sent for could not be checked just now. Try again in a moment.' }, 503);
+      if (pending && !about) return json({ error: 'The page this link was sent for no longer exists, so it cannot be published.' }, 409);
     }
     const row = await reviewNews(auth.db, id, auth.session.userId, body.status);
     if (!row) return json({ error: 'Not found' }, 404);
-    const about = newsSubject(row.subject);
+    const about = await newsSubject(row.subject).catch(() => null);
     const where = about ? `${about.name}’s page` : 'the candidate’s page';
     await createNotification(auth.db, body.status === 'approved'
       ? { userId: row.userId, type: 'news_approved', title: 'Your news link is published', body: `“${row.title}” is now on ${where}.`, linkHref: about?.href ?? '/elections' }

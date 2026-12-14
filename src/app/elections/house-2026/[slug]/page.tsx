@@ -31,7 +31,8 @@ export default async function ConstituencyPage({ params }: Props) {
         <h1 className="page-hero-title">{c.nameEn} <span lang="ne" className="t-meta" style={{ fontSize: 18 }}>{c.nameNe}</span></h1>
         {c.winner && (
           <p className="page-hero-sub">
-            <NameLink href={horCandidateHref(c.winner.id, c.winner.latin)}>{c.winner.latin}</NameLink> of {c.winner.partyEn} won with {fmt(c.winner.votes)} votes, {fmt(c.winner.margin)} ahead of the next candidate.
+            <NameLink href={horCandidateHref(c.winner.id, c.winner.latin)}>{c.winner.latin}</NameLink> of {c.winner.partyEn} won with {fmt(c.winner.votes)} votes, {fmt(c.winner.margin)} ahead of the next candidate.{' '}
+            <Link href={`/offices/house-${c.slug}`} className="underline underline-offset-4">Who holds the seat</Link>
           </p>
         )}
       </div>

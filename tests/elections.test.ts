@@ -70,12 +70,12 @@ describe('local elections 2022', () => {
 });
 
 describe('news subjects', () => {
-  test('only candidates with a page take news', () => {
+  test('only candidates with a page take news', async () => {
     const w = constituencyBySlug('jhapa-5')!.winner!;
-    expect(newsSubject(subjectFor('h', w.id))).toEqual({ name: 'Balendra Shah (Jhapa-5)', href: horCandidateHref(w.id, w.latin) });
+    expect(await newsSubject(subjectFor('h', w.id))).toEqual({ name: 'Balendra Shah (Jhapa-5)', href: horCandidateHref(w.id, w.latin) });
     const head = localLevelBySlug('kathmandu-kathmandu')!.heads[0];
-    expect(newsSubject(subjectFor('l', head.id))?.name).toBe('Balendra Shah (Mayor, Kathmandu)');
-    expect(newsSubject('candidate:h1')).toBeNull();
-    expect(newsSubject('city:doha')).toBeNull();
+    expect((await newsSubject(subjectFor('l', head.id)))?.name).toBe('Balendra Shah (Mayor, Kathmandu)');
+    expect(await newsSubject('candidate:h1')).toBeNull();
+    expect(await newsSubject('city:doha')).toBeNull();
   });
 });

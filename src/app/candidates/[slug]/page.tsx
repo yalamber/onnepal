@@ -6,6 +6,7 @@ import {
   type HorCandidate, type LocalCandidate,
 } from '@/lib/elections';
 import { readConstituency, readLocalLevel } from '@/lib/elections/files';
+import { headOffice, houseOfficeFor, wardChairById, wardChairHref } from '@/lib/offices';
 import { subjectFor } from '@/lib/elections/subjects';
 import { districtSlug } from '@/lib/districts/rules';
 import { CandidateNews } from '@/components/elections/candidate-news';
@@ -35,6 +36,8 @@ interface Profile {
   gender: string | null;
   education?: string | null;
   rivals: Array<{ name: string; partyEn: string; votes: number; elected: boolean; href: string | null }>;
+  /** The office they were elected to, for the elected. */
+  office: { title: string; href: string } | null;
 }
 
 /** Everything a profile shows, or null when the address names no candidate; 'gone' when the race file cannot be read. */
@@ -58,10 +61,11 @@ async function load(slug: string): Promise<Profile | null | 'gone'> {
       votes: x.votes, elected: x.elected, place: i + 1, of: file.candidates.length, share: pct(x.votes, file.validVotes),
       age: x.age, gender: x.gender, education: x.education,
       rivals: file.candidates.filter((o) => o.id !== x.id).slice(0, 5).map((o) => ({ name: o.latin, partyEn: o.partyEn, votes: o.votes, elected: o.elected, href: horCandidateHref(o.id, o.latin) })),
+      office: x.elected ? officeLink(houseOfficeFor(c)) : null,
     };
   }
   const h = localHead(p.id);
-  if (!h) return null;
+  if (!h) return wardChairProfile(p.id);
   const file = await readLocalLevel(h.level.slug);
   if (!file) return 'gone';
   const post = file.posts.find((q) => q.post === h.head.post);
@@ -78,6 +82,32 @@ async function load(slug: string): Promise<Profile | null | 'gone'> {
     votes: x.votes, unopposed: x.unopposed, elected: x.elected, place: i + 1, of: list.length, share: pct(x.votes, total),
     age: x.age, gender: x.gender,
     rivals: list.filter((o) => o.id !== x.id).slice(0, 5).map((o) => ({ name: o.en, partyEn: o.partyEn, votes: o.votes, elected: o.elected, href: null })),
+    office: officeLink(headOffice(h.level, h.head.post)),
+  };
+}
+
+const officeLink = (o: { title: string; href: string } | null) => (o ? { title: o.title, href: o.href } : null);
+
+/** A ward chair elected in 2022. */
+async function wardChairProfile(id: number): Promise<Profile | null | 'gone'> {
+  const found = await wardChairById(id);
+  if (!found || found === 'gone') return found;
+  const { chair: w, office } = found;
+  const l = office.level!;
+  const file = await readLocalLevel(l.slug);
+  if (!file) return 'gone';
+  const list: LocalCandidate[] = file.wardChairs.find((x) => x.ward === w.ward)?.candidates ?? [];
+  const i = list.findIndex((c) => c.id === id);
+  const total = list.reduce((s, c) => s + c.votes, 0);
+  return {
+    kind: 'l', id, href: wardChairHref(w), name: w.en, nameNe: w.ne, latinByOnNepal: w.enByOnNepal,
+    partyEn: w.partyEn, partyNe: w.partyNe, role: `Ward ${w.ward} chair, ${l.name} ${l.type}`,
+    race: { title: `${l.name} ${l.type}, ward ${w.ward}`, href: `/elections/local-2022/${l.slug}`, district: l.district, province: l.province },
+    election: `Local elections, ${LOCAL_ELECTION.date}`,
+    votes: w.votes, unopposed: w.unopposed, elected: true, place: i + 1, of: list.length || w.candidates, share: pct(w.votes, total),
+    age: w.age, gender: w.gender,
+    rivals: list.filter((o) => o.id !== id).slice(0, 5).map((o) => ({ name: o.en, partyEn: o.partyEn, votes: o.votes, elected: o.elected, href: null })),
+    office: officeLink(office),
   };
 }
 
@@ -87,7 +117,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     alternates: { canonical: `https://onnepal.com${p.href}` },
     title: `${p.name}, ${p.role}`,
-    description: `${p.name} (${p.nameNe}), ${p.partyEn}: ${p.elected ? 'elected' : 'not elected'} in the ${p.election} with ${fmt(p.votes)} votes. Results from the Election Commission, and news about them.`,
+    description: `${p.name} (${p.nameNe}), ${p.partyEn}: ${p.elected ? 'elected' : 'not elected'} in the ${p.election}${p.unopposed ? ', unopposed' : ` with ${fmt(p.votes)} votes`}. Results from the Election Commission, and news about them.`,
   };
 }
 
@@ -103,6 +133,7 @@ export default async function CandidatePage({ params }: Props) {
     ['Party', <>{p.partyEn}{p.partyEn !== p.partyNe && <span lang="ne" className="block text-xs text-[var(--ink-500)]">{p.partyNe}</span>}</>],
     [p.kind === 'h' ? 'Constituency' : 'Local level', <Link key="r" href={p.race.href} className="underline underline-offset-4">{p.race.title}</Link>],
     ['Result', p.elected ? (p.unopposed ? 'Elected unopposed' : 'Elected') : `Not elected (${ordinal(p.place)} of ${p.of})`],
+    ...(p.office ? [['Office', <Link key="o" href={p.office.href} className="underline underline-offset-4">{p.office.title}</Link>] as [string, React.ReactNode]] : []),
     ...(!p.unopposed ? [['Votes', `${fmt(p.votes)} (${p.share})`] as [string, React.ReactNode]] : []),
     ...(p.age != null ? [['Age at the election', String(p.age)] as [string, React.ReactNode]] : []),
     ...(p.gender ? [['Gender', p.gender === 'man' ? 'Man' : p.gender === 'woman' ? 'Woman' : 'Other'] as [string, React.ReactNode]] : []),
