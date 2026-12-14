@@ -9,7 +9,7 @@ import { formatArea, formatDistance, lineLengthMeters, polygonAreaSqMeters, toDM
 import { AreaStatsPanel } from './area-stats-panel';
 import { SaveImagePanel, type ImageKey } from './save-image';
 import { RingsPanel, addRingLayers, drawRings } from './rings-panel';
-import { ComparePanel, addCompareLayers, districtAt, drawCompare } from './compare-panel';
+import { COMPARE_COLOURS, ComparePanel, addCompareLayers, districtAt, drawCompare } from './compare-panel';
 import { DEFAULT_RINGS } from '@/lib/map/rings';
 import { columnName } from '@/lib/map/my-data';
 import { MyDataPanel, isTableFile, useMyData, type MapClickHook } from './my-data';
@@ -119,7 +119,13 @@ export function MapTools(props: {
         title: `${columnName(myData.rows, myData.valueCol)}${myData.kind === 'districts' ? ', by district' : ''} (your data)`,
         items: myData.classes.colours.map((colour, i) => ({ colour, label: myData.classes!.labels[i] })),
       }
-    : null;
+    // Two districts outlined by Compare: their colours need saying in a saved image.
+    : cmp.a
+      ? {
+          title: 'Districts compared',
+          items: [{ colour: COMPARE_COLOURS.a, label: cmp.a }, ...(cmp.b ? [{ colour: COMPARE_COLOURS.b, label: cmp.b }] : [])],
+        }
+      : null;
   /** Ids (track or saved route) with a request in flight: their buttons are disabled. */
   const [busy, setBusy] = useState<string[]>([]);
   // Ask for the member's saved routes only once the route tools are in use.
@@ -256,12 +262,14 @@ export function MapTools(props: {
         return setRingCentre([e.lngLat.lng, e.lngLat.lat]);
       }
       if (toolRef.current === 'compare') {
+        map.getCanvas().style.cursor = 'progress';
         void districtAt(e.lngLat.lng, e.lngLat.lat).then((name) => {
           if (toolRef.current !== 'compare') return;
           if (!name) return notify('Click a district inside Nepal.');
           // From the latest state: two quick clicks each fill their own slot.
           setCmp((c) => (name === c.a || name === c.b ? c : { ...c, [c.next]: name, next: c.next === 'a' ? 'b' : 'a' }));
-        }, () => notify('Could not load the district outlines just now. Try again.'));
+        }, () => notify('Could not load the district outlines just now. Try again.'))
+          .finally(() => { if (toolRef.current === 'compare') map.getCanvas().style.cursor = 'crosshair'; });
         return;
       }
       if (!drawing) return;
