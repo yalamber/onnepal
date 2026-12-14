@@ -5,6 +5,7 @@ import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
 import { approvedChangesByOffice } from '@/lib/db/queries/office-changes';
 import { timeline, type Change } from '@/lib/offices/changes';
+import { PARLIAMENT, partyListMembers } from '@/lib/offices/parliament';
 import { OFFICES_NOTE, currentTerm, electedEntry, headOffice, houseOfficeFor, namedOffices, tiers, type Office } from '@/lib/offices';
 import { NameLink, TableFrame, bodyRow, fmt, headRow, td, th } from '@/components/elections/tables';
 
@@ -115,6 +116,27 @@ export default async function OfficesPage() {
               </div>
             );
           })}
+        </section>
+
+        <section aria-labelledby="party-list">
+          <h2 id="party-list" className="t-display mb-1" style={{ fontSize: 24 }}>House of Representatives, party-list members</h2>
+          <p className="text-sm text-[var(--ink-700)] mb-4">
+            The 110 members elected from the parties&rsquo; lists, as the Federal Parliament Secretariat lists them (checked daily; the list last changed on {PARLIAMENT.asOf}), with Parliament&rsquo;s own spelling of their names.
+          </p>
+          <TableFrame label="Party-list members of the House" wide={520}>
+            <thead>
+              <tr className={headRow}><th scope="col" className={th}>Member</th><th scope="col" className={th}>Party</th></tr>
+            </thead>
+            <tbody>
+              {partyListMembers().sort((a, b) => a.partyEn.localeCompare(b.partyEn) || a.en.localeCompare(b.en)).map((m) => (
+                <tr key={m.pid} className={bodyRow}>
+                  <th scope="row" className={`${td} font-normal text-left`}>{m.en}<span lang="ne" className="block text-xs text-[var(--ink-500)]">{m.ne}</span></th>
+                  <td className={td}>{m.partyEn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </TableFrame>
+          <p className="t-meta mt-2">Source: <a href={PARLIAMENT.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Federal Parliament Secretariat, members of the House of Representatives</a>.</p>
         </section>
 
         <section aria-labelledby="local">

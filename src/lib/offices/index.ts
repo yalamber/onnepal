@@ -17,6 +17,7 @@ import {
   type LocalPost, type OfficeRef, type Term, type Tier,
 } from './rules';
 import { timeline, type Change, type Timeline } from './changes';
+import { PARLIAMENT, partyListMembers } from './parliament';
 
 export * from './rules';
 
@@ -200,7 +201,7 @@ export const HEAD_COUNT = LOCAL.levels.reduce((s, l) => s + l.heads.length, 0);
 export const tiers = (namedHeld: number): Tier[] => [
   { key: 'named', name: 'President, Prime Minister, Speakers and chief ministers', seats: NAMED_OFFICES.length, held: namedHeld, note: 'Appointed or chosen by a house, not elected by voters: recorded only from members’ suggestions with a source. Ministers are not listed yet.' },
   { key: 'house', name: 'House of Representatives, constituency members', seats: 165, held: HOR.constituencies.filter((c) => c.winner).length, note: `Elected on ${HOR_ELECTION.date}.` },
-  { key: 'house-pr', name: 'House of Representatives, party-list members', seats: 110, held: 0, note: 'Not recorded yet: the Commission’s seat notice gives each party’s number of seats, not the members’ names.' },
+  { key: 'house-pr', name: 'House of Representatives, party-list members', seats: 110, held: partyListMembers().length, note: `Names as the Federal Parliament Secretariat lists them (read daily; last changed ${PARLIAMENT.asOf}); no pages of their own yet.` },
   { key: 'national-assembly', name: 'National Assembly', seats: 59, held: 0, note: 'Not recorded yet.' },
   { key: 'provinces', name: 'Provincial assemblies and chief ministers', seats: 550, held: 0, note: 'Not recorded yet.' },
   { key: 'local-heads', name: 'Mayors and chairs, deputy mayors and vice chairs', seats: HEAD_COUNT, held: HEAD_COUNT, note: `Elected on ${LOCAL_ELECTION.date}.` },

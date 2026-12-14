@@ -81,7 +81,7 @@ describe('offices from the results', () => {
     const t = Object.fromEntries(TIERS.map((x) => [x.key, x]));
     expect(t.house.held).toBe(HOR.constituencies.length);
     expect(t['ward-chairs'].held).toBe(6743);
-    expect(t['house-pr'].held).toBe(0);
+    expect(t['house-pr'].held).toBe(110);
   });
 
   test('the ward chairs file has one chair for every ward office', () => {
