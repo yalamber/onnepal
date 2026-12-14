@@ -140,6 +140,7 @@ describe('changes to who holds an office', () => {
     expect(c.ok && c.value).toMatchObject({ kind: 'left', reason: 'resigned', date: '2026-01-18', sourceSite: 'kathmandu.gov.np' });
     expect(cleanChange({ ...ok, kind: 'gone' }, base).ok).toBe(false);
     expect(cleanChange({ ...ok, reason: 'appointed' }, base).ok).toBe(false); // a "took" reason for a departure
+    for (const reason of ['toString', 'constructor', '__proto__', 'hasOwnProperty']) expect(cleanChange({ ...ok, reason }, base).ok).toBe(false);
     expect(cleanChange({ ...ok, kind: 'took', reason: 'by-election', personEn: '' }, base).ok).toBe(false); // who took it?
     expect(cleanChange({ ...ok, date: '2026-02-30' }, base).ok).toBe(false);
     expect(cleanChange({ ...ok, date: '2021-01-01' }, base).ok).toBe(false); // before the election

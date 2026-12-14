@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, Check, X, RefreshCw } from 'lucide-react';
 import { singleFlight } from '@/lib/single-flight';
-import { LEFT_REASONS, TOOK_HOW, officialSource } from '@/lib/offices/changes';
+import { leftLabel, officialSource, tookLabel } from '@/lib/offices/changes';
 
 type Status = 'pending' | 'approved' | 'rejected';
 interface Row {
@@ -20,7 +20,7 @@ const TABS: Array<{ key: Status; label: string }> = [
   { key: 'rejected', label: 'Not recorded' },
 ];
 
-const what = (r: Row) => (r.kind === 'left' ? LEFT_REASONS[r.reason as keyof typeof LEFT_REASONS] : TOOK_HOW[r.reason as keyof typeof TOOK_HOW]) ?? r.reason;
+const what = (r: Row) => (r.kind === 'left' ? leftLabel(r.reason) : tookLabel(r.reason));
 
 export default function AdminOfficeChangesPage() {
   const [status, setStatus] = useState<Status>('pending');

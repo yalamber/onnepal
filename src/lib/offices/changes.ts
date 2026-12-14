@@ -67,6 +67,10 @@ export interface Change {
   createdAt: number;
 }
 
+/** What a stored reason reads as: only the listed keys, never one inherited from Object ("toString"). */
+export const leftLabel = (r: string) => (Object.hasOwn(LEFT_REASONS, r) ? LEFT_REASONS[r as LeftReason] : 'Left office');
+export const tookLabel = (r: string) => (Object.hasOwn(TOOK_HOW, r) ? TOOK_HOW[r as TookHow] : 'Took office');
+
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 export function validDay(s: string): boolean {
   const m = ISO.exec(s);
@@ -83,7 +87,7 @@ export function cleanChange(body: Record<string, unknown>, o: { earliest: string
   const kind = body.kind;
   if (kind !== 'left' && kind !== 'took') return { ok: false, error: 'Say whether someone left the office or took it.' };
   const reason = typeof body.reason === 'string' ? body.reason : '';
-  if (kind === 'left' ? !(reason in LEFT_REASONS) : !(reason in TOOK_HOW)) return { ok: false, error: kind === 'left' ? 'Say why they left.' : 'Say how they took the office.' };
+  if (kind === 'left' ? !Object.hasOwn(LEFT_REASONS, reason) : !Object.hasOwn(TOOK_HOW, reason)) return { ok: false, error: kind === 'left' ? 'Say why they left.' : 'Say how they took the office.' };
   const personEn = plain(body.personEn, CHANGE_NAME_MAX);
   const personNe = plain(body.personNe, CHANGE_NAME_MAX);
   if (kind === 'took' && personEn.length < 3) return { ok: false, error: 'Give the name of the person who took the office.' };
@@ -146,7 +150,7 @@ export function leftPhrase(key: string | null): string {
     resigned: 'resigned', died: 'died', suspended: 'was suspended', removed: 'was removed from office', disqualified: 'was disqualified',
     moved: 'took another office', 'term-ended': 'came to the end of their term', succeeded: 'was succeeded',
   };
-  return (key && PHRASE[key]) || 'left office';
+  return (key && Object.hasOwn(PHRASE, key) && PHRASE[key]) || 'left office';
 }
 
 /**
@@ -171,7 +175,7 @@ export function timeline(elected: Omit<TimelineTerm, 'to' | 'ended' | 'endedKey'
     const open = terms.length && terms[terms.length - 1].to === null ? terms[terms.length - 1] : null;
     const src = { url: c.sourceUrl, site: c.sourceSite };
     if (c.kind === 'left') {
-      const reason = LEFT_REASONS[c.reason as LeftReason] ?? 'Left office';
+      const reason = leftLabel(c.reason);
       if (open && (!c.personEn || sameName(c.personEn, open.name))) {
         open.to = c.date;
         open.ended = reason;
@@ -188,7 +192,7 @@ export function timeline(elected: Omit<TimelineTerm, 'to' | 'ended' | 'endedKey'
       }
     } else {
       if (open) { open.to = c.date; open.ended = 'Succeeded'; open.endedKey = 'succeeded'; }
-      terms.push({ name: c.personEn, nameNe: c.personNe, party: c.party, how: TOOK_HOW[c.reason as TookHow] ?? 'Took office', from: c.date, to: null, ended: null, endedKey: null, href: null, sources: [src] });
+      terms.push({ name: c.personEn, nameNe: c.personNe, party: c.party, how: tookLabel(c.reason), from: c.date, to: null, ended: null, endedKey: null, href: null, sources: [src] });
     }
     applied.add(same);
   }
