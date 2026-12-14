@@ -14,6 +14,7 @@ describe('romanising names', () => {
     ['के.पी शर्मा ओली', 'K.P. Sharma Oli'], ['डा. बाबुराम भट्टराई', 'Dr. Baburam Bhattarai'], ['मिश्र', 'Mishra'], ['सूर्य', 'Surya'],
     ['जनकपुर', 'Janakpur'], ['यज्ञमणि न्याैपाने', 'Yagyamani Nyaupane'], ['तामाङ्ग', 'Tamang'], ['विश्‍व नाथ', 'Bishwa Nath'], ['शंकर', 'Shankar'],
   ])('%s → %s', (ne, latin) => expect(romanise(ne)).toBe(latin));
+  test('stray marks are dropped', () => expect(romanise('ःः राम')).toBe('Ram'));
   test('Latin passes through; addresses are plain', () => {
     expect(romanise('Balen Shah')).toBe('Balen Shah');
     expect(slugify('नितिमा भण्डारी (कार्की)')).toBe('nitima-bhandari-karki');

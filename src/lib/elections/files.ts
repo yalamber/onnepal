@@ -15,11 +15,12 @@ export interface LocalLevelFile {
 }
 
 async function readAsset<T>(path: string): Promise<T | null> {
-  const h = await headers();
-  const host = h.get('host') ?? 'onnepal.com';
-  const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
-  const url = new URL(path, `${local ? 'http' : 'https'}://${host}`);
   try {
+    const h = await headers();
+    const host = h.get('host') ?? 'onnepal.com';
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
+    // The assets binding reads by path, whatever the host; only the local dev server is asked over HTTP.
+    const url = new URL(path, local ? `http://${host}` : 'https://onnepal.com');
     const assets = getAssets();
     let res = assets ? await assets.fetch(new Request(url)) : null;
     if ((!res || !res.ok) && local) res = await fetch(url);

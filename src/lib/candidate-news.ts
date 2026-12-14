@@ -12,6 +12,10 @@ export const NEWS_DESCRIPTION_MAX = 300;
 export const NEWS_URL_MAX = 600;
 /** Reports one member may have waiting for review at once. */
 export const MAX_PENDING_NEWS = 10;
+/** Links one member may send in a day, withdrawn and declined ones included: each one notifies every admin. */
+export const MAX_NEWS_PER_DAY = 20;
+/** "Fill from the link" lookups one member may make in an hour: each makes the site fetch a page. */
+export const MAX_PREVIEWS_PER_HOUR = 30;
 
 export type NewsStatus = 'pending' | 'approved' | 'rejected';
 

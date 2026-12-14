@@ -5,7 +5,8 @@ import { json, readBody, tooLarge } from '@/lib/helpers/routes-api';
 import { notifyAllAdmins } from '@/lib/db/queries/notifications';
 import { getUserById } from '@/lib/db/queries/users';
 import { candidateNewsMissing, countPendingNews, createNews, listApprovedNews, newsAlreadySent } from '@/lib/db/queries/candidate-news';
-import { MAX_PENDING_NEWS, NEWS_NOTE, cleanNews } from '@/lib/candidate-news';
+import { MAX_NEWS_PER_DAY, MAX_PENDING_NEWS, NEWS_NOTE, cleanNews } from '@/lib/candidate-news';
+import { spendBudget } from '@/lib/db/queries/api-budget';
 import { newsSubject } from '@/lib/elections/subjects';
 import { cleanCreditName } from '@/lib/treks/shared';
 
@@ -36,6 +37,10 @@ export async function POST(request: Request) {
     if (await newsAlreadySent(db, subject, clean.value.url)) return json({ error: 'That link is already on the page, or waiting to be.' }, 409);
     if ((await countPendingNews(db, session.userId)) >= MAX_PENDING_NEWS) {
       return json({ error: `You have ${MAX_PENDING_NEWS} links waiting for review. Wait for those before sending more.` }, 409);
+    }
+    // Counted across sends, so withdrawing and sending again does not get round it.
+    if (!(await spendBudget(db, `news-send:${session.userId}:${new Date().toISOString().slice(0, 10)}`, MAX_NEWS_PER_DAY, 2 * 86_400))) {
+      return json({ error: `You have sent ${MAX_NEWS_PER_DAY} links today. Try again tomorrow.` }, 429);
     }
     const member = await getUserById(db, session.userId);
     if (!member) return json({ error: 'Unauthorized' }, 401);

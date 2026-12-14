@@ -85,3 +85,9 @@ export async function reviewNews(db: Database, id: string, adminId: string, stat
     .returning({ userId: candidateNews.userId, subject: candidateNews.subject, title: candidateNews.title });
   return rows[0] ?? null;
 }
+
+/** The subject a link was sent for, or null when there is no such link. */
+export async function listNewsSubject(db: Database, id: string): Promise<string | null> {
+  const rows = await db.select({ subject: candidateNews.subject }).from(candidateNews).where(eq(candidateNews.id, id)).limit(1);
+  return rows[0]?.subject ?? null;
+}

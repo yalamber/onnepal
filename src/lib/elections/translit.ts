@@ -115,6 +115,8 @@ export function romanise(name: string): string {
     .split(/(\s+|-)/)
     .map((part) => (/[ऀ-ॿ]/.test(part) ? nameWord(part) : part))
     .join('')
+    // Marks a typo left with nothing to sit on.
+    .replace(/[\u0900-\u097F]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/(^|[\s(-])([a-z])/g, (_, p: string, l: string) => p + l.toUpperCase());
