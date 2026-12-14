@@ -76,8 +76,11 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...Object.entries(HOR.who).map(([id, [, name]]) => ({ path: `/candidates/${name || 'candidate'}-h${id}`, changeFrequency: 'monthly' as const, priority: 0.4 })),
     ...LOCAL.levels.flatMap((l) => l.heads.map((h) => ({ path: localHeadHref(h), changeFrequency: 'monthly' as const, priority: 0.4 }))),
     // Every office; ward chairs' own pages are reached from their office (their names are not in the worker's bundle).
-    // Named offices are left out: they are noindex until a holder is recorded, which the sitemap cannot know.
-    ...allOffices().filter((o) => o.ref.kind !== 'named').map((o) => ({ path: o.href, changeFrequency: 'monthly' as const, priority: o.ref.kind === 'ward-chair' ? 0.3 : 0.5 })),
+    // Named offices are left out (noindex until a holder is recorded, which the sitemap cannot know), and so are the
+    // 6,743 ward chairs' offices (noindex: a name and a vote count each, too thin for search).
+    ...allOffices().filter((o) => o.ref.kind !== 'named' && o.ref.kind !== 'ward-chair').map((o) => ({ path: o.href, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { path: '/about', changeFrequency: 'monthly' as const, priority: 0.4 },
+    { path: '/privacy', changeFrequency: 'monthly' as const, priority: 0.3 },
     ...PROVINCE_LIST.map((p) => ({ path: `/province/${p.slug}`, changeFrequency: 'monthly' as const, priority: 0.75 })),
   ];
 }

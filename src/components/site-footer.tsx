@@ -85,7 +85,7 @@ export function SiteFooter() {
           </p>
           <p className="footer-blurb">
             OnNepal is built in Kathmandu. Every number is attributed and linked to its source
-            of record — and we don&rsquo;t sell your data.
+            of record, and we don&rsquo;t sell information about our visitors.
           </p>
         </div>
         <div className="footer-cols">
@@ -106,6 +106,8 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <div className="t-meta">© {new Date().getFullYear()} OnNepal · Kathmandu</div>
         <div className="footer-legal">
+          <Link href="/about">About</Link>
+          <Link href="/privacy">Privacy</Link>
           <a href="/map-assets/CREDITS.txt">Map credits</a>
         </div>
       </div>
