@@ -9,7 +9,7 @@ import { DEFAULT_STATE, NEPAL_BOUNDS, decodePolyline, decodeState, encodeState, 
 import { nepalLimits } from '@/lib/map/bounds';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
-import { NONE, OTHER, PARTY_GROUPS } from '@/lib/map/elected';
+import { HOUSE_KEY, LOCAL_KEY, keyGroups } from '@/lib/map/elected';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
@@ -457,7 +457,8 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
           .finally(() => {
             if (!stale) setLoadingKeys((k) => k.filter((x) => x !== o.key));
           });
-        continue;
+        // An overlay with both (the House layer) also loads its shapes below.
+        if (!o.live) continue;
       }
       if (!on || !o.live) continue;
       const live = o.live;
@@ -641,7 +642,16 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
         <div className="nmap-card nmap-key" role="group" aria-label="Elected mayors and chairs: what the colours mean">
           <p>Party of the mayor or chair <span>as recorded</span></p>
           <ul>
-            {[...PARTY_GROUPS, OTHER, NONE].map((g) => <li key={g.key}><i style={{ background: g.color }} aria-hidden="true" />{g.label}</li>)}
+            {keyGroups(LOCAL_KEY).map((g) => <li key={g.key}><i style={{ background: g.color }} aria-hidden="true" />{g.label}</li>)}
+          </ul>
+        </div>
+      )}
+      {ready && overlays.includes('house') && !overlays.includes('elected') && (
+        // The parties' colours on the House layer (one key at a time: the local one wins if both are on).
+        <div className="nmap-card nmap-key" role="group" aria-label="Members of the House by constituency: what the colours mean">
+          <p>Party of the member of the House <span>as recorded</span></p>
+          <ul>
+            {keyGroups(HOUSE_KEY).map((g) => <li key={g.key}><i style={{ background: g.color }} aria-hidden="true" />{g.label}</li>)}
           </ul>
         </div>
       )}
