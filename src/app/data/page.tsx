@@ -57,6 +57,7 @@ export default async function DataCatalogPage() {
   ];
 
   const reference = [
+    { href: '/data/tourism', title: 'Tourist arrivals', blurb: 'Visitors to Nepal every year since 1964, every month since 1995, and by nationality.' },
     { href: '/data/population', title: 'Population by district', blurb: 'People, density and age in all 77 districts: UNFPA’s 2023 projection.' },
     { href: '/festivals', title: 'Festival calendar', blurb: 'BS dates and countdowns for Nepal’s festivals.' },
     { href: '/embassies', title: 'Embassies & consulates', blurb: 'Every Nepali mission abroad, with official links.' },

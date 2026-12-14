@@ -1,0 +1,4227 @@
+{
+ "built": "2026-12-14",
+ "edition": "Nepal Tourism Statistics 2025",
+ "yearly": [
+  {
+   "year": 1964,
+   "total": 9526,
+   "air": 8435,
+   "land": 1091,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1965,
+   "total": 9388,
+   "air": 8303,
+   "land": 1085,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1966,
+   "total": 12567,
+   "air": 11206,
+   "land": 1361,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1967,
+   "total": 18093,
+   "air": 15064,
+   "land": 3029,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1968,
+   "total": 24209,
+   "air": 19717,
+   "land": 4492,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1969,
+   "total": 34901,
+   "air": 28130,
+   "land": 6771,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1970,
+   "total": 45970,
+   "air": 36508,
+   "land": 9462,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1971,
+   "total": 49914,
+   "air": 40369,
+   "land": 9545,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1972,
+   "total": 52930,
+   "air": 42484,
+   "land": 10446,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1973,
+   "total": 68047,
+   "air": 55791,
+   "land": 12256,
+   "india": null,
+   "others": null,
+   "stayDays": null
+  },
+  {
+   "year": 1974,
+   "total": 89838,
+   "air": 74170,
+   "land": 15668,
+   "india": null,
+   "others": null,
+   "stayDays": 13.2
+  },
+  {
+   "year": 1975,
+   "total": 92440,
+   "air": 78995,
+   "land": 13445,
+   "india": null,
+   "others": null,
+   "stayDays": 13.05
+  },
+  {
+   "year": 1976,
+   "total": 105108,
+   "air": 90498,
+   "land": 14610,
+   "india": null,
+   "others": null,
+   "stayDays": 12.41
+  },
+  {
+   "year": 1977,
+   "total": 129329,
+   "air": 110180,
+   "land": 19149,
+   "india": null,
+   "others": null,
+   "stayDays": 11.6
+  },
+  {
+   "year": 1978,
+   "total": 156123,
+   "air": 130034,
+   "land": 26089,
+   "india": null,
+   "others": null,
+   "stayDays": 11.84
+  },
+  {
+   "year": 1979,
+   "total": 162276,
+   "air": 137865,
+   "land": 24411,
+   "india": null,
+   "others": null,
+   "stayDays": 12.02
+  },
+  {
+   "year": 1980,
+   "total": 162897,
+   "air": 139387,
+   "land": 23510,
+   "india": null,
+   "others": null,
+   "stayDays": 11.18
+  },
+  {
+   "year": 1981,
+   "total": 161669,
+   "air": 142084,
+   "land": 19585,
+   "india": null,
+   "others": null,
+   "stayDays": 10.49
+  },
+  {
+   "year": 1982,
+   "total": 175448,
+   "air": 153509,
+   "land": 21939,
+   "india": null,
+   "others": null,
+   "stayDays": 13.33
+  },
+  {
+   "year": 1983,
+   "total": 179405,
+   "air": 152470,
+   "land": 26935,
+   "india": null,
+   "others": null,
+   "stayDays": 11.53
+  },
+  {
+   "year": 1984,
+   "total": 176634,
+   "air": 149920,
+   "land": 26714,
+   "india": null,
+   "others": null,
+   "stayDays": 11.55
+  },
+  {
+   "year": 1985,
+   "total": 180989,
+   "air": 151870,
+   "land": 29119,
+   "india": null,
+   "others": null,
+   "stayDays": 11.3
+  },
+  {
+   "year": 1986,
+   "total": 223331,
+   "air": 182745,
+   "land": 40586,
+   "india": null,
+   "others": null,
+   "stayDays": 11.16
+  },
+  {
+   "year": 1987,
+   "total": 248080,
+   "air": 205611,
+   "land": 42469,
+   "india": null,
+   "others": null,
+   "stayDays": 11.98
+  },
+  {
+   "year": 1988,
+   "total": 265943,
+   "air": 234945,
+   "land": 30998,
+   "india": null,
+   "others": null,
+   "stayDays": 12
+  },
+  {
+   "year": 1989,
+   "total": 239945,
+   "air": 207907,
+   "land": 32038,
+   "india": null,
+   "others": null,
+   "stayDays": 12
+  },
+  {
+   "year": 1990,
+   "total": 254885,
+   "air": 226421,
+   "land": 28464,
+   "india": null,
+   "others": null,
+   "stayDays": 12
+  },
+  {
+   "year": 1991,
+   "total": 292995,
+   "air": 267932,
+   "land": 25063,
+   "india": null,
+   "others": null,
+   "stayDays": 9.25
+  },
+  {
+   "year": 1992,
+   "total": 334353,
+   "air": 300496,
+   "land": 33857,
+   "india": null,
+   "others": null,
+   "stayDays": 10.14
+  },
+  {
+   "year": 1993,
+   "total": 293567,
+   "air": 254140,
+   "land": 39427,
+   "india": null,
+   "others": null,
+   "stayDays": 11.94
+  },
+  {
+   "year": 1994,
+   "total": 326531,
+   "air": 289381,
+   "land": 37150,
+   "india": null,
+   "others": null,
+   "stayDays": 10
+  },
+  {
+   "year": 1995,
+   "total": 363395,
+   "air": 325035,
+   "land": 38360,
+   "india": null,
+   "others": null,
+   "stayDays": 11.27
+  },
+  {
+   "year": 1996,
+   "total": 393613,
+   "air": 343246,
+   "land": 50367,
+   "india": 122512,
+   "others": 271101,
+   "stayDays": 13.5
+  },
+  {
+   "year": 1997,
+   "total": 421857,
+   "air": 371145,
+   "land": 50712,
+   "india": 133438,
+   "others": 288419,
+   "stayDays": 10.49
+  },
+  {
+   "year": 1998,
+   "total": 463684,
+   "air": 398008,
+   "land": 65676,
+   "india": 143229,
+   "others": 320455,
+   "stayDays": 10.76
+  },
+  {
+   "year": 1999,
+   "total": 491504,
+   "air": 421243,
+   "land": 70261,
+   "india": 140661,
+   "others": 350843,
+   "stayDays": 12.28
+  },
+  {
+   "year": 2000,
+   "total": 463646,
+   "air": 376914,
+   "land": 86732,
+   "india": 95915,
+   "others": 367731,
+   "stayDays": 11.88
+  },
+  {
+   "year": 2001,
+   "total": 361237,
+   "air": 299514,
+   "land": 61723,
+   "india": 64320,
+   "others": 296917,
+   "stayDays": 11.93
+  },
+  {
+   "year": 2002,
+   "total": 275468,
+   "air": 218660,
+   "land": 56808,
+   "india": 66777,
+   "others": 208691,
+   "stayDays": 7.92
+  },
+  {
+   "year": 2003,
+   "total": 338132,
+   "air": 275438,
+   "land": 62694,
+   "india": 86363,
+   "others": 251769,
+   "stayDays": 9.6
+  },
+  {
+   "year": 2004,
+   "total": 385297,
+   "air": 297335,
+   "land": 87962,
+   "india": 90326,
+   "others": 294971,
+   "stayDays": 13.51
+  },
+  {
+   "year": 2005,
+   "total": 375398,
+   "air": 277346,
+   "land": 98052,
+   "india": 96434,
+   "others": 278964,
+   "stayDays": 9.09
+  },
+  {
+   "year": 2006,
+   "total": 383926,
+   "air": 283819,
+   "land": 100107,
+   "india": 93722,
+   "others": 290204,
+   "stayDays": 10.2
+  },
+  {
+   "year": 2007,
+   "total": 526705,
+   "air": 360713,
+   "land": 165992,
+   "india": 96010,
+   "others": 430695,
+   "stayDays": 11.96
+  },
+  {
+   "year": 2008,
+   "total": 500277,
+   "air": 374661,
+   "land": 125616,
+   "india": 91177,
+   "others": 409100,
+   "stayDays": 11.78
+  },
+  {
+   "year": 2009,
+   "total": 509956,
+   "air": 379322,
+   "land": 130634,
+   "india": 93884,
+   "others": 416072,
+   "stayDays": 11.32
+  },
+  {
+   "year": 2010,
+   "total": 602867,
+   "air": 448800,
+   "land": 154067,
+   "india": 120898,
+   "others": 481969,
+   "stayDays": 12.67
+  },
+  {
+   "year": 2011,
+   "total": 736215,
+   "air": 545221,
+   "land": 190994,
+   "india": 149504,
+   "others": 586711,
+   "stayDays": 13.12
+  },
+  {
+   "year": 2012,
+   "total": 803092,
+   "air": 598258,
+   "land": 204834,
+   "india": 165815,
+   "others": 637277,
+   "stayDays": 12.16
+  },
+  {
+   "year": 2013,
+   "total": 797616,
+   "air": 594848,
+   "land": 202768,
+   "india": 180974,
+   "others": 616642,
+   "stayDays": 12.6
+  },
+  {
+   "year": 2014,
+   "total": 790118,
+   "air": 585981,
+   "land": 204137,
+   "india": 135343,
+   "others": 654775,
+   "stayDays": 12.44
+  },
+  {
+   "year": 2015,
+   "total": 538970,
+   "air": 407412,
+   "land": 131558,
+   "india": 74814,
+   "others": 464156,
+   "stayDays": 13.16
+  },
+  {
+   "year": 2016,
+   "total": 753002,
+   "air": 572563,
+   "land": 180439,
+   "india": 118249,
+   "others": 634753,
+   "stayDays": 13.4
+  },
+  {
+   "year": 2017,
+   "total": 940218,
+   "air": 760577,
+   "land": 179641,
+   "india": 160832,
+   "others": 779386,
+   "stayDays": 12.6
+  },
+  {
+   "year": 2018,
+   "total": 1173072,
+   "air": 969287,
+   "land": 203785,
+   "india": 194323,
+   "others": 978749,
+   "stayDays": 12.4
+  },
+  {
+   "year": 2019,
+   "total": 1197191,
+   "air": 995884,
+   "land": 201307,
+   "india": 254150,
+   "others": 943041,
+   "stayDays": 12.7
+  },
+  {
+   "year": 2020,
+   "total": 230085,
+   "air": 183130,
+   "land": 46955,
+   "india": 40336,
+   "others": 189749,
+   "stayDays": 15.1
+  },
+  {
+   "year": 2021,
+   "total": 150962,
+   "air": 150625,
+   "land": 337,
+   "india": 64672,
+   "others": 86290,
+   "stayDays": 15.5
+  },
+  {
+   "year": 2022,
+   "total": 614869,
+   "air": 592631,
+   "land": 22238,
+   "india": 209334,
+   "others": 405535,
+   "stayDays": 13.1
+  },
+  {
+   "year": 2023,
+   "total": 1014882,
+   "air": 914270,
+   "land": 100612,
+   "india": 319936,
+   "others": 694946,
+   "stayDays": 13.2
+  },
+  {
+   "year": 2024,
+   "total": 1147548,
+   "air": 1023937,
+   "land": 123611,
+   "india": 317781,
+   "others": 829767,
+   "stayDays": 13.3
+  },
+  {
+   "year": 2025,
+   "total": 1162365,
+   "air": 1015735,
+   "land": 146630,
+   "india": 293384,
+   "others": 868981,
+   "stayDays": 16.34
+  }
+ ],
+ "monthly": [
+  {
+   "year": 1995,
+   "month": 1,
+   "arrivals": 22207,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 2,
+   "arrivals": 28240,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 3,
+   "arrivals": 34219,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 4,
+   "arrivals": 33994,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 5,
+   "arrivals": 27843,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 6,
+   "arrivals": 25650,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 7,
+   "arrivals": 23980,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 8,
+   "arrivals": 27686,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 9,
+   "arrivals": 30569,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 10,
+   "arrivals": 46845,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 11,
+   "arrivals": 35782,
+   "final": true
+  },
+  {
+   "year": 1995,
+   "month": 12,
+   "arrivals": 26380,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 1,
+   "arrivals": 27886,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 2,
+   "arrivals": 29676,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 3,
+   "arrivals": 39336,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 4,
+   "arrivals": 36331,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 5,
+   "arrivals": 29728,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 6,
+   "arrivals": 26749,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 7,
+   "arrivals": 22684,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 8,
+   "arrivals": 29080,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 9,
+   "arrivals": 32181,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 10,
+   "arrivals": 47314,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 11,
+   "arrivals": 37650,
+   "final": true
+  },
+  {
+   "year": 1996,
+   "month": 12,
+   "arrivals": 34998,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 1,
+   "arrivals": 25585,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 2,
+   "arrivals": 32861,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 3,
+   "arrivals": 43177,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 4,
+   "arrivals": 35229,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 5,
+   "arrivals": 33456,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 6,
+   "arrivals": 26367,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 7,
+   "arrivals": 26091,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 8,
+   "arrivals": 35549,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 9,
+   "arrivals": 31981,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 10,
+   "arrivals": 56272,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 11,
+   "arrivals": 40173,
+   "final": true
+  },
+  {
+   "year": 1997,
+   "month": 12,
+   "arrivals": 35116,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 1,
+   "arrivals": 28822,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 2,
+   "arrivals": 37956,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 3,
+   "arrivals": 41338,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 4,
+   "arrivals": 41087,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 5,
+   "arrivals": 35814,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 6,
+   "arrivals": 29181,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 7,
+   "arrivals": 27895,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 8,
+   "arrivals": 36174,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 9,
+   "arrivals": 39664,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 10,
+   "arrivals": 62487,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 11,
+   "arrivals": 47403,
+   "final": true
+  },
+  {
+   "year": 1998,
+   "month": 12,
+   "arrivals": 35863,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 1,
+   "arrivals": 29752,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 2,
+   "arrivals": 38134,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 3,
+   "arrivals": 46218,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 4,
+   "arrivals": 40774,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 5,
+   "arrivals": 42712,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 6,
+   "arrivals": 31049,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 7,
+   "arrivals": 27193,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 8,
+   "arrivals": 38449,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 9,
+   "arrivals": 44117,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 10,
+   "arrivals": 66543,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 11,
+   "arrivals": 48865,
+   "final": true
+  },
+  {
+   "year": 1999,
+   "month": 12,
+   "arrivals": 37698,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 1,
+   "arrivals": 25307,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 2,
+   "arrivals": 38959,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 3,
+   "arrivals": 44944,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 4,
+   "arrivals": 43635,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 5,
+   "arrivals": 28363,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 6,
+   "arrivals": 26933,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 7,
+   "arrivals": 24480,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 8,
+   "arrivals": 34670,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 9,
+   "arrivals": 43523,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 10,
+   "arrivals": 59195,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 11,
+   "arrivals": 52993,
+   "final": true
+  },
+  {
+   "year": 2000,
+   "month": 12,
+   "arrivals": 40644,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 1,
+   "arrivals": 30454,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 2,
+   "arrivals": 38680,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 3,
+   "arrivals": 46709,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 4,
+   "arrivals": 39083,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 5,
+   "arrivals": 28345,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 6,
+   "arrivals": 13030,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 7,
+   "arrivals": 18329,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 8,
+   "arrivals": 25322,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 9,
+   "arrivals": 31170,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 10,
+   "arrivals": 41245,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 11,
+   "arrivals": 30282,
+   "final": true
+  },
+  {
+   "year": 2001,
+   "month": 12,
+   "arrivals": 18588,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 1,
+   "arrivals": 17176,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 2,
+   "arrivals": 20668,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 3,
+   "arrivals": 28815,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 4,
+   "arrivals": 21253,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 5,
+   "arrivals": 19887,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 6,
+   "arrivals": 17218,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 7,
+   "arrivals": 16621,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 8,
+   "arrivals": 21093,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 9,
+   "arrivals": 23752,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 10,
+   "arrivals": 35272,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 11,
+   "arrivals": 28723,
+   "final": true
+  },
+  {
+   "year": 2002,
+   "month": 12,
+   "arrivals": 24990,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 1,
+   "arrivals": 21215,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 2,
+   "arrivals": 24349,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 3,
+   "arrivals": 27737,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 4,
+   "arrivals": 25851,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 5,
+   "arrivals": 22704,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 6,
+   "arrivals": 20351,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 7,
+   "arrivals": 22661,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 8,
+   "arrivals": 27568,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 9,
+   "arrivals": 28724,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 10,
+   "arrivals": 45459,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 11,
+   "arrivals": 38398,
+   "final": true
+  },
+  {
+   "year": 2003,
+   "month": 12,
+   "arrivals": 33115,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 1,
+   "arrivals": 30988,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 2,
+   "arrivals": 35631,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 3,
+   "arrivals": 44290,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 4,
+   "arrivals": 33514,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 5,
+   "arrivals": 26802,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 6,
+   "arrivals": 19793,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 7,
+   "arrivals": 24860,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 8,
+   "arrivals": 33162,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 9,
+   "arrivals": 25496,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 10,
+   "arrivals": 43373,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 11,
+   "arrivals": 36381,
+   "final": true
+  },
+  {
+   "year": 2004,
+   "month": 12,
+   "arrivals": 31007,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 1,
+   "arrivals": 25477,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 2,
+   "arrivals": 20338,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 3,
+   "arrivals": 29875,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 4,
+   "arrivals": 23414,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 5,
+   "arrivals": 25541,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 6,
+   "arrivals": 22608,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 7,
+   "arrivals": 23996,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 8,
+   "arrivals": 36910,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 9,
+   "arrivals": 36066,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 10,
+   "arrivals": 51498,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 11,
+   "arrivals": 41505,
+   "final": true
+  },
+  {
+   "year": 2005,
+   "month": 12,
+   "arrivals": 38170,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 1,
+   "arrivals": 28769,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 2,
+   "arrivals": 25728,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 3,
+   "arrivals": 36873,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 4,
+   "arrivals": 21983,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 5,
+   "arrivals": 22870,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 6,
+   "arrivals": 26210,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 7,
+   "arrivals": 25183,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 8,
+   "arrivals": 33150,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 9,
+   "arrivals": 33362,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 10,
+   "arrivals": 49670,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 11,
+   "arrivals": 44119,
+   "final": true
+  },
+  {
+   "year": 2006,
+   "month": 12,
+   "arrivals": 36009,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 1,
+   "arrivals": 33192,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 2,
+   "arrivals": 39934,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 3,
+   "arrivals": 54722,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 4,
+   "arrivals": 40942,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 5,
+   "arrivals": 35854,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 6,
+   "arrivals": 31316,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 7,
+   "arrivals": 35437,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 8,
+   "arrivals": 44683,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 9,
+   "arrivals": 45552,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 10,
+   "arrivals": 70644,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 11,
+   "arrivals": 52273,
+   "final": true
+  },
+  {
+   "year": 2007,
+   "month": 12,
+   "arrivals": 42156,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 1,
+   "arrivals": 36913,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 2,
+   "arrivals": 46675,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 3,
+   "arrivals": 58735,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 4,
+   "arrivals": 38475,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 5,
+   "arrivals": 30410,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 6,
+   "arrivals": 24349,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 7,
+   "arrivals": 25427,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 8,
+   "arrivals": 40011,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 9,
+   "arrivals": 41622,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 10,
+   "arrivals": 66421,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 11,
+   "arrivals": 52399,
+   "final": true
+  },
+  {
+   "year": 2008,
+   "month": 12,
+   "arrivals": 38840,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 1,
+   "arrivals": 29278,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 2,
+   "arrivals": 40617,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 3,
+   "arrivals": 49567,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 4,
+   "arrivals": 43337,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 5,
+   "arrivals": 30037,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 6,
+   "arrivals": 31749,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 7,
+   "arrivals": 30432,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 8,
+   "arrivals": 44174,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 9,
+   "arrivals": 42771,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 10,
+   "arrivals": 72522,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 11,
+   "arrivals": 54423,
+   "final": true
+  },
+  {
+   "year": 2009,
+   "month": 12,
+   "arrivals": 41049,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 1,
+   "arrivals": 33645,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 2,
+   "arrivals": 49264,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 3,
+   "arrivals": 63058,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 4,
+   "arrivals": 45509,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 5,
+   "arrivals": 32542,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 6,
+   "arrivals": 33263,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 7,
+   "arrivals": 38991,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 8,
+   "arrivals": 54672,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 9,
+   "arrivals": 54848,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 10,
+   "arrivals": 79130,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 11,
+   "arrivals": 67537,
+   "final": true
+  },
+  {
+   "year": 2010,
+   "month": 12,
+   "arrivals": 50408,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 1,
+   "arrivals": 42622,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 2,
+   "arrivals": 56339,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 3,
+   "arrivals": 67565,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 4,
+   "arrivals": 59751,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 5,
+   "arrivals": 46202,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 6,
+   "arrivals": 46115,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 7,
+   "arrivals": 42661,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 8,
+   "arrivals": 71398,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 9,
+   "arrivals": 63033,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 10,
+   "arrivals": 96996,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 11,
+   "arrivals": 83460,
+   "final": true
+  },
+  {
+   "year": 2011,
+   "month": 12,
+   "arrivals": 60073,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 1,
+   "arrivals": 52501,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 2,
+   "arrivals": 66459,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 3,
+   "arrivals": 89151,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 4,
+   "arrivals": 69796,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 5,
+   "arrivals": 50317,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 6,
+   "arrivals": 53630,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 7,
+   "arrivals": 49995,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 8,
+   "arrivals": 71964,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 9,
+   "arrivals": 66383,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 10,
+   "arrivals": 86379,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 11,
+   "arrivals": 83173,
+   "final": true
+  },
+  {
+   "year": 2012,
+   "month": 12,
+   "arrivals": 63344,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 1,
+   "arrivals": 47846,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 2,
+   "arrivals": 67264,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 3,
+   "arrivals": 88697,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 4,
+   "arrivals": 65152,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 5,
+   "arrivals": 52834,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 6,
+   "arrivals": 54599,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 7,
+   "arrivals": 54011,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 8,
+   "arrivals": 68478,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 9,
+   "arrivals": 66755,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 10,
+   "arrivals": 99426,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 11,
+   "arrivals": 75485,
+   "final": true
+  },
+  {
+   "year": 2013,
+   "month": 12,
+   "arrivals": 57069,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 1,
+   "arrivals": 70196,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 2,
+   "arrivals": 69009,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 3,
+   "arrivals": 79914,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 4,
+   "arrivals": 80053,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 5,
+   "arrivals": 62558,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 6,
+   "arrivals": 50731,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 7,
+   "arrivals": 46546,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 8,
+   "arrivals": 59761,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 9,
+   "arrivals": 52894,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 10,
+   "arrivals": 80993,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 11,
+   "arrivals": 76305,
+   "final": true
+  },
+  {
+   "year": 2014,
+   "month": 12,
+   "arrivals": 61158,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 1,
+   "arrivals": 38616,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 2,
+   "arrivals": 58523,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 3,
+   "arrivals": 79187,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 4,
+   "arrivals": 65729,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 5,
+   "arrivals": 17569,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 6,
+   "arrivals": 18368,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 7,
+   "arrivals": 22967,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 8,
+   "arrivals": 38606,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 9,
+   "arrivals": 39050,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 10,
+   "arrivals": 56584,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 11,
+   "arrivals": 58304,
+   "final": true
+  },
+  {
+   "year": 2015,
+   "month": 12,
+   "arrivals": 45467,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 1,
+   "arrivals": 42235,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 2,
+   "arrivals": 60821,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 3,
+   "arrivals": 76444,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 4,
+   "arrivals": 60214,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 5,
+   "arrivals": 46683,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 6,
+   "arrivals": 38852,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 7,
+   "arrivals": 48115,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 8,
+   "arrivals": 66341,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 9,
+   "arrivals": 74670,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 10,
+   "arrivals": 89281,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 11,
+   "arrivals": 72990,
+   "final": true
+  },
+  {
+   "year": 2016,
+   "month": 12,
+   "arrivals": 76356,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 1,
+   "arrivals": 62632,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 2,
+   "arrivals": 84061,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 3,
+   "arrivals": 106291,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 4,
+   "arrivals": 88591,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 5,
+   "arrivals": 62773,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 6,
+   "arrivals": 55956,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 7,
+   "arrivals": 42240,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 8,
+   "arrivals": 73778,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 9,
+   "arrivals": 68634,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 10,
+   "arrivals": 112492,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 11,
+   "arrivals": 99804,
+   "final": true
+  },
+  {
+   "year": 2017,
+   "month": 12,
+   "arrivals": 82966,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 1,
+   "arrivals": 73187,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 2,
+   "arrivals": 89507,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 3,
+   "arrivals": 124686,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 4,
+   "arrivals": 98650,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 5,
+   "arrivals": 68825,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 6,
+   "arrivals": 65159,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 7,
+   "arrivals": 73281,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 8,
+   "arrivals": 87679,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 9,
+   "arrivals": 91874,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 10,
+   "arrivals": 130745,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 11,
+   "arrivals": 147859,
+   "final": true
+  },
+  {
+   "year": 2018,
+   "month": 12,
+   "arrivals": 121620,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 1,
+   "arrivals": 81273,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 2,
+   "arrivals": 102423,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 3,
+   "arrivals": 127351,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 4,
+   "arrivals": 109399,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 5,
+   "arrivals": 78329,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 6,
+   "arrivals": 74883,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 7,
+   "arrivals": 70916,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 8,
+   "arrivals": 94749,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 9,
+   "arrivals": 92604,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 10,
+   "arrivals": 134096,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 11,
+   "arrivals": 130302,
+   "final": true
+  },
+  {
+   "year": 2019,
+   "month": 12,
+   "arrivals": 100866,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 1,
+   "arrivals": 79702,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 2,
+   "arrivals": 98190,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 3,
+   "arrivals": 42776,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 4,
+   "arrivals": 14,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 5,
+   "arrivals": 31,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 6,
+   "arrivals": 102,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 7,
+   "arrivals": 196,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 8,
+   "arrivals": 267,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 9,
+   "arrivals": 584,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 10,
+   "arrivals": 2025,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 11,
+   "arrivals": 1956,
+   "final": true
+  },
+  {
+   "year": 2020,
+   "month": 12,
+   "arrivals": 4242,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 1,
+   "arrivals": 8874,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 2,
+   "arrivals": 9266,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 3,
+   "arrivals": 15254,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 4,
+   "arrivals": 22732,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 5,
+   "arrivals": 1531,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 6,
+   "arrivals": 1187,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 7,
+   "arrivals": 3093,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 8,
+   "arrivals": 6093,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 9,
+   "arrivals": 9907,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 10,
+   "arrivals": 23338,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 11,
+   "arrivals": 26135,
+   "final": true
+  },
+  {
+   "year": 2021,
+   "month": 12,
+   "arrivals": 23552,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 1,
+   "arrivals": 16975,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 2,
+   "arrivals": 19856,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 3,
+   "arrivals": 42152,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 4,
+   "arrivals": 61589,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 5,
+   "arrivals": 54093,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 6,
+   "arrivals": 46957,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 7,
+   "arrivals": 44462,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 8,
+   "arrivals": 41304,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 9,
+   "arrivals": 58314,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 10,
+   "arrivals": 88582,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 11,
+   "arrivals": 72653,
+   "final": true
+  },
+  {
+   "year": 2022,
+   "month": 12,
+   "arrivals": 67932,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 1,
+   "arrivals": 55074,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 2,
+   "arrivals": 73255,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 3,
+   "arrivals": 99426,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 4,
+   "arrivals": 98773,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 5,
+   "arrivals": 77703,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 6,
+   "arrivals": 72250,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 7,
+   "arrivals": 57726,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 8,
+   "arrivals": 67153,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 9,
+   "arrivals": 91012,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 10,
+   "arrivals": 117306,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 11,
+   "arrivals": 108630,
+   "final": true
+  },
+  {
+   "year": 2023,
+   "month": 12,
+   "arrivals": 96574,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 1,
+   "arrivals": 79101,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 2,
+   "arrivals": 97423,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 3,
+   "arrivals": 128167,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 4,
+   "arrivals": 111382,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 5,
+   "arrivals": 90205,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 6,
+   "arrivals": 76733,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 7,
+   "arrivals": 64598,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 8,
+   "arrivals": 72717,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 9,
+   "arrivals": 96302,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 10,
+   "arrivals": 124391,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 11,
+   "arrivals": 114496,
+   "final": true
+  },
+  {
+   "year": 2024,
+   "month": 12,
+   "arrivals": 92033,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 1,
+   "arrivals": 79990,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 2,
+   "arrivals": 99585,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 3,
+   "arrivals": 121632,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 4,
+   "arrivals": 116487,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 5,
+   "arrivals": 86216,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 6,
+   "arrivals": 76425,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 7,
+   "arrivals": 70193,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 8,
+   "arrivals": 88681,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 9,
+   "arrivals": 79981,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 10,
+   "arrivals": 128443,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 11,
+   "arrivals": 116552,
+   "final": true
+  },
+  {
+   "year": 2025,
+   "month": 12,
+   "arrivals": 98180,
+   "final": true
+  },
+  {
+   "year": 2026,
+   "month": 1,
+   "arrivals": 92573,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 2,
+   "arrivals": 105441,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 3,
+   "arrivals": 120516,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 4,
+   "arrivals": 107934,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 5,
+   "arrivals": 102626,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 6,
+   "arrivals": 91363,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 7,
+   "arrivals": 71775,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 8,
+   "arrivals": 85444,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 9,
+   "arrivals": 88248,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 10,
+   "arrivals": 132814,
+   "final": false
+  },
+  {
+   "year": 2026,
+   "month": 11,
+   "arrivals": 124008,
+   "final": false
+  }
+ ],
+ "nationality": [
+  {
+   "year": 2014,
+   "country": "Australia",
+   "arrivals": 24516
+  },
+  {
+   "year": 2014,
+   "country": "Bangladesh",
+   "arrivals": 21851
+  },
+  {
+   "year": 2014,
+   "country": "Canada",
+   "arrivals": 11610
+  },
+  {
+   "year": 2014,
+   "country": "China",
+   "arrivals": 123805
+  },
+  {
+   "year": 2014,
+   "country": "France",
+   "arrivals": 24097
+  },
+  {
+   "year": 2014,
+   "country": "Germany",
+   "arrivals": 18028
+  },
+  {
+   "year": 2014,
+   "country": "India",
+   "arrivals": 135343
+  },
+  {
+   "year": 2014,
+   "country": "Italy",
+   "arrivals": 10347
+  },
+  {
+   "year": 2014,
+   "country": "Japan",
+   "arrivals": 25829
+  },
+  {
+   "year": 2014,
+   "country": "South Korea",
+   "arrivals": 23205
+  },
+  {
+   "year": 2014,
+   "country": "Netherlands",
+   "arrivals": 12320
+  },
+  {
+   "year": 2014,
+   "country": "Spain",
+   "arrivals": 13110
+  },
+  {
+   "year": 2014,
+   "country": "Sri Lanka",
+   "arrivals": 37546
+  },
+  {
+   "year": 2014,
+   "country": "Thailand",
+   "arrivals": 33422
+  },
+  {
+   "year": 2014,
+   "country": "United States",
+   "arrivals": 49830
+  },
+  {
+   "year": 2014,
+   "country": "United Kingdom",
+   "arrivals": 36759
+  },
+  {
+   "year": 2014,
+   "country": "Others",
+   "arrivals": 218639
+  },
+  {
+   "year": 2014,
+   "country": "Total",
+   "arrivals": 790118
+  },
+  {
+   "year": 2015,
+   "country": "Australia",
+   "arrivals": 14816
+  },
+  {
+   "year": 2015,
+   "country": "Bangladesh",
+   "arrivals": 14831
+  },
+  {
+   "year": 2015,
+   "country": "Canada",
+   "arrivals": 6495
+  },
+  {
+   "year": 2015,
+   "country": "China",
+   "arrivals": 64675
+  },
+  {
+   "year": 2015,
+   "country": "France",
+   "arrivals": 10885
+  },
+  {
+   "year": 2015,
+   "country": "Germany",
+   "arrivals": 12216
+  },
+  {
+   "year": 2015,
+   "country": "India",
+   "arrivals": 75124
+  },
+  {
+   "year": 2015,
+   "country": "Italy",
+   "arrivals": 3972
+  },
+  {
+   "year": 2015,
+   "country": "Japan",
+   "arrivals": 14465
+  },
+  {
+   "year": 2015,
+   "country": "South Korea",
+   "arrivals": 18112
+  },
+  {
+   "year": 2015,
+   "country": "Netherlands",
+   "arrivals": 4324
+  },
+  {
+   "year": 2015,
+   "country": "Spain",
+   "arrivals": 4307
+  },
+  {
+   "year": 2015,
+   "country": "Sri Lanka",
+   "arrivals": 43117
+  },
+  {
+   "year": 2015,
+   "country": "Thailand",
+   "arrivals": 32338
+  },
+  {
+   "year": 2015,
+   "country": "United States",
+   "arrivals": 53897
+  },
+  {
+   "year": 2015,
+   "country": "United Kingdom",
+   "arrivals": 204469,
+   "note": "as printed; inconsistent with its own 3.8% share (about 20,469 implied); likely a typo"
+  },
+  {
+   "year": 2015,
+   "country": "Others",
+   "arrivals": 171688
+  },
+  {
+   "year": 2015,
+   "country": "Total",
+   "arrivals": 538970
+  },
+  {
+   "year": 2016,
+   "country": "Australia",
+   "arrivals": 25507
+  },
+  {
+   "year": 2016,
+   "country": "Bangladesh",
+   "arrivals": 23440
+  },
+  {
+   "year": 2016,
+   "country": "Canada",
+   "arrivals": 12491
+  },
+  {
+   "year": 2016,
+   "country": "China",
+   "arrivals": 104005
+  },
+  {
+   "year": 2016,
+   "country": "France",
+   "arrivals": 20863
+  },
+  {
+   "year": 2016,
+   "country": "Germany",
+   "arrivals": 23812
+  },
+  {
+   "year": 2016,
+   "country": "India",
+   "arrivals": 118249
+  },
+  {
+   "year": 2016,
+   "country": "Italy",
+   "arrivals": 9911
+  },
+  {
+   "year": 2016,
+   "country": "Japan",
+   "arrivals": 22979
+  },
+  {
+   "year": 2016,
+   "country": "South Korea",
+   "arrivals": 25171
+  },
+  {
+   "year": 2016,
+   "country": "Myanmar",
+   "arrivals": 25796
+  },
+  {
+   "year": 2016,
+   "country": "Netherlands",
+   "arrivals": 11453
+  },
+  {
+   "year": 2016,
+   "country": "Spain",
+   "arrivals": 12255
+  },
+  {
+   "year": 2016,
+   "country": "Sri Lanka",
+   "arrivals": 57521
+  },
+  {
+   "year": 2016,
+   "country": "Thailand",
+   "arrivals": 26722
+  },
+  {
+   "year": 2016,
+   "country": "United States",
+   "arrivals": 53645
+  },
+  {
+   "year": 2016,
+   "country": "United Kingdom",
+   "arrivals": 46295
+  },
+  {
+   "year": 2016,
+   "country": "Others",
+   "arrivals": 119245
+  },
+  {
+   "year": 2016,
+   "country": "Total",
+   "arrivals": 753002
+  },
+  {
+   "year": 2017,
+   "country": "Australia",
+   "arrivals": 33371
+  },
+  {
+   "year": 2017,
+   "country": "Bangladesh",
+   "arrivals": 29060
+  },
+  {
+   "year": 2017,
+   "country": "Canada",
+   "arrivals": 15105
+  },
+  {
+   "year": 2017,
+   "country": "China",
+   "arrivals": 104664
+  },
+  {
+   "year": 2017,
+   "country": "France",
+   "arrivals": 26140
+  },
+  {
+   "year": 2017,
+   "country": "Germany",
+   "arrivals": 29918
+  },
+  {
+   "year": 2017,
+   "country": "India",
+   "arrivals": 160832
+  },
+  {
+   "year": 2017,
+   "country": "Italy",
+   "arrivals": 11840
+  },
+  {
+   "year": 2017,
+   "country": "Japan",
+   "arrivals": 27326
+  },
+  {
+   "year": 2017,
+   "country": "South Korea",
+   "arrivals": 34301
+  },
+  {
+   "year": 2017,
+   "country": "Malaysia",
+   "arrivals": 18284
+  },
+  {
+   "year": 2017,
+   "country": "Myanmar",
+   "arrivals": 30852
+  },
+  {
+   "year": 2017,
+   "country": "Netherlands",
+   "arrivals": 13393
+  },
+  {
+   "year": 2017,
+   "country": "Spain",
+   "arrivals": 15953
+  },
+  {
+   "year": 2017,
+   "country": "Sri Lanka",
+   "arrivals": 45361
+  },
+  {
+   "year": 2017,
+   "country": "Thailand",
+   "arrivals": 39154
+  },
+  {
+   "year": 2017,
+   "country": "United States",
+   "arrivals": 79146
+  },
+  {
+   "year": 2017,
+   "country": "United Kingdom",
+   "arrivals": 51058
+  },
+  {
+   "year": 2017,
+   "country": "Others",
+   "arrivals": 174460
+  },
+  {
+   "year": 2017,
+   "country": "Total",
+   "arrivals": 940218
+  },
+  {
+   "year": 2018,
+   "country": "Australia",
+   "arrivals": 38429
+  },
+  {
+   "year": 2018,
+   "country": "Bangladesh",
+   "arrivals": 26355
+  },
+  {
+   "year": 2018,
+   "country": "Canada",
+   "arrivals": 17317
+  },
+  {
+   "year": 2018,
+   "country": "China",
+   "arrivals": 153633
+  },
+  {
+   "year": 2018,
+   "country": "France",
+   "arrivals": 31810
+  },
+  {
+   "year": 2018,
+   "country": "Germany",
+   "arrivals": 36879
+  },
+  {
+   "year": 2018,
+   "country": "India",
+   "arrivals": 194323
+  },
+  {
+   "year": 2018,
+   "country": "Italy",
+   "arrivals": 15342
+  },
+  {
+   "year": 2018,
+   "country": "Japan",
+   "arrivals": 29817
+  },
+  {
+   "year": 2018,
+   "country": "South Korea",
+   "arrivals": 37218
+  },
+  {
+   "year": 2018,
+   "country": "Malaysia",
+   "arrivals": 22833
+  },
+  {
+   "year": 2018,
+   "country": "Myanmar",
+   "arrivals": 41402
+  },
+  {
+   "year": 2018,
+   "country": "Netherlands",
+   "arrivals": 15352
+  },
+  {
+   "year": 2018,
+   "country": "Spain",
+   "arrivals": 20214
+  },
+  {
+   "year": 2018,
+   "country": "Sri Lanka",
+   "arrivals": 69640
+  },
+  {
+   "year": 2018,
+   "country": "Thailand",
+   "arrivals": 52429
+  },
+  {
+   "year": 2018,
+   "country": "United States",
+   "arrivals": 91895
+  },
+  {
+   "year": 2018,
+   "country": "United Kingdom",
+   "arrivals": 63466
+  },
+  {
+   "year": 2018,
+   "country": "Others",
+   "arrivals": 214718
+  },
+  {
+   "year": 2018,
+   "country": "Total",
+   "arrivals": 1173072
+  },
+  {
+   "year": 2019,
+   "country": "Australia",
+   "arrivals": 38972
+  },
+  {
+   "year": 2019,
+   "country": "Bangladesh",
+   "arrivals": 25849
+  },
+  {
+   "year": 2019,
+   "country": "Canada",
+   "arrivals": 17102
+  },
+  {
+   "year": 2019,
+   "country": "China",
+   "arrivals": 169543
+  },
+  {
+   "year": 2019,
+   "country": "France",
+   "arrivals": 30646
+  },
+  {
+   "year": 2019,
+   "country": "Germany",
+   "arrivals": 36641
+  },
+  {
+   "year": 2019,
+   "country": "India",
+   "arrivals": 254150
+  },
+  {
+   "year": 2019,
+   "country": "Italy",
+   "arrivals": 15676
+  },
+  {
+   "year": 2019,
+   "country": "Japan",
+   "arrivals": 30534
+  },
+  {
+   "year": 2019,
+   "country": "South Korea",
+   "arrivals": 31108
+  },
+  {
+   "year": 2019,
+   "country": "Malaysia",
+   "arrivals": 21329
+  },
+  {
+   "year": 2019,
+   "country": "Myanmar",
+   "arrivals": 36274
+  },
+  {
+   "year": 2019,
+   "country": "Netherlands",
+   "arrivals": 15034
+  },
+  {
+   "year": 2019,
+   "country": "Spain",
+   "arrivals": 19383
+  },
+  {
+   "year": 2019,
+   "country": "Sri Lanka",
+   "arrivals": 56316
+  },
+  {
+   "year": 2019,
+   "country": "Thailand",
+   "arrivals": 41660
+  },
+  {
+   "year": 2019,
+   "country": "United States",
+   "arrivals": 93241
+  },
+  {
+   "year": 2019,
+   "country": "United Kingdom",
+   "arrivals": 61144
+  },
+  {
+   "year": 2019,
+   "country": "Others",
+   "arrivals": 202589
+  },
+  {
+   "year": 2019,
+   "country": "Total",
+   "arrivals": 1197191
+  },
+  {
+   "year": 2020,
+   "country": "Australia",
+   "arrivals": 6793
+  },
+  {
+   "year": 2020,
+   "country": "Bangladesh",
+   "arrivals": 4917
+  },
+  {
+   "year": 2020,
+   "country": "Canada",
+   "arrivals": 3102
+  },
+  {
+   "year": 2020,
+   "country": "China",
+   "arrivals": 19257
+  },
+  {
+   "year": 2020,
+   "country": "France",
+   "arrivals": 4540
+  },
+  {
+   "year": 2020,
+   "country": "Germany",
+   "arrivals": 5896
+  },
+  {
+   "year": 2020,
+   "country": "India",
+   "arrivals": 40336
+  },
+  {
+   "year": 2020,
+   "country": "Italy",
+   "arrivals": 1599
+  },
+  {
+   "year": 2020,
+   "country": "Japan",
+   "arrivals": 5599
+  },
+  {
+   "year": 2020,
+   "country": "South Korea",
+   "arrivals": 6944
+  },
+  {
+   "year": 2020,
+   "country": "Malaysia",
+   "arrivals": 3460
+  },
+  {
+   "year": 2020,
+   "country": "Myanmar",
+   "arrivals": 20911
+  },
+  {
+   "year": 2020,
+   "country": "Netherlands",
+   "arrivals": 2563
+  },
+  {
+   "year": 2020,
+   "country": "Spain",
+   "arrivals": 1625
+  },
+  {
+   "year": 2020,
+   "country": "Sri Lanka",
+   "arrivals": 13328
+  },
+  {
+   "year": 2020,
+   "country": "Thailand",
+   "arrivals": 20778
+  },
+  {
+   "year": 2020,
+   "country": "United States",
+   "arrivals": 17767
+  },
+  {
+   "year": 2020,
+   "country": "United Kingdom",
+   "arrivals": 11762
+  },
+  {
+   "year": 2020,
+   "country": "Others",
+   "arrivals": 38908
+  },
+  {
+   "year": 2020,
+   "country": "Total",
+   "arrivals": 230085
+  },
+  {
+   "year": 2021,
+   "country": "Australia",
+   "arrivals": 2477
+  },
+  {
+   "year": 2021,
+   "country": "Bangladesh",
+   "arrivals": 5044
+  },
+  {
+   "year": 2021,
+   "country": "Canada",
+   "arrivals": 2438
+  },
+  {
+   "year": 2021,
+   "country": "China",
+   "arrivals": 6198
+  },
+  {
+   "year": 2021,
+   "country": "France",
+   "arrivals": 2829
+  },
+  {
+   "year": 2021,
+   "country": "Germany",
+   "arrivals": 2929
+  },
+  {
+   "year": 2021,
+   "country": "India",
+   "arrivals": 64672
+  },
+  {
+   "year": 2021,
+   "country": "Italy",
+   "arrivals": 613
+  },
+  {
+   "year": 2021,
+   "country": "Japan",
+   "arrivals": 784
+  },
+  {
+   "year": 2021,
+   "country": "South Korea",
+   "arrivals": 1263
+  },
+  {
+   "year": 2021,
+   "country": "Malaysia",
+   "arrivals": 331
+  },
+  {
+   "year": 2021,
+   "country": "Myanmar",
+   "arrivals": 344
+  },
+  {
+   "year": 2021,
+   "country": "Netherlands",
+   "arrivals": 1303
+  },
+  {
+   "year": 2021,
+   "country": "Spain",
+   "arrivals": 1151
+  },
+  {
+   "year": 2021,
+   "country": "Sri Lanka",
+   "arrivals": 463
+  },
+  {
+   "year": 2021,
+   "country": "Thailand",
+   "arrivals": 576
+  },
+  {
+   "year": 2021,
+   "country": "United States",
+   "arrivals": 22854
+  },
+  {
+   "year": 2021,
+   "country": "United Kingdom",
+   "arrivals": 8680
+  },
+  {
+   "year": 2021,
+   "country": "Others",
+   "arrivals": 26013
+  },
+  {
+   "year": 2021,
+   "country": "Total",
+   "arrivals": 150962
+  },
+  {
+   "year": 2022,
+   "country": "Australia",
+   "arrivals": 26894
+  },
+  {
+   "year": 2022,
+   "country": "Bangladesh",
+   "arrivals": 25383
+  },
+  {
+   "year": 2022,
+   "country": "Canada",
+   "arrivals": 9755
+  },
+  {
+   "year": 2022,
+   "country": "China",
+   "arrivals": 9599
+  },
+  {
+   "year": 2022,
+   "country": "France",
+   "arrivals": 16933
+  },
+  {
+   "year": 2022,
+   "country": "Germany",
+   "arrivals": 17742
+  },
+  {
+   "year": 2022,
+   "country": "India",
+   "arrivals": 209334
+  },
+  {
+   "year": 2022,
+   "country": "Italy",
+   "arrivals": 6388
+  },
+  {
+   "year": 2022,
+   "country": "Japan",
+   "arrivals": 5714
+  },
+  {
+   "year": 2022,
+   "country": "South Korea",
+   "arrivals": 8240
+  },
+  {
+   "year": 2022,
+   "country": "Malaysia",
+   "arrivals": 9569
+  },
+  {
+   "year": 2022,
+   "country": "Myanmar",
+   "arrivals": 2427
+  },
+  {
+   "year": 2022,
+   "country": "Netherlands",
+   "arrivals": 7515
+  },
+  {
+   "year": 2022,
+   "country": "Spain",
+   "arrivals": 8349
+  },
+  {
+   "year": 2022,
+   "country": "Sri Lanka",
+   "arrivals": 4606
+  },
+  {
+   "year": 2022,
+   "country": "Thailand",
+   "arrivals": 9935
+  },
+  {
+   "year": 2022,
+   "country": "United States",
+   "arrivals": 77083
+  },
+  {
+   "year": 2022,
+   "country": "United Kingdom",
+   "arrivals": 45094
+  },
+  {
+   "year": 2022,
+   "country": "Others",
+   "arrivals": 114309
+  },
+  {
+   "year": 2022,
+   "country": "Total",
+   "arrivals": 614869
+  },
+  {
+   "year": 2023,
+   "country": "Australia",
+   "arrivals": 38798
+  },
+  {
+   "year": 2023,
+   "country": "Bangladesh",
+   "arrivals": 36483
+  },
+  {
+   "year": 2023,
+   "country": "Canada",
+   "arrivals": 14690
+  },
+  {
+   "year": 2023,
+   "country": "China",
+   "arrivals": 60878
+  },
+  {
+   "year": 2023,
+   "country": "France",
+   "arrivals": 23168
+  },
+  {
+   "year": 2023,
+   "country": "Germany",
+   "arrivals": 26980
+  },
+  {
+   "year": 2023,
+   "country": "India",
+   "arrivals": 319936
+  },
+  {
+   "year": 2023,
+   "country": "Italy",
+   "arrivals": 12948
+  },
+  {
+   "year": 2023,
+   "country": "Japan",
+   "arrivals": 16463
+  },
+  {
+   "year": 2023,
+   "country": "South Korea",
+   "arrivals": 23743
+  },
+  {
+   "year": 2023,
+   "country": "Malaysia",
+   "arrivals": 18807
+  },
+  {
+   "year": 2023,
+   "country": "Myanmar",
+   "arrivals": 12929
+  },
+  {
+   "year": 2023,
+   "country": "Netherlands",
+   "arrivals": 10718
+  },
+  {
+   "year": 2023,
+   "country": "Spain",
+   "arrivals": 12393
+  },
+  {
+   "year": 2023,
+   "country": "Sri Lanka",
+   "arrivals": 21851
+  },
+  {
+   "year": 2023,
+   "country": "Thailand",
+   "arrivals": 25678
+  },
+  {
+   "year": 2023,
+   "country": "United States",
+   "arrivals": 100355
+  },
+  {
+   "year": 2023,
+   "country": "United Kingdom",
+   "arrivals": 52865
+  },
+  {
+   "year": 2023,
+   "country": "Others",
+   "arrivals": 185199
+  },
+  {
+   "year": 2023,
+   "country": "Total",
+   "arrivals": 1014882
+  },
+  {
+   "year": 2024,
+   "country": "Australia",
+   "arrivals": 43978
+  },
+  {
+   "year": 2024,
+   "country": "Bangladesh",
+   "arrivals": 48849
+  },
+  {
+   "year": 2024,
+   "country": "Canada",
+   "arrivals": 16073
+  },
+  {
+   "year": 2024,
+   "country": "China",
+   "arrivals": 101874
+  },
+  {
+   "year": 2024,
+   "country": "France",
+   "arrivals": 25118
+  },
+  {
+   "year": 2024,
+   "country": "Germany",
+   "arrivals": 29799
+  },
+  {
+   "year": 2024,
+   "country": "India",
+   "arrivals": 317781
+  },
+  {
+   "year": 2024,
+   "country": "Italy",
+   "arrivals": 14472
+  },
+  {
+   "year": 2024,
+   "country": "Japan",
+   "arrivals": 22854
+  },
+  {
+   "year": 2024,
+   "country": "South Korea",
+   "arrivals": 27068
+  },
+  {
+   "year": 2024,
+   "country": "Malaysia",
+   "arrivals": 20973
+  },
+  {
+   "year": 2024,
+   "country": "Myanmar",
+   "arrivals": 12910
+  },
+  {
+   "year": 2024,
+   "country": "Netherlands",
+   "arrivals": 11391
+  },
+  {
+   "year": 2024,
+   "country": "Spain",
+   "arrivals": 13968
+  },
+  {
+   "year": 2024,
+   "country": "Sri Lanka",
+   "arrivals": 30227
+  },
+  {
+   "year": 2024,
+   "country": "Thailand",
+   "arrivals": 30746
+  },
+  {
+   "year": 2024,
+   "country": "United States",
+   "arrivals": 111217
+  },
+  {
+   "year": 2024,
+   "country": "United Kingdom",
+   "arrivals": 54765
+  },
+  {
+   "year": 2024,
+   "country": "Others",
+   "arrivals": 213505
+  },
+  {
+   "year": 2024,
+   "country": "Total",
+   "arrivals": 1147548
+  },
+  {
+   "year": 2025,
+   "country": "Australia",
+   "arrivals": 49564
+  },
+  {
+   "year": 2025,
+   "country": "Bangladesh",
+   "arrivals": 57885
+  },
+  {
+   "year": 2025,
+   "country": "Canada",
+   "arrivals": 17008
+  },
+  {
+   "year": 2025,
+   "country": "China",
+   "arrivals": 95732
+  },
+  {
+   "year": 2025,
+   "country": "France",
+   "arrivals": 24590
+  },
+  {
+   "year": 2025,
+   "country": "Germany",
+   "arrivals": 30320
+  },
+  {
+   "year": 2025,
+   "country": "India",
+   "arrivals": 293384
+  },
+  {
+   "year": 2025,
+   "country": "Italy",
+   "arrivals": 14905
+  },
+  {
+   "year": 2025,
+   "country": "Japan",
+   "arrivals": 24859
+  },
+  {
+   "year": 2025,
+   "country": "South Korea",
+   "arrivals": 23615
+  },
+  {
+   "year": 2025,
+   "country": "Malaysia",
+   "arrivals": 22591
+  },
+  {
+   "year": 2025,
+   "country": "Myanmar",
+   "arrivals": 22085
+  },
+  {
+   "year": 2025,
+   "country": "Netherlands",
+   "arrivals": 11314
+  },
+  {
+   "year": 2025,
+   "country": "Spain",
+   "arrivals": 13143
+  },
+  {
+   "year": 2025,
+   "country": "Sri Lanka",
+   "arrivals": 37678
+  },
+  {
+   "year": 2025,
+   "country": "Thailand",
+   "arrivals": 30361
+  },
+  {
+   "year": 2025,
+   "country": "United States",
+   "arrivals": 112708
+  },
+  {
+   "year": 2025,
+   "country": "United Kingdom",
+   "arrivals": 58935
+  },
+  {
+   "year": 2025,
+   "country": "Others",
+   "arrivals": 221688
+  },
+  {
+   "year": 2025,
+   "country": "Total",
+   "arrivals": 1162365
+  }
+ ],
+ "earnings": [
+  {
+   "fiscalYear": "2057/58",
+   "fiscalYearAd": "2000/01",
+   "nprMillion": 11717,
+   "nprPerUsd": 73.8,
+   "usdMillion": 158.8
+  },
+  {
+   "fiscalYear": "2058/59",
+   "fiscalYearAd": "2001/02",
+   "nprMillion": 8654.3,
+   "nprPerUsd": 76.9,
+   "usdMillion": 112.5
+  },
+  {
+   "fiscalYear": "2059/60",
+   "fiscalYearAd": "2002/03",
+   "nprMillion": 11747.7,
+   "nprPerUsd": 77.8,
+   "usdMillion": 151
+  },
+  {
+   "fiscalYear": "2060/61",
+   "fiscalYearAd": "2003/04",
+   "nprMillion": 18147.4,
+   "nprPerUsd": 73.8,
+   "usdMillion": 245.9
+  },
+  {
+   "fiscalYear": "2061/62",
+   "fiscalYearAd": "2004/05",
+   "nprMillion": 10463.8,
+   "nprPerUsd": 72.1,
+   "usdMillion": 145.1
+  },
+  {
+   "fiscalYear": "2062/63",
+   "fiscalYearAd": "2005/06",
+   "nprMillion": 9555.8,
+   "nprPerUsd": 72.3,
+   "usdMillion": 132.2
+  },
+  {
+   "fiscalYear": "2063/64",
+   "fiscalYearAd": "2006/07",
+   "nprMillion": 10125.3,
+   "nprPerUsd": 70.5,
+   "usdMillion": 143.6
+  },
+  {
+   "fiscalYear": "2064/65",
+   "fiscalYearAd": "2007/08",
+   "nprMillion": 18653.1,
+   "nprPerUsd": 65,
+   "usdMillion": 287
+  },
+  {
+   "fiscalYear": "2065/66",
+   "fiscalYearAd": "2008/09",
+   "nprMillion": 27959.8,
+   "nprPerUsd": 76.9,
+   "usdMillion": 363.6
+  },
+  {
+   "fiscalYear": "2066/67",
+   "fiscalYearAd": "2009/10",
+   "nprMillion": 28138.6,
+   "nprPerUsd": 74.5,
+   "usdMillion": 377.7
+  },
+  {
+   "fiscalYear": "2067/68",
+   "fiscalYearAd": "2010/11",
+   "nprMillion": 24610.7,
+   "nprPerUsd": 72.3,
+   "usdMillion": 340.4
+  },
+  {
+   "fiscalYear": "2068/69",
+   "fiscalYearAd": "2011/12",
+   "nprMillion": 30703.8,
+   "nprPerUsd": 81,
+   "usdMillion": 379.1
+  },
+  {
+   "fiscalYear": "2069/70",
+   "fiscalYearAd": "2012/13",
+   "nprMillion": 34210.6,
+   "nprPerUsd": 88,
+   "usdMillion": 388.8
+  },
+  {
+   "fiscalYear": "2070/71",
+   "fiscalYearAd": "2013/14",
+   "nprMillion": 46374.9,
+   "nprPerUsd": 98.3,
+   "usdMillion": 471.8
+  },
+  {
+   "fiscalYear": "2071/72",
+   "fiscalYearAd": "2014/15",
+   "nprMillion": 53428.6,
+   "nprPerUsd": 99.5,
+   "usdMillion": 537
+  },
+  {
+   "fiscalYear": "2072/73",
+   "fiscalYearAd": "2015/16",
+   "nprMillion": 41765.4,
+   "nprPerUsd": 106.4,
+   "usdMillion": 392.5
+  },
+  {
+   "fiscalYear": "2073/74",
+   "fiscalYearAd": "2016/17",
+   "nprMillion": 58526.9,
+   "nprPerUsd": 106.2,
+   "usdMillion": 551.1
+  },
+  {
+   "fiscalYear": "2074/75",
+   "fiscalYearAd": "2017/18",
+   "nprMillion": 68521.7,
+   "nprPerUsd": 104.4,
+   "usdMillion": 656.3
+  },
+  {
+   "fiscalYear": "2075/76",
+   "fiscalYearAd": "2018/19",
+   "nprMillion": 75142.8,
+   "nprPerUsd": 112.9,
+   "usdMillion": 665.6
+  },
+  {
+   "fiscalYear": "2076/77",
+   "fiscalYearAd": "2019/20",
+   "nprMillion": 60885.4,
+   "nprPerUsd": 116.3,
+   "usdMillion": 523.5
+  },
+  {
+   "fiscalYear": "2077/78",
+   "fiscalYearAd": "2020/21",
+   "nprMillion": 7266.3,
+   "nprPerUsd": 117.9,
+   "usdMillion": 61.6
+  },
+  {
+   "fiscalYear": "2078/79",
+   "fiscalYearAd": "2021/22",
+   "nprMillion": 32447.2,
+   "nprPerUsd": 120.8,
+   "usdMillion": 268.5
+  },
+  {
+   "fiscalYear": "2079/80",
+   "fiscalYearAd": "2022/23",
+   "nprMillion": 62300.9,
+   "nprPerUsd": 130.7,
+   "usdMillion": 476.5
+  },
+  {
+   "fiscalYear": "2080/81",
+   "fiscalYearAd": "2023/24",
+   "nprMillion": 82326.6,
+   "nprPerUsd": 133,
+   "usdMillion": 618.8
+  },
+  {
+   "fiscalYear": "2081/82",
+   "fiscalYearAd": "2024/25",
+   "nprMillion": 88660.8,
+   "nprPerUsd": 136.3,
+   "usdMillion": 650.5
+  },
+  {
+   "fiscalYear": "2082/83",
+   "fiscalYearAd": "2025/26",
+   "nprMillion": 42205.2,
+   "nprPerUsd": 141.7,
+   "usdMillion": 297.8,
+   "partial": "first six months only"
+  }
+ ]
+}

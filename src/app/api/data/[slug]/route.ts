@@ -16,6 +16,7 @@ import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE, NEIGHBOURS_WHO } from '@/lib/nei
 import { VEG_NAMES_NOTE, vegEnglish, vegUnit } from '@/lib/veg-names';
 import { DATASET_TABLES, INDICATOR_UNITS, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
+import { PRELIMINARY_NOTE, SOURCE_ERRORS_NOTE, TOURISM, TOURISM_CHANGES, TOURISM_NOTE } from '@/lib/tourism';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
@@ -154,6 +155,16 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: Date.parse(`${HOSPITALS_BUILT}T00:00:00Z`),
         data: { note: HOSPITALS_NOTE, emergency: Object.fromEntries(EMERGENCY.map(([what, number]) => [what.toLowerCase(), number])), count: HOSPITALS.length, hospitals: HOSPITALS },
+      };
+    }
+    case 'tourism': {
+      // A committed table, transcribed from the ministry's yearly edition and the tourism board's monthly releases.
+      return {
+        updatedAt: Date.parse(`${TOURISM.built}T00:00:00Z`),
+        data: {
+          edition: TOURISM.edition, note: TOURISM_NOTE, preliminary: PRELIMINARY_NOTE, sourceErrors: SOURCE_ERRORS_NOTE, changes: TOURISM_CHANGES,
+          yearly: TOURISM.yearly, monthly: TOURISM.monthly, nationality: TOURISM.nationality, earnings: TOURISM.earnings,
+        },
       };
     }
     case 'population': {

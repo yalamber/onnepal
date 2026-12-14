@@ -38,6 +38,7 @@ export const DATASET_TABLES: Record<string, Array<{ key: string; title: string }
   economy: [{ key: 'series', title: 'Indicators by year' }],
   society: [{ key: 'series', title: 'Indicators by year' }],
   neighbours: [{ key: 'figures', title: 'Latest figure by country' }],
+  tourism: [{ key: 'yearly', title: 'Arrivals by year' }, { key: 'monthly', title: 'Arrivals by month' }, { key: 'nationality', title: 'Arrivals by nationality' }, { key: 'earnings', title: 'Earnings by fiscal year' }],
   population: [{ key: 'districts', title: 'Districts' }, { key: 'provinces', title: 'Provinces' }],
   hospitals: [{ key: 'hospitals', title: 'Hospitals' }],
 };
@@ -162,7 +163,31 @@ const population = (first: 'district' | 'province'): Builder => (d) => ({
   notes: notes([['Note', d.note], ['Changes', d.changes], ['Areas', d.areaNote]]),
 });
 
+const tourismNotes = (d: Obj) => notes([['Note', d.note], ['Preliminary', d.preliminary], ['As printed', d.sourceErrors], ['Changes', d.changes]]);
+
 const BUILDERS: Record<string, Record<string, Builder>> = {
+  tourism: {
+    yearly: (d) => ({
+      columns: ['year', 'arrivals', 'by_air', 'by_land', 'from_india', 'from_other_countries', 'average_stay_days'],
+      rows: list(d.yearly).map((r) => [num(r.year), num(r.total), num(r.air), num(r.land), num(r.india), num(r.others), num(r.stayDays)]),
+      notes: tourismNotes(d),
+    }),
+    monthly: (d) => ({
+      columns: ['year', 'month', 'arrivals', 'figure'],
+      rows: list(d.monthly).map((r) => [num(r.year), num(r.month), num(r.arrivals), r.final === true ? 'final' : 'preliminary']),
+      notes: tourismNotes(d),
+    }),
+    nationality: (d) => ({
+      columns: ['year', 'country', 'arrivals', 'note'],
+      rows: list(d.nationality).map((r) => [num(r.year), str(r.country), num(r.arrivals), str(r.note)]),
+      notes: tourismNotes(d),
+    }),
+    earnings: (d) => ({
+      columns: ['fiscal_year_bs', 'fiscal_year_ad', 'earnings_npr_million', 'npr_per_usd', 'earnings_usd_million', 'part_year'],
+      rows: list(d.earnings).map((r) => [str(r.fiscalYear), str(r.fiscalYearAd), num(r.nprMillion), num(r.nprPerUsd), num(r.usdMillion), str(r.partial)]),
+      notes: tourismNotes(d),
+    }),
+  },
   forex: {
     rates: (d) => {
       const today = obj(d.rates);

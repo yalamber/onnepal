@@ -43,6 +43,7 @@ export const DATASET_SOURCES: Record<string, DatasetSource> = {
   rivers: { name: 'Open-Meteo Flood API, from the Copernicus Emergency Management Service (GloFAS v4)', url: 'https://open-meteo.com/en/docs/flood-api', license: 'API data CC BY 4.0, attributed; contains modified Copernicus Emergency Management Service information', licenseUrl: 'https://open-meteo.com/en/licence' },
   neighbours: { name: 'World Bank, World Development Indicators', url: 'https://data.worldbank.org', license: 'CC BY 4.0, attributed', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
   hospitals: { name: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL 1.0, attributed; this list is offered under the same licence', licenseUrl: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+  tourism: { name: 'Ministry of Culture, Tourism and Civil Aviation, Nepal Tourism Statistics (from the Department of Immigration and Nepal Rastra Bank); recent months from the Nepal Tourism Board', url: 'https://www.tourism.gov.np/content/711/nepal-tourism-statistics-2025/', license: 'Government-published figures, attributed (no licence is stated)' },
   population: { name: 'UNFPA, Common Operational Dataset on Population Statistics (Humanitarian Data Exchange)', url: 'https://data.humdata.org/dataset/cod-ps-npl', license: 'CC BY 3.0 IGO, attributed', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/igo/' },
 };
 
