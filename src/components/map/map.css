@@ -268,7 +268,8 @@
 .spot-btn:focus-visible, .spot-link:focus-visible, .spot-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .spot-btn svg { width: 16px; height: 16px; }
 .spot-progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--spot); transform-origin: left; animation: spot-progress linear both; }
-.spot-card:hover .spot-progress, .spot-card:focus-within .spot-progress { animation-play-state: paused; }
+@media (hover: hover) { .spot-card:hover .spot-progress { animation-play-state: paused; } }
+.spot-card:has(:focus-visible) .spot-progress { animation-play-state: paused; }
 @keyframes spot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .spot-pill {

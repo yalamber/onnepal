@@ -59,6 +59,7 @@ export function MapSpotlight({
   toolActiveRef: React.RefObject<boolean>;
 }) {
   const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+  const canHover = useMemo(() => window.matchMedia('(hover: hover)').matches, []);
   const [mode, setMode] = useState<Mode>(() => {
     try { if (window.sessionStorage.getItem(OFF_KEY)) return 'off'; } catch { /* private mode */ }
     // With reduced motion asked for, one card is shown and nothing changes on its own.
@@ -225,7 +226,10 @@ export function MapSpotlight({
       // Focus holds the card only when it came from the keyboard: a click on "Next" leaves focus on the button, and
       // counting that stopped the cards for good until the reader clicked somewhere else.
       const keyboardFocus = !!focus && !!card?.contains(focus) && focus.matches(':focus-visible');
-      const holding = !!card && (card.matches(':hover') || keyboardFocus);
+      // Hover only where there is a pointer that hovers: a touch screen keeps the last thing tapped "hovered", and
+      // one tap on an arrow then held the cards for good.
+      const hovered = !!card && canHover && card.matches(':hover');
+      const holding = !!card && (hovered || keyboardFocus);
       if (wasHolding.current && !holding) shownAt.current = Math.max(shownAt.current, Date.now() - DWELL_MS / 2);
       wasHolding.current = holding;
 
@@ -244,7 +248,7 @@ export function MapSpotlight({
       window.clearInterval(id);
       map.getContainer().classList.remove('spot-blocked');
     };
-  }, [items, inView, map, show, toolActiveRef]);
+  }, [items, inView, map, show, toolActiveRef, canHover]);
 
   const turnOff = () => {
     setMode('off');
