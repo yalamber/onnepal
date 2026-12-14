@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { EMBED_CURRENCIES, EMBED_DATE_HEIGHT, EMBED_DEFAULT_CURRENCIES, embedCurrencies, embedDateSnippet, embedHeight, embedSnippet } from '@/lib/embed';
 import '@/components/calendar/calendar.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Put Nepal’s Rates and the Nepali Date on Your Site: Free Widgets',
@@ -26,6 +27,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
 
   return (
     <main>
+      <ToolsFrame path="/embed">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For your website</div>
         <h1 className="page-hero-title">Nepal&rsquo;s rates, <em>on your site.</em></h1>
@@ -100,6 +102,7 @@ export default async function EmbedPage({ searchParams }: { searchParams: Promis
           ) : null}
         </aside>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

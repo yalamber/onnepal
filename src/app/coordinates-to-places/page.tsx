@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CoordsToPlaces, type CoordsExample } from '@/components/data-join/coords-to-places';
 import { NEAR_BOUNDARY_M } from '@/lib/coords';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Coordinates to Places in Nepal: Province, District, Local Level for GPS Points',
@@ -27,6 +28,7 @@ const EXAMPLE: CoordsExample = {
 export default function CoordinatesToPlacesPage() {
   return (
     <main>
+      <ToolsFrame path="/coordinates-to-places">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · स्थान पत्ता</div>
         <h1 className="page-hero-title">Coordinates <em>to places.</em></h1>
@@ -56,6 +58,7 @@ export default function CoordinatesToPlacesPage() {
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

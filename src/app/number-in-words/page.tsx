@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { firstParam } from '@/lib/calendar/bs';
 import { NUMBER_WORDS_NOTE, amountWords } from '@/lib/number-words';
 import '@/components/calendar/calendar.css';
+import { ToolsFrame } from '@/components/tools/tools-frame';
 
 export const metadata: Metadata = {
   title: 'Number to Words in Nepali and English: Lakh, Crore, for Cheques (अंकलाई अक्षरमा)',
@@ -19,6 +20,7 @@ export default async function NumberInWordsPage({ searchParams }: { searchParams
 
   return (
     <main>
+      <ToolsFrame path="/number-in-words">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Number in words · अंकलाई अक्षरमा</div>
         <h1 className="page-hero-title">An amount, <em>in words.</em></h1>
@@ -70,6 +72,7 @@ export default async function NumberInWordsPage({ searchParams }: { searchParams
           </p>
         </section>
       </div>
+    </ToolsFrame>
     </main>
   );
 }

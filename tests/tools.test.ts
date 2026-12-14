@@ -14,3 +14,20 @@ describe('the list of tools', () => {
     expect(new Set(TOOLS.map((t) => t.title)).size).toBe(TOOLS.length);
   });
 });
+
+import { TOOL_GROUPS, currentTool, toolsByGroup } from '@/lib/tools';
+
+describe('the tools menu', () => {
+  test('every tool is in a section, and every section has a tool', () => {
+    const groups = toolsByGroup();
+    expect(groups.map((g) => g.key)).toEqual(TOOL_GROUPS.map((g) => g.key));
+    expect(groups.flatMap((g) => g.tools).length).toBe(TOOLS.length);
+  });
+
+  test('marks one entry for a page, ignoring the #part', () => {
+    expect(currentTool('/date-converter')).toBe('/date-converter');
+    expect(currentTool('/names')).toBe('/names');
+    expect(currentTool('/data/forex')).toBe('/data/forex#convert');
+    expect(currentTool('/tools')).toBeNull();
+  });
+});

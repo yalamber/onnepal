@@ -1,0 +1,88 @@
+/* The tools menu beside each tool page (ToolsFrame). */
+.tf-frame {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+}
+/* The page's own hero and body sit in the right column, so they no longer centre themselves. */
+.tf-main > .page-hero { max-width: none; margin: 0; padding-left: 40px; }
+.tf-main > .page-shell { margin: 0; padding-left: 40px; }
+.tf-main > .page-hero { padding-top: 48px; }
+
+.tf-side {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  padding: 48px 8px 32px 32px;
+  border-right: var(--hairline);
+}
+.tf-drop { display: none; }
+
+.tf-all {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-900);
+  padding: 6px 10px;
+  margin-bottom: 18px;
+  border-radius: var(--r-sm);
+}
+.tf-group + .tf-group { margin-top: 20px; }
+.tf-group-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-500);
+  margin: 0 0 6px;
+  padding-left: 10px;
+}
+.tf-group ul { list-style: none; margin: 0; padding: 0; }
+.tf-link {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-700);
+  padding: 6px 10px;
+  border-left: 2px solid transparent;
+}
+.tf-link:hover, .tf-all:hover { color: var(--accent); }
+.tf-link[aria-current='page'] {
+  color: var(--ink-900);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: var(--paper-2, rgba(0, 0, 0, 0.03));
+}
+.tf-all[aria-current='page'] { color: var(--accent); }
+.tf-link:focus-visible, .tf-all:focus-visible, .tf-drop summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .tf-frame { display: block; }
+  .tf-main > .page-hero, .tf-main > .page-shell { padding-left: 16px; }
+  .tf-main > .page-hero { padding-top: 20px; }
+  .tf-side {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 12px 16px 0;
+    border-right: 0;
+  }
+  .tf-nav { display: none; }
+  .tf-drop { display: block; border: var(--hairline); border-radius: var(--r-md); background: var(--paper); }
+  .tf-drop summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    list-style-position: inside;
+  }
+  .tf-drop[open] summary { border-bottom: var(--hairline); }
+  .tf-drop nav { padding: 10px 4px 14px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .tf-main > .page-hero, .tf-main > .page-shell { padding-left: 28px; padding-right: 24px; }
+}
