@@ -9,6 +9,8 @@ import { cycleStep, nextSpot, timeAgo, type Spotlight } from '@/lib/map/spotligh
 const DWELL_MS = 7000;
 /** After the reader touches the map, cards keep out of the way this long. */
 const QUIET_MS = 12_000;
+/** On a touch screen, how long a stepped card waits beside the arrows before going to its dot. */
+const UNPIN_TOUCH_MS = 2500;
 const OFF_KEY = 'onnepal:spotlight-off';
 const NEPAL: [[number, number], [number, number]] = [[80.0, 26.3], [88.3, 30.5]];
 const CARD_W = 268;
@@ -87,8 +89,18 @@ export function MapSpotlight({
   const quietUntil = useRef(0);
   const shownBefore = useRef(false);
   const wasHolding = useRef(false);
-  /** Stepped with the card's own buttons: keep the card where it is until the map moves or the cards move on by themselves. */
+  /** Stepped with the card's own buttons: keep the card where it is while the pointer is on it, so Next stays under
+   * the pointer; it goes to its dot when the pointer leaves (or, on a touch screen, a moment after the last tap). */
   const pinned = useRef(false);
+  const placeRef = useRef<(() => void) | null>(null);
+  const unpinTimer = useRef(0);
+  const unpin = useCallback(() => {
+    window.clearTimeout(unpinTimer.current);
+    if (!pinned.current) return;
+    pinned.current = false;
+    placeRef.current?.();
+  }, []);
+  useEffect(() => () => window.clearTimeout(unpinTimer.current), []);
   /** The last card shown, so the turn order carries on after a quiet spell instead of starting over. */
   const lastShown = useRef<string | null>(null);
   const modeRef = useRef(mode);
@@ -129,8 +141,10 @@ export function MapSpotlight({
     quietUntil.current = 0;
     // The card stays where it is while the reader steps, so Next is still under the pointer; its dot is marked.
     pinned.current = true;
+    window.clearTimeout(unpinTimer.current);
+    if (!canHover) unpinTimer.current = window.setTimeout(unpin, UNPIN_TOUCH_MS);
     show(nextSpot(items, currentRef.current ?? lastShown.current, inView, dir));
-  }, [items, inView, show]);
+  }, [items, inView, show, canHover, unpin]);
 
   // The dots: one per item, for the pointer. Keyboard and screen-reader users step through the
   // same items with the card's own buttons, so the dots stay out of the tab order.
@@ -181,11 +195,12 @@ export function MapSpotlight({
       el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(${tx}, ${ty})`;
       el.dataset.anchor = anchor;
     };
-    if (pinned.current && floatRef.current?.style.transform) pinned.current = false;
-    else place();
-    map.on('move', place);
-    map.on('resize', place);
-    return () => { map.off('move', place); map.off('resize', place); };
+    placeRef.current = place;
+    const follow = () => { pinned.current = false; place(); };
+    if (!(pinned.current && floatRef.current?.style.transform)) { pinned.current = false; place(); }
+    map.on('move', follow);
+    map.on('resize', follow);
+    return () => { placeRef.current = null; map.off('move', follow); map.off('resize', follow); };
   }, [current, docked, visible, map]);
 
   // The reader using the map comes first: go quiet, and let go of the card.
@@ -239,6 +254,10 @@ export function MapSpotlight({
         quietUntil: quietUntil.current, hasCurrent: !!cur, currentInView: !!cur && inView(cur),
         shownAt: shownAt.current, dwellMs: DWELL_MS, shownBefore: shownBefore.current,
       });
+      if (decision === 'advance') {
+        pinned.current = false;
+        window.clearTimeout(unpinTimer.current);
+      }
       if (decision === 'advance') show(nextSpot(items, currentRef.current ?? lastShown.current, inView));
     };
     const first = window.setTimeout(tick, 900); // let the map settle before the first card
@@ -270,7 +289,7 @@ export function MapSpotlight({
   const now = Date.now();
 
   const card = current && (
-    <article ref={cardRef} className="spot-card" data-kind={current.kind} aria-label="Happening now">
+    <article ref={cardRef} className="spot-card" data-kind={current.kind} aria-label="Happening now" onPointerLeave={(e) => { if (e.pointerType !== 'touch') unpin(); }}>
       {/* Only this part changes from card to card; the buttons below stay put, and keep focus. */}
       <div key={`body:${current.id}`} className="spot-body">
         <p className="spot-label">
