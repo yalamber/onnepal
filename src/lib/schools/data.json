@@ -1,0 +1,2240 @@
+{
+ "built": "2026-12-14",
+ "years": [
+  {
+   "bs": 2075,
+   "ad": "2018/19",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5396,
+      "institutional": 1322,
+      "total": 6718
+     },
+     "students": {
+      "eced": {
+       "girls": 83990,
+       "boys": 95660,
+       "total": 179650
+      },
+      "basic": {
+       "girls": 430800,
+       "boys": 434473,
+       "total": 865273
+      },
+      "secondary": {
+       "girls": 148141,
+       "boys": 136971,
+       "total": 285112
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3482,
+      "institutional": 546,
+      "total": 4028
+     },
+     "students": {
+      "eced": {
+       "girls": 61731,
+       "boys": 71337,
+       "total": 133068
+      },
+      "basic": {
+       "girls": 546679,
+       "boys": 507903,
+       "total": 1054582
+      },
+      "secondary": {
+       "girls": 106879,
+       "boys": 112473,
+       "total": 219352
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 5062,
+      "institutional": 1857,
+      "total": 6919
+     },
+     "students": {
+      "eced": {
+       "girls": 91299,
+       "boys": 109682,
+       "total": 200981
+      },
+      "basic": {
+       "girls": 498901,
+       "boys": 535157,
+       "total": 1034058
+      },
+      "secondary": {
+       "girls": 173273,
+       "boys": 171137,
+       "total": 344410
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3692,
+      "institutional": 658,
+      "total": 4350
+     },
+     "students": {
+      "eced": {
+       "girls": 43477,
+       "boys": 52105,
+       "total": 95582
+      },
+      "basic": {
+       "girls": 221836,
+       "boys": 234995,
+       "total": 456831
+      },
+      "secondary": {
+       "girls": 96839,
+       "boys": 99224,
+       "total": 196063
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4592,
+      "institutional": 1110,
+      "total": 5702
+     },
+     "students": {
+      "eced": {
+       "girls": 90608,
+       "boys": 109224,
+       "total": 199832
+      },
+      "basic": {
+       "girls": 505534,
+       "boys": 529420,
+       "total": 1034954
+      },
+      "secondary": {
+       "girls": 143887,
+       "boys": 150354,
+       "total": 294241
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 3038,
+      "institutional": 149,
+      "total": 3187
+     },
+     "students": {
+      "eced": {
+       "girls": 28155,
+       "boys": 30003,
+       "total": 58158
+      },
+      "basic": {
+       "girls": 233460,
+       "boys": 222092,
+       "total": 455552
+      },
+      "secondary": {
+       "girls": 65195,
+       "boys": 61469,
+       "total": 126664
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3587,
+      "institutional": 564,
+      "total": 4151
+     },
+     "students": {
+      "eced": {
+       "girls": 49815,
+       "boys": 56814,
+       "total": 106629
+      },
+      "basic": {
+       "girls": 334032,
+       "boys": 320097,
+       "total": 654129
+      },
+      "secondary": {
+       "girls": 102205,
+       "boys": 91001,
+       "total": 193206
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 28849,
+      "institutional": 6206,
+      "total": 35055
+     },
+     "students": {
+      "eced": {
+       "girls": 449075,
+       "boys": 524825,
+       "total": 973900
+      },
+      "basic": {
+       "girls": 2771242,
+       "boys": 2784137,
+       "total": 5555379
+      },
+      "secondary": {
+       "girls": 836419,
+       "boys": 822629,
+       "total": 1659048
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2077,
+   "ad": "2020/21",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5457,
+      "institutional": 1505,
+      "total": 6967
+     },
+     "students": {
+      "eced": {
+       "girls": 96093,
+       "boys": 109911,
+       "total": 206004
+      },
+      "basic": {
+       "girls": 430065,
+       "boys": 434240,
+       "total": 864305
+      },
+      "secondary": {
+       "girls": 177507,
+       "boys": 159837,
+       "total": 337344
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3401,
+      "institutional": 754,
+      "total": 4174
+     },
+     "students": {
+      "eced": {
+       "girls": 79527,
+       "boys": 94250,
+       "total": 173777
+      },
+      "basic": {
+       "girls": 548052,
+       "boys": 522182,
+       "total": 1070234
+      },
+      "secondary": {
+       "girls": 118456,
+       "boys": 128544,
+       "total": 247000
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 5110,
+      "institutional": 1926,
+      "total": 7059
+     },
+     "students": {
+      "eced": {
+       "girls": 102876,
+       "boys": 123972,
+       "total": 226848
+      },
+      "basic": {
+       "girls": 469799,
+       "boys": 510196,
+       "total": 979995
+      },
+      "secondary": {
+       "girls": 182234,
+       "boys": 176151,
+       "total": 358385
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3728,
+      "institutional": 591,
+      "total": 4309
+     },
+     "students": {
+      "eced": {
+       "girls": 44071,
+       "boys": 52859,
+       "total": 96930
+      },
+      "basic": {
+       "girls": 194062,
+       "boys": 207001,
+       "total": 401063
+      },
+      "secondary": {
+       "girls": 87001,
+       "boys": 81927,
+       "total": 168928
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4585,
+      "institutional": 1126,
+      "total": 5768
+     },
+     "students": {
+      "eced": {
+       "girls": 104319,
+       "boys": 125964,
+       "total": 230283
+      },
+      "basic": {
+       "girls": 468420,
+       "boys": 488835,
+       "total": 957255
+      },
+      "secondary": {
+       "girls": 151679,
+       "boys": 145466,
+       "total": 297145
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 2973,
+      "institutional": 196,
+      "total": 3184
+     },
+     "students": {
+      "eced": {
+       "girls": 36282,
+       "boys": 38763,
+       "total": 75045
+      },
+      "basic": {
+       "girls": 231281,
+       "boys": 219511,
+       "total": 450792
+      },
+      "secondary": {
+       "girls": 72867,
+       "boys": 66258,
+       "total": 139125
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3579,
+      "institutional": 635,
+      "total": 4213
+     },
+     "students": {
+      "eced": {
+       "girls": 56492,
+       "boys": 65142,
+       "total": 121634
+      },
+      "basic": {
+       "girls": 314645,
+       "boys": 300664,
+       "total": 615309
+      },
+      "secondary": {
+       "girls": 105524,
+       "boys": 91585,
+       "total": 197109
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 28833,
+      "institutional": 6733,
+      "total": 35674
+     },
+     "students": {
+      "eced": {
+       "girls": 519660,
+       "boys": 610861,
+       "total": 1130521
+      },
+      "basic": {
+       "girls": 2656324,
+       "boys": 2682629,
+       "total": 5338953
+      },
+      "secondary": {
+       "girls": 895268,
+       "boys": 849768,
+       "total": 1745036
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2078,
+   "ad": "2021/22",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5288,
+      "institutional": 1485,
+      "total": 6773
+     },
+     "students": {
+      "eced": {
+       "girls": 80101,
+       "boys": 90477,
+       "total": 170578
+      },
+      "basic": {
+       "girls": 405608,
+       "boys": 429505,
+       "total": 835113
+      },
+      "secondary": {
+       "girls": 156350,
+       "boys": 149938,
+       "total": 306288
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3286,
+      "institutional": 936,
+      "total": 4222
+     },
+     "students": {
+      "eced": {
+       "girls": 75932,
+       "boys": 90090,
+       "total": 166022
+      },
+      "basic": {
+       "girls": 580112,
+       "boys": 588410,
+       "total": 1168522
+      },
+      "secondary": {
+       "girls": 128040,
+       "boys": 137801,
+       "total": 265841
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 4896,
+      "institutional": 1886,
+      "total": 6782
+     },
+     "students": {
+      "eced": {
+       "girls": 84108,
+       "boys": 100117,
+       "total": 184225
+      },
+      "basic": {
+       "girls": 445175,
+       "boys": 498123,
+       "total": 943298
+      },
+      "secondary": {
+       "girls": 185864,
+       "boys": 187738,
+       "total": 373602
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3522,
+      "institutional": 582,
+      "total": 4104
+     },
+     "students": {
+      "eced": {
+       "girls": 40850,
+       "boys": 48697,
+       "total": 89547
+      },
+      "basic": {
+       "girls": 186151,
+       "boys": 207377,
+       "total": 393528
+      },
+      "secondary": {
+       "girls": 84914,
+       "boys": 84470,
+       "total": 169384
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4298,
+      "institutional": 1189,
+      "total": 5487
+     },
+     "students": {
+      "eced": {
+       "girls": 95163,
+       "boys": 113361,
+       "total": 208524
+      },
+      "basic": {
+       "girls": 468355,
+       "boys": 512404,
+       "total": 980759
+      },
+      "secondary": {
+       "girls": 160006,
+       "boys": 157252,
+       "total": 317258
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 3034,
+      "institutional": 204,
+      "total": 3238
+     },
+     "students": {
+      "eced": {
+       "girls": 34609,
+       "boys": 38003,
+       "total": 72612
+      },
+      "basic": {
+       "girls": 204329,
+       "boys": 204986,
+       "total": 409315
+      },
+      "secondary": {
+       "girls": 70753,
+       "boys": 67163,
+       "total": 137916
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3566,
+      "institutional": 644,
+      "total": 4210
+     },
+     "students": {
+      "eced": {
+       "girls": 55551,
+       "boys": 63136,
+       "total": 118687
+      },
+      "basic": {
+       "girls": 294932,
+       "boys": 300513,
+       "total": 595445
+      },
+      "secondary": {
+       "girls": 104426,
+       "boys": 95439,
+       "total": 199865
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 27890,
+      "institutional": 6926,
+      "total": 34816
+     },
+     "students": {
+      "eced": {
+       "girls": 466314,
+       "boys": 543881,
+       "total": 1010195
+      },
+      "basic": {
+       "girls": 2584662,
+       "boys": 2741318,
+       "total": 5325980
+      },
+      "secondary": {
+       "girls": 890353,
+       "boys": 879801,
+       "total": 1770154
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2079,
+   "ad": "2022/23",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5510,
+      "institutional": 1516,
+      "total": 7026
+     },
+     "students": {
+      "eced": {
+       "girls": 90754,
+       "boys": 104361,
+       "total": 195115
+      },
+      "basic": {
+       "girls": 407732,
+       "boys": 433945,
+       "total": 841677
+      },
+      "secondary": {
+       "girls": 153742,
+       "boys": 148145,
+       "total": 301894
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3595,
+      "institutional": 1074,
+      "total": 4669
+     },
+     "students": {
+      "eced": {
+       "girls": 92586,
+       "boys": 111770,
+       "total": 204356
+      },
+      "basic": {
+       "girls": 617449,
+       "boys": 636541,
+       "total": 1253990
+      },
+      "secondary": {
+       "girls": 136459,
+       "boys": 145387,
+       "total": 281852
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 4875,
+      "institutional": 2049,
+      "total": 6924
+     },
+     "students": {
+      "eced": {
+       "girls": 110847,
+       "boys": 134106,
+       "total": 244953
+      },
+      "basic": {
+       "girls": 455514,
+       "boys": 514292,
+       "total": 969806
+      },
+      "secondary": {
+       "girls": 184498,
+       "boys": 190568,
+       "total": 375073
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3540,
+      "institutional": 595,
+      "total": 4135
+     },
+     "students": {
+      "eced": {
+       "girls": 44513,
+       "boys": 54700,
+       "total": 99213
+      },
+      "basic": {
+       "girls": 185264,
+       "boys": 208893,
+       "total": 394157
+      },
+      "secondary": {
+       "girls": 76819,
+       "boys": 76784,
+       "total": 153610
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4650,
+      "institutional": 1228,
+      "total": 5878
+     },
+     "students": {
+      "eced": {
+       "girls": 113370,
+       "boys": 137422,
+       "total": 250792
+      },
+      "basic": {
+       "girls": 472893,
+       "boys": 519320,
+       "total": 992213
+      },
+      "secondary": {
+       "girls": 163521,
+       "boys": 162517,
+       "total": 326049
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 3026,
+      "institutional": 217,
+      "total": 3243
+     },
+     "students": {
+      "eced": {
+       "girls": 38184,
+       "boys": 42961,
+       "total": 81145
+      },
+      "basic": {
+       "girls": 199299,
+       "boys": 201289,
+       "total": 400588
+      },
+      "secondary": {
+       "girls": 73007,
+       "boys": 70128,
+       "total": 143140
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3463,
+      "institutional": 694,
+      "total": 4157
+     },
+     "students": {
+      "eced": {
+       "girls": 61066,
+       "boys": 71785,
+       "total": 132851
+      },
+      "basic": {
+       "girls": 289511,
+       "boys": 296094,
+       "total": 585605
+      },
+      "secondary": {
+       "girls": 105023,
+       "boys": 97720,
+       "total": 202743
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 28659,
+      "institutional": 7373,
+      "total": 36032
+     },
+     "students": {
+      "eced": {
+       "girls": 551320,
+       "boys": 657105,
+       "total": 1208425
+      },
+      "basic": {
+       "girls": 2627662,
+       "boys": 2810374,
+       "total": 5438036
+      },
+      "secondary": {
+       "girls": 893069,
+       "boys": 891249,
+       "total": 1784361
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2080,
+   "ad": "2023/24",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5359,
+      "institutional": 1603,
+      "total": 6962
+     },
+     "students": {
+      "eced": {
+       "girls": 94783,
+       "boys": 109949,
+       "total": 204732
+      },
+      "basic": {
+       "girls": 398524,
+       "boys": 426688,
+       "total": 825212
+      },
+      "secondary": {
+       "girls": 146629,
+       "boys": 143069,
+       "total": 289698
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3509,
+      "institutional": 1297,
+      "total": 4806
+     },
+     "students": {
+      "eced": {
+       "girls": 103811,
+       "boys": 129796,
+       "total": 233607
+      },
+      "basic": {
+       "girls": 625719,
+       "boys": 652390,
+       "total": 1278109
+      },
+      "secondary": {
+       "girls": 139899,
+       "boys": 150458,
+       "total": 290357
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 4743,
+      "institutional": 2094,
+      "total": 6837
+     },
+     "students": {
+      "eced": {
+       "girls": 118269,
+       "boys": 144703,
+       "total": 262972
+      },
+      "basic": {
+       "girls": 452818,
+       "boys": 516356,
+       "total": 969174
+      },
+      "secondary": {
+       "girls": 195511,
+       "boys": 209653,
+       "total": 405164
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3407,
+      "institutional": 637,
+      "total": 4044
+     },
+     "students": {
+      "eced": {
+       "girls": 45221,
+       "boys": 55584,
+       "total": 100805
+      },
+      "basic": {
+       "girls": 179544,
+       "boys": 204944,
+       "total": 384488
+      },
+      "secondary": {
+       "girls": 74964,
+       "boys": 75804,
+       "total": 150768
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4531,
+      "institutional": 1269,
+      "total": 5800
+     },
+     "students": {
+      "eced": {
+       "girls": 118587,
+       "boys": 146065,
+       "total": 264652
+      },
+      "basic": {
+       "girls": 466167,
+       "boys": 512276,
+       "total": 978443
+      },
+      "secondary": {
+       "girls": 155747,
+       "boys": 154108,
+       "total": 309855
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 2983,
+      "institutional": 250,
+      "total": 3233
+     },
+     "students": {
+      "eced": {
+       "girls": 38445,
+       "boys": 44015,
+       "total": 82460
+      },
+      "basic": {
+       "girls": 186838,
+       "boys": 188458,
+       "total": 375296
+      },
+      "secondary": {
+       "girls": 69304,
+       "boys": 66514,
+       "total": 135818
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3458,
+      "institutional": 736,
+      "total": 4194
+     },
+     "students": {
+      "eced": {
+       "girls": 61778,
+       "boys": 75520,
+       "total": 137298
+      },
+      "basic": {
+       "girls": 276070,
+       "boys": 284915,
+       "total": 560985
+      },
+      "secondary": {
+       "girls": 97205,
+       "boys": 92690,
+       "total": 189895
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 27990,
+      "institutional": 7886,
+      "total": 35876
+     },
+     "students": {
+      "eced": {
+       "girls": 580894,
+       "boys": 705632,
+       "total": 1286526
+      },
+      "basic": {
+       "girls": 2585680,
+       "boys": 2786027,
+       "total": 5371707
+      },
+      "secondary": {
+       "girls": 879259,
+       "boys": 892296,
+       "total": 1771555
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2081,
+   "ad": "2024/25",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5268,
+      "institutional": 1634,
+      "total": 6902
+     },
+     "students": {
+      "eced": {
+       "girls": 94368,
+       "boys": 110500,
+       "total": 204868
+      },
+      "basic": {
+       "girls": 391559,
+       "boys": 422635,
+       "total": 814194
+      },
+      "secondary": {
+       "girls": 137507,
+       "boys": 135510,
+       "total": 273017
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3469,
+      "institutional": 1444,
+      "total": 4913
+     },
+     "students": {
+      "eced": {
+       "girls": 110673,
+       "boys": 142255,
+       "total": 252928
+      },
+      "basic": {
+       "girls": 651057,
+       "boys": 697376,
+       "total": 1348433
+      },
+      "secondary": {
+       "girls": 135629,
+       "boys": 144946,
+       "total": 280575
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 4584,
+      "institutional": 2108,
+      "total": 6692
+     },
+     "students": {
+      "eced": {
+       "girls": 117460,
+       "boys": 142736,
+       "total": 260196
+      },
+      "basic": {
+       "girls": 449114,
+       "boys": 517391,
+       "total": 966505
+      },
+      "secondary": {
+       "girls": 190499,
+       "boys": 211235,
+       "total": 401734
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3247,
+      "institutional": 643,
+      "total": 3890
+     },
+     "students": {
+      "eced": {
+       "girls": 42845,
+       "boys": 52360,
+       "total": 95205
+      },
+      "basic": {
+       "girls": 171054,
+       "boys": 196615,
+       "total": 367669
+      },
+      "secondary": {
+       "girls": 65746,
+       "boys": 67679,
+       "total": 133425
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4439,
+      "institutional": 1296,
+      "total": 5735
+     },
+     "students": {
+      "eced": {
+       "girls": 119224,
+       "boys": 147331,
+       "total": 266555
+      },
+      "basic": {
+       "girls": 458193,
+       "boys": 506605,
+       "total": 964798
+      },
+      "secondary": {
+       "girls": 139473,
+       "boys": 142001,
+       "total": 281474
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 2933,
+      "institutional": 277,
+      "total": 3210
+     },
+     "students": {
+      "eced": {
+       "girls": 39089,
+       "boys": 45189,
+       "total": 84278
+      },
+      "basic": {
+       "girls": 175365,
+       "boys": 179375,
+       "total": 354740
+      },
+      "secondary": {
+       "girls": 64516,
+       "boys": 63307,
+       "total": 127823
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3358,
+      "institutional": 747,
+      "total": 4105
+     },
+     "students": {
+      "eced": {
+       "girls": 61168,
+       "boys": 76230,
+       "total": 137398
+      },
+      "basic": {
+       "girls": 259819,
+       "boys": 270910,
+       "total": 530729
+      },
+      "secondary": {
+       "girls": 83593,
+       "boys": 82099,
+       "total": 165692
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 27298,
+      "institutional": 8149,
+      "total": 35447
+     },
+     "students": {
+      "eced": {
+       "girls": 584827,
+       "boys": 716601,
+       "total": 1301428
+      },
+      "basic": {
+       "girls": 2556161,
+       "boys": 2790907,
+       "total": 5347068
+      },
+      "secondary": {
+       "girls": 816963,
+       "boys": 846777,
+       "total": 1663740
+      }
+     }
+    }
+   }
+  },
+  {
+   "bs": 2082,
+   "ad": "2025/26",
+   "places": {
+    "Koshi": {
+     "schools": {
+      "community": 5233,
+      "institutional": 1686,
+      "total": 6919
+     },
+     "students": {
+      "eced": {
+       "girls": 85502,
+       "boys": 99702,
+       "total": 185204
+      },
+      "basic": {
+       "girls": 381393,
+       "boys": 416328,
+       "total": 797721
+      },
+      "secondary": {
+       "girls": 137503,
+       "boys": 136181,
+       "total": 273684
+      }
+     }
+    },
+    "Madhesh": {
+     "schools": {
+      "community": 3484,
+      "institutional": 1987,
+      "total": 5471
+     },
+     "students": {
+      "eced": {
+       "girls": 109848,
+       "boys": 143430,
+       "total": 253278
+      },
+      "basic": {
+       "girls": 683770,
+       "boys": 760459,
+       "total": 1444229
+      },
+      "secondary": {
+       "girls": 139664,
+       "boys": 145988,
+       "total": 285652
+      }
+     }
+    },
+    "Bagmati": {
+     "schools": {
+      "community": 4451,
+      "institutional": 2148,
+      "total": 6599
+     },
+     "students": {
+      "eced": {
+       "girls": 105657,
+       "boys": 127782,
+       "total": 233439
+      },
+      "basic": {
+       "girls": 442782,
+       "boys": 514600,
+       "total": 957382
+      },
+      "secondary": {
+       "girls": 197024,
+       "boys": 221455,
+       "total": 418479
+      }
+     }
+    },
+    "Gandaki": {
+     "schools": {
+      "community": 3156,
+      "institutional": 657,
+      "total": 3813
+     },
+     "students": {
+      "eced": {
+       "girls": 38938,
+       "boys": 47261,
+       "total": 86199
+      },
+      "basic": {
+       "girls": 163943,
+       "boys": 189492,
+       "total": 353435
+      },
+      "secondary": {
+       "girls": 62827,
+       "boys": 66199,
+       "total": 129026
+      }
+     }
+    },
+    "Lumbini": {
+     "schools": {
+      "community": 4438,
+      "institutional": 1348,
+      "total": 5786
+     },
+     "students": {
+      "eced": {
+       "girls": 114062,
+       "boys": 140232,
+       "total": 254294
+      },
+      "basic": {
+       "girls": 452763,
+       "boys": 505535,
+       "total": 958298
+      },
+      "secondary": {
+       "girls": 137599,
+       "boys": 140273,
+       "total": 277872
+      }
+     }
+    },
+    "Karnali": {
+     "schools": {
+      "community": 2933,
+      "institutional": 314,
+      "total": 3247
+     },
+     "students": {
+      "eced": {
+       "girls": 37045,
+       "boys": 43040,
+       "total": 80085
+      },
+      "basic": {
+       "girls": 170984,
+       "boys": 178167,
+       "total": 349151
+      },
+      "secondary": {
+       "girls": 61186,
+       "boys": 60586,
+       "total": 121772
+      }
+     }
+    },
+    "Sudurpashchim": {
+     "schools": {
+      "community": 3315,
+      "institutional": 801,
+      "total": 4116
+     },
+     "students": {
+      "eced": {
+       "girls": 56533,
+       "boys": 71506,
+       "total": 128039
+      },
+      "basic": {
+       "girls": 249344,
+       "boys": 264712,
+       "total": 514056
+      },
+      "secondary": {
+       "girls": 80113,
+       "boys": 79955,
+       "total": 160068
+      }
+     }
+    },
+    "Nepal": {
+     "schools": {
+      "community": 27010,
+      "institutional": 8941,
+      "total": 35951
+     },
+     "students": {
+      "eced": {
+       "girls": 547585,
+       "boys": 672953,
+       "total": 1220538
+      },
+      "basic": {
+       "girls": 2544979,
+       "boys": 2829293,
+       "total": 5374272
+      },
+      "secondary": {
+       "girls": 815916,
+       "boys": 850637,
+       "total": 1666553
+      }
+     }
+    }
+   }
+  }
+ ],
+ "districts": [
+  {
+   "district": "Taplejung",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 337,
+   "community": 323,
+   "institutional": 14,
+   "basicOnly": 270,
+   "secondary": 67
+  },
+  {
+   "district": "Panchthar",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 420,
+   "community": 385,
+   "institutional": 35,
+   "basicOnly": 324,
+   "secondary": 96
+  },
+  {
+   "district": "Ilam",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 536,
+   "community": 415,
+   "institutional": 121,
+   "basicOnly": 391,
+   "secondary": 145
+  },
+  {
+   "district": "Jhapa",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 781,
+   "community": 417,
+   "institutional": 364,
+   "basicOnly": 413,
+   "secondary": 368
+  },
+  {
+   "district": "Morang",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 912,
+   "community": 553,
+   "institutional": 359,
+   "basicOnly": 516,
+   "secondary": 396
+  },
+  {
+   "district": "Sunsari",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 755,
+   "community": 403,
+   "institutional": 352,
+   "basicOnly": 435,
+   "secondary": 320
+  },
+  {
+   "district": "Dhankuta",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 322,
+   "community": 287,
+   "institutional": 35,
+   "basicOnly": 228,
+   "secondary": 94
+  },
+  {
+   "district": "Terhathum",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 245,
+   "community": 223,
+   "institutional": 22,
+   "basicOnly": 191,
+   "secondary": 54
+  },
+  {
+   "district": "Sankhuwasabha",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 389,
+   "community": 362,
+   "institutional": 27,
+   "basicOnly": 313,
+   "secondary": 76
+  },
+  {
+   "district": "Bhojpur",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 398,
+   "community": 385,
+   "institutional": 13,
+   "basicOnly": 323,
+   "secondary": 75
+  },
+  {
+   "district": "Solukhumbu",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 272,
+   "community": 262,
+   "institutional": 10,
+   "basicOnly": 222,
+   "secondary": 50
+  },
+  {
+   "district": "Okhaldhunga",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 342,
+   "community": 324,
+   "institutional": 18,
+   "basicOnly": 254,
+   "secondary": 88
+  },
+  {
+   "district": "Khotang",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 509,
+   "community": 497,
+   "institutional": 12,
+   "basicOnly": 398,
+   "secondary": 111
+  },
+  {
+   "district": "Udayapur",
+   "province": "Koshi",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 555,
+   "community": 452,
+   "institutional": 103,
+   "basicOnly": 386,
+   "secondary": 169
+  },
+  {
+   "district": "Saptari",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 529,
+   "community": 419,
+   "institutional": 110,
+   "basicOnly": 392,
+   "secondary": 137
+  },
+  {
+   "district": "Siraha",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 698,
+   "community": 454,
+   "institutional": 244,
+   "basicOnly": 531,
+   "secondary": 167
+  },
+  {
+   "district": "Dhanusha",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 534,
+   "community": 390,
+   "institutional": 144,
+   "basicOnly": 357,
+   "secondary": 177
+  },
+  {
+   "district": "Mahottari",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 473,
+   "community": 370,
+   "institutional": 103,
+   "basicOnly": 295,
+   "secondary": 178
+  },
+  {
+   "district": "Sarlahi",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 627,
+   "community": 495,
+   "institutional": 132,
+   "basicOnly": 471,
+   "secondary": 156
+  },
+  {
+   "district": "Rautahat",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 406,
+   "community": 373,
+   "institutional": 33,
+   "basicOnly": 290,
+   "secondary": 116
+  },
+  {
+   "district": "Bara",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 497,
+   "community": 430,
+   "institutional": 67,
+   "basicOnly": 358,
+   "secondary": 139
+  },
+  {
+   "district": "Parsa",
+   "province": "Madhesh",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 458,
+   "community": 355,
+   "institutional": 103,
+   "basicOnly": 319,
+   "secondary": 139
+  },
+  {
+   "district": "Sindhuli",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 601,
+   "community": 554,
+   "institutional": 47,
+   "basicOnly": 450,
+   "secondary": 151
+  },
+  {
+   "district": "Ramechhap",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 383,
+   "community": 373,
+   "institutional": 10,
+   "basicOnly": 288,
+   "secondary": 95
+  },
+  {
+   "district": "Dolakha",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 341,
+   "community": 323,
+   "institutional": 18,
+   "basicOnly": 242,
+   "secondary": 99
+  },
+  {
+   "district": "Sindhupalchok",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 520,
+   "community": 497,
+   "institutional": 23,
+   "basicOnly": 358,
+   "secondary": 162
+  },
+  {
+   "district": "Kabhrepalanchok",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 617,
+   "community": 522,
+   "institutional": 95,
+   "basicOnly": 392,
+   "secondary": 225
+  },
+  {
+   "district": "Lalitpur",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 451,
+   "community": 214,
+   "institutional": 237,
+   "basicOnly": 147,
+   "secondary": 304
+  },
+  {
+   "district": "Bhaktapur",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 303,
+   "community": 125,
+   "institutional": 178,
+   "basicOnly": 106,
+   "secondary": 197
+  },
+  {
+   "district": "Kathmandu",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 1261,
+   "community": 281,
+   "institutional": 980,
+   "basicOnly": 252,
+   "secondary": 1009
+  },
+  {
+   "district": "Nuwakot",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 463,
+   "community": 428,
+   "institutional": 35,
+   "basicOnly": 313,
+   "secondary": 150
+  },
+  {
+   "district": "Rasuwa",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 103,
+   "community": 93,
+   "institutional": 10,
+   "basicOnly": 79,
+   "secondary": 24
+  },
+  {
+   "district": "Dhading",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 577,
+   "community": 545,
+   "institutional": 32,
+   "basicOnly": 419,
+   "secondary": 158
+  },
+  {
+   "district": "Makawanpur",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 587,
+   "community": 534,
+   "institutional": 53,
+   "basicOnly": 444,
+   "secondary": 143
+  },
+  {
+   "district": "Chitawan",
+   "province": "Bagmati",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 575,
+   "community": 407,
+   "institutional": 168,
+   "basicOnly": 280,
+   "secondary": 295
+  },
+  {
+   "district": "Gorkha",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 460,
+   "community": 428,
+   "institutional": 32,
+   "basicOnly": 326,
+   "secondary": 134
+  },
+  {
+   "district": "Lamjung",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 409,
+   "community": 376,
+   "institutional": 33,
+   "basicOnly": 305,
+   "secondary": 104
+  },
+  {
+   "district": "Tanahu",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 544,
+   "community": 441,
+   "institutional": 103,
+   "basicOnly": 358,
+   "secondary": 186
+  },
+  {
+   "district": "Syangja",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 518,
+   "community": 459,
+   "institutional": 59,
+   "basicOnly": 350,
+   "secondary": 168
+  },
+  {
+   "district": "Kaski",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 550,
+   "community": 371,
+   "institutional": 179,
+   "basicOnly": 279,
+   "secondary": 271
+  },
+  {
+   "district": "Manang",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 27,
+   "community": 26,
+   "institutional": 1,
+   "basicOnly": 23,
+   "secondary": 4
+  },
+  {
+   "district": "Mustang",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 45,
+   "community": 41,
+   "institutional": 4,
+   "basicOnly": 33,
+   "secondary": 12
+  },
+  {
+   "district": "Myagdi",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 275,
+   "community": 257,
+   "institutional": 18,
+   "basicOnly": 201,
+   "secondary": 74
+  },
+  {
+   "district": "Parbat",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 326,
+   "community": 302,
+   "institutional": 24,
+   "basicOnly": 234,
+   "secondary": 92
+  },
+  {
+   "district": "Baglung",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 556,
+   "community": 514,
+   "institutional": 42,
+   "basicOnly": 413,
+   "secondary": 143
+  },
+  {
+   "district": "Nawalparasi East",
+   "province": "Gandaki",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 394,
+   "community": 307,
+   "institutional": 87,
+   "basicOnly": 259,
+   "secondary": 135
+  },
+  {
+   "district": "Rukum West",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 331,
+   "community": 322,
+   "institutional": 9,
+   "basicOnly": 243,
+   "secondary": 88
+  },
+  {
+   "district": "Salyan",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 499,
+   "community": 461,
+   "institutional": 38,
+   "basicOnly": 402,
+   "secondary": 97
+  },
+  {
+   "district": "Surkhet",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 617,
+   "community": 491,
+   "institutional": 126,
+   "basicOnly": 453,
+   "secondary": 164
+  },
+  {
+   "district": "Dailekh",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 493,
+   "community": 476,
+   "institutional": 17,
+   "basicOnly": 384,
+   "secondary": 109
+  },
+  {
+   "district": "Jajarkot",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 425,
+   "community": 422,
+   "institutional": 3,
+   "basicOnly": 351,
+   "secondary": 74
+  },
+  {
+   "district": "Dolpa",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 113,
+   "community": 113,
+   "institutional": 0,
+   "basicOnly": 96,
+   "secondary": 17
+  },
+  {
+   "district": "Jumla",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 163,
+   "community": 163,
+   "institutional": 0,
+   "basicOnly": 115,
+   "secondary": 48
+  },
+  {
+   "district": "Kalikot",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 304,
+   "community": 300,
+   "institutional": 4,
+   "basicOnly": 228,
+   "secondary": 76
+  },
+  {
+   "district": "Mugu",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 144,
+   "community": 140,
+   "institutional": 4,
+   "basicOnly": 115,
+   "secondary": 29
+  },
+  {
+   "district": "Humla",
+   "province": "Karnali",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 149,
+   "community": 146,
+   "institutional": 3,
+   "basicOnly": 119,
+   "secondary": 30
+  },
+  {
+   "district": "Gulmi",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 547,
+   "community": 518,
+   "institutional": 29,
+   "basicOnly": 397,
+   "secondary": 150
+  },
+  {
+   "district": "Palpa",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 484,
+   "community": 439,
+   "institutional": 45,
+   "basicOnly": 344,
+   "secondary": 140
+  },
+  {
+   "district": "Nawalparasi West",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 293,
+   "community": 168,
+   "institutional": 125,
+   "basicOnly": 173,
+   "secondary": 120
+  },
+  {
+   "district": "Rupandehi",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 761,
+   "community": 468,
+   "institutional": 293,
+   "basicOnly": 407,
+   "secondary": 354
+  },
+  {
+   "district": "Kapilbastu",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 584,
+   "community": 436,
+   "institutional": 148,
+   "basicOnly": 424,
+   "secondary": 160
+  },
+  {
+   "district": "Arghakhanchi",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 415,
+   "community": 385,
+   "institutional": 30,
+   "basicOnly": 329,
+   "secondary": 86
+  },
+  {
+   "district": "Pyuthan",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 385,
+   "community": 354,
+   "institutional": 31,
+   "basicOnly": 307,
+   "secondary": 78
+  },
+  {
+   "district": "Rolpa",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 457,
+   "community": 442,
+   "institutional": 15,
+   "basicOnly": 361,
+   "secondary": 96
+  },
+  {
+   "district": "Rukum East",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 122,
+   "community": 119,
+   "institutional": 3,
+   "basicOnly": 96,
+   "secondary": 26
+  },
+  {
+   "district": "Dang",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 634,
+   "community": 423,
+   "institutional": 211,
+   "basicOnly": 393,
+   "secondary": 241
+  },
+  {
+   "district": "Banke",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 435,
+   "community": 268,
+   "institutional": 167,
+   "basicOnly": 246,
+   "secondary": 189
+  },
+  {
+   "district": "Bardiya",
+   "province": "Lumbini",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 370,
+   "community": 278,
+   "institutional": 92,
+   "basicOnly": 254,
+   "secondary": 116
+  },
+  {
+   "district": "Bajura",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 259,
+   "community": 243,
+   "institutional": 16,
+   "basicOnly": 192,
+   "secondary": 67
+  },
+  {
+   "district": "Bajhang",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 459,
+   "community": 448,
+   "institutional": 11,
+   "basicOnly": 372,
+   "secondary": 87
+  },
+  {
+   "district": "Achham",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 489,
+   "community": 480,
+   "institutional": 9,
+   "basicOnly": 385,
+   "secondary": 104
+  },
+  {
+   "district": "Doti",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 463,
+   "community": 428,
+   "institutional": 35,
+   "basicOnly": 356,
+   "secondary": 107
+  },
+  {
+   "district": "Kailali",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 872,
+   "community": 554,
+   "institutional": 318,
+   "basicOnly": 578,
+   "secondary": 294
+  },
+  {
+   "district": "Kanchanpur",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 479,
+   "community": 272,
+   "institutional": 207,
+   "basicOnly": 275,
+   "secondary": 204
+  },
+  {
+   "district": "Dadeldhura",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 274,
+   "community": 250,
+   "institutional": 24,
+   "basicOnly": 199,
+   "secondary": 75
+  },
+  {
+   "district": "Baitadi",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 525,
+   "community": 516,
+   "institutional": 9,
+   "basicOnly": 397,
+   "secondary": 128
+  },
+  {
+   "district": "Darchula",
+   "province": "Sudurpashchim",
+   "year": 2078,
+   "yearAd": "2021/22",
+   "schools": 390,
+   "community": 375,
+   "institutional": 15,
+   "basicOnly": 312,
+   "secondary": 78
+  }
+ ]
+}

@@ -38,6 +38,7 @@ export const DATASET_TABLES: Record<string, Array<{ key: string; title: string }
   economy: [{ key: 'series', title: 'Indicators by year' }],
   society: [{ key: 'series', title: 'Indicators by year' }],
   neighbours: [{ key: 'figures', title: 'Latest figure by country' }],
+  schools: [{ key: 'provinces', title: 'By province and year' }, { key: 'districts', title: 'Schools by district' }],
   population: [{ key: 'districts', title: 'Districts' }, { key: 'provinces', title: 'Provinces' }],
   hospitals: [{ key: 'hospitals', title: 'Hospitals' }],
 };
@@ -162,7 +163,27 @@ const population = (first: 'district' | 'province'): Builder => (d) => ({
   notes: notes([['Note', d.note], ['Changes', d.changes], ['Areas', d.areaNote]]),
 });
 
+const schoolNotes = (d: Obj) => notes([['Note', d.note], ['Gaps', d.gaps], ['As printed', d.asPrinted], ['Changes', d.changes]]);
+
 const BUILDERS: Record<string, Record<string, Builder>> = {
+  schools: {
+    provinces: (d) => ({
+      columns: ['school_year_bs', 'school_year_ad', 'province', 'schools', 'community_schools', 'institutional_schools',
+        'eced_children', 'eced_girls', 'grade_1_8_students', 'grade_1_8_girls', 'grade_9_12_students', 'grade_9_12_girls'],
+      rows: list(d.years).flatMap((y) => Object.entries(obj(y.places)).map(([place, v]) => {
+        const p = obj(v); const sc = obj(p.schools); const st = obj(p.students);
+        const s = (k: string) => obj(st[k]);
+        return [num(y.bs), str(y.ad), place, num(sc.total), num(sc.community), num(sc.institutional),
+          num(s('eced').total), num(s('eced').girls), num(s('basic').total), num(s('basic').girls), num(s('secondary').total), num(s('secondary').girls)];
+      })),
+      notes: schoolNotes(d),
+    }),
+    districts: (d) => ({
+      columns: ['school_year_bs', 'school_year_ad', 'district', 'province', 'schools', 'community_schools', 'institutional_schools', 'schools_to_grade_8_at_most', 'schools_with_grade_9_or_above'],
+      rows: list(d.districts).map((r) => [num(r.year), str(r.yearAd), str(r.district), str(r.province), num(r.schools), num(r.community), num(r.institutional), num(r.basicOnly), num(r.secondary)]),
+      notes: schoolNotes(d),
+    }),
+  },
   forex: {
     rates: (d) => {
       const today = obj(d.rates);

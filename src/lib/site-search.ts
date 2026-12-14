@@ -84,6 +84,7 @@ const DATASETS: Array<[string, string, string, string[]]> = [
   ['economy', 'Economy', 'GDP, inflation and remittances since 2000', ['gdp', 'inflation', 'remittance', 'world bank']],
   ['neighbours', 'Nepal and its neighbours', 'Nepal beside India, China and the other SAARC countries on eight figures', ['compare', 'india', 'china', 'south asia', 'saarc', 'bangladesh', 'bhutan', 'gdp per capita']],
   ['society', 'Health, schools, land', 'Child deaths, literacy, water, forest and more since 2000', ['literacy', 'mortality', 'education', 'forest', 'sanitation', 'migration']],
+  ['schools', 'Schools and students', 'Schools and students by province since 2018, and schools in every district', ['school', 'schools', 'education', 'vidyalaya', 'students', 'enrolment', 'flash report']],
   ['population', 'Population by district', 'People, density and age in all 77 districts', ['census', 'people', 'density', 'jansankhya']],
   ['hospitals', 'Hospitals', '811 hospitals by district, with map links', ['hospital', 'aspatal', 'ambulance', 'emergency']],
 ];

@@ -16,6 +16,7 @@ import { NEIGHBOUR_INDICATORS, NEIGHBOURS_NOTE, NEIGHBOURS_WHO } from '@/lib/nei
 import { VEG_NAMES_NOTE, vegEnglish, vegUnit } from '@/lib/veg-names';
 import { DATASET_TABLES, INDICATOR_UNITS, aboutRows, csvFileName, csvRequest, datasetTable, hasTable, toCsv } from '@/lib/data-csv';
 import { DATA_SOURCES } from '@/lib/sources';
+import { SCHOOLS, SCHOOLS_AS_PRINTED, SCHOOLS_CHANGES, SCHOOLS_GAPS, SCHOOLS_NOTE } from '@/lib/schools';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_NOTE, density, nationalTotals, provinceTotals } from '@/lib/population';
 
 // Public read-only dataset API: /api/data/<slug>. Envelope:
@@ -154,6 +155,13 @@ async function loadDataset(slug: string, db: Database, now: Date): Promise<Datas
       return {
         updatedAt: Date.parse(`${HOSPITALS_BUILT}T00:00:00Z`),
         data: { note: HOSPITALS_NOTE, emergency: Object.fromEntries(EMERGENCY.map(([what, number]) => [what.toLowerCase(), number])), count: HOSPITALS.length, hospitals: HOSPITALS },
+      };
+    }
+    case 'schools': {
+      // A committed table, transcribed from the education ministry's Flash I reports.
+      return {
+        updatedAt: Date.parse(`${SCHOOLS.built}T00:00:00Z`),
+        data: { note: SCHOOLS_NOTE, gaps: SCHOOLS_GAPS, asPrinted: SCHOOLS_AS_PRINTED, changes: SCHOOLS_CHANGES, years: SCHOOLS.years, districts: SCHOOLS.districts },
       };
     }
     case 'population': {

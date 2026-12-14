@@ -1,0 +1,1589 @@
+school_year_bs,school_year_ad,province,province_as_printed,measure,level,school_type,sex,value,table,pdf_page
+2075,2018/19,Koshi,Province 1,schools,all,community (incl. religious),total,5396,Table 11,33
+2075,2018/19,Koshi,Province 1,schools,all,institutional,total,1322,Table 11,33
+2075,2018/19,Koshi,Province 1,schools,all,all,total,6718,Table 11,33
+2075,2018/19,Madhesh,Province 2,schools,all,community (incl. religious),total,3482,Table 11,33
+2075,2018/19,Madhesh,Province 2,schools,all,institutional,total,546,Table 11,33
+2075,2018/19,Madhesh,Province 2,schools,all,all,total,4028,Table 11,33
+2075,2018/19,Bagmati,Province 3,schools,all,community (incl. religious),total,5062,Table 11,33
+2075,2018/19,Bagmati,Province 3,schools,all,institutional,total,1857,Table 11,33
+2075,2018/19,Bagmati,Province 3,schools,all,all,total,6919,Table 11,33
+2075,2018/19,Gandaki,Gandaki,schools,all,community (incl. religious),total,3692,Table 11,33
+2075,2018/19,Gandaki,Gandaki,schools,all,institutional,total,658,Table 11,33
+2075,2018/19,Gandaki,Gandaki,schools,all,all,total,4350,Table 11,33
+2075,2018/19,Lumbini,Province 5,schools,all,community (incl. religious),total,4592,Table 11,33
+2075,2018/19,Lumbini,Province 5,schools,all,institutional,total,1110,Table 11,33
+2075,2018/19,Lumbini,Province 5,schools,all,all,total,5702,Table 11,33
+2075,2018/19,Karnali,Karnali,schools,all,community (incl. religious),total,3038,Table 11,33
+2075,2018/19,Karnali,Karnali,schools,all,institutional,total,149,Table 11,33
+2075,2018/19,Karnali,Karnali,schools,all,all,total,3187,Table 11,33
+2075,2018/19,Sudurpashchim,Far Western,schools,all,community (incl. religious),total,3587,Table 11,33
+2075,2018/19,Sudurpashchim,Far Western,schools,all,institutional,total,564,Table 11,33
+2075,2018/19,Sudurpashchim,Far Western,schools,all,all,total,4151,Table 11,33
+2075,2018/19,Nepal,Total,schools,all,community (incl. religious),total,28849,Table 11,33
+2075,2018/19,Nepal,Total,schools,all,institutional,total,6206,Table 11,33
+2075,2018/19,Nepal,Total,schools,all,all,total,35055,Table 11,33
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,community (school-based + community-based),girls,42344,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,community (school-based + community-based),boys,42780,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,community (school-based + community-based),total,85124,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,institutional,girls,41646,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,institutional,boys,52880,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,institutional,total,94526,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,all,girls,83990,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,all,boys,95660,Table 2,24
+2075,2018/19,Koshi,Province 1,students,ECED/PPE,all,total,179650,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,community (school-based + community-based),girls,45892,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,community (school-based + community-based),boys,44619,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,community (school-based + community-based),total,90511,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,institutional,girls,15839,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,institutional,boys,26718,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,institutional,total,42557,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,all,girls,61731,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,all,boys,71337,Table 2,24
+2075,2018/19,Madhesh,Province 2,students,ECED/PPE,all,total,133068,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,community (school-based + community-based),girls,38036,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,community (school-based + community-based),boys,40946,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,community (school-based + community-based),total,78982,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,institutional,girls,53263,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,institutional,boys,68736,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,institutional,total,121999,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,all,girls,91299,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,all,boys,109682,Table 2,24
+2075,2018/19,Bagmati,Province 3,students,ECED/PPE,all,total,200981,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,community (school-based + community-based),girls,21705,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,community (school-based + community-based),boys,23350,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,community (school-based + community-based),total,45055,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,21772,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,28755,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,institutional,total,50527,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,all,girls,43477,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,all,boys,52105,Table 2,24
+2075,2018/19,Gandaki,Gandaki,students,ECED/PPE,all,total,95582,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,community (school-based + community-based),girls,48010,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,community (school-based + community-based),boys,49320,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,community (school-based + community-based),total,97330,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,institutional,girls,42598,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,institutional,boys,59904,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,institutional,total,102502,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,all,girls,90608,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,all,boys,109224,Table 2,24
+2075,2018/19,Lumbini,Province 5,students,ECED/PPE,all,total,199832,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,community (school-based + community-based),girls,23321,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,community (school-based + community-based),boys,23128,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,community (school-based + community-based),total,46449,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,institutional,girls,4834,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,institutional,boys,6875,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,institutional,total,11709,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,all,girls,28155,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,all,boys,30003,Table 2,24
+2075,2018/19,Karnali,Karnali,students,ECED/PPE,all,total,58158,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,community (school-based + community-based),girls,32288,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,community (school-based + community-based),boys,30675,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,community (school-based + community-based),total,62963,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,institutional,girls,17527,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,institutional,boys,26139,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,institutional,total,43666,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,all,girls,49815,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,all,boys,56814,Table 2,24
+2075,2018/19,Sudurpashchim,Far Western,students,ECED/PPE,all,total,106629,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,community (school-based + community-based),girls,251596,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,community (school-based + community-based),boys,254818,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,community (school-based + community-based),total,506414,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,institutional,girls,197479,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,institutional,boys,270007,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,institutional,total,467486,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,all,girls,449075,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,all,boys,524825,Table 2,24
+2075,2018/19,Nepal,Total,students,ECED/PPE,all,total,973900,Table 2,24
+2075,2018/19,Koshi,Province 1,students,basic 1-5,all,girls,279295,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 1-5,all,boys,286544,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 1-5,all,total,565839,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 6-8,all,girls,151505,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 6-8,all,boys,147929,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 6-8,all,total,299434,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 1-8,all,girls,430800,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 1-8,all,boys,434473,Table 13,35
+2075,2018/19,Koshi,Province 1,students,basic 1-8,all,total,865273,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-5,all,girls,401785,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-5,all,boys,365622,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-5,all,total,767407,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 6-8,all,girls,144894,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 6-8,all,boys,142281,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 6-8,all,total,287175,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-8,all,girls,546679,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-8,all,boys,507903,Table 13,35
+2075,2018/19,Madhesh,Province 2,students,basic 1-8,all,total,1054582,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-5,all,girls,316383,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-5,all,boys,346630,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-5,all,total,663013,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 6-8,all,girls,182518,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 6-8,all,boys,188527,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 6-8,all,total,371045,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-8,all,girls,498901,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-8,all,boys,535157,Table 13,35
+2075,2018/19,Bagmati,Province 3,students,basic 1-8,all,total,1034058,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-5,all,girls,137672,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-5,all,boys,149419,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-5,all,total,287091,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 6-8,all,girls,84164,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 6-8,all,boys,85576,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 6-8,all,total,169740,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-8,all,girls,221836,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-8,all,boys,234995,Table 13,35
+2075,2018/19,Gandaki,Gandaki,students,basic 1-8,all,total,456831,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-5,all,girls,338503,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-5,all,boys,359805,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-5,all,total,698308,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 6-8,all,girls,167031,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 6-8,all,boys,169615,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 6-8,all,total,336646,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-8,all,girls,505534,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-8,all,boys,529420,Table 13,35
+2075,2018/19,Lumbini,Province 5,students,basic 1-8,all,total,1034954,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-5,all,girls,159134,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-5,all,boys,152097,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-5,all,total,311231,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 6-8,all,girls,74326,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 6-8,all,boys,69995,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 6-8,all,total,144321,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-8,all,girls,233460,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-8,all,boys,222092,Table 13,35
+2075,2018/19,Karnali,Karnali,students,basic 1-8,all,total,455552,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-5,all,girls,222420,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-5,all,boys,215293,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-5,all,total,437713,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 6-8,all,girls,111612,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 6-8,all,boys,104804,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 6-8,all,total,216416,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-8,all,girls,334032,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-8,all,boys,320097,Table 13,35
+2075,2018/19,Sudurpashchim,Far Western,students,basic 1-8,all,total,654129,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-5,all,girls,1855192,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-5,all,boys,1875410,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-5,all,total,3730602,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 6-8,all,girls,916050,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 6-8,all,boys,908727,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 6-8,all,total,1824777,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-8,all,girls,2771242,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-8,all,boys,2784137,Table 13,35
+2075,2018/19,Nepal,Total,students,basic 1-8,all,total,5555379,Table 13,35
+2075,2018/19,Koshi,Province 1,students,secondary 9-10,all,girls,90502,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 9-10,all,boys,84667,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 9-10,all,total,175169,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 11-12,all,girls,57639,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 11-12,all,boys,52304,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 11-12,all,total,109943,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 9-12,all,girls,148141,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 9-12,all,boys,136971,Table 16,38
+2075,2018/19,Koshi,Province 1,students,secondary 9-12,all,total,285112,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-10,all,girls,73499,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-10,all,boys,82600,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-10,all,total,156099,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 11-12,all,girls,33380,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 11-12,all,boys,29873,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 11-12,all,total,63253,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-12,all,girls,106879,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-12,all,boys,112473,Table 16,38
+2075,2018/19,Madhesh,Province 2,students,secondary 9-12,all,total,219352,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-10,all,girls,109637,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-10,all,boys,109709,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-10,all,total,219346,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 11-12,all,girls,63636,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 11-12,all,boys,61428,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 11-12,all,total,125064,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-12,all,girls,173273,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-12,all,boys,171137,Table 16,38
+2075,2018/19,Bagmati,Province 3,students,secondary 9-12,all,total,344410,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-10,all,girls,52447,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-10,all,boys,51151,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-10,all,total,103598,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 11-12,all,girls,44392,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 11-12,all,boys,48073,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 11-12,all,total,92465,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-12,all,girls,96839,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-12,all,boys,99224,Table 16,38
+2075,2018/19,Gandaki,Gandaki,students,secondary 9-12,all,total,196063,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-10,all,girls,89672,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-10,all,boys,89029,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-10,all,total,178701,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 11-12,all,girls,54215,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 11-12,all,boys,61325,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 11-12,all,total,115540,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-12,all,girls,143887,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-12,all,boys,150354,Table 16,38
+2075,2018/19,Lumbini,Province 5,students,secondary 9-12,all,total,294241,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-10,all,girls,40677,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-10,all,boys,37447,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-10,all,total,78124,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 11-12,all,girls,24518,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 11-12,all,boys,24022,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 11-12,all,total,48540,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-12,all,girls,65195,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-12,all,boys,61469,Table 16,38
+2075,2018/19,Karnali,Karnali,students,secondary 9-12,all,total,126664,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-10,all,girls,59986,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-10,all,boys,56489,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-10,all,total,116475,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 11-12,all,girls,42219,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 11-12,all,boys,34512,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 11-12,all,total,76731,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-12,all,girls,102205,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-12,all,boys,91001,Table 16,38
+2075,2018/19,Sudurpashchim,Far Western,students,secondary 9-12,all,total,193206,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-10,all,girls,516420,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-10,all,boys,511092,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-10,all,total,1027512,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 11-12,all,girls,319999,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 11-12,all,boys,311537,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 11-12,all,total,631536,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-12,all,girls,836419,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-12,all,boys,822629,Table 16,38
+2075,2018/19,Nepal,Total,students,secondary 9-12,all,total,1659048,Table 16,38
+2075,2018/19,Koshi,Province 1,teachers,basic 1-5,all,female,16964,Table 28,54
+2075,2018/19,Koshi,Province 1,teachers,basic 1-5,all,total,37586,Table 28,54
+2075,2018/19,Koshi,Province 1,teachers,basic 6-8,all,female,2599,Table 28,54
+2075,2018/19,Koshi,Province 1,teachers,basic 6-8,all,total,10166,Table 28,54
+2075,2018/19,Madhesh,Province 2,teachers,basic 1-5,all,female,5970,Table 28,54
+2075,2018/19,Madhesh,Province 2,teachers,basic 1-5,all,total,20562,Table 28,54
+2075,2018/19,Madhesh,Province 2,teachers,basic 6-8,all,female,732,Table 28,54
+2075,2018/19,Madhesh,Province 2,teachers,basic 6-8,all,total,4248,Table 28,54
+2075,2018/19,Bagmati,Province 3,teachers,basic 1-5,all,female,27890,Table 28,54
+2075,2018/19,Bagmati,Province 3,teachers,basic 1-5,all,total,46014,Table 28,54
+2075,2018/19,Bagmati,Province 3,teachers,basic 6-8,all,female,6035,Table 28,54
+2075,2018/19,Bagmati,Province 3,teachers,basic 6-8,all,total,14390,Table 28,54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 1-5,all,female,14079,Table 28,54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 1-5,all,total,26346,Table 28,54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 6-8,all,female,2160,Table 28,54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 6-8,all,total,6996,Table 28,54
+2075,2018/19,Lumbini,Province 5,teachers,basic 1-5,all,female,16385,Table 28,54
+2075,2018/19,Lumbini,Province 5,teachers,basic 1-5,all,total,35321,Table 28,54
+2075,2018/19,Lumbini,Province 5,teachers,basic 6-8,all,female,2475,Table 28,54
+2075,2018/19,Lumbini,Province 5,teachers,basic 6-8,all,total,8852,Table 28,54
+2075,2018/19,Karnali,Karnali,teachers,basic 1-5,all,female,3814,Table 28,54
+2075,2018/19,Karnali,Karnali,teachers,basic 1-5,all,total,11672,Table 28,54
+2075,2018/19,Karnali,Karnali,teachers,basic 6-8,all,female,641,Table 28,54
+2075,2018/19,Karnali,Karnali,teachers,basic 6-8,all,total,3351,Table 28,54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 1-5,all,female,7461,Table 28,54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 1-5,all,total,20950,Table 28,54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 6-8,all,female,1090,Table 28,54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 6-8,all,total,6068,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 1-5,all,female,92563,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 1-5,all,total,198451,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 6-8,all,female,15732,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 6-8,all,total,54071,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 1-8,all,female,108295,Table 28,54
+2075,2018/19,Nepal,Total,teachers,basic 1-8,all,total,252522,Table 28,54
+2075,2018/19,Koshi,Province 1,teachers,basic 1-8,all,female,19563,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Koshi,Province 1,teachers,basic 1-8,all,total,47752,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Madhesh,Province 2,teachers,basic 1-8,all,female,6702,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Madhesh,Province 2,teachers,basic 1-8,all,total,24810,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Bagmati,Province 3,teachers,basic 1-8,all,female,33925,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Bagmati,Province 3,teachers,basic 1-8,all,total,60404,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 1-8,all,female,16239,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Gandaki,Gandaki,teachers,basic 1-8,all,total,33342,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Lumbini,Province 5,teachers,basic 1-8,all,female,18860,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Lumbini,Province 5,teachers,basic 1-8,all,total,44173,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Karnali,Karnali,teachers,basic 1-8,all,female,4455,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Karnali,Karnali,teachers,basic 1-8,all,total,15023,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 1-8,all,female,8551,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Sudurpashchim,Far Western,teachers,basic 1-8,all,total,27018,"Table 28 (sum of the two levels, computed)",54
+2075,2018/19,Koshi,Province 1,teachers,secondary 9-10,all,female,1213,Table 29,55
+2075,2018/19,Koshi,Province 1,teachers,secondary 9-10,all,total,7439,Table 29,55
+2075,2018/19,Koshi,Province 1,teachers,secondary 11-12,all,female,536,Table 29,55
+2075,2018/19,Koshi,Province 1,teachers,secondary 11-12,all,total,2903,Table 29,55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 9-10,all,female,273,Table 29,55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 9-10,all,total,3196,Table 29,55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 11-12,all,female,137,Table 29,55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 11-12,all,total,1006,Table 29,55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 9-10,all,female,3843,Table 29,55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 9-10,all,total,14643,Table 29,55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 11-12,all,female,1247,Table 29,55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 11-12,all,total,4864,Table 29,55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 9-10,all,female,1184,Table 29,55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 9-10,all,total,5946,Table 29,55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 11-12,all,female,595,Table 29,55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 11-12,all,total,3482,Table 29,55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 9-10,all,female,1051,Table 29,55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 9-10,all,total,6387,Table 29,55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 11-12,all,female,483,Table 29,55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 11-12,all,total,3013,Table 29,55
+2075,2018/19,Karnali,Karnali,teachers,secondary 9-10,all,female,236,Table 29,55
+2075,2018/19,Karnali,Karnali,teachers,secondary 9-10,all,total,1858,Table 29,55
+2075,2018/19,Karnali,Karnali,teachers,secondary 11-12,all,female,201,Table 29,55
+2075,2018/19,Karnali,Karnali,teachers,secondary 11-12,all,total,1078,Table 29,55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 9-10,all,female,462,Table 29,55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 9-10,all,total,3743,Table 29,55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 11-12,all,female,247,Table 29,55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 11-12,all,total,2165,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 9-10,all,female,8262,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 9-10,all,total,43212,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 11-12,all,female,3446,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 11-12,all,total,18511,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 9-12,all,female,11708,Table 29,55
+2075,2018/19,Nepal,Total,teachers,secondary 9-12,all,total,61723,Table 29,55
+2075,2018/19,Koshi,Province 1,teachers,secondary 9-12,all,female,1749,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Koshi,Province 1,teachers,secondary 9-12,all,total,10342,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 9-12,all,female,410,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Madhesh,Province 2,teachers,secondary 9-12,all,total,4202,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 9-12,all,female,5090,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Bagmati,Province 3,teachers,secondary 9-12,all,total,19507,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 9-12,all,female,1779,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Gandaki,Gandaki,teachers,secondary 9-12,all,total,9428,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 9-12,all,female,1534,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Lumbini,Province 5,teachers,secondary 9-12,all,total,9400,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Karnali,Karnali,teachers,secondary 9-12,all,female,437,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Karnali,Karnali,teachers,secondary 9-12,all,total,2936,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 9-12,all,female,709,"Table 29 (sum of the two levels, computed)",55
+2075,2018/19,Sudurpashchim,Far Western,teachers,secondary 9-12,all,total,5908,"Table 29 (sum of the two levels, computed)",55
+2077,2020/21,Koshi,P1 / Province 1,schools,all,community (incl. religious),total,5457,Table 3.2,43
+2077,2020/21,Koshi,P1 / Province 1,schools,all,institutional,total,1505,Table 3.2,43
+2077,2020/21,Koshi,P1 / Province 1,schools,all,all,total,6967,Table 3.2,43
+2077,2020/21,Madhesh,P2 / Province 2,schools,all,community (incl. religious),total,3401,Table 3.2,43
+2077,2020/21,Madhesh,P2 / Province 2,schools,all,institutional,total,754,Table 3.2,43
+2077,2020/21,Madhesh,P2 / Province 2,schools,all,all,total,4174,Table 3.2,43
+2077,2020/21,Bagmati,Bagmati,schools,all,community (incl. religious),total,5110,Table 3.2,43
+2077,2020/21,Bagmati,Bagmati,schools,all,institutional,total,1926,Table 3.2,43
+2077,2020/21,Bagmati,Bagmati,schools,all,all,total,7059,Table 3.2,43
+2077,2020/21,Gandaki,Gandaki,schools,all,community (incl. religious),total,3728,Table 3.2,43
+2077,2020/21,Gandaki,Gandaki,schools,all,institutional,total,591,Table 3.2,43
+2077,2020/21,Gandaki,Gandaki,schools,all,all,total,4309,Table 3.2,43
+2077,2020/21,Lumbini,Lumbini,schools,all,community (incl. religious),total,4585,Table 3.2,43
+2077,2020/21,Lumbini,Lumbini,schools,all,institutional,total,1126,Table 3.2,43
+2077,2020/21,Lumbini,Lumbini,schools,all,all,total,5768,Table 3.2,43
+2077,2020/21,Karnali,Karnali,schools,all,community (incl. religious),total,2973,Table 3.2,43
+2077,2020/21,Karnali,Karnali,schools,all,institutional,total,196,Table 3.2,43
+2077,2020/21,Karnali,Karnali,schools,all,all,total,3184,Table 3.2,43
+2077,2020/21,Sudurpashchim,F_west / Far Western,schools,all,community (incl. religious),total,3579,Table 3.2,43
+2077,2020/21,Sudurpashchim,F_west / Far Western,schools,all,institutional,total,635,Table 3.2,43
+2077,2020/21,Sudurpashchim,F_west / Far Western,schools,all,all,total,4213,Table 3.2,43
+2077,2020/21,Nepal,Total,schools,all,community (incl. religious),total,28833,Table 3.2,43
+2077,2020/21,Nepal,Total,schools,all,institutional,total,6733,Table 3.2,43
+2077,2020/21,Nepal,Total,schools,all,all,total,35674,Table 3.2,43
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,community,girls,47001,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,community,boys,48677,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,community,total,95678,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,institutional,girls,49092,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,institutional,boys,61234,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,institutional,total,110326,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,all,girls,96093,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,all,boys,109911,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,ECED/PPE,all,total,206004,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,community,girls,55153,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,community,boys,54527,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,community,total,109680,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,institutional,girls,24374,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,institutional,boys,39723,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,institutional,total,64097,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,all,girls,79527,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,all,boys,94250,Table 2.2,30
+2077,2020/21,Madhesh,P2 / Province 2,students,ECED/PPE,all,total,173777,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,community,girls,44275,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,community,boys,47626,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,community,total,91901,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,58601,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,76346,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,institutional,total,134947,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,all,girls,102876,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,all,boys,123972,Table 2.2,30
+2077,2020/21,Bagmati,Bagmati,students,ECED/PPE,all,total,226848,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,community,girls,25145,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,community,boys,28242,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,community,total,53387,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,18926,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,24617,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,institutional,total,43543,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,all,girls,44071,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,all,boys,52859,Table 2.2,30
+2077,2020/21,Gandaki,Gandaki,students,ECED/PPE,all,total,96930,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,community,girls,56499,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,community,boys,59115,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,community,total,115614,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,47820,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,66849,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,institutional,total,114669,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,all,girls,104319,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,all,boys,125964,Table 2.2,30
+2077,2020/21,Lumbini,Lumbini,students,ECED/PPE,all,total,230283,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,community,girls,27842,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,community,boys,28595,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,community,total,56437,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,institutional,girls,8440,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,institutional,boys,10168,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,institutional,total,18608,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,all,girls,36282,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,all,boys,38763,Table 2.2,30
+2077,2020/21,Karnali,Karnali,students,ECED/PPE,all,total,75045,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,community,girls,36029,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,community,boys,35188,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,community,total,71217,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,institutional,girls,20463,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,institutional,boys,29954,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,institutional,total,50417,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,all,girls,56492,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,all,boys,65142,Table 2.2,30
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,ECED/PPE,all,total,121634,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,community,girls,291944,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,community,boys,301970,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,community,total,593914,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,institutional,girls,227716,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,institutional,boys,308891,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,institutional,total,536607,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,all,girls,519660,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,all,boys,610861,Table 2.2,30
+2077,2020/21,Nepal,Total,students,ECED/PPE,all,total,1130521,Table 2.2,30
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-5,all,girls,276608,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-5,all,boys,281229,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-5,all,total,557837,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 6-8,all,girls,153457,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 6-8,all,boys,153011,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 6-8,all,total,306468,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-8,all,girls,430065,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-8,all,boys,434240,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,basic 1-8,all,total,864305,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-5,all,girls,393349,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-5,all,boys,367549,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-5,all,total,760898,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 6-8,all,girls,154703,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 6-8,all,boys,154633,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 6-8,all,total,309336,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-8,all,girls,548052,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-8,all,boys,522182,Table 3.7,48
+2077,2020/21,Madhesh,P2 / Province 2,students,basic 1-8,all,total,1070234,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-5,all,girls,294950,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-5,all,boys,325484,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-5,all,total,620434,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 6-8,all,girls,174849,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 6-8,all,boys,184712,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 6-8,all,total,359561,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-8,all,girls,469799,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-8,all,boys,510196,Table 3.7,48
+2077,2020/21,Bagmati,Bagmati,students,basic 1-8,all,total,979995,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-5,all,girls,118400,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-5,all,boys,129676,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-5,all,total,248076,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 6-8,all,girls,75662,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 6-8,all,boys,77325,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 6-8,all,total,152987,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-8,all,girls,194062,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-8,all,boys,207001,Table 3.7,48
+2077,2020/21,Gandaki,Gandaki,students,basic 1-8,all,total,401063,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-5,all,girls,309434,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-5,all,boys,326487,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-5,all,total,635921,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 6-8,all,girls,158986,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 6-8,all,boys,162348,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 6-8,all,total,321334,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-8,all,girls,468420,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-8,all,boys,488835,Table 3.7,48
+2077,2020/21,Lumbini,Lumbini,students,basic 1-8,all,total,957255,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-5,all,girls,153027,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-5,all,boys,145708,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-5,all,total,298735,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 6-8,all,girls,78254,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 6-8,all,boys,73803,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 6-8,all,total,152057,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-8,all,girls,231281,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-8,all,boys,219511,Table 3.7,48
+2077,2020/21,Karnali,Karnali,students,basic 1-8,all,total,450792,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-5,all,girls,204297,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-5,all,boys,195979,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-5,all,total,400276,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 6-8,all,girls,110348,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 6-8,all,boys,104685,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 6-8,all,total,215033,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-8,all,girls,314645,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-8,all,boys,300664,Table 3.7,48
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,basic 1-8,all,total,615309,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-5,all,girls,1750065,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-5,all,boys,1772112,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-5,all,total,3522177,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 6-8,all,girls,906259,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 6-8,all,boys,910517,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 6-8,all,total,1816776,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-8,all,girls,2656324,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-8,all,boys,2682629,Table 3.7,48
+2077,2020/21,Nepal,Total,students,basic 1-8,all,total,5338953,Table 3.7,48
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-10,all,girls,94893,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-10,all,boys,90992,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-10,all,total,185885,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 11-12,all,girls,82614,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 11-12,all,boys,68845,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 11-12,all,total,151459,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-12,all,girls,177507,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-12,all,boys,159837,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,students,secondary 9-12,all,total,337344,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-10,all,girls,80879,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-10,all,boys,91789,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-10,all,total,172668,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 11-12,all,girls,37577,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 11-12,all,boys,36755,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 11-12,all,total,74332,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-12,all,girls,118456,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-12,all,boys,128544,Table 3.32,78
+2077,2020/21,Madhesh,P2 / Province 2,students,secondary 9-12,all,total,247000,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-10,all,girls,110642,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-10,all,boys,112715,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-10,all,total,223357,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 11-12,all,girls,71592,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 11-12,all,boys,63436,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 11-12,all,total,135028,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-12,all,girls,182234,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-12,all,boys,176151,Table 3.32,78
+2077,2020/21,Bagmati,Bagmati,students,secondary 9-12,all,total,358385,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-10,all,girls,49197,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-10,all,boys,48504,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-10,all,total,97701,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 11-12,all,girls,37804,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 11-12,all,boys,33423,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 11-12,all,total,71227,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-12,all,girls,87001,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-12,all,boys,81927,Table 3.32,78
+2077,2020/21,Gandaki,Gandaki,students,secondary 9-12,all,total,168928,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-10,all,girls,90060,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-10,all,boys,89202,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-10,all,total,179262,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 11-12,all,girls,61619,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 11-12,all,boys,56264,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 11-12,all,total,117883,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-12,all,girls,151679,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-12,all,boys,145466,Table 3.32,78
+2077,2020/21,Lumbini,Lumbini,students,secondary 9-12,all,total,297145,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-10,all,girls,44214,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-10,all,boys,41341,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-10,all,total,85555,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 11-12,all,girls,28653,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 11-12,all,boys,24917,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 11-12,all,total,53570,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-12,all,girls,72867,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-12,all,boys,66258,Table 3.32,78
+2077,2020/21,Karnali,Karnali,students,secondary 9-12,all,total,139125,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-10,all,girls,62364,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-10,all,boys,58023,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-10,all,total,120387,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 11-12,all,girls,43160,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 11-12,all,boys,33562,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 11-12,all,total,76722,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-12,all,girls,105524,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-12,all,boys,91585,Table 3.32,78
+2077,2020/21,Sudurpashchim,F_west / Far Western,students,secondary 9-12,all,total,197109,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-10,all,girls,532249,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-10,all,boys,532566,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-10,all,total,1064815,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 11-12,all,girls,363019,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 11-12,all,boys,317202,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 11-12,all,total,680221,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-12,all,girls,895268,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-12,all,boys,849768,Table 3.32,78
+2077,2020/21,Nepal,Total,students,secondary 9-12,all,total,1745036,Table 3.32,78
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-5,all,female,17732,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-5,all,male,20339,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-5,all,total,38071,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 6-8,all,female,2936,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 6-8,all,male,7527,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 6-8,all,total,10463,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-8,all,female,20668,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-8,all,male,27866,Table 3.25,72
+2077,2020/21,Koshi,P1 / Province 1,teachers,basic 1-8,all,total,48534,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-5,all,female,6613,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-5,all,male,14859,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-5,all,total,21472,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 6-8,all,female,1313,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 6-8,all,male,3459,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 6-8,all,total,4772,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-8,all,female,7926,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-8,all,male,18318,Table 3.25,72
+2077,2020/21,Madhesh,P2 / Province 2,teachers,basic 1-8,all,total,26244,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-5,all,female,27425,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-5,all,male,18393,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-5,all,total,45818,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 6-8,all,female,6643,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 6-8,all,male,8097,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 6-8,all,total,14740,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-8,all,female,34068,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-8,all,male,26490,Table 3.25,72
+2077,2020/21,Bagmati,Bagmati,teachers,basic 1-8,all,total,60558,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-5,all,female,14659,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-5,all,male,11727,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-5,all,total,26386,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 6-8,all,female,2265,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 6-8,all,male,4739,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 6-8,all,total,7004,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-8,all,female,16924,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-8,all,male,16466,Table 3.25,72
+2077,2020/21,Gandaki,Gandaki,teachers,basic 1-8,all,total,33390,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-5,all,female,16980,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-5,all,male,18899,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-5,all,total,35879,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 6-8,all,female,2720,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 6-8,all,male,6199,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 6-8,all,total,8919,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-8,all,female,19700,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-8,all,male,25098,Table 3.25,72
+2077,2020/21,Lumbini,Lumbini,teachers,basic 1-8,all,total,44798,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-5,all,female,4111,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-5,all,male,7882,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-5,all,total,11993,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 6-8,all,female,795,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 6-8,all,male,2683,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 6-8,all,total,3478,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-8,all,female,4906,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-8,all,male,10565,Table 3.25,72
+2077,2020/21,Karnali,Karnali,teachers,basic 1-8,all,total,15471,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-5,all,female,7930,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-5,all,male,13747,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-5,all,total,21677,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 6-8,all,female,1432,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 6-8,all,male,5073,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 6-8,all,total,6505,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-8,all,female,9362,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-8,all,male,18820,Table 3.25,72
+2077,2020/21,Sudurpashchim,F_west / Far Western,teachers,basic 1-8,all,total,28182,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-5,all,female,95450,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-5,all,male,105846,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-5,all,total,201296,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 6-8,all,female,18104,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 6-8,all,male,37777,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 6-8,all,total,55881,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-8,all,female,113554,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-8,all,male,143623,Table 3.25,72
+2077,2020/21,Nepal,Total,teachers,basic 1-8,all,total,257177,Table 3.25,72
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,community,girls,47882,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,community,boys,49878,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,community,total,97760,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,institutional,girls,32219,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,institutional,boys,40599,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,institutional,total,72818,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,all,girls,80101,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,all,boys,90477,Table 2.2,24
+2078,2021/22,Koshi,Province 1,students,ECED/PPE,all,total,170578,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,community,girls,55584,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,community,boys,56076,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,community,total,111660,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,institutional,girls,20348,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,institutional,boys,34014,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,institutional,total,54362,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,all,girls,75932,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,all,boys,90090,Table 2.2,24
+2078,2021/22,Madhesh,Madhesh,students,ECED/PPE,all,total,166022,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,community,girls,44921,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,community,boys,49739,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,community,total,94660,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,39187,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,50378,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,institutional,total,89565,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,all,girls,84108,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,all,boys,100117,Table 2.2,24
+2078,2021/22,Bagmati,Bagmati,students,ECED/PPE,all,total,184225,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,community,girls,25345,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,community,boys,28498,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,community,total,53843,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,15505,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,20199,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,institutional,total,35704,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,all,girls,40850,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,all,boys,48697,Table 2.2,24
+2078,2021/22,Gandaki,Gandaki,students,ECED/PPE,all,total,89547,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,community,girls,60994,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,community,boys,65542,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,community,total,126536,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,34169,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,47819,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,institutional,total,81988,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,all,girls,95163,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,all,boys,113361,Table 2.2,24
+2078,2021/22,Lumbini,Lumbini,students,ECED/PPE,all,total,208524,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,community,girls,30376,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,community,boys,31853,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,community,total,62229,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,institutional,girls,4233,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,institutional,boys,6150,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,institutional,total,10383,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,all,girls,34609,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,all,boys,38003,Table 2.2,24
+2078,2021/22,Karnali,Karnali,students,ECED/PPE,all,total,72612,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,community,girls,40118,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,community,boys,40336,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,community,total,80454,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,institutional,girls,15433,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,institutional,boys,22800,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,institutional,total,38233,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,all,girls,55551,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,all,boys,63136,Table 2.2,24
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,ECED/PPE,all,total,118687,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,community,girls,305220,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,community,boys,321922,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,community,total,627142,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,institutional,girls,161094,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,institutional,boys,221959,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,institutional,total,383053,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,all,girls,466314,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,all,boys,543881,Table 2.2,24
+2078,2021/22,Nepal,Nepal,students,ECED/PPE,all,total,1010195,Table 2.2,24
+2078,2021/22,Koshi,Province 1,schools,all,community (incl. religious),total,5288,Table 3.1,31
+2078,2021/22,Koshi,Province 1,schools,all,institutional,total,1485,Table 3.1,31
+2078,2021/22,Koshi,Province 1,schools,all,all,total,6773,Table 3.1,31
+2078,2021/22,Madhesh,Madhesh,schools,all,community (incl. religious),total,3286,Table 3.1,31
+2078,2021/22,Madhesh,Madhesh,schools,all,institutional,total,936,Table 3.1,31
+2078,2021/22,Madhesh,Madhesh,schools,all,all,total,4222,Table 3.1,31
+2078,2021/22,Bagmati,Bagmati,schools,all,community (incl. religious),total,4896,Table 3.1,31
+2078,2021/22,Bagmati,Bagmati,schools,all,institutional,total,1886,Table 3.1,31
+2078,2021/22,Bagmati,Bagmati,schools,all,all,total,6782,Table 3.1,31
+2078,2021/22,Gandaki,Gandaki,schools,all,community (incl. religious),total,3522,Table 3.1,31
+2078,2021/22,Gandaki,Gandaki,schools,all,institutional,total,582,Table 3.1,31
+2078,2021/22,Gandaki,Gandaki,schools,all,all,total,4104,Table 3.1,31
+2078,2021/22,Lumbini,Lumbini,schools,all,community (incl. religious),total,4298,Table 3.1,31
+2078,2021/22,Lumbini,Lumbini,schools,all,institutional,total,1189,Table 3.1,31
+2078,2021/22,Lumbini,Lumbini,schools,all,all,total,5487,Table 3.1,31
+2078,2021/22,Karnali,Karnali,schools,all,community (incl. religious),total,3034,Table 3.1,31
+2078,2021/22,Karnali,Karnali,schools,all,institutional,total,204,Table 3.1,31
+2078,2021/22,Karnali,Karnali,schools,all,all,total,3238,Table 3.1,31
+2078,2021/22,Sudurpashchim,Sudurpaschim,schools,all,community (incl. religious),total,3566,Table 3.1,31
+2078,2021/22,Sudurpashchim,Sudurpaschim,schools,all,institutional,total,644,Table 3.1,31
+2078,2021/22,Sudurpashchim,Sudurpaschim,schools,all,all,total,4210,Table 3.1,31
+2078,2021/22,Nepal,Nepal,schools,all,community (incl. religious),total,27890,Table 3.1,31
+2078,2021/22,Nepal,Nepal,schools,all,institutional,total,6926,Table 3.1,31
+2078,2021/22,Nepal,Nepal,schools,all,all,total,34816,Table 3.1,31
+2078,2021/22,Koshi,Province 1,students,basic 1-8,all,girls,405608,Table 4.1,35
+2078,2021/22,Koshi,Province 1,students,basic 1-8,all,boys,429505,Table 4.1,35
+2078,2021/22,Koshi,Province 1,students,basic 1-8,all,total,835113,Table 4.1,35
+2078,2021/22,Madhesh,Madhesh,students,basic 1-8,all,girls,580112,Table 4.1,35
+2078,2021/22,Madhesh,Madhesh,students,basic 1-8,all,boys,588410,Table 4.1,35
+2078,2021/22,Madhesh,Madhesh,students,basic 1-8,all,total,1168522,Table 4.1,35
+2078,2021/22,Bagmati,Bagmati,students,basic 1-8,all,girls,445175,Table 4.1,35
+2078,2021/22,Bagmati,Bagmati,students,basic 1-8,all,boys,498123,Table 4.1,35
+2078,2021/22,Bagmati,Bagmati,students,basic 1-8,all,total,943298,Table 4.1,35
+2078,2021/22,Gandaki,Gandaki,students,basic 1-8,all,girls,186151,Table 4.1,35
+2078,2021/22,Gandaki,Gandaki,students,basic 1-8,all,boys,207377,Table 4.1,35
+2078,2021/22,Gandaki,Gandaki,students,basic 1-8,all,total,393528,Table 4.1,35
+2078,2021/22,Lumbini,Lumbini,students,basic 1-8,all,girls,468355,Table 4.1,35
+2078,2021/22,Lumbini,Lumbini,students,basic 1-8,all,boys,512404,Table 4.1,35
+2078,2021/22,Lumbini,Lumbini,students,basic 1-8,all,total,980759,Table 4.1,35
+2078,2021/22,Karnali,Karnali,students,basic 1-8,all,girls,204329,Table 4.1,35
+2078,2021/22,Karnali,Karnali,students,basic 1-8,all,boys,204986,Table 4.1,35
+2078,2021/22,Karnali,Karnali,students,basic 1-8,all,total,409315,Table 4.1,35
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,basic 1-8,all,girls,294932,Table 4.1,35
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,basic 1-8,all,boys,300513,Table 4.1,35
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,basic 1-8,all,total,595445,Table 4.1,35
+2078,2021/22,Nepal,Nepal,students,basic 1-8,all,girls,2584662,Table 4.1,35
+2078,2021/22,Nepal,Nepal,students,basic 1-8,all,boys,2741318,Table 4.1,35
+2078,2021/22,Nepal,Nepal,students,basic 1-8,all,total,5325980,Table 4.1,35
+2078,2021/22,Koshi,Province 1,students,secondary 9-12,all,girls,156350,Table 5.1,46
+2078,2021/22,Koshi,Province 1,students,secondary 9-12,all,boys,149938,Table 5.1,46
+2078,2021/22,Koshi,Province 1,students,secondary 9-12,all,total,306288,Table 5.1,46
+2078,2021/22,Madhesh,Madhesh,students,secondary 9-12,all,girls,128040,Table 5.1,46
+2078,2021/22,Madhesh,Madhesh,students,secondary 9-12,all,boys,137801,Table 5.1,46
+2078,2021/22,Madhesh,Madhesh,students,secondary 9-12,all,total,265841,Table 5.1,46
+2078,2021/22,Bagmati,Bagmati,students,secondary 9-12,all,girls,185864,Table 5.1,46
+2078,2021/22,Bagmati,Bagmati,students,secondary 9-12,all,boys,187738,Table 5.1,46
+2078,2021/22,Bagmati,Bagmati,students,secondary 9-12,all,total,373602,Table 5.1,46
+2078,2021/22,Gandaki,Gandaki,students,secondary 9-12,all,girls,84914,Table 5.1,46
+2078,2021/22,Gandaki,Gandaki,students,secondary 9-12,all,boys,84470,Table 5.1,46
+2078,2021/22,Gandaki,Gandaki,students,secondary 9-12,all,total,169384,Table 5.1,46
+2078,2021/22,Lumbini,Lumbini,students,secondary 9-12,all,girls,160006,Table 5.1,46
+2078,2021/22,Lumbini,Lumbini,students,secondary 9-12,all,boys,157252,Table 5.1,46
+2078,2021/22,Lumbini,Lumbini,students,secondary 9-12,all,total,317258,Table 5.1,46
+2078,2021/22,Karnali,Karnali,students,secondary 9-12,all,girls,70753,Table 5.1,46
+2078,2021/22,Karnali,Karnali,students,secondary 9-12,all,boys,67163,Table 5.1,46
+2078,2021/22,Karnali,Karnali,students,secondary 9-12,all,total,137916,Table 5.1,46
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,secondary 9-12,all,girls,104426,Table 5.1,46
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,secondary 9-12,all,boys,95439,Table 5.1,46
+2078,2021/22,Sudurpashchim,Sudurpaschim,students,secondary 9-12,all,total,199865,Table 5.1,46
+2078,2021/22,Nepal,Nepal,students,secondary 9-12,all,girls,890353,Table 5.1,46
+2078,2021/22,Nepal,Nepal,students,secondary 9-12,all,boys,879801,Table 5.1,46
+2078,2021/22,Nepal,Nepal,students,secondary 9-12,all,total,1770154,Table 5.1,46
+2078,2021/22,Nepal,Nepal,students,basic 1-5,all,girls,1716971,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,basic 1-5,all,boys,1831665,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,basic 1-5,all,total,3548636,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,basic 6-8,all,girls,867691,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,basic 6-8,all,boys,909653,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,basic 6-8,all,total,1777344,Table 4.2 (national only),36
+2078,2021/22,Nepal,Nepal,students,secondary 9-10,all,girls,533055,Table 5.2 (national only),47
+2078,2021/22,Nepal,Nepal,students,secondary 9-10,all,boys,546297,Table 5.2 (national only),47
+2078,2021/22,Nepal,Nepal,students,secondary 9-10,all,total,1079352,Table 5.2 (national only),47
+2078,2021/22,Nepal,Nepal,students,secondary 11-12,all,girls,357298,Table 5.2 (national only),47
+2078,2021/22,Nepal,Nepal,students,secondary 11-12,all,boys,333504,Table 5.2 (national only),47
+2078,2021/22,Nepal,Nepal,students,secondary 11-12,all,total,690802,Table 5.2 (national only),47
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,community,girls,48500,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,community,boys,51017,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,community,total,99517,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,institutional,girls,42254,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,institutional,boys,53344,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,institutional,total,95598,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,all,girls,90754,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,all,boys,104361,Table 2.3,19
+2079,2022/23,Koshi,Koshi,students,ECED/PPE,all,total,195115,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,community,girls,63597,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,community,boys,63823,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,community,total,127420,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,institutional,girls,28989,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,institutional,boys,47947,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,institutional,total,76936,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,all,girls,92586,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,all,boys,111770,Table 2.3,19
+2079,2022/23,Madhesh,Madhesh,students,ECED/PPE,all,total,204356,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,community,girls,49522,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,community,boys,54800,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,community,total,104322,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,61325,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,79306,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,institutional,total,140631,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,all,girls,110847,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,all,boys,134106,Table 2.3,19
+2079,2022/23,Bagmati,Bagmati,students,ECED/PPE,all,total,244953,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,community,girls,25165,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,community,boys,28834,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,community,total,53999,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,19348,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,25866,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,institutional,total,45214,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,all,girls,44513,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,all,boys,54700,Table 2.3,19
+2079,2022/23,Gandaki,Gandaki,students,ECED/PPE,all,total,99213,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,community,girls,65325,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,community,boys,69089,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,community,total,134414,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,48045,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,68333,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,institutional,total,116378,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,all,girls,113370,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,all,boys,137422,Table 2.3,19
+2079,2022/23,Lumbini,Lumbini,students,ECED/PPE,all,total,250792,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,community,girls,31086,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,community,boys,32876,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,community,total,63962,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,institutional,girls,7098,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,institutional,boys,10085,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,institutional,total,17183,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,all,girls,38184,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,all,boys,42961,Table 2.3,19
+2079,2022/23,Karnali,Karnali,students,ECED/PPE,all,total,81145,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,girls,40659,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,boys,41251,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,total,81910,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,girls,20407,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,boys,30534,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,total,50941,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,girls,61066,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,boys,71785,Table 2.3,19
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,total,132851,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,community,girls,323854,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,community,boys,341690,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,community,total,665544,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,institutional,girls,227466,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,institutional,boys,315415,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,institutional,total,542881,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,all,girls,551320,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,all,boys,657105,Table 2.3,19
+2079,2022/23,Nepal,Nepal,students,ECED/PPE,all,total,1208425,Table 2.3,19
+2079,2022/23,Koshi,Koshi,schools,all,community (incl. religious),total,5510,Table 3.1,27
+2079,2022/23,Koshi,Koshi,schools,all,institutional,total,1516,Table 3.1,27
+2079,2022/23,Koshi,Koshi,schools,all,all,total,7026,Table 3.1,27
+2079,2022/23,Madhesh,Madhesh,schools,all,community (incl. religious),total,3595,Table 3.1,27
+2079,2022/23,Madhesh,Madhesh,schools,all,institutional,total,1074,Table 3.1,27
+2079,2022/23,Madhesh,Madhesh,schools,all,all,total,4669,Table 3.1,27
+2079,2022/23,Bagmati,Bagmati,schools,all,community (incl. religious),total,4875,Table 3.1,27
+2079,2022/23,Bagmati,Bagmati,schools,all,institutional,total,2049,Table 3.1,27
+2079,2022/23,Bagmati,Bagmati,schools,all,all,total,6924,Table 3.1,27
+2079,2022/23,Gandaki,Gandaki,schools,all,community (incl. religious),total,3540,Table 3.1,27
+2079,2022/23,Gandaki,Gandaki,schools,all,institutional,total,595,Table 3.1,27
+2079,2022/23,Gandaki,Gandaki,schools,all,all,total,4135,Table 3.1,27
+2079,2022/23,Lumbini,Lumbini,schools,all,community (incl. religious),total,4650,Table 3.1,27
+2079,2022/23,Lumbini,Lumbini,schools,all,institutional,total,1228,Table 3.1,27
+2079,2022/23,Lumbini,Lumbini,schools,all,all,total,5878,Table 3.1,27
+2079,2022/23,Karnali,Karnali,schools,all,community (incl. religious),total,3026,Table 3.1,27
+2079,2022/23,Karnali,Karnali,schools,all,institutional,total,217,Table 3.1,27
+2079,2022/23,Karnali,Karnali,schools,all,all,total,3243,Table 3.1,27
+2079,2022/23,Sudurpashchim,Sudurpashchim,schools,all,community (incl. religious),total,3463,Table 3.1,27
+2079,2022/23,Sudurpashchim,Sudurpashchim,schools,all,institutional,total,694,Table 3.1,27
+2079,2022/23,Sudurpashchim,Sudurpashchim,schools,all,all,total,4157,Table 3.1,27
+2079,2022/23,Nepal,Nepal,schools,all,community (incl. religious),total,28659,Table 3.1,27
+2079,2022/23,Nepal,Nepal,schools,all,institutional,total,7373,Table 3.1,27
+2079,2022/23,Nepal,Nepal,schools,all,all,total,36032,Table 3.1,27
+2079,2022/23,Koshi,Koshi,students,basic 1-8,all,girls,407732,Table 4.1,32
+2079,2022/23,Koshi,Koshi,students,basic 1-8,all,boys,433945,Table 4.1,32
+2079,2022/23,Koshi,Koshi,students,basic 1-8,all,total,841677,Table 4.1,32
+2079,2022/23,Madhesh,Madhesh,students,basic 1-8,all,girls,617449,Table 4.1,32
+2079,2022/23,Madhesh,Madhesh,students,basic 1-8,all,boys,636541,Table 4.1,32
+2079,2022/23,Madhesh,Madhesh,students,basic 1-8,all,total,1253990,Table 4.1,32
+2079,2022/23,Bagmati,Bagmati,students,basic 1-8,all,girls,455514,Table 4.1,32
+2079,2022/23,Bagmati,Bagmati,students,basic 1-8,all,boys,514292,Table 4.1,32
+2079,2022/23,Bagmati,Bagmati,students,basic 1-8,all,total,969806,Table 4.1,32
+2079,2022/23,Gandaki,Gandaki,students,basic 1-8,all,girls,185264,Table 4.1,32
+2079,2022/23,Gandaki,Gandaki,students,basic 1-8,all,boys,208893,Table 4.1,32
+2079,2022/23,Gandaki,Gandaki,students,basic 1-8,all,total,394157,Table 4.1,32
+2079,2022/23,Lumbini,Lumbini,students,basic 1-8,all,girls,472893,Table 4.1,32
+2079,2022/23,Lumbini,Lumbini,students,basic 1-8,all,boys,519320,Table 4.1,32
+2079,2022/23,Lumbini,Lumbini,students,basic 1-8,all,total,992213,Table 4.1,32
+2079,2022/23,Karnali,Karnali,students,basic 1-8,all,girls,199299,Table 4.1,32
+2079,2022/23,Karnali,Karnali,students,basic 1-8,all,boys,201289,Table 4.1,32
+2079,2022/23,Karnali,Karnali,students,basic 1-8,all,total,400588,Table 4.1,32
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,girls,289511,Table 4.1,32
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,boys,296094,Table 4.1,32
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,total,585605,Table 4.1,32
+2079,2022/23,Nepal,Nepal,students,basic 1-8,all,girls,2627662,Table 4.1,32
+2079,2022/23,Nepal,Nepal,students,basic 1-8,all,boys,2810374,Table 4.1,32
+2079,2022/23,Nepal,Nepal,students,basic 1-8,all,total,5438036,Table 4.1,32
+2079,2022/23,Koshi,Koshi,students,secondary 9-12,all,girls,153742,Table 5.1,46
+2079,2022/23,Koshi,Koshi,students,secondary 9-12,all,boys,148145,Table 5.1,46
+2079,2022/23,Koshi,Koshi,students,secondary 9-12,all,total,301894,Table 5.1,46
+2079,2022/23,Madhesh,Madhesh,students,secondary 9-12,all,girls,136459,Table 5.1,46
+2079,2022/23,Madhesh,Madhesh,students,secondary 9-12,all,boys,145387,Table 5.1,46
+2079,2022/23,Madhesh,Madhesh,students,secondary 9-12,all,total,281852,Table 5.1,46
+2079,2022/23,Bagmati,Bagmati,students,secondary 9-12,all,girls,184498,Table 5.1,46
+2079,2022/23,Bagmati,Bagmati,students,secondary 9-12,all,boys,190568,Table 5.1,46
+2079,2022/23,Bagmati,Bagmati,students,secondary 9-12,all,total,375073,Table 5.1,46
+2079,2022/23,Gandaki,Gandaki,students,secondary 9-12,all,girls,76819,Table 5.1,46
+2079,2022/23,Gandaki,Gandaki,students,secondary 9-12,all,boys,76784,Table 5.1,46
+2079,2022/23,Gandaki,Gandaki,students,secondary 9-12,all,total,153610,Table 5.1,46
+2079,2022/23,Lumbini,Lumbini,students,secondary 9-12,all,girls,163521,Table 5.1,46
+2079,2022/23,Lumbini,Lumbini,students,secondary 9-12,all,boys,162517,Table 5.1,46
+2079,2022/23,Lumbini,Lumbini,students,secondary 9-12,all,total,326049,Table 5.1,46
+2079,2022/23,Karnali,Karnali,students,secondary 9-12,all,girls,73007,Table 5.1,46
+2079,2022/23,Karnali,Karnali,students,secondary 9-12,all,boys,70128,Table 5.1,46
+2079,2022/23,Karnali,Karnali,students,secondary 9-12,all,total,143140,Table 5.1,46
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,girls,105023,Table 5.1,46
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,boys,97720,Table 5.1,46
+2079,2022/23,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,total,202743,Table 5.1,46
+2079,2022/23,Nepal,Nepal,students,secondary 9-12,all,girls,893069,Table 5.1,46
+2079,2022/23,Nepal,Nepal,students,secondary 9-12,all,boys,891249,Table 5.1,46
+2079,2022/23,Nepal,Nepal,students,secondary 9-12,all,total,1784361,Table 5.1,46
+2079,2022/23,Nepal,Nepal,students,basic 1-5,all,girls,1740144,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,basic 1-5,all,boys,1870459,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,basic 1-5,all,total,3610603,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,basic 6-8,all,girls,887518,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,basic 6-8,all,boys,939915,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,basic 6-8,all,total,1827433,Table 4.2 (national only),33
+2079,2022/23,Nepal,Nepal,students,secondary 9-10,all,girls,532368,Table 5.2 (national only),47
+2079,2022/23,Nepal,Nepal,students,secondary 9-10,all,boys,550412,Table 5.2 (national only),47
+2079,2022/23,Nepal,Nepal,students,secondary 9-10,all,total,1082780,Table 5.2 (national only),47
+2079,2022/23,Nepal,Nepal,students,secondary 11-12,all,girls,360701,Table 5.2 (national only),47
+2079,2022/23,Nepal,Nepal,students,secondary 11-12,all,boys,340880,Table 5.2 (national only),47
+2079,2022/23,Nepal,Nepal,students,secondary 11-12,all,total,701581,Table 5.2 (national only),47
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,community,girls,45789,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,community,boys,48262,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,community,total,94051,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,institutional,girls,48994,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,institutional,boys,61687,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,institutional,total,110681,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,all,girls,94783,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,all,boys,109949,Table 2.3,22
+2080,2023/24,Koshi,Koshi,students,ECED/PPE,all,total,204732,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,community,girls,63968,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,community,boys,64375,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,community,total,128343,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,institutional,girls,39843,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,institutional,boys,65421,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,institutional,total,105264,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,all,girls,103811,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,all,boys,129796,Table 2.3,22
+2080,2023/24,Madhesh,Madhesh,students,ECED/PPE,all,total,233607,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,community,girls,48097,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,community,boys,52923,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,community,total,101020,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,70172,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,91780,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,institutional,total,161952,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,all,girls,118269,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,all,boys,144703,Table 2.3,22
+2080,2023/24,Bagmati,Bagmati,students,ECED/PPE,all,total,262972,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,community,girls,23688,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,community,boys,27280,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,community,total,50968,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,21533,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,28304,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,institutional,total,49837,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,all,girls,45221,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,all,boys,55584,Table 2.3,22
+2080,2023/24,Gandaki,Gandaki,students,ECED/PPE,all,total,100805,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,community,girls,62851,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,community,boys,66162,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,community,total,129013,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,55736,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,79903,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,institutional,total,135639,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,all,girls,118587,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,all,boys,146065,Table 2.3,22
+2080,2023/24,Lumbini,Lumbini,students,ECED/PPE,all,total,264652,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,community,girls,29618,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,community,boys,31114,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,community,total,60732,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,institutional,girls,8827,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,institutional,boys,12901,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,institutional,total,21728,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,all,girls,38445,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,all,boys,44015,Table 2.3,22
+2080,2023/24,Karnali,Karnali,students,ECED/PPE,all,total,82460,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,girls,37367,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,boys,38383,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,total,75750,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,girls,24411,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,boys,37137,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,total,61548,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,girls,61778,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,boys,75520,Table 2.3,22
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,total,137298,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,community,girls,311378,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,community,boys,328499,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,community,total,639877,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,institutional,girls,269516,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,institutional,boys,377133,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,institutional,total,646649,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,all,girls,580894,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,all,boys,705632,Table 2.3,22
+2080,2023/24,Nepal,Nepal,students,ECED/PPE,all,total,1286526,Table 2.3,22
+2080,2023/24,Koshi,Koshi,schools,all,community (incl. religious),total,5359,Table 3.1,30
+2080,2023/24,Koshi,Koshi,schools,all,institutional,total,1603,Table 3.1,30
+2080,2023/24,Koshi,Koshi,schools,all,all,total,6962,Table 3.1,30
+2080,2023/24,Madhesh,Madhesh,schools,all,community (incl. religious),total,3509,Table 3.1,30
+2080,2023/24,Madhesh,Madhesh,schools,all,institutional,total,1297,Table 3.1,30
+2080,2023/24,Madhesh,Madhesh,schools,all,all,total,4806,Table 3.1,30
+2080,2023/24,Bagmati,Bagmati,schools,all,community (incl. religious),total,4743,Table 3.1,30
+2080,2023/24,Bagmati,Bagmati,schools,all,institutional,total,2094,Table 3.1,30
+2080,2023/24,Bagmati,Bagmati,schools,all,all,total,6837,Table 3.1,30
+2080,2023/24,Gandaki,Gandaki,schools,all,community (incl. religious),total,3407,Table 3.1,30
+2080,2023/24,Gandaki,Gandaki,schools,all,institutional,total,637,Table 3.1,30
+2080,2023/24,Gandaki,Gandaki,schools,all,all,total,4044,Table 3.1,30
+2080,2023/24,Lumbini,Lumbini,schools,all,community (incl. religious),total,4531,Table 3.1,30
+2080,2023/24,Lumbini,Lumbini,schools,all,institutional,total,1269,Table 3.1,30
+2080,2023/24,Lumbini,Lumbini,schools,all,all,total,5800,Table 3.1,30
+2080,2023/24,Karnali,Karnali,schools,all,community (incl. religious),total,2983,Table 3.1,30
+2080,2023/24,Karnali,Karnali,schools,all,institutional,total,250,Table 3.1,30
+2080,2023/24,Karnali,Karnali,schools,all,all,total,3233,Table 3.1,30
+2080,2023/24,Sudurpashchim,Sudurpashchim,schools,all,community (incl. religious),total,3458,Table 3.1,30
+2080,2023/24,Sudurpashchim,Sudurpashchim,schools,all,institutional,total,736,Table 3.1,30
+2080,2023/24,Sudurpashchim,Sudurpashchim,schools,all,all,total,4194,Table 3.1,30
+2080,2023/24,Nepal,Nepal,schools,all,community (incl. religious),total,27990,Table 3.1,30
+2080,2023/24,Nepal,Nepal,schools,all,institutional,total,7886,Table 3.1,30
+2080,2023/24,Nepal,Nepal,schools,all,all,total,35876,Table 3.1,30
+2080,2023/24,Koshi,Koshi,students,basic 1-8,all,girls,398524,Table 4.1,35
+2080,2023/24,Koshi,Koshi,students,basic 1-8,all,boys,426688,Table 4.1,35
+2080,2023/24,Koshi,Koshi,students,basic 1-8,all,total,825212,Table 4.1,35
+2080,2023/24,Madhesh,Madhesh,students,basic 1-8,all,girls,625719,Table 4.1,35
+2080,2023/24,Madhesh,Madhesh,students,basic 1-8,all,boys,652390,Table 4.1,35
+2080,2023/24,Madhesh,Madhesh,students,basic 1-8,all,total,1278109,Table 4.1,35
+2080,2023/24,Bagmati,Bagmati,students,basic 1-8,all,girls,452818,Table 4.1,35
+2080,2023/24,Bagmati,Bagmati,students,basic 1-8,all,boys,516356,Table 4.1,35
+2080,2023/24,Bagmati,Bagmati,students,basic 1-8,all,total,969174,Table 4.1,35
+2080,2023/24,Gandaki,Gandaki,students,basic 1-8,all,girls,179544,Table 4.1,35
+2080,2023/24,Gandaki,Gandaki,students,basic 1-8,all,boys,204944,Table 4.1,35
+2080,2023/24,Gandaki,Gandaki,students,basic 1-8,all,total,384488,Table 4.1,35
+2080,2023/24,Lumbini,Lumbini,students,basic 1-8,all,girls,466167,Table 4.1,35
+2080,2023/24,Lumbini,Lumbini,students,basic 1-8,all,boys,512276,Table 4.1,35
+2080,2023/24,Lumbini,Lumbini,students,basic 1-8,all,total,978443,Table 4.1,35
+2080,2023/24,Karnali,Karnali,students,basic 1-8,all,girls,186838,Table 4.1,35
+2080,2023/24,Karnali,Karnali,students,basic 1-8,all,boys,188458,Table 4.1,35
+2080,2023/24,Karnali,Karnali,students,basic 1-8,all,total,375296,Table 4.1,35
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,girls,276070,Table 4.1,35
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,boys,284915,Table 4.1,35
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,total,560985,Table 4.1,35
+2080,2023/24,Nepal,Nepal,students,basic 1-8,all,girls,2585680,Table 4.1,35
+2080,2023/24,Nepal,Nepal,students,basic 1-8,all,boys,2786027,Table 4.1,35
+2080,2023/24,Nepal,Nepal,students,basic 1-8,all,total,5371707,Table 4.1,35
+2080,2023/24,Koshi,Koshi,students,secondary 9-12,all,girls,146629,Table 5.1,50
+2080,2023/24,Koshi,Koshi,students,secondary 9-12,all,boys,143069,Table 5.1,50
+2080,2023/24,Koshi,Koshi,students,secondary 9-12,all,total,289698,Table 5.1,50
+2080,2023/24,Madhesh,Madhesh,students,secondary 9-12,all,girls,139899,Table 5.1,50
+2080,2023/24,Madhesh,Madhesh,students,secondary 9-12,all,boys,150458,Table 5.1,50
+2080,2023/24,Madhesh,Madhesh,students,secondary 9-12,all,total,290357,Table 5.1,50
+2080,2023/24,Bagmati,Bagmati,students,secondary 9-12,all,girls,195511,Table 5.1,50
+2080,2023/24,Bagmati,Bagmati,students,secondary 9-12,all,boys,209653,Table 5.1,50
+2080,2023/24,Bagmati,Bagmati,students,secondary 9-12,all,total,405164,Table 5.1,50
+2080,2023/24,Gandaki,Gandaki,students,secondary 9-12,all,girls,74964,Table 5.1,50
+2080,2023/24,Gandaki,Gandaki,students,secondary 9-12,all,boys,75804,Table 5.1,50
+2080,2023/24,Gandaki,Gandaki,students,secondary 9-12,all,total,150768,Table 5.1,50
+2080,2023/24,Lumbini,Lumbini,students,secondary 9-12,all,girls,155747,Table 5.1,50
+2080,2023/24,Lumbini,Lumbini,students,secondary 9-12,all,boys,154108,Table 5.1,50
+2080,2023/24,Lumbini,Lumbini,students,secondary 9-12,all,total,309855,Table 5.1,50
+2080,2023/24,Karnali,Karnali,students,secondary 9-12,all,girls,69304,Table 5.1,50
+2080,2023/24,Karnali,Karnali,students,secondary 9-12,all,boys,66514,Table 5.1,50
+2080,2023/24,Karnali,Karnali,students,secondary 9-12,all,total,135818,Table 5.1,50
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,girls,97205,Table 5.1,50
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,boys,92690,Table 5.1,50
+2080,2023/24,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,total,189895,Table 5.1,50
+2080,2023/24,Nepal,Nepal,students,secondary 9-12,all,girls,879259,Table 5.1,50
+2080,2023/24,Nepal,Nepal,students,secondary 9-12,all,boys,892296,Table 5.1,50
+2080,2023/24,Nepal,Nepal,students,secondary 9-12,all,total,1771555,Table 5.1,50
+2080,2023/24,Nepal,Nepal,students,basic 1-5,all,girls,1690119,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,basic 1-5,all,boys,1829095,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,basic 1-5,all,total,3519214,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,basic 6-8,all,girls,895561,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,basic 6-8,all,boys,956932,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,basic 6-8,all,total,1852493,Table 4.2 (national only),36
+2080,2023/24,Nepal,Nepal,students,secondary 9-10,all,girls,511963,Table 5.2 (national only),51
+2080,2023/24,Nepal,Nepal,students,secondary 9-10,all,boys,533129,Table 5.2 (national only),51
+2080,2023/24,Nepal,Nepal,students,secondary 9-10,all,total,1045092,Table 5.2 (national only),51
+2080,2023/24,Nepal,Nepal,students,secondary 11-12,all,girls,367296,Table 5.2 (national only),51
+2080,2023/24,Nepal,Nepal,students,secondary 11-12,all,boys,359167,Table 5.2 (national only),51
+2080,2023/24,Nepal,Nepal,students,secondary 11-12,all,total,726463,Table 5.2 (national only),51
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,community,girls,44475,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,community,boys,47061,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,community,total,91536,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,institutional,girls,49893,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,institutional,boys,63439,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,institutional,total,113332,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,all,girls,94368,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,all,boys,110500,Table 2.2,29
+2081,2024/25,Koshi,Koshi,students,ECED/PPE,all,total,204868,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,community,girls,62576,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,community,boys,65106,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,community,total,127682,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,institutional,girls,48097,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,institutional,boys,77149,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,institutional,total,125246,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,all,girls,110673,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,all,boys,142255,Table 2.2,29
+2081,2024/25,Madhesh,Madhesh,students,ECED/PPE,all,total,252928,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,community,girls,47539,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,community,boys,52477,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,community,total,100016,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,69921,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,90259,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,institutional,total,160180,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,all,girls,117460,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,all,boys,142736,Table 2.2,29
+2081,2024/25,Bagmati,Bagmati,students,ECED/PPE,all,total,260196,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,community,girls,22620,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,community,boys,25655,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,community,total,48275,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,20225,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,26705,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,institutional,total,46930,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,all,girls,42845,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,all,boys,52360,Table 2.2,29
+2081,2024/25,Gandaki,Gandaki,students,ECED/PPE,all,total,95205,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,community,girls,59923,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,community,boys,64084,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,community,total,124007,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,59301,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,83247,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,institutional,total,142548,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,all,girls,119224,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,all,boys,147331,Table 2.2,29
+2081,2024/25,Lumbini,Lumbini,students,ECED/PPE,all,total,266555,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,community,girls,28028,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,community,boys,29510,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,community,total,57538,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,institutional,girls,11061,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,institutional,boys,15679,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,institutional,total,26740,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,all,girls,39089,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,all,boys,45189,Table 2.2,29
+2081,2024/25,Karnali,Karnali,students,ECED/PPE,all,total,84278,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,girls,34291,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,boys,35507,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,total,69798,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,girls,26877,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,boys,40723,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,total,67600,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,girls,61168,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,boys,76230,Table 2.2,29
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,total,137398,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,community,girls,299452,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,community,boys,319400,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,community,total,618852,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,institutional,girls,285375,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,institutional,boys,397201,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,institutional,total,682576,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,all,girls,584827,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,all,boys,716601,Table 2.2,29
+2081,2024/25,Nepal,Nepal,students,ECED/PPE,all,total,1301428,Table 2.2,29
+2081,2024/25,Koshi,Koshi,schools,all,community (incl. religious),total,5268,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Koshi,Koshi,schools,all,institutional,total,1634,Table 3.1,38
+2081,2024/25,Koshi,Koshi,schools,all,religious (part of community),total,233,Table 3.1,38
+2081,2024/25,Koshi,Koshi,schools,all,all,total,6902,Table 3.1,38
+2081,2024/25,Madhesh,Madhesh,schools,all,community (incl. religious),total,3469,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Madhesh,Madhesh,schools,all,institutional,total,1444,Table 3.1,38
+2081,2024/25,Madhesh,Madhesh,schools,all,religious (part of community),total,361,Table 3.1,38
+2081,2024/25,Madhesh,Madhesh,schools,all,all,total,4913,Table 3.1,38
+2081,2024/25,Bagmati,Bagmati,schools,all,community (incl. religious),total,4584,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Bagmati,Bagmati,schools,all,institutional,total,2108,Table 3.1,38
+2081,2024/25,Bagmati,Bagmati,schools,all,religious (part of community),total,50,Table 3.1,38
+2081,2024/25,Bagmati,Bagmati,schools,all,all,total,6692,Table 3.1,38
+2081,2024/25,Gandaki,Gandaki,schools,all,community (incl. religious),total,3247,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Gandaki,Gandaki,schools,all,institutional,total,643,Table 3.1,38
+2081,2024/25,Gandaki,Gandaki,schools,all,religious (part of community),total,54,Table 3.1,38
+2081,2024/25,Gandaki,Gandaki,schools,all,all,total,3890,Table 3.1,38
+2081,2024/25,Lumbini,Lumbini,schools,all,community (incl. religious),total,4439,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Lumbini,Lumbini,schools,all,institutional,total,1296,Table 3.1,38
+2081,2024/25,Lumbini,Lumbini,schools,all,religious (part of community),total,474,Table 3.1,38
+2081,2024/25,Lumbini,Lumbini,schools,all,all,total,5735,Table 3.1,38
+2081,2024/25,Karnali,Karnali,schools,all,community (incl. religious),total,2933,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Karnali,Karnali,schools,all,institutional,total,277,Table 3.1,38
+2081,2024/25,Karnali,Karnali,schools,all,religious (part of community),total,7,Table 3.1,38
+2081,2024/25,Karnali,Karnali,schools,all,all,total,3210,Table 3.1,38
+2081,2024/25,Sudurpashchim,Sudurpashchim,schools,all,community (incl. religious),total,3358,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Sudurpashchim,Sudurpashchim,schools,all,institutional,total,747,Table 3.1,38
+2081,2024/25,Sudurpashchim,Sudurpashchim,schools,all,religious (part of community),total,16,Table 3.1,38
+2081,2024/25,Sudurpashchim,Sudurpashchim,schools,all,all,total,4105,Table 3.1,38
+2081,2024/25,Nepal,Nepal,schools,all,community (incl. religious),total,27298,"Table 3.1 (community + religious, computed)",38
+2081,2024/25,Nepal,Nepal,schools,all,institutional,total,8149,Table 3.1,38
+2081,2024/25,Nepal,Nepal,schools,all,religious (part of community),total,1195,Table 3.1,38
+2081,2024/25,Nepal,Nepal,schools,all,all,total,35447,Table 3.1,38
+2081,2024/25,Koshi,Koshi,students,basic 1-8,all,girls,391559,Table 4.1,44
+2081,2024/25,Koshi,Koshi,students,basic 1-8,all,boys,422635,Table 4.1,44
+2081,2024/25,Koshi,Koshi,students,basic 1-8,all,total,814194,Table 4.1,44
+2081,2024/25,Madhesh,Madhesh,students,basic 1-8,all,girls,651057,Table 4.1,44
+2081,2024/25,Madhesh,Madhesh,students,basic 1-8,all,boys,697376,Table 4.1,44
+2081,2024/25,Madhesh,Madhesh,students,basic 1-8,all,total,1348433,Table 4.1,44
+2081,2024/25,Bagmati,Bagmati,students,basic 1-8,all,girls,449114,Table 4.1,44
+2081,2024/25,Bagmati,Bagmati,students,basic 1-8,all,boys,517391,Table 4.1,44
+2081,2024/25,Bagmati,Bagmati,students,basic 1-8,all,total,966505,Table 4.1,44
+2081,2024/25,Gandaki,Gandaki,students,basic 1-8,all,girls,171054,Table 4.1,44
+2081,2024/25,Gandaki,Gandaki,students,basic 1-8,all,boys,196615,Table 4.1,44
+2081,2024/25,Gandaki,Gandaki,students,basic 1-8,all,total,367669,Table 4.1,44
+2081,2024/25,Lumbini,Lumbini,students,basic 1-8,all,girls,458193,Table 4.1,44
+2081,2024/25,Lumbini,Lumbini,students,basic 1-8,all,boys,506605,Table 4.1,44
+2081,2024/25,Lumbini,Lumbini,students,basic 1-8,all,total,964798,Table 4.1,44
+2081,2024/25,Karnali,Karnali,students,basic 1-8,all,girls,175365,Table 4.1,44
+2081,2024/25,Karnali,Karnali,students,basic 1-8,all,boys,179375,Table 4.1,44
+2081,2024/25,Karnali,Karnali,students,basic 1-8,all,total,354740,Table 4.1,44
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,girls,259819,Table 4.1,44
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,boys,270910,Table 4.1,44
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,total,530729,Table 4.1,44
+2081,2024/25,Nepal,Nepal,students,basic 1-8,all,girls,2556161,Table 4.1,44
+2081,2024/25,Nepal,Nepal,students,basic 1-8,all,boys,2790907,Table 4.1,44
+2081,2024/25,Nepal,Nepal,students,basic 1-8,all,total,5347068,Table 4.1,44
+2081,2024/25,Koshi,Koshi,students,secondary 9-12,all,girls,137507,Table 5.1,60
+2081,2024/25,Koshi,Koshi,students,secondary 9-12,all,boys,135510,Table 5.1,60
+2081,2024/25,Koshi,Koshi,students,secondary 9-12,all,total,273017,Table 5.1,60
+2081,2024/25,Madhesh,Madhesh,students,secondary 9-12,all,girls,135629,Table 5.1,60
+2081,2024/25,Madhesh,Madhesh,students,secondary 9-12,all,boys,144946,Table 5.1,60
+2081,2024/25,Madhesh,Madhesh,students,secondary 9-12,all,total,280575,Table 5.1,60
+2081,2024/25,Bagmati,Bagmati,students,secondary 9-12,all,girls,190499,Table 5.1,60
+2081,2024/25,Bagmati,Bagmati,students,secondary 9-12,all,boys,211235,Table 5.1,60
+2081,2024/25,Bagmati,Bagmati,students,secondary 9-12,all,total,401734,Table 5.1,60
+2081,2024/25,Gandaki,Gandaki,students,secondary 9-12,all,girls,65746,Table 5.1,60
+2081,2024/25,Gandaki,Gandaki,students,secondary 9-12,all,boys,67679,Table 5.1,60
+2081,2024/25,Gandaki,Gandaki,students,secondary 9-12,all,total,133425,Table 5.1,60
+2081,2024/25,Lumbini,Lumbini,students,secondary 9-12,all,girls,139473,Table 5.1,60
+2081,2024/25,Lumbini,Lumbini,students,secondary 9-12,all,boys,142001,Table 5.1,60
+2081,2024/25,Lumbini,Lumbini,students,secondary 9-12,all,total,281474,Table 5.1,60
+2081,2024/25,Karnali,Karnali,students,secondary 9-12,all,girls,64516,Table 5.1,60
+2081,2024/25,Karnali,Karnali,students,secondary 9-12,all,boys,63307,Table 5.1,60
+2081,2024/25,Karnali,Karnali,students,secondary 9-12,all,total,127823,Table 5.1,60
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,girls,83593,Table 5.1,60
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,boys,82099,Table 5.1,60
+2081,2024/25,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,total,165692,Table 5.1,60
+2081,2024/25,Nepal,Nepal,students,secondary 9-12,all,girls,816963,Table 5.1,60
+2081,2024/25,Nepal,Nepal,students,secondary 9-12,all,boys,846777,Table 5.1,60
+2081,2024/25,Nepal,Nepal,students,secondary 9-12,all,total,1663740,Table 5.1,60
+2081,2024/25,Nepal,Nepal,students,basic 1-5,all,girls,1670143,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,basic 1-5,all,boys,1844785,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,basic 1-5,all,total,3514928,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,basic 6-8,all,girls,886018,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,basic 6-8,all,boys,946122,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,basic 6-8,all,total,1832140,Table 4.2 (national only),45
+2081,2024/25,Nepal,Nepal,students,secondary 9-10,all,girls,485141,Table 5.2 (national only),62
+2081,2024/25,Nepal,Nepal,students,secondary 9-10,all,boys,504744,Table 5.2 (national only),62
+2081,2024/25,Nepal,Nepal,students,secondary 9-10,all,total,989885,Table 5.2 (national only),62
+2081,2024/25,Nepal,Nepal,students,secondary 11-12,all,girls,331822,Table 5.2 (national only),62
+2081,2024/25,Nepal,Nepal,students,secondary 11-12,all,boys,342033,Table 5.2 (national only),62
+2081,2024/25,Nepal,Nepal,students,secondary 11-12,all,total,673855,Table 5.2 (national only),62
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,community,girls,39429,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,community,boys,41523,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,community,total,80952,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,institutional,girls,46073,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,institutional,boys,58179,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,institutional,total,104252,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,all,girls,85502,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,all,boys,99702,Table 2.2,25
+2082,2025/26,Koshi,Koshi,students,ECED/PPE,all,total,185204,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,community,girls,58824,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,community,boys,62229,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,community,total,121053,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,institutional,girls,51024,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,institutional,boys,81201,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,institutional,total,132225,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,all,girls,109848,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,all,boys,143430,Table 2.2,25
+2082,2025/26,Madhesh,Madhesh,students,ECED/PPE,all,total,253278,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,community,girls,42004,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,community,boys,46389,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,community,total,88393,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,institutional,girls,63653,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,institutional,boys,81393,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,institutional,total,145046,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,all,girls,105657,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,all,boys,127782,Table 2.2,25
+2082,2025/26,Bagmati,Bagmati,students,ECED/PPE,all,total,233439,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,community,girls,19992,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,community,boys,22559,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,community,total,42551,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,institutional,girls,18946,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,institutional,boys,24702,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,institutional,total,43648,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,all,girls,38938,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,all,boys,47261,Table 2.2,25
+2082,2025/26,Gandaki,Gandaki,students,ECED/PPE,all,total,86199,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,community,girls,55615,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,community,boys,59270,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,community,total,114885,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,institutional,girls,58447,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,institutional,boys,80962,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,institutional,total,139409,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,all,girls,114062,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,all,boys,140232,Table 2.2,25
+2082,2025/26,Lumbini,Lumbini,students,ECED/PPE,all,total,254294,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,community,girls,26129,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,community,boys,27458,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,community,total,53587,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,institutional,girls,10916,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,institutional,boys,15582,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,institutional,total,26498,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,all,girls,37045,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,all,boys,43040,Table 2.2,25
+2082,2025/26,Karnali,Karnali,students,ECED/PPE,all,total,80085,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,girls,29083,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,boys,30977,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,community,total,60060,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,girls,27450,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,boys,40529,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,institutional,total,67979,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,girls,56533,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,boys,71506,Table 2.2,25
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,ECED/PPE,all,total,128039,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,community,girls,271076,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,community,boys,290405,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,community,total,561481,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,institutional,girls,276509,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,institutional,boys,382548,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,institutional,total,659057,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,all,girls,547585,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,all,boys,672953,Table 2.2,25
+2082,2025/26,Nepal,Nepal,students,ECED/PPE,all,total,1220538,Table 2.2,25
+2082,2025/26,Koshi,Koshi,schools,all,community (incl. religious),total,5233,Table 3.1,30
+2082,2025/26,Koshi,Koshi,schools,all,institutional,total,1686,Table 3.1,30
+2082,2025/26,Koshi,Koshi,schools,all,religious (part of community),total,254,Table 3.1,30
+2082,2025/26,Koshi,Koshi,schools,all,all,total,6919,Table 3.1,30
+2082,2025/26,Madhesh,Madhesh,schools,all,community (incl. religious),total,3484,Table 3.1,30
+2082,2025/26,Madhesh,Madhesh,schools,all,institutional,total,1987,Table 3.1,30
+2082,2025/26,Madhesh,Madhesh,schools,all,religious (part of community),total,421,Table 3.1,30
+2082,2025/26,Madhesh,Madhesh,schools,all,all,total,5471,Table 3.1,30
+2082,2025/26,Bagmati,Bagmati,schools,all,community (incl. religious),total,4451,Table 3.1,30
+2082,2025/26,Bagmati,Bagmati,schools,all,institutional,total,2148,Table 3.1,30
+2082,2025/26,Bagmati,Bagmati,schools,all,religious (part of community),total,66,Table 3.1,30
+2082,2025/26,Bagmati,Bagmati,schools,all,all,total,6599,Table 3.1,30
+2082,2025/26,Gandaki,Gandaki,schools,all,community (incl. religious),total,3156,Table 3.1,30
+2082,2025/26,Gandaki,Gandaki,schools,all,institutional,total,657,Table 3.1,30
+2082,2025/26,Gandaki,Gandaki,schools,all,religious (part of community),total,59,Table 3.1,30
+2082,2025/26,Gandaki,Gandaki,schools,all,all,total,3813,Table 3.1,30
+2082,2025/26,Lumbini,Lumbini,schools,all,community (incl. religious),total,4438,Table 3.1,30
+2082,2025/26,Lumbini,Lumbini,schools,all,institutional,total,1348,Table 3.1,30
+2082,2025/26,Lumbini,Lumbini,schools,all,religious (part of community),total,555,Table 3.1,30
+2082,2025/26,Lumbini,Lumbini,schools,all,all,total,5786,Table 3.1,30
+2082,2025/26,Karnali,Karnali,schools,all,community (incl. religious),total,2933,Table 3.1,30
+2082,2025/26,Karnali,Karnali,schools,all,institutional,total,314,Table 3.1,30
+2082,2025/26,Karnali,Karnali,schools,all,religious (part of community),total,12,Table 3.1,30
+2082,2025/26,Karnali,Karnali,schools,all,all,total,3247,Table 3.1,30
+2082,2025/26,Sudurpashchim,Sudurpashchim,schools,all,community (incl. religious),total,3315,Table 3.1,30
+2082,2025/26,Sudurpashchim,Sudurpashchim,schools,all,institutional,total,801,Table 3.1,30
+2082,2025/26,Sudurpashchim,Sudurpashchim,schools,all,religious (part of community),total,20,Table 3.1,30
+2082,2025/26,Sudurpashchim,Sudurpashchim,schools,all,all,total,4116,Table 3.1,30
+2082,2025/26,Nepal,Nepal,schools,all,community (incl. religious),total,27010,Table 3.1,30
+2082,2025/26,Nepal,Nepal,schools,all,institutional,total,8941,Table 3.1,30
+2082,2025/26,Nepal,Nepal,schools,all,religious (part of community),total,1387,Table 3.1,30
+2082,2025/26,Nepal,Nepal,schools,all,all,total,35951,Table 3.1,30
+2082,2025/26,Koshi,Koshi,students,basic 1-8,all,girls,381393,Table 4.1,36
+2082,2025/26,Koshi,Koshi,students,basic 1-8,all,boys,416328,Table 4.1,36
+2082,2025/26,Koshi,Koshi,students,basic 1-8,all,total,797721,Table 4.1,36
+2082,2025/26,Madhesh,Madhesh,students,basic 1-8,all,girls,683770,Table 4.1,36
+2082,2025/26,Madhesh,Madhesh,students,basic 1-8,all,boys,760459,Table 4.1,36
+2082,2025/26,Madhesh,Madhesh,students,basic 1-8,all,total,1444229,Table 4.1,36
+2082,2025/26,Bagmati,Bagmati,students,basic 1-8,all,girls,442782,Table 4.1,36
+2082,2025/26,Bagmati,Bagmati,students,basic 1-8,all,boys,514600,Table 4.1,36
+2082,2025/26,Bagmati,Bagmati,students,basic 1-8,all,total,957382,Table 4.1,36
+2082,2025/26,Gandaki,Gandaki,students,basic 1-8,all,girls,163943,Table 4.1,36
+2082,2025/26,Gandaki,Gandaki,students,basic 1-8,all,boys,189492,Table 4.1,36
+2082,2025/26,Gandaki,Gandaki,students,basic 1-8,all,total,353435,Table 4.1,36
+2082,2025/26,Lumbini,Lumbini,students,basic 1-8,all,girls,452763,Table 4.1,36
+2082,2025/26,Lumbini,Lumbini,students,basic 1-8,all,boys,505535,Table 4.1,36
+2082,2025/26,Lumbini,Lumbini,students,basic 1-8,all,total,958298,Table 4.1,36
+2082,2025/26,Karnali,Karnali,students,basic 1-8,all,girls,170984,Table 4.1,36
+2082,2025/26,Karnali,Karnali,students,basic 1-8,all,boys,178167,Table 4.1,36
+2082,2025/26,Karnali,Karnali,students,basic 1-8,all,total,349151,Table 4.1,36
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,girls,249344,Table 4.1,36
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,boys,264712,Table 4.1,36
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,basic 1-8,all,total,514056,Table 4.1,36
+2082,2025/26,Nepal,Nepal,students,basic 1-8,all,girls,2544979,Table 4.1,36
+2082,2025/26,Nepal,Nepal,students,basic 1-8,all,boys,2829293,Table 4.1,36
+2082,2025/26,Nepal,Nepal,students,basic 1-8,all,total,5374272,Table 4.1,36
+2082,2025/26,Koshi,Koshi,students,secondary 9-12,all,girls,137503,Table 5.1,49
+2082,2025/26,Koshi,Koshi,students,secondary 9-12,all,boys,136181,Table 5.1,49
+2082,2025/26,Koshi,Koshi,students,secondary 9-12,all,total,273684,Table 5.1,49
+2082,2025/26,Madhesh,Madhesh,students,secondary 9-12,all,girls,139664,Table 5.1,49
+2082,2025/26,Madhesh,Madhesh,students,secondary 9-12,all,boys,145988,Table 5.1,49
+2082,2025/26,Madhesh,Madhesh,students,secondary 9-12,all,total,285652,Table 5.1,49
+2082,2025/26,Bagmati,Bagmati,students,secondary 9-12,all,girls,197024,Table 5.1,49
+2082,2025/26,Bagmati,Bagmati,students,secondary 9-12,all,boys,221455,Table 5.1,49
+2082,2025/26,Bagmati,Bagmati,students,secondary 9-12,all,total,418479,Table 5.1,49
+2082,2025/26,Gandaki,Gandaki,students,secondary 9-12,all,girls,62827,Table 5.1,49
+2082,2025/26,Gandaki,Gandaki,students,secondary 9-12,all,boys,66199,Table 5.1,49
+2082,2025/26,Gandaki,Gandaki,students,secondary 9-12,all,total,129026,Table 5.1,49
+2082,2025/26,Lumbini,Lumbini,students,secondary 9-12,all,girls,137599,Table 5.1,49
+2082,2025/26,Lumbini,Lumbini,students,secondary 9-12,all,boys,140273,Table 5.1,49
+2082,2025/26,Lumbini,Lumbini,students,secondary 9-12,all,total,277872,Table 5.1,49
+2082,2025/26,Karnali,Karnali,students,secondary 9-12,all,girls,61186,Table 5.1,49
+2082,2025/26,Karnali,Karnali,students,secondary 9-12,all,boys,60586,Table 5.1,49
+2082,2025/26,Karnali,Karnali,students,secondary 9-12,all,total,121772,Table 5.1,49
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,girls,80113,Table 5.1,49
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,boys,79955,Table 5.1,49
+2082,2025/26,Sudurpashchim,Sudurpashchim,students,secondary 9-12,all,total,160068,Table 5.1,49
+2082,2025/26,Nepal,Nepal,students,secondary 9-12,all,girls,815916,Table 5.1,49
+2082,2025/26,Nepal,Nepal,students,secondary 9-12,all,boys,850637,Table 5.1,49
+2082,2025/26,Nepal,Nepal,students,secondary 9-12,all,total,1666553,Table 5.1,49
+2082,2025/26,Nepal,Nepal,students,basic 1-5,all,girls,1669129,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,basic 1-5,all,boys,1885775,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,basic 1-5,all,total,3554904,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,basic 6-8,all,girls,875850,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,basic 6-8,all,boys,943518,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,basic 6-8,all,total,1819368,Table 4.2 (national only),37
+2082,2025/26,Nepal,Nepal,students,secondary 9-10,all,girls,476171,Table 5.2 (national only),50
+2082,2025/26,Nepal,Nepal,students,secondary 9-10,all,boys,492259,Table 5.2 (national only),50
+2082,2025/26,Nepal,Nepal,students,secondary 9-10,all,total,968430,Table 5.2 (national only),50
+2082,2025/26,Nepal,Nepal,students,secondary 11-12,all,girls,339745,Table 5.2 (national only),50
+2082,2025/26,Nepal,Nepal,students,secondary 11-12,all,boys,358378,Table 5.2 (national only),50
+2082,2025/26,Nepal,Nepal,students,secondary 11-12,all,total,698123,Table 5.2 (national only),50
+2081,2024/25,Koshi,Koshi,teachers,basic 1-5,all,female,15807,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 1-5,all,male,13668,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 1-5,all,total,29475,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 6-8,all,female,3656,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 6-8,all,male,7364,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 6-8,all,total,11020,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 1-8,all,female,19463,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 1-8,all,male,21032,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,basic 1-8,all,total,40495,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-5,all,female,7467,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-5,all,male,10633,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-5,all,total,18100,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 6-8,all,female,1508,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 6-8,all,male,4394,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 6-8,all,total,5902,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-8,all,female,8975,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-8,all,male,15027,Table 6.7,78
+2081,2024/25,Madhesh,Madhesh,teachers,basic 1-8,all,total,24002,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-5,all,female,22775,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-5,all,male,11678,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-5,all,total,34453,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 6-8,all,female,7645,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 6-8,all,male,7571,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 6-8,all,total,15216,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-8,all,female,30420,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-8,all,male,19249,Table 6.7,78
+2081,2024/25,Bagmati,Bagmati,teachers,basic 1-8,all,total,49669,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-5,all,female,12592,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-5,all,male,7583,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-5,all,total,20175,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 6-8,all,female,2879,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 6-8,all,male,4091,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 6-8,all,total,6970,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-8,all,female,15471,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-8,all,male,11674,Table 6.7,78
+2081,2024/25,Gandaki,Gandaki,teachers,basic 1-8,all,total,27145,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-5,all,female,15976,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-5,all,male,11442,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-5,all,total,27418,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 6-8,all,female,3848,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 6-8,all,male,6556,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 6-8,all,total,10404,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-8,all,female,19824,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-8,all,male,17998,Table 6.7,78
+2081,2024/25,Lumbini,Lumbini,teachers,basic 1-8,all,total,37822,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-5,all,female,4194,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-5,all,male,6760,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-5,all,total,10954,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 6-8,all,female,899,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 6-8,all,male,3168,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 6-8,all,total,4067,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-8,all,female,5093,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-8,all,male,9928,Table 6.7,78
+2081,2024/25,Karnali,Karnali,teachers,basic 1-8,all,total,15021,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-5,all,female,7316,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-5,all,male,9565,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-5,all,total,16881,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 6-8,all,female,1688,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 6-8,all,male,5440,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 6-8,all,total,7128,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-8,all,female,9004,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-8,all,male,15005,Table 6.7,78
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,basic 1-8,all,total,24009,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-5,all,female,86127,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-5,all,male,71329,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-5,all,total,157456,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 6-8,all,female,22123,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 6-8,all,male,38584,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 6-8,all,total,60707,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-8,all,female,108250,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-8,all,male,109913,Table 6.7,78
+2081,2024/25,Nepal,Nepal,teachers,basic 1-8,all,total,218163,Table 6.7,78
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-10,all,female,2401,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-10,all,male,6769,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-10,all,total,9170,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 11-12,all,female,169,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 11-12,all,male,1444,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 11-12,all,total,1613,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-12,all,female,2570,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-12,all,male,8213,Table 6.13,81
+2081,2024/25,Koshi,Koshi,teachers,secondary 9-12,all,total,10783,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-10,all,female,1025,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-10,all,male,3773,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-10,all,total,4798,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 11-12,all,female,55,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 11-12,all,male,791,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 11-12,all,total,846,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-12,all,female,1080,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-12,all,male,4564,Table 6.13,81
+2081,2024/25,Madhesh,Madhesh,teachers,secondary 9-12,all,total,5644,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-10,all,female,4839,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-10,all,male,11223,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-10,all,total,16062,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 11-12,all,female,684,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 11-12,all,male,2807,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 11-12,all,total,3491,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-12,all,female,5523,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-12,all,male,14030,Table 6.13,81
+2081,2024/25,Bagmati,Bagmati,teachers,secondary 9-12,all,total,19553,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-10,all,female,1859,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-10,all,male,4496,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-10,all,total,6355,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 11-12,all,female,234,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 11-12,all,male,1399,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 11-12,all,total,1633,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-12,all,female,2093,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-12,all,male,5895,Table 6.13,81
+2081,2024/25,Gandaki,Gandaki,teachers,secondary 9-12,all,total,7988,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-10,all,female,2343,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-10,all,male,6098,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-10,all,total,8441,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 11-12,all,female,207,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 11-12,all,male,1423,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 11-12,all,total,1630,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-12,all,female,2550,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-12,all,male,7521,Table 6.13,81
+2081,2024/25,Lumbini,Lumbini,teachers,secondary 9-12,all,total,10071,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-10,all,female,823,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-10,all,male,1928,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-10,all,total,2751,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 11-12,all,female,61,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 11-12,all,male,653,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 11-12,all,total,714,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-12,all,female,884,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-12,all,male,2581,Table 6.13,81
+2081,2024/25,Karnali,Karnali,teachers,secondary 9-12,all,total,3465,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-10,all,female,975,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-10,all,male,3752,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-10,all,total,4727,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 11-12,all,female,233,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 11-12,all,male,1286,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 11-12,all,total,1519,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-12,all,female,1208,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-12,all,male,5038,Table 6.13,81
+2081,2024/25,Sudurpashchim,Sudurpashchim,teachers,secondary 9-12,all,total,6246,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-10,all,female,14265,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-10,all,male,38039,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-10,all,total,52304,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 11-12,all,female,1643,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 11-12,all,male,9803,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 11-12,all,total,11446,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-12,all,female,15908,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-12,all,male,47842,Table 6.13,81
+2081,2024/25,Nepal,Nepal,teachers,secondary 9-12,all,total,63750,Table 6.13,81
