@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11",
+ "built": "2026-12-14",
  "treks": {
   "annapurna-circuit": {
    "key": "photos/treks/annapurna-circuit-4e077b",
@@ -1552,6 +1552,158 @@
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tilaurakot,_Kapilvastu_Ancient_Shakya_Capital_01.jpg"
+  }
+ },
+ "voices": {
+  "ilam-in-the-off-season": {
+   "key": "photos/voices/ilam-in-the-off-season-d49e47",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Tea gardens in Ilam District",
+   "author": "Pravinchapagain",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ilam_tea_garden.jpg"
+  },
+  "kirtipur-the-city-that-gets-skipped": {
+   "key": "photos/voices/kirtipur-the-city-that-gets-skipped-917f38",
+   "w": 1600,
+   "h": 899,
+   "caption": "Bagh Bhairab temple, Kirtipur",
+   "author": "Harry Paudyal",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bagh_Bhairab_Kritipur_IMG_8037_03.jpg"
+  },
+  "champadevi-half-day-hike": {
+   "key": "photos/voices/champadevi-half-day-hike-c0b8a3",
+   "w": 1600,
+   "h": 1060,
+   "caption": "On the way to Champadevi",
+   "author": "Pratap Baniya",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Champadevi_(2).JPG"
+  },
+  "patan-after-the-rain": {
+   "key": "photos/voices/patan-after-the-rain-aa65fa",
+   "w": 1600,
+   "h": 1067,
+   "caption": "A courtyard of Patan Durbar Square on a wet day",
+   "author": "Bijaya2043",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Inside_The_Patan_Durbar_Square_Lalitpur-IMG_4548.jpg"
+  },
+  "disappearing-potters-of-bhaktapur": {
+   "key": "photos/voices/disappearing-potters-of-bhaktapur-ec4f8b",
+   "w": 1600,
+   "h": 901,
+   "caption": "Rows of clay pots drying near Potters' Square, Bhaktapur",
+   "author": "Nikesh Tandukar",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pot_rows.jpg"
+  },
+  "newari-thali-field-guide": {
+   "key": "photos/voices/newari-thali-field-guide-445e74",
+   "w": 1600,
+   "h": 900,
+   "caption": "A Newari thali",
+   "author": "Sherin",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Traditional_Newari_Thali.jpg"
+  },
+  "janakpur-by-train": {
+   "key": "photos/voices/janakpur-by-train-1bfcf7",
+   "w": 1600,
+   "h": 1187,
+   "caption": "The railway at Kurtha station, on the line from Janakpur",
+   "author": "076BCT.SUMIT",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kurtha_Railway_Station.jpg"
+  },
+  "returning-to-nepal-customs-allowances": {
+   "key": "photos/voices/returning-to-nepal-customs-allowances-39736b",
+   "w": 1600,
+   "h": 704,
+   "caption": "The international terminal of Tribhuvan International Airport, Kathmandu",
+   "author": "calflier001",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:INTERNATIONAL_TERMINAL_AT_TRIBHUVAN_AIRPORT_KATHMANDU_NEPAL_FEB_2013_(8562535120).jpg"
+  },
+  "renew-nepali-passport-from-abroad": {
+   "key": "photos/voices/renew-nepali-passport-from-abroad-31ebe8",
+   "w": 1600,
+   "h": 1200,
+   "caption": "The Department of Passports, Kathmandu",
+   "author": "Sandeep Raut",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nepal_Passport_Office.jpg"
+  },
+  "registering-birth-marriage-abroad-nepal": {
+   "key": "photos/voices/registering-birth-marriage-abroad-nepal-b6b541",
+   "w": 1600,
+   "h": 1200,
+   "caption": "A ward office: Ward 6 of Sunkoshi Rural Municipality",
+   "author": "Gaurav Dhwaj Khadka",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sunkoshi_Gaunpalika_Ward_6_Office.jpg"
+  },
+  "power-of-attorney-adhikrit-warisnama-from-abroad": {
+   "key": "photos/voices/power-of-attorney-adhikrit-warisnama-from-abroad-d10487",
+   "w": 1600,
+   "h": 1241,
+   "caption": "The Embassy of Nepal in Moscow",
+   "author": "Kalan",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Embassy_of_Nepal_in_Moscow,_building.jpg"
+  },
+  "nrn-card-what-it-is-how-to-get-it": {
+   "key": "photos/voices/nrn-card-what-it-is-how-to-get-it-eb38f7",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The Embassy of Nepal in London",
+   "author": "Krokodyl",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nepalese_Embassy_London_01922.JPG"
+  },
+  "noc-no-objection-certificate-study-abroad": {
+   "key": "photos/voices/noc-no-objection-certificate-study-abroad-0947a6",
+   "w": 1600,
+   "h": 1067,
+   "caption": "The gate of the Ministry of Education, Kathmandu",
+   "author": "Mahalaxmi silwal",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Education_Ministry.JPG"
+  },
+  "sending-money-home-comparing-remittance": {
+   "key": "photos/voices/sending-money-home-comparing-remittance-02467f",
+   "w": 1600,
+   "h": 1200,
+   "caption": "Nepal Rastra Bank, Kathmandu",
+   "author": "Clemensmarabu",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rastrabank.JPG"
+  },
+  "police-clearance-report-from-abroad": {
+   "key": "photos/voices/police-clearance-report-from-abroad-16044c",
+   "w": 1600,
+   "h": 1200,
+   "caption": "A district police office, Baitadi",
+   "author": "Nirajan pant",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:District_Police_Office,_Baitadi,_Nepal.jpg"
   }
  }
 }

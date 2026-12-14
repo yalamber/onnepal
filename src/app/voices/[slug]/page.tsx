@@ -1,3 +1,4 @@
+import { PhotoCredit } from '@/components/photos/photo-credit';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -61,6 +62,11 @@ export default async function VoicePage({ params }: Props) {
       image: {
         '@type': 'ImageObject',
         url: cover,
+        ...(voice.coverPhoto && {
+          caption: voice.coverPhoto.caption,
+          ...(voice.coverPhoto.licenceUrl && { license: voice.coverPhoto.licenceUrl }),
+          acquireLicensePage: voice.coverPhoto.source,
+        }),
         ...(voice.coverCreditName && {
           creditText: voice.coverCreditName,
           creator: { '@type': 'Person', name: voice.coverCreditName, ...(voice.coverCreditUrl && { url: voice.coverCreditUrl }) },
@@ -95,8 +101,12 @@ export default async function VoicePage({ params }: Props) {
       {cover && (
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cover} alt="" className="w-full rounded-[var(--r-lg)]" />
-          {voice.coverCreditName && (
+          <img src={cover} alt={voice.coverPhoto?.caption ?? ''} className="w-full rounded-[var(--r-lg)]" />
+          {voice.coverPhoto ? (
+            <p className="t-meta mt-2 mb-12 text-[var(--ink-500)] photo-credit-line">
+              {voice.coverPhoto.caption}. <PhotoCredit item={{ from: 'commons', by: voice.coverPhoto.author, licence: voice.coverPhoto.licence, licenceUrl: voice.coverPhoto.licenceUrl, source: voice.coverPhoto.source }} />
+            </p>
+          ) : voice.coverCreditName && (
             <p className="t-meta mt-2 mb-12 text-[var(--ink-500)]">
               Photo by{' '}
               {voice.coverCreditUrl ? (
@@ -126,7 +136,7 @@ export default async function VoicePage({ params }: Props) {
               )}
             </p>
           )}
-          {!voice.coverCreditName && <div className="mb-12" />}
+          {!voice.coverPhoto && !voice.coverCreditName && <div className="mb-12" />}
         </div>
       )}
 

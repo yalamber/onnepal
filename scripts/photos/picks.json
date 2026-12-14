@@ -533,5 +533,66 @@
   "file": "File:Tilaurakot, Kapilvastu Ancient Shakya Capital 01.jpg",
   "caption": "The ruins of Tilaurakot, Kapilvastu",
   "named": "Tilaurakot"
+ },
+ "voice:ilam-in-the-off-season": {
+  "file": "File:Ilam tea garden.jpg",
+  "caption": "Tea gardens in Ilam District"
+ },
+ "voice:kirtipur-the-city-that-gets-skipped": {
+  "file": "File:Bagh Bhairab Kritipur IMG 8037 03.jpg",
+  "caption": "Bagh Bhairab temple, Kirtipur"
+ },
+ "voice:champadevi-half-day-hike": {
+  "file": "File:Champadevi (2).JPG",
+  "caption": "On the way to Champadevi"
+ },
+ "voice:patan-after-the-rain": {
+  "file": "File:Inside The Patan Durbar Square Lalitpur-IMG 4548.jpg",
+  "caption": "A courtyard of Patan Durbar Square on a wet day"
+ },
+ "voice:disappearing-potters-of-bhaktapur": {
+  "file": "File:Pot rows.jpg",
+  "caption": "Rows of clay pots drying near Potters' Square, Bhaktapur"
+ },
+ "voice:newari-thali-field-guide": {
+  "file": "File:Traditional Newari Thali.jpg",
+  "caption": "A Newari thali"
+ },
+ "voice:janakpur-by-train": {
+  "file": "File:Kurtha Railway Station.jpg",
+  "caption": "The railway at Kurtha station, on the line from Janakpur"
+ },
+ "voice:returning-to-nepal-customs-allowances": {
+  "file": "File:INTERNATIONAL TERMINAL AT TRIBHUVAN AIRPORT KATHMANDU NEPAL FEB 2013 (8562535120).jpg",
+  "caption": "The international terminal of Tribhuvan International Airport, Kathmandu"
+ },
+ "voice:renew-nepali-passport-from-abroad": {
+  "file": "File:Nepal Passport Office.jpg",
+  "caption": "The Department of Passports, Kathmandu"
+ },
+ "voice:registering-birth-marriage-abroad-nepal": {
+  "file": "File:Sunkoshi Gaunpalika Ward 6 Office.jpg",
+  "caption": "A ward office: Ward 6 of Sunkoshi Rural Municipality"
+ },
+ "voice:power-of-attorney-adhikrit-warisnama-from-abroad": {
+  "file": "File:Embassy of Nepal in Moscow, building.jpg",
+  "author": "Kalan",
+  "caption": "The Embassy of Nepal in Moscow"
+ },
+ "voice:nrn-card-what-it-is-how-to-get-it": {
+  "file": "File:Nepalese Embassy London 01922.JPG",
+  "caption": "The Embassy of Nepal in London"
+ },
+ "voice:noc-no-objection-certificate-study-abroad": {
+  "file": "File:Education Ministry.JPG",
+  "caption": "The gate of the Ministry of Education, Kathmandu"
+ },
+ "voice:sending-money-home-comparing-remittance": {
+  "file": "File:Rastrabank.JPG",
+  "caption": "Nepal Rastra Bank, Kathmandu"
+ },
+ "voice:police-clearance-report-from-abroad": {
+  "file": "File:District Police Office, Baitadi, Nepal.jpg",
+  "caption": "A district police office, Baitadi"
  }
 }

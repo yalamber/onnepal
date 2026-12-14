@@ -2,6 +2,7 @@ import { eq, and, desc, sql } from 'drizzle-orm';
 import { voices, users } from '../schema';
 import type { Database } from '../index';
 import { generateId } from '@/lib/utils';
+import { voiceCoverKey, voicePhoto, type Photo } from '@/lib/photos';
 
 export interface VoiceListItem {
   id: string;
@@ -37,6 +38,8 @@ export interface Voice {
   authorName: string | null;
   authorUsername: string | null;
   authorAvatarUrl: string | null;
+  /** The cover's full credit when it is a Commons photo (src/lib/photos); then the cover fields above come from it. */
+  coverPhoto: Photo | null;
 }
 
 function toMs(v: Date | number | null | undefined): number | null {
@@ -93,6 +96,7 @@ export async function getPublishedVoices(db: Database, filters: ListFilters = {}
 
   return rows.map((r) => ({
     ...r,
+    coverImageUrl: voiceCoverKey(r.slug, r.coverImageUrl, 800),
     publishedAt: toMs(r.publishedAt),
   }));
 }
@@ -139,8 +143,11 @@ export async function getVoiceBySlug(db: Database, slug: string): Promise<Voice 
     .limit(1);
   const r = rows[0];
   if (!r) return null;
+  const photo = voicePhoto(r.slug);
   return {
     ...r,
+    ...(photo && { coverImageUrl: `${photo.key}-1600.jpg`, coverCreditName: photo.author || null, coverCreditUrl: photo.source }),
+    coverPhoto: photo,
     publishedAt: toMs(r.publishedAt),
     createdAt: toMs(r.createdAt) ?? Date.now(),
     updatedAt: toMs(r.updatedAt) ?? Date.now(),
@@ -212,5 +219,5 @@ export async function getVoicesByUser(db: Database, userId: string): Promise<Voi
     .leftJoin(users, eq(voices.userId, users.id))
     .where(eq(voices.userId, userId))
     .orderBy(desc(voices.createdAt));
-  return rows.map((r) => ({ ...r, publishedAt: toMs(r.publishedAt) }));
+  return rows.map((r) => ({ ...r, coverImageUrl: voiceCoverKey(r.slug, r.coverImageUrl, 800), publishedAt: toMs(r.publishedAt) }));
 }

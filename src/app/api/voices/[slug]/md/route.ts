@@ -59,6 +59,11 @@ function toMarkdown(v: NonNullable<Awaited<ReturnType<typeof getVoiceBySlug>>>):
   }
   if (v.coverCreditName) lines.push(`coverCreditName: "${escape(v.coverCreditName)}"`);
   if (v.coverCreditUrl) lines.push(`coverCreditUrl: "${v.coverCreditUrl}"`);
+  if (v.coverPhoto) {
+    lines.push(`coverLicence: "${escape(v.coverPhoto.licence)}"`);
+    if (v.coverPhoto.licenceUrl) lines.push(`coverLicenceUrl: "${v.coverPhoto.licenceUrl}"`);
+    lines.push(`coverSource: "Wikimedia Commons, resized and cropped"`);
+  }
   lines.push('---');
   lines.push('');
   lines.push(v.content);

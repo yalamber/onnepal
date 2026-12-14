@@ -4,8 +4,9 @@
  *   npx --yes tsx scripts/photos/build-photos.ts            # everything in picks.json
  *   npx --yes tsx scripts/photos/build-photos.ts --check    # only reread the credits from Commons and report
  *
- * For each choice in scripts/photos/picks.json ("trek:<slug>" or
- * "city:<slug>" → a Commons file, optionally with a caption) it rereads the
+ * For each choice in scripts/photos/picks.json ("trek:<slug>", "city:<slug>"
+ * or "voice:<slug>" (a voices article's cover) → a Commons file, optionally
+ * with a caption) it rereads the
  * file's details from Wikimedia Commons (the credit always comes from
  * there, never from a saved copy), refuses anything `usablePhoto` would
  * not take, makes 1600 px and 800 px wide JPEGs and a 240 px square one (the
@@ -90,7 +91,7 @@ function upload(key: string, file: string) {
 async function main() {
   const checkOnly = process.argv.includes('--check');
   const picks = JSON.parse(readFileSync(PICKS, 'utf8')) as Record<string, Pick>;
-  const before = JSON.parse(readFileSync(OUT, 'utf8')) as { treks: Record<string, Photo>; cities: Record<string, Photo> };
+  const before = JSON.parse(readFileSync(OUT, 'utf8')) as { treks: Record<string, Photo>; cities: Record<string, Photo>; voices?: Record<string, Photo> };
   const names = new Map<string, string>([
     ...TREKS.map((t): [string, string] => [`trek:${t.slug}`, t.name]),
     ...ALL_CITIES.map((c): [string, string] => [`city:${c.slug}`, c.name]),
@@ -98,13 +99,14 @@ async function main() {
   const work = join(tmpdir(), 'onnepal-photos');
   mkdirSync(work, { recursive: true });
 
-  const out = { built: new Date().toISOString().slice(0, 10), treks: {} as Record<string, Photo>, cities: {} as Record<string, Photo> };
+  const out = { built: new Date().toISOString().slice(0, 10), treks: {} as Record<string, Photo>, cities: {} as Record<string, Photo>, voices: {} as Record<string, Photo> };
   const problems: string[] = [];
 
   for (const [id, pick] of Object.entries(picks)) {
     const [kind, slug] = id.split(':');
-    const name = names.get(id);
-    if (!name || (kind !== 'trek' && kind !== 'city')) { problems.push(`${id}: no such trek or city`); continue; }
+    // Voices articles live in the database, not here: a voice pick needs a slug of the right shape and a caption of its own.
+    const name = kind === 'voice' ? (/^[a-z0-9-]{1,120}$/.test(slug) && typeof pick === 'object' && pick.caption ? pick.caption : undefined) : names.get(id);
+    if (!name || (kind !== 'trek' && kind !== 'city' && kind !== 'voice')) { problems.push(`${id}: no such trek or city (a voice pick needs a caption)`); continue; }
     const file = (typeof pick === 'string' ? pick : pick.file).replace(/_/g, ' ');
     const d = await details(file);
     await sleep(150);
@@ -113,8 +115,8 @@ async function main() {
     if (warning) { problems.push(`${id}: ${file} carries ${warning}`); continue; }
     if (!usablePhoto(d)) { problems.push(`${id}: ${file} is not usable (licence "${d.licence}", ${d.width}×${d.height}, ${d.mime}, restrictions "${d.restrictions}")`); continue; }
 
-    const table = kind === 'trek' ? out.treks : out.cities;
-    const key = `photos/${kind === 'trek' ? 'treks' : 'cities'}/${slug}-${createHash('sha1').update(d.title).digest('hex').slice(0, 6)}`;
+    const table = kind === 'trek' ? out.treks : kind === 'voice' ? out.voices : out.cities;
+    const key = `photos/${kind === 'trek' ? 'treks' : kind === 'voice' ? 'voices' : 'cities'}/${slug}-${createHash('sha1').update(d.title).digest('hex').slice(0, 6)}`;
     // The file's name, cleaned, usually says most; Commons' "object name" is often just the town's name.
     const fromTitle = cleanCaption(d.title, '');
     const caption = (typeof pick === 'object' && pick.caption) || fromTitle || cleanCaption(d.objectName, name);
@@ -123,7 +125,7 @@ async function main() {
       licenceUrl: /^https?:\/\//.test(d.licenceUrl) ? d.licenceUrl.replace(/^http:/, 'https:') : '',
       source: commonsPage(d.title),
     };
-    const had = (kind === 'trek' ? before.treks : before.cities)[slug];
+    const had = (kind === 'trek' ? before.treks : kind === 'voice' ? (before.voices ?? {}) : before.cities)[slug];
 
     if (checkOnly) {
       if (had && (had.author !== credit.author || had.licence !== credit.licence || had.licenceUrl !== credit.licenceUrl || had.source !== credit.source)) {
@@ -161,7 +163,7 @@ async function main() {
   if (checkOnly) { console.log(`Checked ${Object.keys(picks).length} credits against Commons.`); process.exit(problems.length ? 1 : 0); }
   if (problems.length) { console.error(`\nNothing written: fix or remove those picks, then build again.`); process.exit(1); }
   writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`);
-  console.log(`\n${Object.keys(out.treks).length} trek photos, ${Object.keys(out.cities).length} city photos written to ${OUT}.`);
+  console.log(`\n${Object.keys(out.treks).length} trek photos, ${Object.keys(out.cities).length} city photos, ${Object.keys(out.voices).length} voice covers written to ${OUT}.`);
   if (problems.length) process.exit(1);
 }
 
