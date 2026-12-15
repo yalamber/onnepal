@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ALSO_WRITTEN, DISTRICTS, DISTRICTS_BUILT, canonicalDistrictSlug, districtBySlug, districtMapHref, districtTowns, districtTreks, localLevelSummary, LOCAL_LEVEL_TYPES } from '@/lib/districts';
 import { AREA_NOTE, POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, roundPeople, share, womenPer100Men } from '@/lib/population';
-import { constituenciesIn, horCandidateHref, localLevelsIn } from '@/lib/elections';
+import { constituenciesIn, horCandidateHref, localLevelsIn, paConstituenciesIn } from '@/lib/elections';
 import { districtSchools } from '@/lib/schools';
 import { EMERGENCY, HOSPITALS_NOTE, hospitalLabel, hospitalMapHref, hospitalsIn } from '@/lib/hospitals';
 import { DistrictMap } from '@/components/district/district-map';
@@ -41,6 +41,7 @@ export default async function DistrictPage({ params }: Props) {
   const hospitals = hospitalsIn(d.name);
   const seats = constituenciesIn(d.name);
   const palikas = localLevelsIn(d.name);
+  const paSeats = paConstituenciesIn(d.name);
   const schools = districtSchools(d.name);
   const neighbours = DISTRICTS.filter((o) => o.province === d.province && o.slug !== d.slug);
   const builtOn = new Date(`${DISTRICTS_BUILT}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -97,7 +98,7 @@ export default async function DistrictPage({ params }: Props) {
             </section>
           )}
 
-          {(seats.length > 0 || palikas.length > 0) && (
+          {(seats.length > 0 || paSeats.length > 0 || palikas.length > 0) && (
             <section className="city-section" aria-labelledby="district-elections-h">
               <h2 id="district-elections-h">Elected</h2>
               {seats.length > 0 && (
@@ -112,6 +113,12 @@ export default async function DistrictPage({ params }: Props) {
                     ))}
                   </ul>
                 </>
+              )}
+              {paSeats.length > 0 && (
+                <p className="city-note">
+                  Provincial assembly, 20 November 2022, elected directly:{' '}
+                  {paSeats.map((c, i) => <span key={c.slug}>{i > 0 ? '; ' : ''}<Link href={`/elections/provincial-2022/${c.slug}`}>{c.nameEn}</Link>{c.winner && <>: {c.winner.latin}, {c.winner.partyEn}</>}</span>)}.
+                </p>
               )}
               {palikas.length > 0 && (
                 <p className="city-note">

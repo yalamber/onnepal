@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { HOR, HOR_ELECTION, LOCAL, LOCAL_ELECTION } from '@/lib/elections';
+import { HOR, HOR_ELECTION, LOCAL, LOCAL_ELECTION, PA, PA_ELECTION } from '@/lib/elections';
 import { fmt } from '@/components/elections/tables';
 
 export const metadata: Metadata = {
@@ -34,6 +34,13 @@ export default function ElectionsPage() {
           <h2 className="t-display mt-1" style={{ fontSize: 26 }}>Local elections</h2>
           <p className="mt-2 text-sm text-[var(--ink-700)]">
             Mayors and deputy mayors, chairs and vice chairs of all {LOCAL.levels.length} local levels, and the chairs of {fmt(LOCAL.levels.reduce((s, l) => s + l.wards, 0))} wards.
+          </p>
+        </Link>
+        <Link href="/elections/provincial-2022" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)] md:col-span-2">
+          <div className="t-meta">{PA_ELECTION.date} · {PA_ELECTION.dateBs}</div>
+          <h2 className="t-display mt-1" style={{ fontSize: 26 }}>Provincial assemblies</h2>
+          <p className="mt-2 text-sm text-[var(--ink-700)]">
+            The {PA.constituencies.length} members elected directly to the seven provincial assemblies, two for each House constituency. {fmt(PA.constituencies.reduce((s, c) => s + c.candidates, 0))} candidates.
           </p>
         </Link>
         <Link href="/elections/house-2026/members" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)]">

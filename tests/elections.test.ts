@@ -12,7 +12,7 @@ describe('romanising names', () => {
     ['क्षितिज थेबे', 'Kshitij Thebe'], ['शेरबहादुर देउवा', 'Sherbahadur Deuba'], ['रामचन्द्र पौडेल', 'Ramchandra Paudel'],
     ['उपेन्द्र यादव', 'Upendra Yadav'], ['अमरेश कुमार सिंह', 'Amresh Kumar Singh'], ['रवि लामिछाने', 'Rabi Lamichhane'],
     ['के.पी शर्मा ओली', 'K.P. Sharma Oli'], ['डा. बाबुराम भट्टराई', 'Dr. Baburam Bhattarai'], ['मिश्र', 'Mishra'], ['सूर्य', 'Surya'],
-    ['जनकपुर', 'Janakpur'], ['यज्ञमणि न्याैपाने', 'Yagyamani Nyaupane'], ['तामाङ्ग', 'Tamang'], ['विश्‍व नाथ', 'Bishwa Nath'], ['शंकर', 'Shankar'],
+    ['जनकपुर', 'Janakpur'], ['यज्ञमणि न्याैपाने', 'Yagyamani Nyaupane'], ['तामाङ्ग', 'Tamang'], ['विश्‍व नाथ', 'Bishwa Nath'], ['शंकर', 'Shankar'], ['तिल कुमार मेन्याङवो [लिम्बु]', 'Til Kumar Menyangbo [Limbu]'],
   ])('%s → %s', (ne, latin) => expect(romanise(ne)).toBe(latin));
   test('stray marks are dropped', () => expect(romanise('ःः राम')).not.toMatch(/[\u0900-\u097F]/));
   test('Latin passes through; addresses are plain', () => {
@@ -77,5 +77,32 @@ describe('news subjects', () => {
     expect((await newsSubject(subjectFor('l', head.id)))?.name).toBe('Balendra Shah (Mayor, Kathmandu)');
     expect(await newsSubject('candidate:h1')).toBeNull();
     expect(await newsSubject('city:doha')).toBeNull();
+  });
+});
+
+describe('Provincial assemblies 2022', () => {
+  test('330 directly elected seats, one winner each, as many per province as the Constitution gives', async () => {
+    const { PA, PA_SEATS, paConstituencyBySlug, paConstituenciesIn } = await import('@/lib/elections');
+    expect(PA.constituencies).toHaveLength(330);
+    for (const c of PA.constituencies) {
+      expect(c.winner, c.slug).toBeTruthy();
+      expect(c.slug).toMatch(/^[a-z-]+-\d{1,2}[ab]$/);
+      expect(c.winner!.latin, c.slug).not.toMatch(/[ऀ-ॿ]/);
+      expect(c.winner!.partyNe, c.slug).not.toMatch(/एकल चुनाव चिन्ह/);
+    }
+    expect(new Set(PA.constituencies.map((c) => c.slug)).size).toBe(330);
+    for (const [prov, s] of Object.entries(PA_SEATS)) expect(PA.constituencies.filter((c) => c.province === prov).length, prov).toBe(s.direct);
+    expect(Object.values(PA_SEATS).reduce((n, s) => n + s.direct + s.list, 0)).toBe(550);
+    // Two to each House constituency: the same districts and numbers as the House's 165.
+    expect(new Set(PA.constituencies.map((c) => `${c.district}-${c.house}`))).toEqual(new Set(HOR.constituencies.map((c) => c.nameEn)));
+    expect(paConstituenciesIn('Bhaktapur').map((c) => c.slug)).toEqual(['bhaktapur-1a', 'bhaktapur-1b', 'bhaktapur-2a', 'bhaktapur-2b']);
+    // The chief ministers of Bagmati and Madhesh after the election.
+    expect(paConstituencyBySlug('dhading-1b')!.winner).toMatchObject({ ne: 'शालिक राम जम्कट्टेल', votes: 19_929 });
+    expect(paConstituencyBySlug('bara-1b')!.winner).toMatchObject({ ne: 'सरोज कुमार यादव', partyEn: 'Janata Samajwadi Party, Nepal' });
+  });
+  test('every provincial constituency is in a district the site knows', async () => {
+    const { PA } = await import('@/lib/elections');
+    const known = new Map(DISTRICTS.map((d) => [d.name, d.slug]));
+    for (const c of PA.constituencies) expect(known.get(c.district), c.district).toBe(c.districtSlug);
   });
 });

@@ -53,4 +53,5 @@ export async function readWardChairs(): Promise<WardChair[] | null> {
   return wardChairsCache;
 }
 
+export const readPaConstituency = (slug: string) => (SAFE.test(slug) ? readAsset<ConstituencyFile>(`/data/elections/pa2022/${slug}.json`) : Promise.resolve(null));
 export const readLocalLevel = (slug: string) => (SAFE.test(slug) ? readAsset<LocalLevelFile>(`/data/elections/local2022/${slug}.json`) : Promise.resolve(null));

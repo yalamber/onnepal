@@ -10,6 +10,8 @@
  *   public/data/elections/hor2026/<slug>.json     every candidate in a constituency (read when a page needs it)
  *   public/data/elections/local2022/<slug>.json   every head candidate and ward chair in a local level
  *   public/data/elections/local2022-ward-chairs.json   the 6,743 ward chairs elected, one row each
+ *   src/lib/elections/pa2022.json         the 330 provincial assembly constituencies of 2022 with their winners (bundled)
+ *   public/data/elections/pa2022/<slug>.json      every candidate in a provincial constituency
  *   src/lib/districts/locallevel-names.json       the Nepali name of every local level, as the Commission writes it
  *
  * What is kept of a candidate: name, party, symbol, votes, whether elected, gender, age at the election, and (2026)
@@ -46,14 +48,22 @@ const PARTY_EN: Record<string, string> = {
   'लोकतान्त्रिक समाजवादी पार्टी, नेपाल': 'Loktantrik Samajwadi Party, Nepal',
   'नागरिक उन्मुक्ति पार्टी, नेपाल': 'Nagarik Unmukti Party, Nepal',
   'स्वतन्त्र': 'Independent',
+  // Provincial assemblies 2022: parties the Commission gave no English name.
+  'हाम्रो नेपाली पार्टी': 'Hamro Nepali Party',
+  'नागरिक उन्मुक्ति पार्टी': 'Nagarik Unmukti Party',
+  'नेपाल समाजवादी पार्टी': 'Nepal Samajwadi Party',
+  'राष्ट्रिय प्रजातन्त्र पार्टी नेपाल': 'Rastriya Prajatantra Party Nepal',
 };
+/** The Commission marks a party that stood on a single symbol for an alliance; the name is the same party. */
+const SINGLE_SYMBOL = /\s*\(एकल चुनाव चिन्ह\)\s*$/;
 
 const heads = read<{ local_levels: Array<LocalLevel> }>('local2022-heads.json').local_levels;
 const wards = read<{ wards: Array<{ ec_local_body_id: number; ward: number; candidates: RawLocalCandidate[] }> }>('local2022-ward-chairs.json').wards;
 // The Commission's own English names come first; the list above fills the gaps.
 for (const l of heads) for (const p of l.posts) for (const c of p.candidates) if (c.party_en) PARTY_EN[c.party_ne] = c.party_en;
 const partyEn = (ne: string): { en: string; romanised: boolean } => {
-  const known = PARTY_EN[ne.trim()];
+  ne = ne.replace(SINGLE_SYMBOL, '');
+  const known = PARTY_EN[ne.trim()] ?? PARTY_EN[ne.replace(SINGLE_SYMBOL, '').trim()];
   return known ? { en: known, romanised: false } : { en: romanise(ne), romanised: true };
 };
 
@@ -247,7 +257,41 @@ if (new Set(wardChairRows.map((r) => r[0])).size !== wardChairRows.length) probl
 // Heads and ward chairs share the address form /candidates/<name>-l<id>: an id in both would hide the ward chair.
 const headIds = new Set(levels.flatMap((l) => l.heads.map((h) => h.id)));
 for (const r of wardChairRows) if (headIds.has(r[0] as number)) problems.push(`ward chair id ${r[0]} is also a head's`);
+// ---- Provincial assemblies 2022, first past the post -------------------------------
+interface RawPaConstituency {
+  province_en: string; district_en: string; district_slug: string; house_number: number; sub: 'A' | 'B'; name_en: string; name_ne: string;
+  total_votes_valid: number; candidates: RawHorCandidate[];
+}
+const paRaw = read<{ constituencies: RawPaConstituency[] }>('pa2022-fptp.json').constituencies;
+if (paRaw.length !== 330) problems.push(`${paRaw.length} provincial constituencies, not 330`);
+const paOut = 'public/data/elections/pa2022';
+rmSync(paOut, { recursive: true, force: true });
+mkdirSync(paOut, { recursive: true });
+const paConstituencies = paRaw.map((c) => {
+  const slug = `${c.district_slug}-${c.house_number}${c.sub.toLowerCase()}`;
+  const cands = [...c.candidates].sort((a, b) => b.votes - a.votes).map((x) => {
+    const p = partyEn(x.party_ne);
+    return {
+      id: x.ec_candidate_id, ne: clean(x.name_ne)!, latin: romanise(clean(x.name_ne)!), partyNe: (clean(x.party_ne) ?? '').replace(SINGLE_SYMBOL, ''), partyEn: p.en, partyRomanised: p.romanised || undefined,
+      symbolNe: clean(x.symbol_ne), votes: x.votes, elected: x.elected, gender: GENDER[x.gender_ne] ?? null, age: x.age ?? null, education: clean(x.qualification_ne),
+    };
+  });
+  const winners = cands.filter((x) => x.elected);
+  if (winners.length !== 1) problems.push(`${c.name_en}: ${winners.length} elected`);
+  writeFileSync(`${paOut}/${slug}.json`, JSON.stringify({ slug, nameEn: c.name_en, nameNe: c.name_ne, district: c.district_en, province: c.province_en, validVotes: c.total_votes_valid, candidates: cands }));
+  const w = winners[0];
+  return {
+    slug, nameEn: c.name_en, nameNe: c.name_ne, district: c.district_en, districtSlug: c.district_slug, province: c.province_en,
+    house: c.house_number, sub: c.sub, validVotes: c.total_votes_valid, candidates: cands.length,
+    winner: w ? { id: w.id, ne: w.ne, latin: w.latin, partyNe: w.partyNe, partyEn: w.partyEn, partyRomanised: w.partyRomanised, gender: w.gender, votes: w.votes, margin: w.votes - (cands[1]?.votes ?? 0) } : null,
+  };
+});
+if (new Set(paConstituencies.map((c) => c.slug)).size !== paConstituencies.length) problems.push('two provincial constituencies have the same address');
+// Two provincial constituencies to each House one: the provincial set must cover the 2022 House seats' districts.
+for (const c of paConstituencies) if (!paConstituencies.some((o) => o.districtSlug === c.districtSlug && o.house === c.house && o.sub !== c.sub)) problems.push(`${c.nameEn} has no twin`);
+
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+writeFileSync('src/lib/elections/pa2022.json', `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), constituencies: paConstituencies })}\n`);
 
 writeFileSync('src/lib/elections/hor2026.json', `${JSON.stringify({
   built: new Date().toISOString().slice(0, 10), validVotesPr: pr.meta.valid_votes ?? null, votesCastPr: pr.meta.votes_cast ?? null,
@@ -261,4 +305,5 @@ writeFileSync('public/data/elections/local2022-ward-chairs.json', JSON.stringify
 writeFileSync('src/lib/elections/local2022.json', `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), levels })}\n`);
 writeFileSync('src/lib/districts/locallevel-names.json', `${JSON.stringify({ built: new Date().toISOString().slice(0, 10), source: 'Election Commission of Nepal, local election results 2079 BS (2022); Wikidata item ids (CC0) where Wikidata has the local level', names: localNames }, null, 1)}\n`);
 console.log(`House 2026: ${constituencies.length} constituencies, ${candidateCount} candidates, ${parties.length} parties, ${seats} seats.`);
+console.log(`Provincial 2022: ${paConstituencies.length} constituencies, ${paConstituencies.reduce((s, c) => s + c.candidates, 0)} candidates.`);
 console.log(`Local 2022: ${levels.length} local levels, ${levels.reduce((s, l) => s + l.heads.length, 0)} heads, ${levels.reduce((s, l) => s + l.wards, 0)} wards; all paired with the boundary files.`);

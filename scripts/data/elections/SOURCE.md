@@ -24,6 +24,17 @@ Seats: the results site does not publish them. They are from the EC's notice dat
 Per party: party_ne, ec_symbol_id, pr_votes, pr_vote_share_pct (computed; equal to the notice's to 5 decimals), pr_seats, fptp_seats (from hor2026-fptp.json), total_seats, pr_votes_by_province. One extra row for independents (1 FPTP seat, no PR vote).
 Totals: 110 PR + 165 FPTP = 275. RSP 57+125=182, NC 20+18=38, UML 16+9=25, NCP 9+8=17, Shram Sanskriti 4+3=7, RPP 4+1=5, independent 1.
 
+## pa2022-fptp.json — provincial assemblies, first past the post, 4 Mangsir 2079 (20 November 2022)
+
+Written by `python3 scripts/data/elections/fetch/fetch_pa.py` (run from the repository root; fetched 15 December 2026) from two static files, no token needed:
+`https://result.election.gov.np/JSONFiles/ElectionResultState2079.txt` (every candidate, 3,225 rows; the file behind the site's `/ElectionResultState2079.aspx`) and `.../Election2079/Local/Lookup/districts.json`.
+330 races (district, House constituency `CenterConstID`, half `SCConstID` 1 or 2), exactly one `Elected` each. Seats by province: Koshi 56, Madhesh 64, Bagmati 66, Gandaki 36, Lumbini 52, Karnali 24, Sudurpashchim 32.
+Per constituency: province_id/en, ec_district_id, district_ne/en/slug, house_number, sub (A or B for the Commission's 1 and 2), name_en ("Taplejung 1(A)"), name_ne ("ताप्लेजुंग १(क)"), total_votes_valid (sum of the candidates' votes), candidates[].
+Per candidate: ec_candidate_id, name_ne, party_ne, symbol_ne, votes, elected, gender_ne, age, qualification_ne. Not written: date of birth, address, citizenship district, father's and spouse's names.
+The Commission marks some parties "(एकल चुनाव चिन्ह)" (stood on one symbol): kept in the raw file, dropped from the party name on the site.
+Not in the results site: the 220 party-list members' names (none of election.gov.np's notices lists them either), and the provincial by-elections of 2081 and 2082. The provincial assemblies' own sites list their current members; in December 2026 only Koshi's (pradeshsabha.koshi.gov.np) and Gandaki's (pradeshsabha.gandaki.gov.np) answered.
+Checks: Shalik Ram Jamkattel (Dhading 1(B), Maoist Centre) and Saroj Kumar Yadav (Bara 1(B), JSP), chief ministers of Bagmati and Madhesh after the election, are among the winners.
+
 ## local2022-heads.json — local elections, 30 Baisakh 2079 (13 May 2022)
 
 Source: `/LocalElectionResult2079.aspx` loads plain static files (no token needed):

@@ -119,7 +119,7 @@ export function romanise(name: string): string {
     .replace(/[\u0900-\u097F]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/(^|[\s(-])([a-z])/g, (_, p: string, l: string) => p + l.toUpperCase());
+    .replace(/(^|[\s([-])([a-z])/g, (_, p: string, l: string) => p + l.toUpperCase());
 }
 
 /** For addresses: lower case, letters and digits, words joined by hyphens. */
