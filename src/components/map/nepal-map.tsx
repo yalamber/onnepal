@@ -10,6 +10,7 @@ import { nepalLimits } from '@/lib/map/bounds';
 import { DEM_TILES, baseVisibility, buildStyle, labelTextFields, pitchForTerrainToggle, resolveTileSource, satelliteDate } from '@/lib/map/style';
 import { DISTRICTS_HIT_LAYER, LOCALLEVELS_HIT_LAYER, OVERLAYS, adminPopup, overlayByLayerId } from '@/lib/map/overlays';
 import { HOUSE_KEY, LOCAL_KEY, keyGroups } from '@/lib/map/elected';
+import { popupAnchorBelow } from '@/lib/map/popup-anchor';
 import { nearestIndex, type LngLat } from '@/lib/map/geo';
 import { LayersPanel } from './layers-panel';
 import { MapTools } from './map-tools';
@@ -584,6 +585,18 @@ export default function NepalMap({ embed, spotlights, offerLayers: offer }: {
       const at = f?.geometry.type === 'Point' ? (f.geometry.coordinates as [number, number]) : e.lngLat;
       popupRef.current?.remove();
       popupRef.current = new ml.Popup({ maxWidth: '280px', offset: 8 }).setLngLat(at).setDOMContent(popupNode(content)).addTo(map);
+      // A popup that opened upwards under the row of layer buttons is opened again hanging below the spot.
+      const chips = map.getContainer().querySelector('.nmap-chips');
+      const el = popupRef.current.getElement();
+      if (chips && el) {
+        const top = chips.getBoundingClientRect().bottom;
+        const box = el.getBoundingClientRect();
+        if (box.top < top) {
+          const anchor = popupAnchorBelow(map.project(at).x, map.getContainer().clientWidth, box.width);
+          popupRef.current.remove();
+          popupRef.current = new ml.Popup({ maxWidth: '280px', offset: 8, anchor }).setLngLat(at).setDOMContent(popupNode(content)).addTo(map);
+        }
+      }
     };
     const onMove = (e: MapMouseEvent) => {
       if (toolActiveRef.current) return;

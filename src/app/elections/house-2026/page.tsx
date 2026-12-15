@@ -25,6 +25,7 @@ export default function House2026Page() {
       </div>
 
       <div className="page-shell pb-24 space-y-12">
+        <p className="text-sm"><Link href="/elections/house-2026/members" className="underline underline-offset-4">All 275 members in one list</Link>, to narrow by party, province or district and download as CSV.</p>
         <section>
           <h2 className="t-display mb-4" style={{ fontSize: 24 }}>Seats by party</h2>
           <TableFrame label="Seats by party">

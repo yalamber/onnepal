@@ -36,6 +36,14 @@ export default function ElectionsPage() {
             Mayors and deputy mayors, chairs and vice chairs of all {LOCAL.levels.length} local levels, and the chairs of {fmt(LOCAL.levels.reduce((s, l) => s + l.wards, 0))} wards.
           </p>
         </Link>
+        <Link href="/elections/house-2026/members" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)]">
+          <h2 className="t-display" style={{ fontSize: 22 }}>List of members of the House</h2>
+          <p className="mt-2 text-sm text-[var(--ink-700)]">All 275 elected in 2026, constituency and party-list members, to narrow by party, province or district and download.</p>
+        </Link>
+        <Link href="/elections/local-2022/mayors-and-chairs" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)]">
+          <h2 className="t-display" style={{ fontSize: 22 }}>List of mayors and chairs</h2>
+          <p className="mt-2 text-sm text-[var(--ink-700)]">All {fmt(LOCAL.levels.reduce((s, l) => s + l.heads.length, 0))} mayors, deputy mayors, chairs and vice chairs elected in 2022, to narrow and download.</p>
+        </Link>
         <Link href="/offices" className="block rounded-[var(--r-lg)] border border-[var(--ink-200)] p-6 hover:border-[var(--ink-900)] md:col-span-2">
           <h2 className="t-display" style={{ fontSize: 26 }}>Who holds office</h2>
           <p className="mt-2 text-sm text-[var(--ink-700)]">A page for every elected office, from the House to the ward, with the person elected to it.</p>
