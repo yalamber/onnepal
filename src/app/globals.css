@@ -127,6 +127,8 @@ body { font-size: 17px; line-height: 1.6; }
   /* Running text stays at a readable measure. */
   main p:not([class*="text-center"]),
   main :is(ul, ol):not([class]) > li { max-width: 75ch; }
+  /* Inside a centred block the capped paragraph stays centred too. */
+  main [class*="text-center"] p { margin-inline: auto; }
   /* A bare link in running text looks like a link. */
   main :is(p, li, dd, figcaption, small) a:not([class]) {
     color: var(--teal-700);

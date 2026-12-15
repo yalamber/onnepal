@@ -644,10 +644,19 @@ export function MapTools(props: {
     if (forMs) tipTimer.current = setTimeout(() => setTip(null), forMs);
   };
   const hideTip = () => { if (tipTimer.current) clearTimeout(tipTimer.current); setTip(null); };
+  // Scrolling the column moves the buttons: follow the focused one (the
+  // browser scrolls it into view when tabbed to), otherwise close the tip.
+  const onToolsScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const focused = document.activeElement;
+    const key = focused instanceof HTMLElement && e.currentTarget.contains(focused) && focused.matches(':focus-visible') ? focused.dataset.tool : undefined;
+    if (key && key in TOOL_BUTTONS) showTip(key as ToolButtonKey, focused as HTMLElement);
+    else hideTip();
+  };
   useEffect(() => () => { if (tipTimer.current) clearTimeout(tipTimer.current); }, []);
   const toolButton = (key: ToolButtonKey, icon: React.ReactNode, onClick: () => void, pressed?: boolean) => (
     <button
       type="button"
+      data-tool={key}
       className="nmap-btn nmap-tool"
       aria-pressed={pressed}
       aria-label={TOOL_BUTTONS[key].description}
@@ -668,13 +677,13 @@ export function MapTools(props: {
 
   return (
     <>
-      <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical" onScroll={hideTip}>
+      <div className="nmap-card nmap-tools" role="toolbar" aria-label="Map tools" aria-orientation="vertical" onScroll={onToolsScroll}>
         {toolButton('measure', <Ruler aria-hidden="true" />, () => pickTool('measure'), tool === 'measure')}
         {toolButton('route', <PenLine aria-hidden="true" />, () => pickTool('route'), tool === 'route')}
         {toolButton('inspect', <MapPin aria-hidden="true" />, () => pickTool('inspect'), tool === 'inspect')}
         {toolButton('rings', <CircleDot aria-hidden="true" />, () => { setDataOpen(false); setImageOpen(false); pickTool('rings'); }, tool === 'rings' || ringCentre !== null)}
         {toolButton('compare', <Columns2 aria-hidden="true" />, () => { setDataOpen(false); setImageOpen(false); pickTool('compare'); }, tool === 'compare' || cmp.a !== null)}
-        {toolButton('import', <Upload aria-hidden="true" />, () => fileRef.current?.click())}
+        {toolButton('import', <Upload aria-hidden="true" />, () => { hideTip(); fileRef.current?.click(); })}
         {toolButton('data', <Table2 aria-hidden="true" />, () => { setTool(null); setImageOpen(false); setDataOpen(!dataOpen); }, dataOpen || myData.on)}
         {toolButton('image', <ImageDown aria-hidden="true" />, () => { setTool(null); setDataOpen(false); setImageOpen(!imageOpen); }, imageOpen)}
         {toolButton('saved', <Bookmark aria-hidden="true" />, toggleSaved, savedOpen)}
