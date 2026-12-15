@@ -57,6 +57,7 @@ const COLS = [
       { label: 'House members (2026)', href: '/elections/house-2026/members' },
       { label: 'Mayors and chairs (2022)', href: '/elections/local-2022/mayors-and-chairs' },
       { label: 'House results (2026)', href: '/elections/house-2026' },
+      { label: 'Provincial results (2022)', href: '/elections/provincial-2022' },
       { label: 'Local results (2022)', href: '/elections/local-2022' },
       { label: 'Who holds office', href: '/offices' },
       { label: 'Council of Ministers', href: '/government' },

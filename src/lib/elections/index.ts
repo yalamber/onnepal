@@ -10,6 +10,7 @@
  */
 import hor from './hor2026.json';
 import local from './local2022.json';
+import pa from './pa2022.json';
 import { slugify } from './translit';
 
 export interface Party { ne: string; en: string; romanised?: boolean; prVotes: number; prSeats: number; fptpSeats: number }
@@ -38,6 +39,21 @@ export const HOR = hor as unknown as {
 };
 export const LOCAL = local as unknown as { built: string; levels: LocalLevelResult[] };
 
+export interface PaWinner { id: number; ne: string; latin: string; partyNe: string; partyEn: string; partyRomanised?: boolean; gender: string | null; votes: number; margin: number }
+export interface PaConstituency {
+  slug: string; nameEn: string; nameNe: string; district: string; districtSlug: string; province: string;
+  /** The House constituency it is half of (2022 boundaries), and which half. */
+  house: number; sub: 'A' | 'B'; validVotes: number; candidates: number; winner: PaWinner | null;
+}
+export const PA = pa as unknown as { built: string; constituencies: PaConstituency[] };
+export const PA_ELECTION = { name: 'Provincial assembly elections', dateBs: '4 Mangsir 2079', date: '20 November 2022', year: 2022 };
+/** Seats in each provincial assembly: directly elected (two to each House constituency of 2022) and by party list. */
+export const PA_SEATS: Record<string, { direct: number; list: number }> = {
+  Koshi: { direct: 56, list: 37 }, Madhesh: { direct: 64, list: 43 }, Bagmati: { direct: 66, list: 44 }, Gandaki: { direct: 36, list: 24 },
+  Lumbini: { direct: 52, list: 35 }, Karnali: { direct: 24, list: 16 }, Sudurpashchim: { direct: 32, list: 21 },
+};
+export const PA_NOTE = 'Each provincial assembly has two members elected directly for each of the province’s House constituencies (as drawn in 2022) and, for 40% of its seats, members chosen from party lists by the party vote. Shown here are the 330 directly elected, as the Election Commission published the results. The Commission’s results site does not list the 220 party-list members by name. Changes since the election (by-elections, resignations, deaths, members who moved to another office) are not recorded, so the person named may no longer hold the seat.';
+
 export const HOR_ELECTION = { name: 'House of Representatives election', dateBs: '21 Falgun 2082', date: '5 March 2026', year: 2026 };
 export const LOCAL_ELECTION = { name: 'Local elections', dateBs: '30 Baisakh 2079', date: '13 May 2022', year: 2022 };
 export const EC_RESULTS = 'https://result.election.gov.np';
@@ -50,7 +66,12 @@ const CONSTITUENCY = new Map(HOR.constituencies.map((c) => [c.slug, c]));
 const LEVEL = new Map(LOCAL.levels.map((l) => [l.slug, l]));
 const HEAD = new Map(LOCAL.levels.flatMap((l) => l.heads.map((h): [number, { head: LocalHead; level: LocalLevelResult }] => [h.id, { head: h, level: l }])));
 
+const PA_CONSTITUENCY = new Map(PA.constituencies.map((c) => [c.slug, c]));
 export const constituencyBySlug = (slug: string) => CONSTITUENCY.get(slug);
+export const paConstituencyBySlug = (slug: string) => PA_CONSTITUENCY.get(slug);
+/** Provincial constituencies of a district, in order. */
+export const paConstituenciesIn = (district: string): PaConstituency[] =>
+  PA.constituencies.filter((c) => c.district === district).sort((a, b) => a.house - b.house || a.sub.localeCompare(b.sub));
 export const localLevelBySlug = (slug: string) => LEVEL.get(slug);
 
 /** A candidate's page address. */

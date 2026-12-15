@@ -203,7 +203,7 @@ export const tiers = (namedHeld: number): Tier[] => [
   { key: 'house', name: 'House of Representatives, constituency members', seats: 165, held: HOR.constituencies.filter((c) => c.winner).length, note: `Elected on ${HOR_ELECTION.date}.` },
   { key: 'house-pr', name: 'House of Representatives, party-list members', seats: 110, held: partyListMembers().length, note: `Names as the Federal Parliament Secretariat lists them (read daily; last changed ${PARLIAMENT.asOf}); no pages of their own yet.` },
   { key: 'national-assembly', name: 'National Assembly', seats: 59, held: 0, note: 'Not recorded yet.' },
-  { key: 'provinces', name: 'Provincial assemblies and chief ministers', seats: 550, held: 0, note: 'Not recorded yet.' },
+  { key: 'provinces', name: 'Provincial assemblies', seats: 550, held: 0, note: 'Not recorded as offices yet. The 330 members elected directly in 2022 are on the provincial election results page; chief ministers are listed above and on the provincial governments page.' },
   { key: 'local-heads', name: 'Mayors and chairs, deputy mayors and vice chairs', seats: HEAD_COUNT, held: HEAD_COUNT, note: `Elected on ${LOCAL_ELECTION.date}.` },
   { key: 'ward-chairs', name: 'Ward chairs', seats: WARD_COUNT, held: WARD_COUNT, note: `Elected on ${LOCAL_ELECTION.date}.` },
 ];
