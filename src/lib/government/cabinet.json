@@ -1,0 +1,153 @@
+{
+ "source": "Office of the Prime Minister and Council of Ministers, Council of Ministers",
+ "url": "https://opmcm.gov.np/pages/ministers-pages-23/",
+ "formed": [
+  "2082-12-13",
+  "2082-12-26",
+  "2082-12-27",
+  "2083-01-09",
+  "2083-01-31",
+  "2083-02-26",
+  "2083-05-25",
+  "2083-08-09"
+ ],
+ "members": [
+  {
+   "role": "prime-minister",
+   "ne": "वालेन्द्र शाह",
+   "portfolios": [
+    "रक्षा"
+   ],
+   "site": "https://www.mod.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "डा. स्वर्णिम वाग्ले",
+   "portfolios": [
+    "अर्थ"
+   ],
+   "site": "https://mof.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "सोविता गौतम",
+   "portfolios": [
+    "कानून, न्याय तथा संसदीय मामिला"
+   ],
+   "site": "https://www.moljpa.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "शिशिर खनाल",
+   "portfolios": [
+    "परराष्ट्र"
+   ],
+   "site": "https://mofa.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "बिराज भक्त श्रेष्ठ",
+   "portfolios": [
+    "ऊर्जा, जलस्रोत तथा सिँचाइ"
+   ],
+   "site": "https://moewri.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "सुधन गुरुङ",
+   "portfolios": [
+    "गृह"
+   ],
+   "site": "https://moha.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "सुनिल लम्साल",
+   "portfolios": [
+    "पूर्वाधार विकास"
+   ],
+   "site": "https://moid.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "महावीर पुन",
+   "portfolios": [
+    "विज्ञान, प्रविधि तथा नवप्रवर्तन"
+   ],
+   "site": "https://mosti.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "सिता बादी",
+   "portfolios": [
+    "महिला, बालबालिका, लैङ्गिक तथा यौनिक अल्पसङ्ख्यक र सामाजिक सुरक्षा"
+   ],
+   "site": "https://mowcsc.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "प्रतिभा रावल",
+   "portfolios": [
+    "भूमि व्यवस्था, सहकारी, सङ्घीय मामिला तथा सामान्य प्रशासन"
+   ],
+   "site": "https://molcfaga.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "निशा मेहता",
+   "portfolios": [
+    "स्वास्थ्य तथा खाद्य स्वच्छता"
+   ],
+   "site": "https://mohp.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "सस्मित पोखरेल",
+   "portfolios": [
+    "शिक्षा तथा खेलकुद"
+   ],
+   "site": "https://moest.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "खडक राज पौडेल",
+   "portfolios": [
+    "संस्कृति, पर्यटन तथा नागरिक उड्डयन"
+   ],
+   "site": "https://www.tourism.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "डा. विक्रम तिमिल्सिना",
+   "portfolios": [
+    "सूचना तथा सञ्चार"
+   ],
+   "site": "https://mocit.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "गिता चौधरी",
+   "portfolios": [
+    "कृषि, वन तथा पर्यावरण"
+   ],
+   "site": "https://moald.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "दीपक कुमार साह",
+   "portfolios": [
+    "उद्योग, वाणिज्य तथा आपूर्ति"
+   ],
+   "site": "https://moics.gov.np/"
+  },
+  {
+   "role": "minister",
+   "ne": "रामजी यादव",
+   "portfolios": [
+    "युवा, श्रम तथा रोजगार"
+   ],
+   "site": "https://moless.gov.np/"
+  }
+ ],
+ "asOf": "2026-12-15"
+}

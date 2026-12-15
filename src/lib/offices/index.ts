@@ -199,7 +199,7 @@ export const HEAD_COUNT = LOCAL.levels.reduce((s, l) => s + l.heads.length, 0);
 
 /** What is held, tier by tier. The seat counts are the Constitution's; "held" is how many have a recorded holder here. */
 export const tiers = (namedHeld: number): Tier[] => [
-  { key: 'named', name: 'President, Prime Minister, Speakers and chief ministers', seats: NAMED_OFFICES.length, held: namedHeld, note: 'Appointed or chosen by a house, not elected by voters: recorded only from members’ suggestions with a source. Ministers are not listed yet.' },
+  { key: 'named', name: 'President, Prime Minister, Speakers and chief ministers', seats: NAMED_OFFICES.length, held: namedHeld, note: 'Appointed or chosen by a house, not elected by voters: recorded only from members’ suggestions with a source. The Prime Minister and ministers are also on the Council of Ministers page, from the Prime Minister’s office.' },
   { key: 'house', name: 'House of Representatives, constituency members', seats: 165, held: HOR.constituencies.filter((c) => c.winner).length, note: `Elected on ${HOR_ELECTION.date}.` },
   { key: 'house-pr', name: 'House of Representatives, party-list members', seats: 110, held: partyListMembers().length, note: `Names as the Federal Parliament Secretariat lists them (read daily; last changed ${PARLIAMENT.asOf}); no pages of their own yet.` },
   { key: 'national-assembly', name: 'National Assembly', seats: 59, held: 0, note: 'Not recorded yet.' },
