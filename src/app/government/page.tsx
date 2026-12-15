@@ -79,7 +79,7 @@ export default function GovernmentPage() {
           </section>
         )}
 
-        <p className="text-sm"><Link href="/government/prime-ministers" className="underline underline-offset-4">Nepal&rsquo;s prime ministers since 1806</Link>, as the same office lists them.</p>
+        <p className="text-sm"><Link href="/government/prime-ministers" className="underline underline-offset-4">Nepal&rsquo;s prime ministers since 1806</Link>, as the same office lists them. The seven <Link href="/government/provinces" className="underline underline-offset-4">provincial governments</Link>, as their own offices list them.</p>
 
         <div className="t-meta max-w-3xl space-y-2">
           <p>{GOVERNMENT_NOTE} The party and seat are from the 2026 results and Parliament&rsquo;s list of members.</p>

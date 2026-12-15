@@ -61,6 +61,7 @@ const COLS = [
       { label: 'Who holds office', href: '/offices' },
       { label: 'Council of Ministers', href: '/government' },
       { label: 'Prime ministers', href: '/government/prime-ministers' },
+      { label: 'Provincial governments', href: '/government/provinces' },
     ],
   },
   {

@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { PROVINCE_LIST, districtMapHref, districtTowns, provinceBySlug, provinceTreks } from '@/lib/districts';
 import { POPULATION, POPULATION_CHANGES, POPULATION_LICENCE_URL, POPULATION_NOTE, POPULATION_YEAR, density, districtPopulation, formatDensity, nationalTotals, provinceTotals, roundPeople, share, womenPer100Men } from '@/lib/population';
 import { hospitalsIn } from '@/lib/hospitals';
+import { provinceGov } from '@/lib/government/provinces';
 import { DistrictMap } from '@/components/district/district-map';
 import '@/components/map/map.css';
 import '../../city/city.css';
@@ -43,6 +44,10 @@ export default async function ProvincePage({ params }: Props) {
         <p className="page-hero-sub">
           {p.districts.length} districts and {localLevels} local levels{totals ? `, with about ${roundPeople(totals.total)} people by the United Nations' projection for ${POPULATION_YEAR}` : ''}. Its capital is {p.capital}.
         </p>
+        {(() => {
+          const g = provinceGov(p.slug);
+          return g?.cm ? <p className="text-sm mt-3">Chief Minister: <Link href={`/government/provinces#${p.slug}`} className="underline underline-offset-4">{g.cm.name}</Link>, as the province&rsquo;s Office of the Chief Minister lists it{g.members.length ? `, with ${g.members.length - 1} others in the cabinet` : ''}.</p> : null;
+        })()}
       </div>
 
       <div className="page-shell pb-24 space-y-14">
