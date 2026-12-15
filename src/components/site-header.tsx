@@ -26,6 +26,7 @@ interface UserData {
 const NAV_LINKS = [
   { href: '/data', label: 'Data' },
   { href: '/map', label: 'Map' },
+  { href: '/elections', label: 'Elections' },
   { href: '/tools', label: 'Tools' },
   { href: '/whats-on', label: "What's on" },
   { href: '/events', label: 'Events' },
