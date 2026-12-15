@@ -6,6 +6,7 @@ import { getD1Database } from '@/lib/cloudflare';
 import { approvedChangesByOffice } from '@/lib/db/queries/office-changes';
 import { timeline, type Change } from '@/lib/offices/changes';
 import { PARLIAMENT, partyListMembers } from '@/lib/offices/parliament';
+import { ministerRows } from '@/lib/government';
 import { OFFICES_NOTE, currentTerm, electedEntry, headOffice, houseOfficeFor, namedOffices, tiers, type Office } from '@/lib/offices';
 import { NameLink, TableFrame, bodyRow, fmt, headRow, td, th } from '@/components/elections/tables';
 
@@ -20,6 +21,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function OfficesPage() {
   const changes = await approvedChangesByOffice(getDb(getD1Database()));
+  const pmNow = ministerRows().find((r) => r.role === 'prime-minister') ?? null;
   const named = namedOffices().map((o) => ({ o, now: timeline(null, changes.get(o.slug) ?? []).current }));
   /** The holder now, as recorded: the House members and the heads of local levels (none of which reads a file). */
   const holders = new Map<string, { name: string; party: string } | null>();
@@ -70,7 +72,7 @@ export default async function OfficesPage() {
 
         <section aria-labelledby="named">
           <h2 id="named" className="t-display mb-1" style={{ fontSize: 24 }}>Head of state, government and the houses</h2>
-          <p className="text-sm text-[var(--ink-700)] mb-4">Offices filled by appointment or by a vote of a house. Each is recorded from a suggestion with a source, checked by OnNepal.</p>
+          <p className="text-sm text-[var(--ink-700)] mb-4">Offices filled by appointment or by a vote of a house. Each is recorded from a suggestion with a source, checked by OnNepal. The ministers are on the <Link href="/government" className="underline underline-offset-4">Council of Ministers</Link> page, and every prime minister since 1806 on <Link href="/government/prime-ministers" className="underline underline-offset-4">its list</Link>.</p>
           <TableFrame label="President, Prime Minister, Speakers and chief ministers" wide={520}>
             <thead>
               <tr className={headRow}><th scope="col" className={th}>Office</th><th scope="col" className={th}>Holds it, as recorded</th><th scope="col" className={th}>Party</th></tr>
@@ -79,8 +81,12 @@ export default async function OfficesPage() {
               {named.map(({ o, now }) => (
                 <tr key={o.slug} className={bodyRow}>
                   <th scope="row" className={`${td} font-normal text-left`}><NameLink href={o.href}>{o.title}</NameLink></th>
-                  <td className={td}>{now?.name ?? <span className="text-[var(--ink-500)]">not recorded yet</span>}</td>
-                  <td className={td}>{now?.party || '–'}</td>
+                  <td className={td}>
+                    {now?.name ?? (o.slug === 'prime-minister' && pmNow
+                      ? <><Link href="/government" className="underline underline-offset-2">{pmNow.name}</Link><span className="block text-xs text-[var(--ink-500)]">as the Prime Minister&rsquo;s office lists it</span></>
+                      : <span className="text-[var(--ink-500)]">not recorded yet</span>)}
+                  </td>
+                  <td className={td}>{now?.party || (o.slug === 'prime-minister' && pmNow?.house?.party) || '–'}</td>
                 </tr>
               ))}
             </tbody>
