@@ -15,7 +15,7 @@ export default function ToolsPage() {
       <ToolsFrame path="/tools">
         <div className="page-hero">
           <div className="t-eyebrow"><span className="dot" /> Tools · उपकरण</div>
-          <h1 className="page-hero-title">Converters <em>and calculators.</em></h1>
+          <h1 className="page-hero-title">Converters and calculators</h1>
           <p className="page-hero-sub">Free, worked out from the figures, maps and calendars the site already keeps, each with an address you can share.</p>
         </div>
         <div className="page-shell pb-24 max-w-3xl space-y-10">

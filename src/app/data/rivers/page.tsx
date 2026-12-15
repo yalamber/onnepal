@@ -71,7 +71,7 @@ export default async function RiversPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · River flow</div>
-        <h1 className="page-hero-title">How the rivers <em>are running.</em></h1>
+        <h1 className="page-hero-title">River flow, modelled</h1>
         <p className="page-hero-sub">
           Modelled flow on 20 of Nepal&rsquo;s rivers{asOf ? ` for ${dayAndMonth(asOf)}` : ''}, against what is usual for the time of year, and the week ahead.
         </p>

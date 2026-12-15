@@ -94,7 +94,7 @@ export default async function DistancePage({ params }: { params: Promise<{ pair:
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/distance">Road distances</Link></div>
-        <h1 className="page-hero-title">{A} to <em>{B}.</em></h1>
+        <h1 className="page-hero-title">{A} to {B} by road</h1>
         {road != null ? (
           <p className="page-hero-sub">
             About <strong>{km(road)}</strong> by road{straight != null && <>, and {km(straight)} in a straight line</>}. {B} to {A} is the same road.

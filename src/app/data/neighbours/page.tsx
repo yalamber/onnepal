@@ -28,7 +28,7 @@ export default async function NeighboursPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Nepal and its neighbours</div>
-        <h1 className="page-hero-title">Nepal, <em>beside its neighbours.</em></h1>
+        <h1 className="page-hero-title">Nepal beside its neighbours</h1>
         <p className="page-hero-sub">
           Nepal next to the two countries it borders and the other members of the South Asian association, on eight World Bank figures.
         </p>

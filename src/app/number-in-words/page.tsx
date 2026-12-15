@@ -23,7 +23,7 @@ export default async function NumberInWordsPage({ searchParams }: { searchParams
       <ToolsFrame path="/number-in-words">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Number in words · अंकलाई अक्षरमा</div>
-        <h1 className="page-hero-title">An amount, <em>in words.</em></h1>
+        <h1 className="page-hero-title">An amount in words</h1>
         <p className="page-hero-sub">In Nepali and in English, the way Nepal counts, in lakh and crore: for a cheque, a receipt or a form.</p>
       </div>
 

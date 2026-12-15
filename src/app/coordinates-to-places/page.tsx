@@ -31,7 +31,7 @@ export default function CoordinatesToPlacesPage() {
       <ToolsFrame path="/coordinates-to-places">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · स्थान पत्ता</div>
-        <h1 className="page-hero-title">Coordinates <em>to places.</em></h1>
+        <h1 className="page-hero-title">Coordinates to places</h1>
         <p className="page-hero-sub">
           GPS points from a survey, a list of schools or health posts: each gets its province, district and local level,
           how far it is from a boundary, and the nearest town, ready to download beside your own columns.

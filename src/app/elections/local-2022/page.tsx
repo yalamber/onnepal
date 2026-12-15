@@ -19,7 +19,7 @@ export default function Local2022Page() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/elections">Elections</Link> · {LOCAL_ELECTION.date}</div>
-        <h1 className="page-hero-title">Local elections, <em>2022.</em></h1>
+        <h1 className="page-hero-title">Local elections, 2022</h1>
         <p className="page-hero-sub">Mayors and chairs of all {LOCAL.levels.length} local levels, elected on {LOCAL_ELECTION.date} ({LOCAL_ELECTION.dateBs}).</p>
       </div>
 

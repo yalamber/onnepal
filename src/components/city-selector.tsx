@@ -85,7 +85,7 @@ export function CitySelector({ value, onChange, className }: CitySelectorProps) 
               </Command.Item>
             ))}
             {filteredAbroad.length > 0 && (
-              <div className="px-2 pt-2 pb-1 text-[10px] font-medium uppercase tracking-wider text-gray-400 border-t border-gray-100 mt-1">
+              <div className="px-2 pt-2 pb-1 text-xs font-semibold text-[var(--ink-500)] border-t border-gray-100 mt-1">
                 Nepali community abroad
               </div>
             )}

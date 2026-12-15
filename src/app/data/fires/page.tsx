@@ -54,7 +54,7 @@ export default async function FiresPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Fire hotspots</div>
-        <h1 className="page-hero-title">Fires, <em>seen from orbit.</em></h1>
+        <h1 className="page-hero-title">Fire hotspots seen from satellites</h1>
         <p className="page-hero-sub">
           Heat anomalies detected inside Nepal by the NOAA-20 satellite over the last seven days.
           Fire season peaks March–May, when it also drives the valley&rsquo;s worst air.

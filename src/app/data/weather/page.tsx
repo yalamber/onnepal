@@ -31,7 +31,7 @@ export default async function WeatherPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Weather</div>
-        <h1 className="page-hero-title">Seven days, <em>seventeen places.</em></h1>
+        <h1 className="page-hero-title">Seven-day forecast for 17 places</h1>
         <p className="page-hero-sub">
           From the Terai plains to the Khumbu: what it&rsquo;s like now and the week ahead,
           in Nepal time.

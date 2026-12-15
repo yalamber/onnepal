@@ -52,7 +52,7 @@ export default async function LandConverterPage({ searchParams }: { searchParams
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Land converter · जग्गा नाप</div>
-        <h1 className="page-hero-title">Ropani, aana, <em>bigha, kattha.</em></h1>
+        <h1 className="page-hero-title">Land units: ropani, aana, bigha, kattha</h1>
         <p className="page-hero-sub">
           Convert land area between Nepal&rsquo;s units and square feet or square metres, or read an area the way a land
           paper writes it.

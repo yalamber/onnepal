@@ -32,7 +32,7 @@ export default function TimePage() {
       <RefreshWhenStale />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Nepal time · <span className="t-deva" lang="ne">नेपालको समय</span></div>
-        <h1 className="page-hero-title">The time <em>in Nepal.</em></h1>
+        <h1 className="page-hero-title">The time in Nepal</h1>
         <p className="tm-now" style={{ marginTop: 20 }}>
           <LiveClock tz={NEPAL_TZ} initial={now.getTime()} seconds day />
         </p>

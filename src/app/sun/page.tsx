@@ -32,7 +32,7 @@ export default async function SunPage({ searchParams }: { searchParams: Promise<
       <ToolsFrame path="/sun">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Sun and moon · {year}</div>
-        <h1 className="page-hero-title">{town.name}, <em>sunrise to sunset.</em></h1>
+        <h1 className="page-hero-title">Sunrise and sunset in {town.name}</h1>
         <p className="page-hero-sub">Sunrise and sunset through {year}, the longest and shortest days, and every new and full moon, in Nepal time.</p>
       </div>
 

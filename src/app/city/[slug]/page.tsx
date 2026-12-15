@@ -146,7 +146,7 @@ export default async function CityPage({ params }: Props) {
           <span className="dot" /> {abroad ? <>Nepali community · {abroad.flag} {abroad.country}</> : <>Nepal · {city}</>}
         </div>
         <h1 className="page-hero-title">
-          {abroad ? <>Nepalis in <em>{city}.</em></> : <><em>{city}.</em></>}
+          {abroad ? <>Nepalis in {city}</> : city}
         </h1>
         <p className="page-hero-sub">
           {abroad

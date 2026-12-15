@@ -12,7 +12,7 @@ export default function AboutPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> About</div>
-        <h1 className="page-hero-title">Nepal, <em>in numbers.</em></h1>
+        <h1 className="page-hero-title">About OnNepal</h1>
         <p className="page-hero-sub">An open data and map site about Nepal, built in Kathmandu.</p>
       </div>
 

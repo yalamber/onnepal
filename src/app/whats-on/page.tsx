@@ -97,7 +97,7 @@ export default async function WhatsOnPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(listed)).replace(/</g, '\\u003c') }} />
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> What&rsquo;s on · <span className="t-deva" lang="ne">नेपालमा के हुँदैछ</span></div>
-        <h1 className="page-hero-title">What&rsquo;s on <em>in Nepal.</em></h1>
+        <h1 className="page-hero-title">What&rsquo;s on in Nepal</h1>
         <p className="page-hero-sub">
           Festivals and events that are on now or start in the next three months.
           Today is {WEEKDAYS[weekdayOf(today)].en}, {adLabel(today)}

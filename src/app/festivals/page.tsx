@@ -34,7 +34,7 @@ export default function FestivalsPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Festivals · चाडपर्व</div>
-        <h1 className="page-hero-title">The festival <em>calendar.</em></h1>
+        <h1 className="page-hero-title">The festival calendar</h1>
         <p className="page-hero-sub">
           Every major festival with dates and countdowns — for planning the trip home, the time
           off, or the feast. Dates follow the lunar calendar and are verified each year.

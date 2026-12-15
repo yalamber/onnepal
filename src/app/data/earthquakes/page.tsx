@@ -54,7 +54,7 @@ export default async function EarthquakesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Earthquakes</div>
-        <h1 className="page-hero-title">The ground, <em>monitored.</em></h1>
+        <h1 className="page-hero-title">Earthquakes in and around Nepal</h1>
         <p className="page-hero-sub">
           Magnitude 4+ events in and around Nepal over the last 90 days, from the US
           Geological Survey&rsquo;s public-domain feed. For preparedness, not panic.

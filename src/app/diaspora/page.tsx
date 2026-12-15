@@ -46,7 +46,7 @@ export default async function DiasporaPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Diaspora · विदेशमा रहनुभएका नेपालीहरूका लागि</div>
-        <h1 className="page-hero-title">Your thread <em>back home.</em></h1>
+        <h1 className="page-hero-title">For Nepalis abroad</h1>
         <p className="page-hero-sub">
           The rupee rate before you send money. The festival countdown before you book the
           flight. News from home, guides for paperwork, and the Nepali community in your city.
@@ -87,7 +87,7 @@ export default async function DiasporaPage() {
               if (!cities.length) return null;
               return (
                 <div key={region.label}>
-                  <h3 className="t-meta mb-3" style={{ textTransform: 'uppercase', letterSpacing: '0.08em' }}>{region.label}</h3>
+                  <h3 className="t-eyebrow mb-3">{region.label}</h3>
                   <ul className="flex flex-wrap gap-2">
                     {cities.map((c) => (
                       <li key={c.slug}>

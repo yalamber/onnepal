@@ -53,7 +53,7 @@ export default async function CalendarYearPage({ params }: Props) {
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/calendar">Nepali calendar</Link></div>
         <h1 className="page-hero-title">
-          The year <em>{year}.</em>
+          The year {year} BS
         </h1>
         <p className="page-hero-sub">
           <span className="t-deva" lang="ne">वि.सं. {toNpDigits(year)}</span> runs from {adLabel(firstDay(year))} to {adLabel(lastDay(year))}: {days} days.

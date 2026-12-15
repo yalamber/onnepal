@@ -72,7 +72,7 @@ export default function NewVoicePage() {
   if (!loggedIn) {
     return (
       <main className="page-hero">
-        <h1 className="page-hero-title">Sign in to <em>write.</em></h1>
+        <h1 className="page-hero-title">Sign in to write</h1>
         <p className="page-hero-sub">Voices is for verified neighbors. <Link href="/login" className="text-[var(--accent)] underline underline-offset-4">Log in</Link> or <Link href="/signup" className="text-[var(--accent)] underline underline-offset-4">create an account</Link> to publish.</p>
       </main>
     );
@@ -82,7 +82,7 @@ export default function NewVoicePage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> New voice</div>
-        <h1 className="page-hero-title">Write a <em>voice.</em></h1>
+        <h1 className="page-hero-title">Write a voice</h1>
         <p className="page-hero-sub">
           Long or short. Personal. Specific. Your editor will review before it goes live &mdash;
           and the best of the week gets featured on the homepage.

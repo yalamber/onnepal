@@ -15,7 +15,7 @@ export default function ElectionsPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Elections</div>
-        <h1 className="page-hero-title">Who stood, <em>who won.</em></h1>
+        <h1 className="page-hero-title">Election results</h1>
         <p className="page-hero-sub">Results from the Election Commission of Nepal, constituency by constituency and local level by local level, with a page for every candidate.</p>
       </div>
       <div className="page-shell pb-24 grid gap-6 md:grid-cols-2 max-w-5xl">

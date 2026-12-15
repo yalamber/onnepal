@@ -5,8 +5,10 @@
     /* Neutrals — cool ink on warm paper */
     --ink-900: #0f1419;
     --ink-700: #2a323b;
-    --ink-500: #5a6470;
-    --ink-400: #8a929c;
+    /* 500 and 400 are text greys: 500 is 7:1 on --paper, 400 is 4.7:1 (WCAG AA
+       for body text). Nothing lighter than 400 carries words. */
+    --ink-500: #4d5763;
+    --ink-400: #69727d;
     --ink-300: #b8bec6;
     --ink-200: #dde0e4;
     --ink-100: #eef0f2;
@@ -79,10 +81,14 @@
 
 @layer base {
   :root {
-    --font-onn-display: "Fraunces", Georgia, serif;
-    --font-onn-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --font-onn-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-    --font-onn-deva: "Tiro Devanagari Sanskrit", serif;
+    /* One family for everything: Public Sans (headings, body, labels, figures),
+       with Noto Sans Devanagari for Nepali. --font-onn-display is kept as a name
+       for the heading face so older rules keep working; it is the same family.
+       Monospace is the system's own and only for codes and pasted data. */
+    --font-onn-sans: "Public Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-onn-display: var(--font-onn-sans);
+    --font-onn-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-onn-deva: "Noto Sans Devanagari", "Public Sans", sans-serif;
   }
 }
 
@@ -92,6 +98,9 @@
   --font-sans: var(--font-onn-sans);
   --font-display: var(--font-onn-display);
   --font-mono: var(--font-onn-mono);
+  /* Older pages set secondary text in gray-400, which is 2.5:1 on paper. Taken
+     down to the contrast of --ink-400 (AA for text). */
+  --color-gray-400: #69727d;
 }
 
 html, body {
@@ -105,6 +114,31 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+/* Body text a step up from the rem base (Tailwind's sizes stay on 16 px). */
+body { font-size: 17px; line-height: 1.6; }
+
+/* Reading defaults, layered so a page's own utilities still win. */
+@layer base {
+  /* Figures line up wherever they sit in a table. */
+  table { font-variant-numeric: tabular-nums lining-nums; }
+  /* Headings start where their text does; numeric columns say text-right. */
+  th { text-align: start; }
+  /* Running text stays at a readable measure. */
+  main p:not([class*="text-center"]),
+  main :is(ul, ol):not([class]) > li { max-width: 75ch; }
+  /* Inside a centred block the capped paragraph stays centred too. */
+  main [class*="text-center"] p { margin-inline: auto; }
+  /* A bare link in running text looks like a link. */
+  main :is(p, li, dd, figcaption, small) a:not([class]) {
+    color: var(--teal-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  main :is(p, li, dd, figcaption, small) a:not([class]):hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--teal-600); outline-offset: 2px; }
+  code, kbd, samp { font-family: var(--font-onn-mono); font-size: 0.9em; }
 }
 
 html { scroll-behavior: smooth; }
@@ -124,36 +158,52 @@ html { overflow-x: clip; }
 
 /* ---------- Type ---------- */
 .t-display {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
-  letter-spacing: -0.02em;
-  line-height: 0.96;
+  font-family: var(--font-onn-sans);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
-.t-display em { font-style: italic; color: var(--accent); font-weight: 400; }
+.t-display em { font-style: normal; }
+/* A small label in the body face: sentence case, as written. Also used as a
+   section heading (h2.t-eyebrow), so it is set like one. */
 .t-eyebrow {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--ink-500);
+  font-family: var(--font-onn-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-700);
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
+.t-eyebrow a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-300); text-underline-offset: 3px; }
+.t-eyebrow a:hover { text-decoration-color: currentColor; }
 .t-eyebrow .dot {
-  width: 6px; height: 6px; border-radius: 50%;
+  width: 8px; height: 8px; border-radius: 2px;
   background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
 }
+/* Notes, sources, captions and table headings: small, but a full step above
+   the old 11 px. Figures in it line up. */
 .t-meta {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-onn-sans);
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--ink-500);
+  font-variant-numeric: tabular-nums;
 }
-.t-deva { font-family: var(--font-onn-deva), serif; }
+/* A table heading set with t-meta reads as a heading. */
+th.t-meta { font-weight: 600; color: var(--ink-700); }
+/* For codes and identifiers only. */
+.t-code { font-family: var(--font-onn-mono); font-size: 0.9em; }
+.t-deva { font-family: var(--font-onn-deva); }
+/* Every data table on a page (Tailwind's `text-sm` tables): a readable size,
+   comfortable rows and headings that read as headings. Unlayered, so this
+   evens out the pages' own py-1.5 / py-3. */
+table.text-sm { font-size: 15px; line-height: 1.45; }
+table.text-sm :is(td, th) { padding-top: 9px; padding-bottom: 9px; }
+table.text-sm thead th { font-weight: 600; color: var(--ink-900); vertical-align: bottom; }
 
 /* ---------- Buttons (editorial system) ---------- */
 .btn {
@@ -180,10 +230,8 @@ html { overflow-x: clip; }
 /* ---------- Pills, tags, chips ---------- */
 .pill {
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 10px; border-radius: var(--r-pill);
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 10px; letter-spacing: 0.08em;
-  text-transform: uppercase; font-weight: 500;
+  padding: 2px 10px; border-radius: var(--r-pill);
+  font-size: 13px; line-height: 1.5; font-weight: 600;
 }
 .pill-teal { background: var(--teal-100); color: var(--teal-700); }
 .pill-crimson { background: var(--crimson-100); color: var(--crimson-700); }
@@ -333,9 +381,8 @@ html { overflow-x: clip; }
   display: flex; flex-direction: column; gap: 4px;
 }
 .mobile-drawer-nav a {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-size: 28px;
-  letter-spacing: -0.02em;
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.01em;
   padding: 12px 0;
   border-bottom: var(--hairline);
   display: flex; justify-content: space-between; align-items: center;
@@ -356,7 +403,7 @@ html { overflow-x: clip; }
 .hero-eyebrow { margin-bottom: 24px; }
 .hero-title { font-size: clamp(56px, 7vw, 96px); margin: 0 0 24px; }
 .hero-title-2 { color: var(--ink-500); }
-.hero-title-2 em { color: var(--ink-900); font-style: italic; }
+.hero-title-2 em { color: var(--ink-900); font-style: normal; }
 .hero-lede { font-size: 19px; line-height: 1.5; color: var(--ink-700); max-width: 540px; margin: 0 0 32px; }
 .hero-search {
   display: flex; gap: 8px; align-items: stretch;
@@ -398,10 +445,7 @@ html { overflow-x: clip; }
 .today-band { background: var(--paper); max-width: none; border-top: var(--hairline); }
 .today-inner { max-width: var(--container); margin: 0 auto; padding: 56px 32px; }
 .today-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-.today-refresh {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-300);
-}
+.today-refresh { font-size: 13px; color: var(--ink-500); }
 
 /* Nepal Numbers strip */
 .nn-strip {
@@ -415,8 +459,7 @@ html { overflow-x: clip; }
   padding: 8px 14px; min-width: 92px;
 }
 .nn-chip-label {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-500);
+  font-size: 12px; color: var(--ink-500);
   white-space: nowrap;
 }
 .nn-chip-value { font-size: 14px; font-weight: 600; color: var(--ink-900); white-space: nowrap; }
@@ -439,11 +482,7 @@ html { overflow-x: clip; }
 }
 .press-item a:hover { background: rgba(0,0,0,0.035); }
 .press-meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-.press-source {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
-  font-weight: 500;
-}
+.press-source { font-size: 13px; color: var(--teal-700); font-weight: 600; }
 .press-title { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 0; }
 .press-excerpt {
   font-size: 13px; color: var(--ink-500); line-height: 1.45; margin: 4px 0 0;
@@ -473,7 +512,7 @@ html { overflow-x: clip; }
 .today-festival:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .today-festival-emoji { font-size: 56px; line-height: 1; flex-shrink: 0; }
 .today-festival-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.today-festival-title { font-family: var(--font-onn-display), Georgia, serif; font-size: clamp(26px, 3.5vw, 38px); line-height: 1.05; margin: 4px 0 0; font-weight: 500; }
+.today-festival-title { font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin: 4px 0 0; font-weight: 700; letter-spacing: -0.015em; }
 .today-festival-deva { font-family: var(--font-onn-deva), serif; font-weight: 400; color: var(--ink-700); font-size: 0.7em; }
 .today-festival-blurb { color: var(--ink-700); font-size: 15px; margin: 0; max-width: 60ch; }
 
@@ -503,8 +542,8 @@ html { overflow-x: clip; }
   display: grid; grid-template-columns: repeat(4,1fr); gap: 32px;
 }
 .stat-n {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-size: 44px; font-weight: 500; letter-spacing: -0.02em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
   margin-bottom: 6px;
 }
 
@@ -547,10 +586,9 @@ html { overflow-x: clip; }
 .cat-icon-crimson { background: var(--crimson-100); color: var(--crimson-700); }
 .cat-icon-evergreen { background: var(--evergreen-100); color: var(--evergreen-700); }
 .cat-icon-saffron { background: var(--saffron-100); color: var(--saffron-600); }
-.cat-count { font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-size: 12px; color: var(--ink-500); }
+.cat-count { font-size: 13px; color: var(--ink-500); font-variant-numeric: tabular-nums; }
 .cat-name {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-weight: 500; font-size: 24px; letter-spacing: -0.02em;
+  font-weight: 700; font-size: 22px; letter-spacing: -0.015em;
   margin: 0 0 4px;
 }
 .cat-sub { font-size: 13px; color: var(--ink-500); margin: 0 0 16px; line-height: 1.4; }
@@ -558,7 +596,7 @@ html { overflow-x: clip; }
   list-style: none; padding: 12px 0 0; margin: auto 0 0;
   border-top: var(--hairline); font-size: 12px; color: var(--ink-500);
 }
-.cat-sample li { padding: 2px 0; font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; }
+.cat-sample li { padding: 2px 0; }
 .cat-arrow { position: absolute; right: 20px; bottom: 20px; color: var(--ink-300); transition: all var(--dur-2) var(--ease); }
 .cat-card:hover .cat-arrow { color: var(--accent); transform: translate(4px,-4px); }
 
@@ -584,15 +622,13 @@ html { overflow-x: clip; }
 .feat-img-3 { background-color: #9aafa3; }
 .feat-img-4 { background-color: #6a8a9c; }
 .feat-img-label {
-  font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace;
-  font-size: 10px; color: rgba(255,255,255,0.7);
+  font-size: 12px; color: rgba(255,255,255,0.9);
   background: rgba(15,20,25,0.4); padding: 4px 8px; border-radius: 4px;
   backdrop-filter: blur(4px);
 }
 .feat-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .feat-title {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-weight: 500; font-size: 22px; letter-spacing: -0.015em;
+  font-weight: 700; font-size: 22px; letter-spacing: -0.015em;
   line-height: 1.15; margin: 0;
 }
 .feat-lg .feat-title { font-size: 32px; line-height: 1.1; }
@@ -611,8 +647,7 @@ html { overflow-x: clip; }
 .city-card:hover .city-stats span { color: var(--ink-300); }
 .city-top { display: flex; justify-content: space-between; align-items: center; }
 .city-name {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-size: 22px; font-weight: 500; letter-spacing: -0.02em;
+  font-size: 20px; font-weight: 700; letter-spacing: -0.015em;
 }
 .city-arrow { color: var(--ink-300); }
 .city-card:hover .city-arrow { color: var(--accent-soft); }
@@ -622,7 +657,7 @@ html { overflow-x: clip; }
   font-size: 12px;
 }
 .city-card:hover .city-stats { border-color: rgba(255,255,255,0.15); }
-.city-stats strong { font-family: var(--font-onn-mono), ui-monospace, Menlo, monospace; font-weight: 500; margin-right: 4px; }
+.city-stats strong { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 4px; }
 .city-stats span { color: var(--ink-500); }
 
 /* ---------- Quotes ---------- */
@@ -632,8 +667,7 @@ html { overflow-x: clip; }
   border-radius: var(--r-lg); padding: 28px; margin: 0;
 }
 .quote-card blockquote {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-size: 22px; line-height: 1.3; letter-spacing: -0.01em;
+  font-size: 20px; line-height: 1.45;
   margin: 0 0 24px;
 }
 .quote-card figcaption { display: flex; align-items: center; gap: 12px; }
@@ -659,18 +693,18 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
   display: grid; grid-template-columns: 1.4fr 3fr; gap: 64px;
   padding-bottom: 48px; border-bottom: var(--hairline);
 }
-.footer-tag { font-size: 28px; line-height: 1.1; margin: 24px 0 16px; }
+.footer-tag { font-size: 24px; line-height: 1.25; margin: 24px 0 16px; }
 .footer-blurb { font-size: 14px; color: var(--ink-700); max-width: 360px; margin: 0; }
 .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .footer-col .t-eyebrow { margin-bottom: 16px; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.footer-col a { font-size: 14px; color: var(--ink-700); }
+.footer-col a { font-size: 15px; color: var(--ink-700); }
 .footer-col a:hover { color: var(--accent); }
 .footer-bottom {
   max-width: var(--container); margin: 0 auto; padding-top: 24px;
   display: flex; justify-content: space-between; align-items: center;
 }
-.footer-legal { display: flex; gap: 20px; font-size: 12px; color: var(--ink-500); }
+.footer-legal { display: flex; gap: 20px; font-size: 14px; color: var(--ink-500); }
 .footer-legal a:hover { color: var(--ink-900); }
 
 /* ---------- Inner page shell + editorial hero (used across list/detail pages) ---------- */
@@ -679,30 +713,40 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
    pb-24 / pt-8 style classes pages put on the shell. */
 .page-shell { max-width: var(--container); margin: 0 auto; padding-inline: 32px; }
 .page-hero { max-width: var(--container); margin: 0 auto; padding: 56px 32px 24px; }
-.page-hero .t-eyebrow { margin-bottom: 12px; }
+.page-hero .t-eyebrow { margin-bottom: 14px; font-size: 14px; font-weight: 500; color: var(--ink-500); }
+/* A page's name: sturdy, upright, plain. The teal bar ties it to the brand
+   without colouring any of the words. */
 .page-hero-title {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-weight: 400;
-  font-variation-settings: "SOFT" 30, "opsz" 144;
-  font-size: clamp(40px, 5.5vw, 72px);
+  font-family: var(--font-onn-sans);
+  font-weight: 700;
+  font-size: clamp(32px, 3.6vw, 46px);
   letter-spacing: -0.02em;
-  line-height: 0.98;
+  line-height: 1.12;
   margin: 0 0 16px;
   color: var(--ink-900);
+  max-width: 28ch;
+  text-wrap: balance;
 }
-.page-hero-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+.page-hero-title::after {
+  content: ""; display: block;
+  width: 48px; height: 4px; border-radius: 2px;
+  background: var(--accent);
+  margin-top: 16px;
+}
+.page-hero-title em { font-style: normal; }
 /* The same facts in one Nepali sentence, for readers who search in Nepali. */
-.page-hero-ne { margin-top: 14px; font-size: 16px; line-height: 1.75; color: var(--ink-700); max-width: 640px; }
+.page-hero-ne { margin-top: 14px; font-size: 16px; line-height: 1.75; color: var(--ink-700); max-width: 68ch; }
 .page-hero-sub {
-  font-size: 17px;
+  font-size: 19px;
   color: var(--ink-700);
-  max-width: 600px;
-  line-height: 1.5;
+  max-width: 64ch;
+  line-height: 1.55;
   margin: 0;
 }
 @media (max-width: 720px) {
-  .page-hero { padding: 32px 16px 16px; }
-  .page-hero-title { font-size: clamp(34px, 9vw, 52px); }
+  .page-hero { padding: 28px 16px 16px; }
+  .page-hero-title { font-size: clamp(28px, 7.5vw, 36px); }
+  .page-hero-sub { font-size: 17px; }
   .page-shell { padding-inline: 16px; }
 }
 
@@ -720,16 +764,14 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
   padding: 40px;
 }
 .auth-title {
-  font-family: var(--font-onn-display), Georgia, serif;
-  font-weight: 400;
-  font-variation-settings: "SOFT" 30, "opsz" 144;
-  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 36px);
   letter-spacing: -0.02em;
-  line-height: 1;
+  line-height: 1.15;
   margin: 0 0 8px;
   color: var(--ink-900);
 }
-.auth-title em { font-style: italic; color: var(--accent); }
+.auth-title em { font-style: normal; }
 
 /* ---------- Business pitch (preserved OnNepal section, restyled) ---------- */
 .pitch-card {
@@ -739,7 +781,7 @@ body:has(.nmap-page) .onnepal-footer { display: none; }
   box-shadow: var(--shadow-lg);
 }
 .pitch-title {
-  font-family: var(--font-onn-display), Georgia, serif;
+  font-weight: 700;
   font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.02em; line-height: 1.05;
   margin: 16px 0 16px;
 }

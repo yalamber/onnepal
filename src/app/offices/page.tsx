@@ -39,7 +39,7 @@ export default async function OfficesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/elections">Elections</Link> · Who holds office</div>
-        <h1 className="page-hero-title">Who holds <em>office.</em></h1>
+        <h1 className="page-hero-title">Who holds office</h1>
         <p className="page-hero-sub">Every elected office the site has a record for, from the House of Representatives to the ward, with the person elected to it.</p>
       </div>
 

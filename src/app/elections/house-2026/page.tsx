@@ -18,7 +18,7 @@ export default function House2026Page() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> <Link href="/elections">Elections</Link> · {HOR_ELECTION.date}</div>
-        <h1 className="page-hero-title">House of Representatives, <em>2026.</em></h1>
+        <h1 className="page-hero-title">House of Representatives, 2026</h1>
         <p className="page-hero-sub">
           {winner.en} won {winner.prSeats + winner.fptpSeats} of the 275 seats: {winner.fptpSeats} of the 165 constituencies and {winner.prSeats} of the 110 seats shared by party vote.
         </p>

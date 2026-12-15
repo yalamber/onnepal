@@ -1,5 +1,5 @@
 /* Nepal time: big clocks, a table of cities, an hour-by-hour table. */
-.tm-now { font-family: var(--font-onn-display), Georgia, serif; font-size: clamp(44px, 9vw, 84px); line-height: 1; color: var(--ink-900); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.tm-now { font-weight: 700; font-size: clamp(44px, 9vw, 80px); line-height: 1; color: var(--ink-900); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .tm-now .tm-day { display: block; margin-top: 10px; font-family: inherit; font-size: 20px; color: var(--ink-500); letter-spacing: 0; }
 .tm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; max-width: 760px; }
 .tm-card { border: 1px solid var(--ink-200); border-radius: var(--r-lg); padding: 20px 22px; background: #fff; }

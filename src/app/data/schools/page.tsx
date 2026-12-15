@@ -26,7 +26,7 @@ export default function SchoolsPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Schools</div>
-        <h1 className="page-hero-title">Schools and students, <em>province by province.</em></h1>
+        <h1 className="page-hero-title">Schools and students by province</h1>
         <p className="page-hero-sub">
           In the school year {yearName(last)} Nepal had {fmt(nepal.schools.total)} schools, {privateShare(nepal)}% of them private,
           and {fmt(nepal.students.basic.total)} children in grades 1 to 8.

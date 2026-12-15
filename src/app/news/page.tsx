@@ -51,7 +51,7 @@ export default async function NewsPage({ searchParams }: Props) {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> News · from Nepal&rsquo;s press</div>
-        <h1 className="page-hero-title">Headlines, <em>one place.</em></h1>
+        <h1 className="page-hero-title">Headlines in one place</h1>
         <p className="page-hero-sub">
           The latest from Nepal&rsquo;s major news portals. Every headline links to the original
           story on the source&rsquo;s own site.

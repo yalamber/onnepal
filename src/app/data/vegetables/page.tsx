@@ -85,7 +85,7 @@ export default async function VegetablesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Vegetable prices</div>
-        <h1 className="page-hero-title">What the <em>bazaar</em> costs today.</h1>
+        <h1 className="page-hero-title">Vegetable prices today</h1>
         <p className="page-hero-sub">
           Wholesale prices at Kalimati — the market that sets the tone for vegetable prices
           across Kathmandu. Updated daily by the market development board.

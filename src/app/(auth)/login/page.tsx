@@ -58,7 +58,7 @@ export default function LoginPage() {
         </div>
 
         <div className="auth-card">
-          <h1 className="auth-title">Welcome <em>back.</em></h1>
+          <h1 className="auth-title">Sign in</h1>
           <p className="text-[var(--ink-500)] text-sm mt-2 mb-6">Log in to your account</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">

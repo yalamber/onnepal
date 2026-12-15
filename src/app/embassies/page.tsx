@@ -21,7 +21,7 @@ export default function EmbassiesPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> {embassies} embassies · {consulates} consulates general</div>
-        <h1 className="page-hero-title">Nepal&rsquo;s missions, <em>wherever you are.</em></h1>
+        <h1 className="page-hero-title">Nepal&rsquo;s embassies and missions</h1>
         <p className="page-hero-sub">
           Passport renewals, citizenship copies, attestations, travel documents — they all go
           through your embassy or consulate. Address, phone, email and hours for most of them, read

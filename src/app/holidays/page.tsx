@@ -89,7 +89,7 @@ export default function HolidaysPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Public holidays · <span className="t-deva" lang="ne">सार्वजनिक बिदा {toNpDigits(HOLIDAYS_YEAR)}</span></div>
-        <h1 className="page-hero-title">Public holidays, <em>{HOLIDAYS_YEAR}.</em></h1>
+        <h1 className="page-hero-title">Public holidays, {HOLIDAYS_YEAR} BS</h1>
         <p className="page-hero-sub">
           The days off the Government of Nepal has set for {HOLIDAYS_YEAR} BS, {adLabel(FIRST)} to {adLabel(LAST)}: {off.days} dated
           days for everyone ({off.saturdays} of them fall on a Saturday, the weekly day off), and more for some.

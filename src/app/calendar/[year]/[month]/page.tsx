@@ -62,7 +62,7 @@ export default async function CalendarMonthPage({ params }: Props) {
           <span className="dot" /> <Link href="/calendar">Nepali calendar</Link> · <Link href={`/calendar/${year}`}>{year} BS</Link>
         </div>
         <h1 className="page-hero-title">
-          {BS_MONTHS[month].en} <em>{year}.</em>
+          {BS_MONTHS[month].en} {year}
         </h1>
         <p className="page-hero-sub">
           <span className="t-deva" lang="ne">{BS_MONTHS[month].ne} {toNpDigits(year)}</span>, the {ordinal(month + 1)} month of the

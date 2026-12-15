@@ -35,7 +35,7 @@ export default async function PhotosPage({ searchParams }: { searchParams: Promi
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> {items.length} photos · {placeCount} places</div>
-        <h1 className="page-hero-title">Nepal, <em>in photos.</em></h1>
+        <h1 className="page-hero-title">Nepal in photos</h1>
         <p className="page-hero-sub">
           The treks, the towns, and the cities abroad where Nepalis live. Every photo names its photographer and is
           free to reuse under its Creative Commons licence. Have one of your own? Add it.

@@ -30,7 +30,7 @@ export default async function NotificationsPage({
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> {total} {unreadOnly ? 'unread' : 'total'}</div>
-        <h1 className="page-hero-title"><em>Notifications.</em></h1>
+        <h1 className="page-hero-title">Notifications</h1>
         <p className="page-hero-sub">
           Everything that&rsquo;s happened on your account. New first.
         </p>

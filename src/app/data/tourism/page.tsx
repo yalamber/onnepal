@@ -30,7 +30,7 @@ export default function TourismPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Tourism</div>
-        <h1 className="page-hero-title">Visitors to Nepal, <em>year by year.</em></h1>
+        <h1 className="page-hero-title">Tourist arrivals, year by year</h1>
         <p className="page-hero-sub">
           {fmt(last.total)} foreign visitors arrived in {last.year}
           {prev ? `, ${changeWords(pctChange(prev.total, last.total))} on ${prev.year}` : ''}

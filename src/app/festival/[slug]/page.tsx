@@ -119,7 +119,7 @@ export default async function FestivalPage({ params }: Props) {
         </div>
         <h1 className="page-hero-title">
           {festival.emoji} {festival.name}{' '}
-          <em className="t-deva" style={{ fontSize: '0.65em' }}>{festival.nepaliName}</em>
+          <span className="t-deva" style={{ fontSize: '0.65em' }}>{festival.nepaliName}</span>
         </h1>
         <p className="page-hero-sub">{festival.blurb}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">

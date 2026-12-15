@@ -42,7 +42,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
         <div className="page-hero">
           <div className="t-eyebrow"><span className="dot" /> Nepali calendar · नेपाली पात्रो</div>
           <h1 className="page-hero-title">
-            {bs ? <>Today is <em className="t-deva" lang="ne">{bsLabelNe(bs)}.</em></> : <>The Nepali <em>calendar.</em></>}
+            {bs ? <>Today is <span className="t-deva" lang="ne">{bsLabelNe(bs)}</span></> : <>The Nepali calendar</>}
           </h1>
           <p className="page-hero-sub">
             {bs && <>{bsLabel(bs)}: {WEEKDAYS[weekdayOf(today)].en}, {adLabel(today)}. </>}
@@ -62,7 +62,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Nepali calendar · नेपाली पात्रो</div>
         <h1 className="page-hero-title">
-          Today is <em className="t-deva" lang="ne">{bsLabelNe(bs)}.</em>
+          Today is <span className="t-deva" lang="ne">{bsLabelNe(bs)}</span>
         </h1>
         <p className="page-hero-sub">
           {bs.day} {BS_MONTHS[bs.month].en} {bs.year} in Nepal&rsquo;s Bikram Sambat calendar: {WEEKDAYS[weekdayOf(today)].en}, {adLabel(today)}.

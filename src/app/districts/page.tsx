@@ -15,7 +15,7 @@ export default function DistrictsPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Districts · जिल्ला</div>
-        <h1 className="page-hero-title">Seventy-seven <em>districts.</em></h1>
+        <h1 className="page-hero-title">Nepal&rsquo;s 77 districts</h1>
         <p className="page-hero-sub">
           Seven provinces, 77 districts, 753 local levels. Each district has a page with its map, its local levels and its numbers.
         </p>

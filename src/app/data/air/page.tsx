@@ -49,7 +49,7 @@ export default async function AirPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Air & weather</div>
-        <h1 className="page-hero-title">Kathmandu&rsquo;s <em>air, now.</em></h1>
+        <h1 className="page-hero-title">Kathmandu&rsquo;s air quality now</h1>
         <p className="page-hero-sub">
           US AQI, PM2.5 and temperature for the valley — the number that decides whether
           it&rsquo;s a morning-walk day or a mask day.

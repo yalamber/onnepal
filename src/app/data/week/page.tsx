@@ -78,7 +78,7 @@ export default async function WeekPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Open data · This week</div>
-        <h1 className="page-hero-title">The week, <em>in numbers.</em></h1>
+        <h1 className="page-hero-title">The week in numbers</h1>
         <p className="page-hero-sub">
           How Nepal&rsquo;s daily numbers moved over the last seven days, to {dayWords(today)}. Each line says which days it compares and links to its figures and source.
         </p>

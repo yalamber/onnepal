@@ -45,7 +45,7 @@ export default async function FuelPage() {
     <main>
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> Dataset · Fuel prices</div>
-        <h1 className="page-hero-title">What a litre <em>costs.</em></h1>
+        <h1 className="page-hero-title">Fuel prices</h1>
         <p className="page-hero-sub">
           Nepal Oil Corporation&rsquo;s retail prices — the state monopoly sets them, revises them
           (often twice a month), and prices differ slightly by depot.

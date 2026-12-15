@@ -31,7 +31,7 @@ export default function MapLayersPage() {
       <ToolsFrame path="/data/map-layers">
       <div className="page-hero">
         <div className="t-eyebrow"><span className="dot" /> For researchers · नक्साका तहहरू</div>
-        <h1 className="page-hero-title">The map&rsquo;s layers, <em>to download.</em></h1>
+        <h1 className="page-hero-title">Map layers to download</h1>
         <p className="page-hero-sub">
           Every layer of <Link href="/map">the map</Link> that we hold, as GeoJSON and CSV: each file names its source and
           licence inside it, and each comes with a citation to copy.

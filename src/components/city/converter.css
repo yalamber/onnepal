@@ -8,5 +8,5 @@
 .city-converter p { font-size: 13px; line-height: 1.55; color: var(--ink-500); margin-top: 12px; max-width: 72ch; }
 .city-converter select { font: inherit; font-size: 16px; }
 .city-converter-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 14px; font-size: 14px; color: var(--ink-700); }
-.city-converter-out { font-family: var(--font-onn-display); font-size: 30px; line-height: 1.2; color: var(--ink-900); font-variant-numeric: tabular-nums; margin-top: 14px; }
+.city-converter-out { font-weight: 700; letter-spacing: -0.015em; font-size: 30px; line-height: 1.2; color: var(--ink-900); font-variant-numeric: tabular-nums; margin-top: 14px; }
 .city-converter-out small { display: block; font-family: inherit; font-size: 13px; color: var(--ink-500); margin-top: 2px; }
