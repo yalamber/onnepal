@@ -70,7 +70,7 @@ export function staticSitemapPaths(): SitemapPath[] {
     ...FESTIVALS.map((f) => ({ path: `/festival/${f.slug}`, changeFrequency: 'weekly' as const, priority: 0.75 })),
     ...ALL_CITIES.map((c) => ({ path: `/city/${c.slug}`, changeFrequency: 'daily' as const, priority: 0.7 })),
     ...DISTRICTS.map((d) => ({ path: `/district/${d.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    ...['/elections', '/elections/house-2026', '/elections/local-2022', '/offices'].map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...['/elections', '/elections/house-2026', '/elections/local-2022', '/elections/house-2026/members', '/elections/local-2022/mayors-and-chairs', '/offices'].map((path) => ({ path, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...HOR.constituencies.map((c) => ({ path: `/elections/house-2026/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...LOCAL.levels.map((l) => ({ path: `/elections/local-2022/${l.slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
     ...Object.entries(HOR.who).map(([id, [, name]]) => ({ path: `/candidates/${name || 'candidate'}-h${id}`, changeFrequency: 'monthly' as const, priority: 0.4 })),

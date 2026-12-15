@@ -392,7 +392,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     // Local levels shaded by the party of their mayor or chair, as recorded. Nothing about elections is in the tiles:
     // the colours come from /api/map/elected, matched on district and name (`electedFill`).
-    key: 'elected', label: 'Elected: mayors and chairs', group: 'Boundaries', color: '#0072B2', dataPage: '/offices', under: true,
+    key: 'elected', label: 'Elected: mayors and chairs', group: 'Boundaries', color: '#0072B2', dataPage: '/elections/local-2022/mayors-and-chairs', under: true,
     legend: `${ELECTED_NOTE} Click a local level for its head and deputy`,
     styled: {
       url: '/api/map/elected',
@@ -413,7 +413,7 @@ export const OVERLAYS: OverlayDef[] = [
   {
     // The 165 constituencies shaded by the party of their member as recorded. The outlines are a static file read
     // when the layer is first shown (`live`); the colours come from /api/map/house (`styled`), matched on slug.
-    key: 'house', label: 'Elected: House constituencies', group: 'Boundaries', color: '#6A3D9A', dataPage: '/offices', under: true,
+    key: 'house', label: 'Elected: House constituencies', group: 'Boundaries', color: '#6A3D9A', dataPage: '/elections/house-2026/members', under: true,
     legend: `${HOUSE_NOTE} Click a constituency for its member`,
     live: {
       slug: 'house-shapes', url: '/map-assets/constituencies.json', credit: HOUSE_CREDIT,

@@ -24,6 +24,7 @@ export default function Local2022Page() {
       </div>
 
       <div className="page-shell pb-24 space-y-12">
+        <p className="text-sm"><Link href="/elections/local-2022/mayors-and-chairs" className="underline underline-offset-4">Every mayor, deputy mayor, chair and vice chair in one list</Link>, to narrow by post, party, province or district and download as CSV.</p>
         <section>
           <h2 className="t-display mb-4" style={{ fontSize: 24 }}>Mayors and chairs by party</h2>
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-1 max-w-3xl text-sm">
