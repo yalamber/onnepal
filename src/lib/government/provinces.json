@@ -1,0 +1,521 @@
+{
+ "source": "The Offices of the Chief Minister and Council of Ministers of the seven provinces",
+ "asOf": "2026-12-15",
+ "provinces": [
+  {
+   "slug": "koshi",
+   "urls": {
+    "cabinet": "https://ocmcm.koshi.gov.np/pages/province-cabinet/",
+    "former": "https://ocmcm.koshi.gov.np/pages/former-chief-ministers"
+   },
+   "members": [],
+   "cmPage": null,
+   "former": [
+    {
+     "ne": "शेरधन राई",
+     "from": "2074-11-02",
+     "to": "2078-05-10"
+    },
+    {
+     "ne": "भीम प्रसाद आचार्य",
+     "from": "2078-05-11",
+     "to": "2078-07-15"
+    },
+    {
+     "ne": "राजेन्द्र कुमार राई",
+     "from": "2078-07-16",
+     "to": "2079-09-24"
+    },
+    {
+     "ne": "हिक्मत कुमार कार्की",
+     "from": "2079-09-25",
+     "to": "2080-03-21"
+    },
+    {
+     "ne": "उद्धव थापा",
+     "from": "2080-03-22",
+     "to": "2080-04-16"
+    },
+    {
+     "ne": "उद्धव थापा",
+     "from": "2080-04-17",
+     "to": "2080-05-21"
+    },
+    {
+     "ne": "हिक्मत कुमार कार्की",
+     "from": "2080-05-22",
+     "to": "2080-06-27"
+    },
+    {
+     "ne": "केदार कार्की",
+     "from": "2080-06-28",
+     "to": "2081-01-26"
+    },
+    {
+     "ne": "हिक्मत कुमार कार्की",
+     "from": "2081-01-27",
+     "to": null
+    }
+   ],
+   "formed": [],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "madhesh",
+   "urls": {
+    "cabinet": "https://ocmcm.madhesh.gov.np/pages/council-of-ministers/",
+    "cm": "https://ocmcm.madhesh.gov.np/minister-detail/"
+   },
+   "members": [
+    {
+     "role": "chief-minister",
+     "ne": "कृष्ण प्रसाद यादव",
+     "portfolios": [
+      "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "महम्मद समिर",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "युवराज भट्टराई",
+     "portfolios": [
+      "अर्थ मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "लखन दास तत्मा",
+     "portfolios": [
+      "खेलकुद तथा समाज कल्याण मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "शंकर प्रसाद चौधरी",
+     "portfolios": [
+      "वन तथा वातावरण मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "शारदा देवी थापा",
+     "portfolios": [
+      "श्रम तथा यातायात मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "कनिश पटेल",
+     "portfolios": [
+      "उद्योग, वाणिज्य तथा पर्यटन मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "श्याम प्रसाद पटेल",
+     "portfolios": [
+      "भूमि व्यवस्था, कृषि तथा सहकारी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "जवाहर लाल कुशवाहा",
+     "portfolios": [
+      "उर्जा, सिचाई तथा खानेपानी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "फकिरा महतो",
+     "portfolios": [
+      "गृह सञ्चार तथा कानुन मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "मनोज कुमार सिंह",
+     "portfolios": [
+      "शिक्षा तथा संस्कृति मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "नागेन्द्र साह",
+     "portfolios": [
+      "स्वास्थ्य तथा जनसंख्या मन्त्रालय"
+     ]
+    }
+   ],
+   "cmPage": "सरोज कुमार यादव",
+   "former": [],
+   "formed": [],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "bagmati",
+   "urls": {
+    "cabinet": "https://ocmcm.bagamati.gov.np/pages/ministeriality-establishment/",
+    "former": "https://ocmcm.bagamati.gov.np/former-minister"
+   },
+   "members": [
+    {
+     "role": "chief-minister",
+     "ne": "किरण थापा मगर",
+     "portfolios": [
+      "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+      "आन्तरिक मामिला, कानून तथा सहकारी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "सरल सहयात्री पौडेल",
+     "portfolios": [
+      "आर्थिक मामिला तथा योजना मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "गिर बहादुर तामाङ",
+     "portfolios": [
+      "स्वास्थ्य तथा सामाजिक विकास मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "भरत बहादुर के.सी.",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "राजु विष्ट",
+     "portfolios": [
+      "खानेपानी, उर्जा तथा सिँचाई मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "राजेन्द्र प्रजापती",
+     "portfolios": [
+      "उद्योग, पर्यटन, श्रम तथा यातायात मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "रमा आले मगर",
+     "portfolios": [
+      "कृषि, पशुपन्छी, वन तथा वातावरण मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "ज्ञानबहादुर तामाङ",
+     "portfolios": [
+      "बिना विभागीय"
+     ]
+    }
+   ],
+   "cmPage": null,
+   "former": [
+    {
+     "ne": "डोरमणि पौडेल",
+     "from": "2074-10-28",
+     "to": "2078-05-01"
+    },
+    {
+     "ne": "अष्टलक्ष्मी शाक्य",
+     "from": "2078-05-02",
+     "to": "2078-07-10"
+    },
+    {
+     "ne": "राजेन्द्र प्रसाद पाण्डे",
+     "from": "2078-07-11",
+     "to": "2079-09-24"
+    },
+    {
+     "ne": "शालिकराम जम्कट्टेल",
+     "from": "2079-09-25",
+     "to": "2081-04-07"
+    },
+    {
+     "ne": "बहादुर सिहं लामा (तामाङ)",
+     "from": "2081-04-08",
+     "to": "2082-04-20"
+    },
+    {
+     "ne": "इन्द्रबहादुर बानियाँ",
+     "from": null,
+     "to": null
+    }
+   ],
+   "formed": [],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "gandaki",
+   "urls": {
+    "cabinet": "https://ocmcm.gandaki.gov.np/ministries"
+   },
+   "members": [
+    {
+     "role": "chief-minister",
+     "ne": "सुरेन्द्रराज पाण्डे",
+     "portfolios": [
+      "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+      "उद्योग, पर्यटन तथा यातायात व्यवस्था मन्त्रालय",
+      "कृषि, भूमि व्यवस्था तथा सहकारी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "नन्दप्रसाद न्यौपाने",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास मन्त्रालय",
+      "स्वास्थ्य मन्त्राल"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "फणीन्द्र देवकोटा",
+     "portfolios": [
+      "ऊर्जा, जलस्रोत तथा खानेपानी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "जितबहादुर शेरचन",
+     "portfolios": [
+      "आर्थिक मामिला मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "रेखा गुरुङ",
+     "portfolios": [
+      "सामाजिक विकास, युवा तथा खेलकुद"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "नम्डु गुरुङ",
+     "portfolios": [
+      "वन तथा वातावरण मन्त्रालय"
+     ]
+    }
+   ],
+   "cmPage": null,
+   "former": [],
+   "formed": [],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "lumbini",
+   "urls": {
+    "cabinet": "https://ocmcm.lumbini.gov.np/pages/minister-council"
+   },
+   "members": [
+    {
+     "role": "chief-minister",
+     "ne": "चेतनारायण आचार्य",
+     "portfolios": [
+      "मुख्यमन्त्री तथा मन्त्रिपरिषद्‍को कार्यालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "दिपेन्द्र कुमार पुन",
+     "portfolios": [
+      "स्वास्थ्य मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "तुलसी प्रसाद चौधरी",
+     "portfolios": [
+      "वन, वातावरण तथा पर्यटन मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "इन्द्रजीत थारू",
+     "portfolios": [
+      "आर्थिक मामिला तथा योजना मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "रामजी प्रसाद घिमिरे",
+     "portfolios": [
+      "सामाजिक विकास मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "सन्तोष कुमार पाण्डेय",
+     "portfolios": [
+      "शहरी विकास, ऊर्जा, सिंचाइ तथा खानेपानी मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "रत्न बहादुर खत्री",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "भण्डारी लाल अहिर",
+     "portfolios": [
+      "आन्तरिक मामिला, कानुन, उद्योग तथा यातायात मन्त्रालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "कृष्णा कुश्मा थारू",
+     "portfolios": [
+      "कृषि, भूमि व्यवस्था तथा सहकारी मन्त्रालय"
+     ]
+    }
+   ],
+   "cmPage": null,
+   "former": [],
+   "formed": [
+    "2083-05-08"
+   ],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "karnali",
+   "urls": {
+    "cabinet": "https://ocmcm.karnali.gov.np/pages/cabinet-composition-8/",
+    "cm": "https://ocmcm.karnali.gov.np/minister-detail/",
+    "former": "https://ocmcm.karnali.gov.np/pages/former-chief-ministers-9/"
+   },
+   "members": [],
+   "cmPage": "मंगलबहादुर शाही",
+   "former": [
+    {
+     "ne": "महेन्द्र बहादुर शाही",
+     "from": "2074-11-03",
+     "to": "2078-07-15"
+    },
+    {
+     "ne": "जीवन बहादुर शाही",
+     "from": "2078-07-16",
+     "to": "2079-09-27"
+    },
+    {
+     "ne": "राज कुमार शर्मा",
+     "from": null,
+     "to": "2080-12-28"
+    },
+    {
+     "ne": "यामलाल कडेल",
+     "from": "2080-12-28",
+     "to": "2083-04-11"
+    }
+   ],
+   "formed": [],
+   "read": "2026-12-15"
+  },
+  {
+   "slug": "sudurpashchim",
+   "urls": {
+    "cabinet": "https://ocmcm.sudurpashchim.gov.np/pages/focal-formation-25"
+   },
+   "members": [
+    {
+     "role": "chief-minister",
+     "ne": "खगराज भट्ट",
+     "portfolios": [
+      "मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "सन्तोष कुमारी शर्मा (थापा)",
+     "portfolios": [
+      "सामाजिक विकास"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "प्रकाश रावल",
+     "portfolios": [
+      "उद्योग, पर्यटन, वन तथा वातावरण"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "चक्र बहादुर मल्ल",
+     "portfolios": [
+      "आर्थिक मामिला"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "ओम विक्रम भाट",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "दमनबहादुर भण्डारी",
+     "portfolios": [
+      "भूमि व्यवस्था, कृषि तथा सहकारी"
+     ]
+    },
+    {
+     "role": "minister",
+     "ne": "खुशीराम डंगौरा थारु",
+     "portfolios": [
+      "आन्तरिक मामिला तथा कानून"
+     ]
+    },
+    {
+     "role": "minister-of-state",
+     "ne": "इन्दीरा गिरी",
+     "portfolios": [
+      "उद्योग, पर्यटन, वन तथा वातावरण"
+     ]
+    },
+    {
+     "role": "minister-of-state",
+     "ne": "जानकी ऐर बम",
+     "portfolios": [
+      "आर्थिक मामिला"
+     ]
+    },
+    {
+     "role": "minister-of-state",
+     "ne": "जानकी देवी कुँवर",
+     "portfolios": [
+      "भौतिक पूर्वाधार विकास"
+     ]
+    }
+   ],
+   "cmPage": null,
+   "former": [],
+   "formed": [
+    "2081-04-21",
+    "2082-02-04",
+    "2082-03-19",
+    "2082-12-23",
+    "2083-02-25",
+    "2083-03-31",
+    "2083-04-29",
+    "2083-05-05"
+   ],
+   "read": "2026-12-15"
+  }
+ ]
+}

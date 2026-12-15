@@ -19,6 +19,9 @@
 # misc
 .DS_Store
 *.pem
+# Public CA certificates the data scripts need (no keys).
+!scripts/data/parliament/*.pem
+!scripts/data/provinces/*.pem
 
 # debug
 npm-debug.log*
