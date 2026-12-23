@@ -46,7 +46,7 @@ export default function AboutPage() {
 
         <h2 className="t-display mt-10 mb-3" style={{ fontSize: 24 }}>Get in touch</h2>
         <p>
-          Corrections, a source we should use, or a question: <a href="mailto:hello@onnepal.com" className="underline underline-offset-4">hello@onnepal.com</a>.
+          Corrections, a source we should use, or a question: <a href="mailto:hello@onnepal.com" className="underline underline-offset-4">hello@onnepal.com</a>, or see <Link href="/contact" className="underline underline-offset-4">contact</Link> for what helps us answer.
           If a figure looks wrong, tell us which page and what the source says.
         </p>
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOT_LISTED } from '@/lib/not-listed';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import {
@@ -118,7 +119,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `https://onnepal.com${p.href}` },
     title: `${p.name}, ${p.role}`,
     // Ward chairs' profiles are thin (a name, a ward and a vote count): there for readers and links, not for search.
-    ...(p.kind === 'l' && p.role.startsWith('Ward ') ? { robots: { index: false } } : {}),
+    robots: NOT_LISTED,
     description: `${p.name} (${p.nameNe}), ${p.partyEn}: ${p.elected ? 'elected' : 'not elected'} in the ${p.election}${p.unopposed ? ', unopposed' : ` with ${fmt(p.votes)} votes`}. Results from the Election Commission, and news about them.`,
   };
 }

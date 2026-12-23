@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOT_LISTED } from '@/lib/not-listed';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ELECTIONS_NOTE, EC_RESULTS, LOCAL_ELECTION, localHead, localHeadHref, localLevelBySlug, localLevelsIn, pct } from '@/lib/elections';
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const head = l.heads.find((h) => h.post === 'Mayor' || h.post === 'Chair');
   return {
     alternates: { canonical: `https://onnepal.com/elections/local-2022/${l.slug}` },
+    robots: NOT_LISTED,
     title: `${l.name} ${l.type} Election Result 2022`,
     description: `Every candidate for ${l.heads.map((h) => h.post.toLowerCase()).join(' and ')} of ${l.name} ${l.type} (${l.nameNe}), ${l.district}, at the local elections of ${LOCAL_ELECTION.date}, and the ward chairs${head ? `; ${head.en} (${head.partyEn}) was elected ${head.post.toLowerCase()}` : ''}.`,
   };

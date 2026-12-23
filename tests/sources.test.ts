@@ -21,7 +21,8 @@ describe('the list of sources', () => {
     }
   });
   test('each row points at a page the site has', () => {
-    const paths = new Set(staticSitemapPaths().map((p) => p.path));
+    // /news is a real page, kept out of the sitemap with the other unlisted pages (src/lib/not-listed.ts).
+    const paths = new Set([...staticSitemapPaths().map((p) => p.path), '/news']);
     for (const r of [...DATA_SOURCES, ...OTHER_SOURCES]) expect(paths.has(r.href), `${r.what}: ${r.href}`).toBe(true);
   });
   test('what is not open data says so', () => {

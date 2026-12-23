@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOT_LISTED } from '@/lib/not-listed';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDb } from '@/lib/db';
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${o.title} (${o.titleNe}): who holds the office and who has held it, from the election result and changes recorded with their sources.`,
     // A named office with nothing recorded yet is an empty page: not for search engines until it has a holder. A ward
     // chair's office is a name and a vote count: there for readers and links, not for search.
-    ...((o.ref.kind === 'named' && line.terms.length === 0) || o.ref.kind === 'ward-chair' ? { robots: { index: false } } : {}),
+    robots: NOT_LISTED,
   };
 }
 

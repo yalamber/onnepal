@@ -122,6 +122,7 @@ export function SiteFooter() {
         <div className="t-meta">© {new Date().getFullYear()} OnNepal · Kathmandu</div>
         <div className="footer-legal">
           <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
           <a href="/map-assets/CREDITS.txt">Map credits</a>
         </div>

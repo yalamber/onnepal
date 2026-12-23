@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOT_LISTED } from '@/lib/not-listed';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ELECTIONS_NOTE, EC_RESULTS, HOR_ELECTION, constituenciesIn, constituencyBySlug, horCandidateHref, pct } from '@/lib/elections';
@@ -13,6 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return { title: 'Constituency not found', robots: { index: false } };
   return {
     alternates: { canonical: `https://onnepal.com/elections/house-2026/${c.slug}` },
+    robots: NOT_LISTED,
     title: `${c.nameEn} Election Result 2026 (House of Representatives)`,
     description: `Every candidate in ${c.nameEn} (${c.nameNe}), ${c.district} district, at the House of Representatives election of ${HOR_ELECTION.date}: votes and party${c.winner ? `; ${c.winner.latin} of ${c.winner.partyEn} won` : ''}.`,
   };
