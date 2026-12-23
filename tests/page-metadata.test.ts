@@ -35,9 +35,28 @@ describe('the sitemap', () => {
 
   test('every public page with a fixed address is in it', () => {
     // The search box is a tool for the reader, not a page to be found.
-    const fixed = all.filter((p) => !p.route.includes('[') && !PRIVATE.test(p.route) && p.route !== '/search');
+    // Pages kept out of search (NOT_LISTED in src/lib/not-listed.ts) are kept out of it too.
+    const fixed = all.filter((p) => !p.route.includes('[') && !PRIVATE.test(p.route) && p.route !== '/search' && !/robots: NOT_LISTED/.test(p.text));
     expect(fixed.length).toBeGreaterThan(30);
     expect(fixed.filter((p) => !listed.has(p.route)).map((p) => p.route)).toEqual([]);
+  });
+  test('no page kept out of search is in it, and those pages show no ads', async () => {
+    const { NOT_LISTED_PATHS } = await import('@/lib/not-listed');
+    const { adsAllowed } = await import('@/lib/ads');
+    for (const path of listed) expect(NOT_LISTED_PATHS.some((re) => re.test(path)), path).toBe(false);
+    for (const path of ['/news', '/candidates/balendra-shah-h339653', '/offices/house-jhapa-5', '/elections/house-2026/jhapa-5', '/elections/local-2022/kaski-pokhara', '/elections/provincial-2022/dhading-1b']) {
+      expect(adsAllowed(path), path).toBe(false);
+    }
+    // The overviews and lists stay listed, with ads.
+    for (const path of ['/elections', '/elections/house-2026', '/elections/house-2026/members', '/elections/local-2022/mayors-and-chairs', '/elections/provincial-2022', '/offices', '/contact']) {
+      expect(listed.has(path), path).toBe(true);
+      expect(adsAllowed(path), path).toBe(true);
+    }
+    // Every page that marks itself so is one the ad rule matches.
+    for (const p of all.filter((x) => /robots: NOT_LISTED/.test(x.text))) {
+      const sample = p.route.replace(/\[[^\]]+\]/g, 'x-1');
+      expect(NOT_LISTED_PATHS.some((re) => re.test(sample)), p.route).toBe(true);
+    }
   });
   test('nothing private is in it, and no address twice', () => {
     const paths = staticSitemapPaths().map((p) => p.path);

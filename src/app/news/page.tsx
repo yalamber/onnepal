@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOT_LISTED } from '@/lib/not-listed';
 import Link from 'next/link';
 import { getDb } from '@/lib/db';
 import { getD1Database } from '@/lib/cloudflare';
@@ -8,6 +9,7 @@ import { NEWS_SOURCES } from '@/lib/news-sources';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://onnepal.com/news' },
+  robots: NOT_LISTED,
   title: 'Nepal News — headlines from every major portal',
   description:
     'The latest headlines from OnlineKhabar, BBC Nepali, Setopati, Ratopati, Khabarhub and more — in one place. Click through to read on the source portal.',

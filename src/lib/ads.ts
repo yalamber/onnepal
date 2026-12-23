@@ -4,9 +4,10 @@
  * party should run beside a password box or an admin's controls. Nor in the widgets other sites frame
  * (`/embed`, which have their own pages and policy anyway). Not on the two researcher tools that promise a
  * table never leaves the browser, and not on a map opened from a link that carries one (`hasDataLink`). Pure
- * and tested.
+ * and tested. Nor on the pages kept out of search for being thin or other publishers' (`NOT_LISTED_PATHS`).
  */
 import { hasDataLink } from './map/data-link';
+import { NOT_LISTED_PATHS } from './not-listed';
 
 export const ADSENSE_CLIENT = 'ca-pub-1607890165811292';
 
@@ -23,5 +24,5 @@ const NO_ADS = [
 export function adsAllowed(path: string, hash = ''): boolean {
   if (hasDataLink(hash)) return false;
   const p = (path.split(/[?#]/)[0] || '/').replace(/\/+$/, '') || '/';
-  return !NO_ADS.some((re) => re.test(p));
+  return !NO_ADS.some((re) => re.test(p)) && !NOT_LISTED_PATHS.some((re) => re.test(p));
 }
